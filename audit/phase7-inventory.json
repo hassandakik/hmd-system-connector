@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "productionEnabled": false,
+  "enabledOperations": 0,
+  "operationContracts": 10,
+  "conditionalToolDefinitions": 22,
+  "operations": [
+    {
+      "key": "tracking_read",
+      "resource": "erp.containers",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/containers/:id#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Stored data only; actual handler/projection binding pending.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "stock_read",
+      "resource": "erp.inventory",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/inventory#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/inventory#2",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Company, item and location scope; exact registration and valuation projection review pending.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "offload_charges_read",
+      "resource": "erp.containers",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/containers/:id/offload-charges#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Only authorized stored USD amounts.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "tracking_update",
+      "resource": "erp.containers",
+      "action": "edit",
+      "risk": "write",
+      "candidates": [
+        {
+          "id": "PATCH /api/containers/:id/tracking#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Narrow owned-container metadata edit, not broad tracking PATCH; require lock/CAS and canonical permissions.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "stock_transfer",
+      "resource": "erp.stock_transfers",
+      "action": "create",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/stock-transfers#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "createStockTransferTx is a transaction-aware candidate. Review act_transfer_stock and voucher/lifecycle guards; explicitly set allowNegativeInventory=false, optional=false; no approval bypass.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "stock_adjust",
+      "resource": "erp.stock_items",
+      "action": "edit",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/inventory/quick-adjust#1",
+          "permissions": [
+            "mod_inventory",
+            "act_adjust_stock"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Provisional V2 resource/action mapping; canonical act_adjust_stock and company/role/location guards required. applyQuickAdjustmentCoreTx candidate.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "container_offload",
+      "resource": "erp.containers",
+      "action": "finalize",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/containers/:id/offload#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "POST /api/containers/:id/offload#2",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Only new ordinary local receipts; executeContainerOffloadLifecycleTx candidate, but exact route order, all accounting guards and receipt mode review pending.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "offload_reverse",
+      "resource": "erp.containers",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/containers/:id/reverse-offload#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Route owns transaction and downstream checks; extract caller-owned canonical lifecycle; reverseExistingOffload alone is not the whole route.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "transfer_reverse",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "DELETE /api/vouchers/:id#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#3",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#4",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#5",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#6",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical soft-retirement/deletion path; identify exact registered handler and enforce underlying delete and reversal policy, not generic voucher delete. Existing service owns transaction; caller-owned refactor required.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    },
+    {
+      "key": "adjustment_reverse",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "DELETE /api/vouchers/:id#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#3",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#4",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#5",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#6",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Only exact posted stock-adjustment vouchers; existing deleteStockAdjustmentVoucher supports caller transaction. Actual route registration, delete/reversal permissions, exact type and dependency checks pending. Not quick-adjust reversal.",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "server/routes/containers/containerTrackingRoutes.ts",
+      "blobSha": "14d607d3f95fbc36deef2d7f4db9a1e3feb22b65",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/registerContainerEtaRoutes.ts",
+      "blobSha": "9da87e72ab46bc88f1bc150aaeaa7cdaf415c703",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/offload/charges.ts",
+      "blobSha": "2cd3d2e9bc9c57f41cd8f8bffac23c0138ae6474",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQueryService.ts",
+      "blobSha": "670cd2f60716b4202c9320c8d34a8d003960d9e5",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQuickAdjustRoutes.ts",
+      "blobSha": "f7878c4dcc1bade08991bfaa6dcbde8c9f0f3813",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQuickAdjustService.ts",
+      "blobSha": "7b06952ba66d121be338536abf86d91e714d9b4a",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQuickAdjustCore.ts",
+      "blobSha": "b94acfe9ecef16e4fed4dde7871a90e0b66ea358",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/centralContainerOffloadRoute.ts",
+      "blobSha": "bcec326283f9beb480b96204c34a1b12fcfa03cf",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/containers/offload-lifecycle/execute.ts",
+      "blobSha": "3d85dc2c0088b664af2a8fe27ea26d68b9e06496",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/containers/offload-lifecycle/types.ts",
+      "blobSha": "0911ad09bb07793e1e5528521808c0112f069766",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/containers/offload-lifecycle/reverse.ts",
+      "blobSha": "8f2ea8a7baea88aabeb7d00346f9d6e391c6a3be",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/offload/recalc.ts",
+      "blobSha": "384bd0d25e0d551a46256238c235d6a98fc995a0",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/fiscal-transfers/executeStockTransferCreate.ts",
+      "blobSha": "0b417cbed50a37672a1ef06f60ca00cae0363cf8",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/inventory/createStockTransfer.ts",
+      "blobSha": "3477a107b67e582baebb37db0f1937569b0626e9",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/stock-transfer-lifecycle/stockTransferLifecycle.ts",
+      "blobSha": "f6fb4cc9ec3934438935a6c651c7248cdb8c8fc6",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/vouchers/stockTransferLifecycleRoutes.ts",
+      "blobSha": "57b36aa6c3735b788bd73f94e2420378e3a189ba",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/stock-transfer-deletion/stockTransferDeletion.ts",
+      "blobSha": "b55a9b46c189f9852620efe195105f85358a3bb4",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/vouchers/exactStockAdjustmentLifecycleRoute.ts",
+      "blobSha": "8e4499806517202acb03154505cf2b9165b70fad",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/stockAdjustmentDeletion.ts",
+      "blobSha": "077f4646fb687a90716da8520e116b213998228e",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/containerFreightWriteRoutes.ts",
+      "blobSha": "5ce4841c3a04de0e0ba38cb12e539a770ed30375",
+      "status": "source_inspected_not_canonical_binding_verified"
+    }
+  ],
+  "excluded": [
+    "live provider ETA refresh and bulk tracking import",
+    "fee/agent/status/offload-date patch",
+    "linked companies and shared physical container writes",
+    "Factory, Supplier Partner, Properties and retail special workflows",
+    "negative stock and nonconserved transfer residuals",
+    "multi-source transfer, POS recipient, delegated approval and offline replay",
+    "offload replacement/recalculation, costing correction and foreign currency",
+    "quick-adjust reversal, repair and direct voucher deletion",
+    "durable approval preview and expired receipt reconciliation"
+  ]
+}

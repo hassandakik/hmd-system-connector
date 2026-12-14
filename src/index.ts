@@ -70,3 +70,12 @@ export const purchasingFoundationStatus = Object.freeze({
   productionEnabled: false,
   operationalToolCount: 0,
 } as const);
+
+/** Phase 7 isolated tracking and stock-operation contracts; no real ERP services bound. */
+export const inventoryFoundationStatus = Object.freeze({
+  phase: 7,
+  implementation: "isolated_tracking_inventory_foundation",
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

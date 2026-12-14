@@ -4,6 +4,7 @@ import type { SecurityPgClient, SecurityPgPool } from "../security/postgres-stor
 import type { IsolatedMcpHost, McpLimits, McpToolDefinition } from "./index.mjs";
 import type { BrowserSession, VerifiedConsentDecision } from "./browser-consent.mjs";
 import type { NodeMcpHandler, NodeRequestLike, NodeResponseLike } from "./node-http.mjs";
+import type { Phase7InventoryConfig } from "../inventory/index.mjs";
 import type { Phase6PurchaseConfig } from "../purchasing/index.mjs";
 import type { Phase5ReadConfig } from "../reads/index.mjs";
 import type { AttachmentAuthorization, IsolatedFileVault } from "./isolated-files.mjs";
@@ -24,6 +25,7 @@ export type ErpMcpConfig<C, A extends CompanyContext, R extends NodeRequestLike>
   readonly tools?: readonly McpToolDefinition<C>[];
   readonly reads?: Phase5ReadConfig<C,A>;
   readonly purchasing?: Phase6PurchaseConfig<C>;
+  readonly inventory?: Phase7InventoryConfig<C>;
   readonly clock?: { now(): number };
   readonly allowedHosts?: readonly string[];
   readonly allowedOrigins?: readonly string[];

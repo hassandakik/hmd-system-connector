@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "connectorBase": "02f8410bb532b06f406f86c576536d0948838172",
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "environment": "V8 synthetic execution of staged pure modules and real connector operation service with a transactional memory store; no native Node or real ERP",
+  "focusedCases": [
+    {
+      "name": "empty configuration has no tools; full isolated catalog has 22 conditional tools",
+      "status": "passed"
+    },
+    {
+      "name": "reject production, stale ERP pin, duplicate and unknown binding",
+      "status": "passed"
+    },
+    {
+      "name": "reads are scoped and preserve canonical field projection",
+      "status": "passed"
+    },
+    {
+      "name": "wrong company, foreign record and missing permissions deny reads",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary tracking edit needs no approval, validates exact patch, and replays",
+      "status": "passed"
+    },
+    {
+      "name": "tracking forbids status/offload/fee injection, invalid dates and empty patch",
+      "status": "passed"
+    },
+    {
+      "name": "tracking status mutation and stale revision roll back",
+      "status": "passed"
+    },
+    {
+      "name": "transfer rejects same location, duplicate items, negative/over-precision quantities and overrides",
+      "status": "passed"
+    },
+    {
+      "name": "transfer checks quantity conservation, value conservation and stock shortage",
+      "status": "passed"
+    },
+    {
+      "name": "adjustment rejects valuation override, wrong item, quantity or direction",
+      "status": "passed"
+    },
+    {
+      "name": "offload validates charges, account presence, location, USD and no replacement",
+      "status": "passed"
+    },
+    {
+      "name": "journal must balance; nonzero inventory value must have financial evidence",
+      "status": "passed"
+    },
+    {
+      "name": "reversals require exact original movement quantity, value and voucher identity",
+      "status": "passed"
+    },
+    {
+      "name": "blocked dependent movements return no approval reference; previews post nothing",
+      "status": "passed"
+    },
+    {
+      "name": "all six sensitive operations require approval and post exact plan",
+      "status": "passed"
+    },
+    {
+      "name": "forged or modified preview and cross-operation substitution denied",
+      "status": "passed"
+    },
+    {
+      "name": "changed state, permissions, actor identity and expiry deny approval or posting",
+      "status": "passed"
+    },
+    {
+      "name": "canonical projection refuses incomplete or augmented exact preview",
+      "status": "passed"
+    },
+    {
+      "name": "approved transaction rollback, retry and duplicate natural-key rejection",
+      "status": "passed"
+    },
+    {
+      "name": "approver permission revocation and missing action permission deny posting",
+      "status": "passed"
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "productionEnabled": false,
+  "operationalToolCount": 0,
+  "pending": [
+    "native Node test:inventory and TypeScript; comprehensive CI Phase 13",
+    "canonical HMD identity, permissions, record/field projections, per-binding source review",
+    "actual tracking revision/lock and caller-owned transaction adapters",
+    "canonical transfer, quick-adjust, offload and voucher reversal adapters, exact ERP valuation/ledger parity",
+    "live provider refresh, linked-company and factory/SP/Properties/retail workflows, replacement/offload correction, negative inventory and multi-source transfers",
+    "actual DB concurrency, rollback, durable receipt reconciliation, outbox and natural-key idempotency",
+    "all previous phase blockers"
+  ]
+}

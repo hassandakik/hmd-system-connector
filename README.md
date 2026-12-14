@@ -52,3 +52,7 @@ The package exports `hmd-system-connector/reads` for explicit source-reviewed re
 ## Phase 6 — purchasing and Excel import foundation (v0.6.0 development)
 
 The package exports `hmd-system-connector/purchasing` for an isolated ordinary USD purchase import pipeline with strict CSV or host-decoded literal workbook rows, preview reconciliation, exact approval, revalidation and atomic-posting contract. See [scope and blockers](docs/PHASE6_PURCHASING.md), [source evidence](audit/phase6-purchasing.json) and [focused tests](docs/verification/PHASE6_PURCHASING.json). The real workbook decoder, canonical planner and atomic ERP posting service are not bound; no real operation or production access is enabled. Phase 5 remains incomplete.
+
+## Phase 7 — tracking and inventory foundation (v0.7.0 development)
+
+The package exports `hmd-system-connector/inventory` for isolated, explicit stored tracking/stock/offload-charge reads, revision-checked tracking metadata edits and exact approval-controlled stock transfers, adjustments, offloads and reversals. See [scope and blockers](docs/PHASE7_INVENTORY.md), [source evidence](audit/phase7-inventory.json) and [focused tests](docs/verification/PHASE7_INVENTORY.json). Ten contracts produce up to 22 conditional tools. None is bound to real ERP. Actual service/permission and valuation parity, specialized workflows, and prior phases remain open.

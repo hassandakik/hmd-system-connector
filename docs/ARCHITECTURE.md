@@ -27,3 +27,7 @@ The isolated assembly can accept explicit, pinned read bindings. Audited page/ac
 ## Phase 6 purchase import foundation
 
 The optional isolated purchasing layer accepts scoped attachments, validates an ordinary USD purchase document, checks a canonical plan and issues an ephemeral exact-preview reference. The existing security kernel controls human approval and idempotent receipt; posting must revalidate all data and use a real transaction-bound canonical adapter. No ERP route is invoked, no actual canonical services are bound, and specialized workflows remain blocked. See docs/PHASE6_PURCHASING.md.
+
+## Phase 7 tracking and inventory foundation
+
+Optional isolated bindings expose bounded reads, a revision-checked ordinary tracking edit, and sensitive preview/approval/execute tools. Stock plans carry exact before/after quantities and values, journals, and original movement/voucher retirement evidence. The connector checks structural invariants and exact revalidation; the trusted host must enforce authoritative business rules, locks, natural identities, all accounting effects and the caller transaction. No real ERP binding or production endpoint is installed. See docs/PHASE7_INVENTORY.md.

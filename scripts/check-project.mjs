@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -74,3 +74,15 @@ assert.equal(purchaseAudit.productionEnabled,false);
 assert.equal(purchaseAudit.routes.length,5);
 assert.ok(purchaseAudit.routes.some(x=>x.status==='blocked_legacy_multiple_transactions'));
 console.log('Phase 6 isolated purchasing foundation validated; no real operations bound.');
+
+assert.equal(inventoryFoundationStatus.productionEnabled,false);
+assert.equal(inventoryFoundationStatus.operationalToolCount,0);
+assert.equal(inventoryFoundationStatus.hostIntegrationReady,false);
+const inventoryAudit=JSON.parse(read('audit/phase7-inventory.json'));
+assert.equal(inventoryAudit.erpCommit,auditLock.erpCommit);
+assert.equal(inventoryAudit.enabledOperations,0);
+assert.equal(inventoryAudit.productionEnabled,false);
+assert.equal(inventoryAudit.operations.length,10);
+assert.equal(inventoryAudit.conditionalToolDefinitions,22);
+assert.ok(inventoryAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
+console.log('Phase 7 isolated tracking/inventory foundation validated; no real operations bound.');

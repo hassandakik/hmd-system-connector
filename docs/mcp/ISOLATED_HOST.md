@@ -20,3 +20,7 @@ Optionally supply the `reads` configuration with the audited ERP revision and an
 ## Phase 6 optional purchasing integration (development)
 
 A reviewed host may supply `purchasing` with the pinned ERP revision, review ID and canonical service adapter, and must supply `authorizeAttachment` for the shared scoped vault. Without this configuration, the purchase tools are absent. The adapter must implement safe XLSX decoding, canonical import authorization, read-only purchase planning and atomic posting in the supplied transaction. Do not mount the legacy import route or bypass the security kernel. Scope and remaining blockers are in [Phase 6 purchasing](../PHASE6_PURCHASING.md). No real ERP bindings or production endpoint installed.
+
+## Phase 7 optional tracking and inventory integration (development)
+
+A reviewed host may supply `inventory` with the pinned ERP revision and an explicit per-operation binding list. An empty list or omitted configuration adds no tools. The binding must enforce canonical operation and target authorization, and use the same host transaction for planning, revision checks, posting and idempotent audit/receipt. Do not call ERP wrappers that open independent transactions. Preserve Phase 6 purchasing and Phase 5 read policy composition. See [Phase 7 scope and blockers](../PHASE7_INVENTORY.md).

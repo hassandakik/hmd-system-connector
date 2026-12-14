@@ -31,3 +31,7 @@ Read docs/PHASE5_READS.md and audit/phase5-read-coverage.json. Never generate a 
 ## Phase 6 purchasing
 
 Read docs/PHASE6_PURCHASING.md and audit/phase6-purchasing.json. Use canonical ERP supplier and stock-alias policies, currency/period and exact posting rules, explicit company and scoped attachment authorization. Reject unsupported special purchase workflows; never treat a raw client preview as canonical. Financial posting requires the server-issued exact plan, separate human approval, revalidation, natural import uniqueness and all effects in the same transaction as approval consumption/receipt. Never use the legacy multi-transaction route as an atomic adapter. No implicit item/alias creation, no external workbook links/formulas, no production mount. Carry Phase 5 and Phase 13 blockers forward.
+
+## Phase 7 tracking and inventory
+
+Read docs/PHASE7_INVENTORY.md and audit/phase7-inventory.json. Keep ordinary tracking edits separate from fees, lifecycle and stock/accounting changes. Use the exact canonical transaction functions, no arbitrary patches or route calls, negative overrides, shared-container writes or guessed valuations. Require per-operation authorization, source revision, complete stock and journal plan, actor-bound approval, revalidation, exact persisted reversal evidence and durable natural-key/receipt checks. Reversal authorization includes any canonical retirement/delete guards. Do not treat a balanced synthetic plan as ERP ledger parity. Keep production disabled and carry all previous blockers forward.

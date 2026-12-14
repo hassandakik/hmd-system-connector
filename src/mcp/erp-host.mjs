@@ -9,6 +9,7 @@ import { createNodeMcpHandler } from "./node-http.mjs";
 import { createIsolatedFileVault } from "./isolated-files.mjs";
 import { createPhase5ReadLayer } from "../reads/index.mjs";
 import { createPhase6Purchasing } from "../purchasing/index.mjs";
+import { createPhase7Inventory } from "../inventory/index.mjs";
 
 /**
  * Trusted-server assembly for an isolated ERP host. It starts no listener,
@@ -29,11 +30,14 @@ function createIsolatedErpMcpIntegration(config) {
   const reads=config.reads===undefined?null:createPhase5ReadLayer({environment:"isolated",productionEnabled:false,erpCommit:config.reads.erpCommit,bindings:config.reads.bindings,canonicalServices:services});
   const attachmentVault=config.authorizeAttachment?createIsolatedFileVault({clock,crypto,digestBytes:digestFileBytes,authorize:config.authorizeAttachment}):null;
   const purchasing=config.purchasing===undefined?null:createPhase6Purchasing({environment:"isolated",productionEnabled:false,erpCommit:config.purchasing.erpCommit,reviewId:config.purchasing.reviewId,vault:attachmentVault,clock,crypto,services:config.purchasing.services});
+  const inventory=config.inventory===undefined?null:createPhase7Inventory({environment:"isolated",productionEnabled:false,erpCommit:config.inventory.erpCommit,bindings:config.inventory.bindings,clock,crypto});
+  if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase7.inventory.")||t.name?.startsWith("hmd_inventory_")))throw Error("Reserved inventory tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase6.purchase.")||t.name?.startsWith("hmd_purchase_import_")))throw Error("Reserved purchase tool namespace");
   const ports=createErpSecurityPorts({...services,...(reads?{projectAuthorizedRead:reads.projectAuthorizedRead}:{}),verifyBrowserProof:(tx,proof,purpose,binding)=>proofs.consume(tx,proof,purpose,binding)});
-  const policy=purchasing?Object.freeze({...ports.policy,
-    async allowOperation(ctx,actor,intent){return purchasing.checkApprovalIntent(actor,intent)&&await ports.policy.allowOperation(ctx,actor,intent)===true},
-    async projectRead(ctx,actor,intent,result){return purchasing.checkProjection(intent,result,await ports.policy.projectRead(ctx,actor,intent,result))}
+  const layers=[purchasing,inventory].filter(Boolean);
+  const policy=layers.length?Object.freeze({...ports.policy,
+    async allowOperation(ctx,actor,intent){return layers.every(l=>l.checkApprovalIntent(actor,intent))&&await ports.policy.allowOperation(ctx,actor,intent)===true},
+    async projectRead(ctx,actor,intent,result){const projected=await ports.policy.projectRead(ctx,actor,intent,result);return layers.reduce((value,l)=>l.checkProjection(intent,result,value),projected)}
   }):ports.policy;
   const consent=createIsolatedBrowserConsent({clock,crypto,readSession:context=>browserHost.readSession(context),issueProof:async(context,request,decision)=>{
     const confirmation=await browserHost.confirmConsent(context,request,decision);
@@ -48,7 +52,7 @@ function createIsolatedErpMcpIntegration(config) {
     ...(config.allowedOrigins?{allowedOrigins:config.allowedOrigins}:{}),
     ...Object.fromEntries(Object.entries(config.limits??{}).filter(([k])=>["maxBody","maxInFlight","pageSize","requestsPerMinute","actorRequestsPerMinute"].includes(k))),
     security:{environment:"isolated",resource:config.issuer+"/mcp",store,crypto,clock,...ports,policy,clients:config.clients,operations:[],allowSelfApproval:config.allowSelfApproval===true},
-    tools:[...(config.tools??[]),...(reads?.tools??[]),...(purchasing?.tools??[])],
+    tools:[...(config.tools??[]),...(reads?.tools??[]),...(purchasing?.tools??[]),...(inventory?.tools??[])],
     wire:createNodeMcpWire(),
     browserFactory:()=>consent
   });

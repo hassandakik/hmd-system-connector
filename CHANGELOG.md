@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 - Phase 7 isolated tracking and inventory foundation (development; phase not complete)
+
+- Add ten explicit revision-pinned operation contracts: three reads, one ordinary metadata edit and six approval-controlled inventory mutations. Up to 22 conditional MCP definitions, absent by default.
+- Validate closed inputs and projected outputs; restrict tracking edits, check exact decimal transfer conservation, adjustment direction, offload location, journal balance, original stock deltas and reversal voucher identity. Revalidate exact actor-bound plans before caller-transaction posting.
+- Add per-operation ERP source/route candidate audit and documented exclusions. Canonical services, exact business/permission parity, real database tests and specialized operations remain pending.
+- 20 focused synthetic cases passed in the final run; fixed a preview variable shadowing bug found in the initial run. Native Node, TypeScript and comprehensive Phase 13 CI remain pending. No production or ERP database changes.
+
 ## 0.6.0 - Phase 6 isolated purchase import foundation (development; phase not complete)
 
 - Add strict CSV and bounded literal workbook-matrix normalization for ordinary USD purchases, exact decimal totals and charge reconciliation, code/alias mapping coverage and balanced journal validation.
