@@ -1,13 +1,13 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision: `f97c2af3fff76080f9b1eaefb549faa21662d926`. The 32 distinct previously audited source blobs are unchanged from the initial pin. The full tracked tree has 14,094 blobs. No production database, secret, ERP user, or transaction was accessed.
+ERP revision: `b22b2d1ce2e434656546a8f80a3966c745b8d647` (static evidence refreshed in v0.4.1 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; the delta adds 7 Global Ledger routes and 2 frontend paths, all unclassified and disabled). The full tracked tree has 14,178 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
 
 ## Inventory and confirmed static reconciliation
 
 | Measure | Count |
 | --- | ---: |
-| Baseline route registrations | 2,611 |
-| Access manifest / union route records | 2,622 |
+| Baseline route registrations | 2,618 |
+| Access manifest / union route records | 2,629 |
 | Explicitly reviewed route additions | 11 |
 | Explicitly reviewed guard replacements | 70 |
 | Unexplained route differences after reviewed deltas | 0 |

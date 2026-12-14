@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "status": "static_review_backlog",
   "summary": {
-    "routeRecords": 2622,
+    "routeRecords": 2629,
     "routeActionCandidates": 137,
-    "routeActionUnclassified": 2485,
+    "routeActionUnclassified": 2492,
     "pageActionRecords": 340,
     "pageActionsWithResourceActionCandidates": 105,
     "pageActionsWithoutCandidateRoute": 235,
@@ -8236,6 +8236,42 @@
       "enabled": false
     },
     {
+      "routeId": "GET /api/global-ledger/:targetId/:type/:id/transactions#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/global-ledger/:targetId/accounts#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/global-ledger/companies#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/global-ledger/pins#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
       "routeId": "GET /api/global/transactions#1",
       "resource": null,
       "action": null,
@@ -13556,6 +13592,15 @@
     },
     {
       "routeId": "PATCH /api/git/transfer-wa-settings/:companyId#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "PATCH /api/global-ledger/pins#1",
       "resource": null,
       "action": null,
       "classification": "unclassified",
@@ -23078,6 +23123,24 @@
     },
     {
       "routeId": "PUT /api/git/agent-note/:companyId/:agentName#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "PUT /api/global-ledger/groups#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "PUT /api/global-ledger/pins#1",
       "resource": null,
       "action": null,
       "classification": "unclassified",

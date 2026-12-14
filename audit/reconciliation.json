@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "sources": [
     {
       "path": "config/route-manifest.json",
-      "blobSha": "a9ab7ef8663b5e6d9df9689dffcd837bc17f40f9"
+      "blobSha": "237284b89ea5c3ebefc7c32c1f8235c87c7caf8e"
     },
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "747a3917b468de044080e2bfb6222bfea84cab56"
+      "blobSha": "cdcf279e2b2149bf89b0cd66b6c77fb69b0eb0c9"
     },
     {
       "path": "config/ratchets.json",
-      "blobSha": "16d3ee7d93de520f6e7dabff292e07c74b4163d4"
+      "blobSha": "9d0d77bd831628458ebf15741190f75d5d0f411d"
     }
   ],
-  "baselineRegistrations": 2611,
-  "accessRegistrations": 2622,
+  "baselineRegistrations": 2618,
+  "accessRegistrations": 2629,
   "reviewedAdditions": 11,
   "reviewedGuardReplacements": 70,
   "reviewedMountAdditions": 0,

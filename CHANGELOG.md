@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 - ERP audit evidence refresh
+
+- Refresh the pinned ERP static evidence to `b22b2d1ce2e434656546a8f80a3966c745b8d647` so the ERP-side compatibility gate (ERP PR #3929) reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.
+- Inventory 7 new Global Ledger API routes (2,622 → 2,629 access records; 2,611 → 2,618 registrations) and the new `/global-ledger` and `/properties/global-ledger` frontend paths. The new routes are unclassified, disabled and require business-action or exclusion review; reconciled route deltas are unchanged (11 additions, 70 guard replacements, zero unexplained differences).
+- No operation, permission mapping or tool is enabled. The isolated CI run evidence, runtime registration trace and semantic contracts still refer to the earlier ERP revision and remain pending. Production is disabled.
+
 ## 0.4.0 - Core MCP engine and isolated host assembly
 
 - Implement modern and legacy Streamable HTTP JSON-response protocol handling, discovery, deterministic tool listing, reviewed registry and bounded schema/JSON validation.
