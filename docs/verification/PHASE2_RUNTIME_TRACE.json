@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "connectorCommit": "4edc98b8839c199f217e400529deb3b0c8716bac",
+  "workflowRunId": 49276139851,
+  "jobId": 151606693956,
+  "workflowConclusion": "failure",
+  "passedChecks": {
+    "sourceAuditReproduction": true,
+    "routeAccessAndRegistrationTests": 30,
+    "additionalRegistrationAndFrontendCatalogTests": 15,
+    "runtimeRouteTraceTests": 1
+  },
+  "runtimeRouteTrace": {
+    "artifactId": 16746470523,
+    "jsonSha256": "1c051df78dc7ecffc71065d44ba9239b5b13d1015f7a5e62f02b240dd9e73f2f",
+    "registeredRoutes": 2622,
+    "routesWithSourceFrames": 2622,
+    "routesWithoutSourceFrames": 0,
+    "guardChainMismatches": 0,
+    "distinctRegistrationFiles": 1007,
+    "enabledOperations": 0,
+    "independentArtifactInspection": {
+      "uniqueRouteIds": 2622,
+      "allDisabled": true
+    }
+  },
+  "standaloneFrontendPermissionAudit": {
+    "conclusion": "failure",
+    "findings": 30,
+    "affectedCatalogPages": 26,
+    "distinctFiles": 94
+  },
+  "limits": [
+    "Registration callsites and guard names do not prove business-service behavior or operation-level access.",
+    "Frontend findings require review; they do not establish a backend authorization bypass.",
+    "The artifact is subject to GitHub Actions retention; the trace is reproducible from the pinned source and workflow."
+  ],
+  "erpCompatibility": {
+    "draftPullRequest": 3929,
+    "merged": false
+  },
+  "phase2Acceptance": "open"
+}

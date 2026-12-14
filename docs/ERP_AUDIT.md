@@ -54,3 +54,7 @@ The first AST scan found candidate callsites for 2,309/2,622 registrations and A
 ## Existing AI tool review
 
 All 13 existing AI registry entries have now been inspected against their executor and task/approval flow. See [EXISTING_AI_TOOL_REVIEW.md](EXISTING_AI_TOOL_REVIEW.md). This closes the registry source-review item, not the complete business-service mapping or runtime authorization certification.
+
+## Verified runtime registration trace
+
+Isolated run [49276139851](https://github.com/hassandakik/hmd-system-connector/actions/runs/49276139851) passed all 46 route/access/catalog/trace tests. The downloaded `erp-runtime-route-trace` artifact was independently inspected: 2,622 unique runtime route IDs, all 2,622 associated with pinned registration source frames across 1,007 files, no guard-chain mismatches, and no enabled operations. This closes the route registration source discovery item, including the 313 initially unresolved literal paths. The independent frontend audit repeated 30 findings across 26 catalog pages and 94 files, so the overall isolated job remains failed. [Machine-readable provenance](verification/PHASE2_RUNTIME_TRACE.json) records the artifact ID, content digest, counts and limitations. Full business-service mapping, per-operation permissions, standalone frontend findings and ERP-side PR acceptance are not certified by this trace.

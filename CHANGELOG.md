@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 - Verified complete runtime registration trace
+
+- Record verified source callsites for 2,622 of 2,622 runtime registrations, across 1,007 registration files, with zero guard-chain mismatches.
+- Record 46 passing isolated tests and the repeated standalone frontend permission audit failure.
+- Preserve artifact provenance and SHA-256. No tools enabled, no production changes; final semantic and permission acceptance remain open.
+
 ## 0.2.3 - Existing AI tool reuse review
 
 - Review all 13 existing AI tools and their task/approval execution source.
