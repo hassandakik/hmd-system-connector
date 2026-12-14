@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 - Core MCP engine and isolated host assembly
+
+- Implement modern and legacy Streamable HTTP JSON-response protocol handling, discovery, deterministic tool listing, reviewed registry and bounded schema/JSON validation.
+- Implement OAuth metadata, authorization/consent, token and revocation HTTP routes backed by the Phase 3 kernel; enforce exact redirects, one-time browser consent, headers, origin/host, request limits and sanitized errors.
+- Add Node HTTP and wire adapters, explicit sensitive prepare/execute dispatch, scoped temporary attachment vault, trusted isolated ERP assembly, typed package exports and native test suite.
+- 39 focused checks passed: 35 synthetic source-level cases and four native Node boundary tests. Full native end-to-end tests, actual canonical HMD binding and Phase 13 certification remain pending. Production is disabled.
+
 ## 0.3.0 - Authentication and security foundation
 
 - Implement explicit employee enrollment, short-lived S256 PKCE authorization codes, opaque access and refresh tokens, family revocation, refresh replay protection and identity/enrollment epochs.

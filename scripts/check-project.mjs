@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -45,3 +45,10 @@ assert.equal(securityFoundationStatus.operationalToolCount,0);
 assert.equal(securityFoundationStatus.hostIntegrationReady,false);
 for(const path of ['src/security/index.mjs','src/security/index.d.mts','src/security/node-crypto.mjs','src/security/postgres-store.mjs','src/security/erp-ports.mjs','src/security/browser-proof.mjs','schema/security-store.sql','tsconfig.security.json','tests/security.test.mjs','docs/SECURITY.md','docs/verification/PHASE3_SECURITY.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 console.log('Phase 3 isolated security foundation metadata validated; no live operations.');
+
+assert.equal(mcpFoundationStatus.productionEnabled,false);
+assert.equal(mcpFoundationStatus.operationalToolCount,0);
+assert.equal(mcpFoundationStatus.hostIntegrationReady,false);
+assert.equal(mcpFoundationStatus.isolatedAssemblyImplemented,true);
+for(const path of ['src/mcp/index.mjs','src/mcp/index.d.mts','src/mcp/protocol.mjs','src/mcp/oauth-http.mjs','src/mcp/node-http.mjs','src/mcp/erp-host.mjs','src/mcp/isolated-files.mjs','tests/mcp.test.mjs','tests/mcp-native-boundary.test.mjs','tsconfig.mcp.json','docs/MCP_ENGINE.md','docs/verification/PHASE4_MCP.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
+console.log('Phase 4 isolated MCP metadata validated; no live operations.');

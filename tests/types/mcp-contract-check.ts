@@ -1,0 +1,19 @@
+import { createIsolatedMcpHost } from "../../src/mcp/index.mjs";
+import type { IsolatedMcpConfig, IsolatedMcpHost } from "../../src/mcp/index.mjs";
+import { compileClosedSchema, closedObject } from "../../src/mcp/schema.mjs";
+import { createNodeMcpHandler } from "../../src/mcp/node-http.mjs";
+import { createNodeMcpWire } from "../../src/mcp/node-wire.mjs";
+import { createIsolatedErpMcpIntegration } from "../../src/mcp/erp-host.mjs";
+import type { ErpMcpConfig, ErpMcpIntegration } from "../../src/mcp/erp-host.mjs";
+import type { CompanyContext } from "../../src/security/erp-ports.mjs";
+import type { NodeRequestLike, NodeResponseLike } from "../../src/mcp/node-http.mjs";
+
+export function assemble<C>(config: IsolatedMcpConfig<C>): IsolatedMcpHost {
+  const host=createIsolatedMcpHost({...config,wire:createNodeMcpWire()});
+  createNodeMcpHandler(host);
+  compileClosedSchema(closedObject({itemCode:{type:"string",maxLength:40}})).parse({itemCode:"SYNTHETIC"});
+  return host;
+}
+export function bind<C,A extends CompanyContext>(config: ErpMcpConfig<C,A,NodeRequestLike>): ErpMcpIntegration<NodeRequestLike,NodeResponseLike> {
+  return createIsolatedErpMcpIntegration<C,A>(config);
+}

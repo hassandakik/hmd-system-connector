@@ -15,3 +15,7 @@ Phase 1 has no server, database client, MCP tool, network access or operational 
 ## Implemented Phase 3 security foundation
 
 See [security design](SECURITY.md). The isolated security library implements grant lifecycle, explicit enrollment, browser consent/approval proofs, strict operation policy, canonical ERP ports and transaction-bound approvals/idempotency. Node crypto and an injected PostgreSQL store adapter are provided, but actual ERP host binding, reviewed migration, permission projection and OAuth/MCP transport are not installed. Phase 4 must bind these components only in an isolated environment; Phase 13 includes full deferred verification. No production endpoint or registered ERP action exists.
+
+## Implemented Phase 4 MCP foundation
+
+The isolated core now exposes a stateless JSON-response MCP transport with modern/legacy protocol handling, an explicit reviewed tool registry, OAuth-compatible metadata/token endpoints and browser consent. The Node host assembly connects the Phase 3 security ports and a host-owned transaction store; it installs no listener and has no production mode. An optional isolated attachment vault is bounded and scoped. Actual HMD host adapters, routes, database policy and tool implementations are not mounted. See docs/MCP_ENGINE.md and docs/mcp/ISOLATED_HOST.md.

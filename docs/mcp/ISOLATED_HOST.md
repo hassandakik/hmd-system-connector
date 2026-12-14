@@ -1,0 +1,14 @@
+# Mounting the connector inside an isolated HMD service
+
+This is a host integration contract, not a live installation. The connector package is private at npm level and currently hosted in a public Git repository; do not commit production credentials, customer data, real employee identifiers, database exports or secrets.
+
+1. Prepare a disposable isolated HMD environment and approved transaction-store schema, roles and RLS. Do not automatically apply the draft SQL.
+2. Import `createIsolatedErpMcpIntegration` from `hmd-system-connector/mcp/erp-host`. Set `environment: "isolated"` and `productionEnabled: false`. Supply an isolated host issuer and exact host/origin allowlists, pre-registered OAuth clients, and the trusted isolated database pool or transactional test store.
+3. Supply canonical HMD identity, company membership, resource/action, record scope, input/field and operational guard services described in Phase 3's ERP host contract. Supply the browser host's actual session resolver, readSession, verifyHumanIntent and confirmConsent. The latter must verify real user interaction against the consent request and session, not merely trust an AI flag. Browser administration remains restricted to the existing HMD authenticated settings/approval flows.
+4. Mount the returned handler on the exact reserved paths in the isolated service's reviewed routing/authentication boundary, before a body parser consumes the request stream. The adapter only falls through on unrelated paths and never accepts user-selected identity or forwarding headers as authority.
+5. Start with an empty tool list. In the business-operation phases, add only reviewed tool definitions and strict schemas using canonical services. The assembly passes the same transaction context through permissions, approval consumption, posting and receipts.
+6. Use `attachmentVault` only through trusted host adapters, with current authorization. The vault is temporary; it is not production upload storage or a client-visible file system.
+
+Phase 4 did not change the main ERP repository, its routes, service settings, database or deploy configuration. The actual binding to the canonical ERP implementation, migration/tenant-policy review, native end-to-end tests, client registration/installation and deployment remain required. See Phase 13 and 14 acceptance gates.
+
+`npm run test:mcp` contains fictional-data protocol and loopback HTTP tests. It starts an ephemeral localhost server in the test only, uses registered fictional callback URLs without following them, and creates no production connection.

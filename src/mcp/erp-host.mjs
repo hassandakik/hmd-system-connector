@@ -1,0 +1,58 @@
+import { createBrowserProofService } from "../security/browser-proof.mjs";
+import { createErpSecurityPorts } from "../security/erp-ports.mjs";
+import { createNodeSecurityCrypto } from "../security/node-crypto.mjs";
+import { createPostgresSecurityStore } from "../security/postgres-store.mjs";
+import { createIsolatedMcpHost } from "./index.mjs";
+import { createIsolatedBrowserConsent } from "./browser-consent.mjs";
+import { createNodeMcpWire, digestFileBytes } from "./node-wire.mjs";
+import { createNodeMcpHandler } from "./node-http.mjs";
+import { createIsolatedFileVault } from "./isolated-files.mjs";
+
+/**
+ * Trusted-server assembly for an isolated ERP host. It starts no listener,
+ * applies no migration, and has no production mode. The ERP must supply its
+ * canonical session, identity, company, action, record and field services.
+ */
+function createIsolatedErpMcpIntegration(config) {
+  if (!config || config.environment !== "isolated" || config.productionEnabled !== false) throw Error("Production connector integration is disabled");
+  if (!config.canonicalServices || !config.browserHost || !["resolveBrowserContext","readSession","verifyHumanIntent","confirmConsent"].every(k=>typeof config.browserHost[k]==="function")) throw Error("Canonical isolated browser and ERP adapters required");
+  if (config.securityStore && config.pool) throw Error("Choose exactly one isolated store");
+  const store=config.securityStore??createPostgresSecurityStore(config.pool);
+  const crypto=createNodeSecurityCrypto(),clock=config.clock??{now:()=>Date.now()};
+  const browserHost=config.browserHost,services=config.canonicalServices;
+  const proofs=createBrowserProofService({store,crypto,clock,host:{
+    readEmployee:(ctx,id)=>services.readEmployee(ctx,id),
+    verifyHumanIntent:(ctx,context,purpose,binding)=>browserHost.verifyHumanIntent(ctx,context,purpose,binding)
+  }});
+  const ports=createErpSecurityPorts({...services,verifyBrowserProof:(tx,proof,purpose,binding)=>proofs.consume(tx,proof,purpose,binding)});
+  const consent=createIsolatedBrowserConsent({clock,crypto,readSession:context=>browserHost.readSession(context),issueProof:async(context,request,decision)=>{
+    const confirmation=await browserHost.confirmConsent(context,request,decision);
+    if(confirmation==null)return null;
+    return proofs.issue("oauth_consent",request,confirmation);
+  }});
+  const host=createIsolatedMcpHost({
+    environment:"isolated",
+    issuer:config.issuer,
+    version:config.version,
+    ...(config.allowedHosts?{allowedHosts:config.allowedHosts}:{}),
+    ...(config.allowedOrigins?{allowedOrigins:config.allowedOrigins}:{}),
+    ...Object.fromEntries(Object.entries(config.limits??{}).filter(([k])=>["maxBody","maxInFlight","pageSize","requestsPerMinute","actorRequestsPerMinute"].includes(k))),
+    security:{environment:"isolated",resource:config.issuer+"/mcp",store,crypto,clock,...ports,clients:config.clients,operations:[],allowSelfApproval:config.allowSelfApproval===true},
+    tools:config.tools??[],
+    wire:createNodeMcpWire(),
+    browserFactory:()=>consent
+  });
+  const handler=createNodeMcpHandler(host,{resolveBrowserContext:req=>browserHost.resolveBrowserContext(req)});
+  // Optional bounded temporary attachment storage. The caller must supply the
+  // canonical authorization check, and only trusted host code may use it.
+  const attachmentVault=config.authorizeAttachment?createIsolatedFileVault({clock,crypto,digestBytes:digestFileBytes,authorize:config.authorizeAttachment}):null;
+  return Object.freeze({environment:"isolated",productionEnabled:false,host,handler,attachmentVault,
+    browserAdministration:Object.freeze({
+      issueProof:(purpose,binding,verifiedContext)=>proofs.issue(purpose,binding,verifiedContext),
+      setEnrollment:host.admin.setEnrollment,
+      reviewApproval:host.admin.reviewApproval,
+      decideApproval:host.admin.decideApproval
+    })
+  });
+}
+export { createIsolatedErpMcpIntegration };

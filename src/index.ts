@@ -42,3 +42,13 @@ export const securityFoundationStatus = Object.freeze({
   productionEnabled: false,
   operationalToolCount: 0,
 } as const);
+
+/** Phase 4 library metadata; the actual ERP host is not mounted. */
+export const mcpFoundationStatus = Object.freeze({
+  phase: 4,
+  implementation: "isolated_mcp_engine",
+  isolatedAssemblyImplemented: true,
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

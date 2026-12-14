@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "phase": 4,
+  "version": "0.4.0",
+  "testedSourceTree": "8f7b7a5fbb243f74002f4422ab796752f7295458",
+  "verificationPolicy": "Comprehensive CI and final certification deferred to Phase 13 by owner; existing workflows and release gates preserved.",
+  "focusedResults": {
+    "portableIntegration": {
+      "passed": 34,
+      "failed": 0,
+      "execution": "Exact staged ESM source bodies evaluated together in isolated V8, with deterministic synthetic crypto, memory transactions, and fictional HMD identity/policy fixtures.",
+      "includes": "MCP protocol, OAuth/PKCE browser consent and token lifecycle, company/record/field scope, financial approval, receipt and rollback, rate limits, file vault"
+    },
+    "additionalMutableFileIdentityCase": {
+      "passed": 1,
+      "failed": 0
+    },
+    "nativeBoundary": {
+      "passed": 4,
+      "failed": 0,
+      "runtime": "Node.js v22.16.0",
+      "execution": "Native Node URL/crypto helpers and real localhost HTTP adapter exercised against a mock host; exact adapter copies verified with Git blob hashes.",
+      "blobSha": {
+        "nodeWire": "d3a5bb1da28940fe97c605fa3decbadd32b5d450",
+        "nodeHttp": "3e315270884b99f2473bbc99e4b74774de945da3"
+      }
+    },
+    "totalFocusedPassed": 39
+  },
+  "protocolTargets": [
+    "2026-07-28",
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26"
+  ],
+  "checksNotRun": [
+    "Full committed native MCP test suite (includes complete real loopback OAuth/MCP flow with native crypto)",
+    "Full TypeScript project build and declaration checks for final revision",
+    "Actual PostgreSQL and canonical HMD service/session adapter binding in an isolated ERP deployment",
+    "Official MCP client/SDK conformance and ChatGPT/Claude interoperability; OAuth client provisioning",
+    "Full file upload/download transport, parser/scan, cancellation, proxy and load qualification",
+    "Comprehensive CI and Phase 13 security qualification"
+  ],
+  "production": {
+    "enabled": false,
+    "endpointDeployed": false,
+    "actualErpToolsRegistered": 0,
+    "employeesEnrolled": 0,
+    "erpModified": false,
+    "dbMigrationApplied": false
+  },
+  "carriedForward": [
+    "Phase 2 frontend permission audit findings, semantic operation mapping and unmerged compatibility PR #3929",
+    "Phase 3 real DB and host authentication/permission qualification"
+  ],
+  "status": "core_mcp_engine_and_isolated_assembly_implemented_verification_pending"
+}

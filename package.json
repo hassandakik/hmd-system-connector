@@ -1,9 +1,9 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "HMD AI connector development and isolated security foundation",
+  "description": "HMD AI connector isolated security and MCP transport foundation",
   "engines": {
     "node": "^22.0.0 || ^24.0.0"
   },
@@ -31,16 +31,45 @@
     "./security/browser-proof": {
       "types": "./src/security/browser-proof.d.mts",
       "import": "./src/security/browser-proof.mjs"
+    },
+    "./mcp": {
+      "types": "./src/mcp/index.d.mts",
+      "import": "./src/mcp/index.mjs"
+    },
+    "./mcp/schema": {
+      "types": "./src/mcp/schema.d.mts",
+      "import": "./src/mcp/schema.mjs"
+    },
+    "./mcp/node-http": {
+      "types": "./src/mcp/node-http.d.mts",
+      "import": "./src/mcp/node-http.mjs"
+    },
+    "./mcp/node-wire": {
+      "types": "./src/mcp/node-wire.d.mts",
+      "import": "./src/mcp/node-wire.mjs"
+    },
+    "./mcp/browser-consent": {
+      "types": "./src/mcp/browser-consent.d.mts",
+      "import": "./src/mcp/browser-consent.mjs"
+    },
+    "./mcp/isolated-files": {
+      "types": "./src/mcp/isolated-files.d.mts",
+      "import": "./src/mcp/isolated-files.mjs"
+    },
+    "./mcp/erp-host": {
+      "types": "./src/mcp/erp-host.d.mts",
+      "import": "./src/mcp/erp-host.mjs"
     }
   },
   "scripts": {
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.security.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.security.json && tsc -p tsconfig.mcp.json",
     "build": "tsc",
     "test": "npm run build && node --test tests/*.test.mjs",
     "verify": "npm run typecheck && npm test && node scripts/check-project.mjs",
     "audit:erp": "node scripts/audit-erp.mjs",
     "audit:source-map": "node scripts/audit-source-map.mjs",
-    "test:security": "node --test tests/security.test.mjs"
+    "test:security": "node --test tests/security.test.mjs",
+    "test:mcp": "node --test tests/mcp.test.mjs tests/mcp-native-boundary.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"
