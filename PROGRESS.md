@@ -1,11 +1,11 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.2.1. Progress is completed phases / 15, not a time or effort estimate.
+Target: v1.0.0. Current development version: v0.2.2. Progress is completed phases / 15, not a time or effort estimate.
 
 | Phase | Status |
 | --- | --- |
 | 1. Project foundation | Implemented; see verification evidence for test and CI results |
-| 2. Complete ERP audit | Static reconciliation and operation backlog implemented; final semantic and isolated verification open |
+| 2. Complete ERP audit | Runtime route/access tests passed; source tracing, frontend audit findings and final semantic review open |
 | 3. Authentication and security | Pending |
 | 4. Core MCP engine | Pending |
 | 5. Universal read access | Pending |
@@ -20,4 +20,4 @@ Target: v1.0.0. Current development version: v0.2.1. Progress is completed phase
 | 14. Plugin packaging and installation | Pending |
 | 15. Production rollout | Pending |
 
-Phase 1 CI passed. Initial Phase 2 CI passed. New ERP pin: f97c2af3fff76080f9b1eaefb549faa21662d926. 11 reviewed additions and 70 reviewed guard replacements reconciled exactly; zero unexplained differences. All 2,622 route records and 340 cataloged page/actions have a backlog entry; 137 route registrations have upstream action candidates, 2,485 require action or exclusion review. Connector isolated audit workflow configured; its results and upstream semantic review remain pending. No ERP production or repository change. Completed implementation phases: 1/15; Phase 2 advanced, final acceptance open.
+Phase 1 CI passed. Connector v0.2.0 and v0.2.1 CI passed. Isolated pinned ERP run 49273640473 reproduced inventory and passed 45 upstream tests; source scan matched 2,309 literal route candidates and 87 pages. Standalone frontend permission audit failed (30 findings, 26 pages); review remains open. The reviewed Properties dynamic aliases are resolved. Runtime registration tracer added; new run pending. ERP compatibility gate draft PR #3929 is not merged. All 2,622 route records and 340 page actions remain disabled until reviewed operation contracts, permission checks and implementation gates pass. No production change. Completed implementation phases: 1/15; Phase 2 acceptance open.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2 - Isolated ERP verification and runtime source tracing
+
+- Record the 45 passing isolated ERP tests, reproduced source audit, 2,309 literal registration candidates and the 30 frontend permission audit findings.
+- Resolve the reviewed Properties dynamic route aliases from their explicit source definitions.
+- Add an isolated registration tracer to capture source callsites for generated Express route paths.
+- Propose the ERP-side pinned compatibility gate in draft PR #3929; no production changes.
+- Semantic operation review and final acceptance remain open.
+
 ## 0.2.1 - Phase 2 reconciliation and operation inventory
 
 - Refresh the ERP pin after checking 32 distinct source hashes; reconcile all reviewed route additions and guard replacements with zero unexplained differences.

@@ -204,12 +204,15 @@
     "audit/source-lock.json",
     "audit/navigation.json",
     "audit/reconciliation.json",
-    "audit/operations.json"
+    "audit/operations.json",
+    "audit/verification-evidence.json",
+    "audit/resolved-navigation-aliases.json"
   ],
   "blockers": [
-    "dynamic-ui-resolution",
+    "runtime-source-trace-verification",
     "handler-business-action-mapping",
+    "frontend-permission-audit-findings",
     "permission-mode-and-field-scope-verification",
-    "isolated-upstream-checks-and-cross-repository-gate-not-certified"
+    "erp-side-gate-pr-not-merged"
   ]
 }

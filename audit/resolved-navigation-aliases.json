@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "status": "source_resolved_aliases",
+  "source": "client/src/app/PropertiesRoutes.tsx",
+  "definition": "client/src/properties/config/propertiesNavigation.ts",
+  "dynamicOccurrencesInSelectedSources": 1,
+  "entries": [
+    {
+      "from": "/properties/rental/warehouses",
+      "to": "/properties/rentals"
+    },
+    {
+      "from": "/properties/rental/shops",
+      "to": "/properties/rentals?tab=shops"
+    },
+    {
+      "from": "/properties/rental/payments",
+      "to": "/properties/rentals?tab=payments"
+    }
+  ],
+  "disposition": "navigation_aliases_not_independent_tool_operations",
+  "enabledOperations": 0
+}

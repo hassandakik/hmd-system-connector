@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "connectorCommit": "0a533876282402e7b75b86080fe2200cb1720256",
+  "runId": 49273640473,
+  "jobId": 151598026209,
+  "connectorCi": {
+    "runId": 49273640402,
+    "conclusion": "success"
+  },
+  "isolated": {
+    "conclusion": "failure",
+    "pinReproduction": "success",
+    "sourceScan": "success",
+    "routeAccessContractTests": {
+      "conclusion": "success",
+      "passed": 30
+    },
+    "routeRegistrationAndFrontendCatalogTests": {
+      "conclusion": "success",
+      "passed": 15
+    },
+    "frontendPermissionAudit": {
+      "conclusion": "failure",
+      "findings": 30,
+      "affectedPages": 26,
+      "distinctFiles": 94,
+      "pageIds": [
+        "erp.containers.detail",
+        "erp.containers.git",
+        "erp.inventory",
+        "erp.parties",
+        "erp.payroll",
+        "erp.reports.analytics",
+        "erp.sales.analysis",
+        "erp.sales.tools",
+        "erp.stock",
+        "erp.suppliers.proformas",
+        "erp.transaction-journal",
+        "erp.transporter-statement",
+        "factory.accounting",
+        "factory.bales",
+        "factory.daybook",
+        "factory.inventory",
+        "factory.invoicing",
+        "factory.loading",
+        "factory.payroll",
+        "factory.production.reports",
+        "factory.scanning",
+        "factory.workers",
+        "properties.accounts",
+        "properties.dashboard",
+        "properties.daybook",
+        "retail.products"
+      ],
+      "countsByKind": {
+        "missingSharedRoleGating": 10,
+        "ungatedBusinessWrites": 18,
+        "readOnlyImportGraph": 2
+      },
+      "interpretation": "Static frontend audit findings require review; they do not by themselves prove unauthorized backend writes."
+    }
+  },
+  "sourceScanArtifact": {
+    "artifactId": 16744910280,
+    "jsonSha256": "730bd2d372314213655aada5c58a0231c5b3a9bc4764ce8dab0a16bf2497bbcc",
+    "backendFiles": 4318,
+    "frontendFiles": 4401,
+    "routeRecords": 2622,
+    "withLiteralSourceCandidates": 2309,
+    "withoutLiteralSourceCandidates": 313,
+    "pages": 94,
+    "pagesWithLiteralApiCandidates": 87,
+    "pagesWithoutLiteralApiCandidates": 7,
+    "status": "candidate_only"
+  },
+  "erpCompatibility": {
+    "pullRequest": 3929,
+    "head": "74e90b0f5dfd2400a508130527948ff13fccc4f7",
+    "branch": "feature/hmd-connector-compatibility-gate",
+    "status": "draft_pr_not_merged",
+    "checkedSourceBlobs": 32,
+    "reviewedAdditions": 11,
+    "reviewedGuardReplacements": 70,
+    "negativeChecksPassed": 4,
+    "productionChanged": false
+  },
+  "enabledOperations": 0
+}

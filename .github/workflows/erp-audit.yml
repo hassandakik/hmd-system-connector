@@ -54,13 +54,14 @@ jobs:
           npm run audit:erp -- ../erp
           npm run audit:source-map -- ../erp "$RUNNER_TEMP/hmd-source-candidates.json"
       - name: Retain candidate-only source inventory
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: erp-source-candidates
           path: ${{ runner.temp }}/hmd-source-candidates.json
           retention-days: 7
           if-no-files-found: error
       - name: Install ERP test dependencies (no production credentials)
+        id: install_erp
         working-directory: erp
         run: npm ci --no-audit --bin-links=true
       - name: ERP registered route and access contract tests
@@ -69,6 +70,26 @@ jobs:
           test -z "$DATABASE_URL"
           npm run verify:route-access-coverage
           node node_modules/vitest/vitest.mjs run tests/route-manifest.test.ts tests/access-control-v2-frontend-page-catalog.test.ts
+      - name: Trace actual ERP route registration source locations
+        id: route_trace
+        if: always() && steps.install_erp.outcome == 'success'
+        working-directory: erp
+        env:
+          HMD_ROUTE_TRACE_OUTPUT: ${{ runner.temp }}/hmd-runtime-route-trace.json
+          HMD_EXPECTED_ERP_SHA: ${{ steps.pin.outputs.sha }}
+        run: |
+          test -z "$DATABASE_URL"
+          cp ../connector/audit/probes/route-registration-trace.test.ts tests/hmdConnectorRouteSourceAudit.test.ts
+          node node_modules/vitest/vitest.mjs run tests/hmdConnectorRouteSourceAudit.test.ts
+      - name: Retain runtime route registration evidence
+        if: always() && steps.route_trace.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: erp-runtime-route-trace
+          path: ${{ runner.temp }}/hmd-runtime-route-trace.json
+          retention-days: 7
+          if-no-files-found: warn
       - name: ERP frontend permission audit
+        if: always() && steps.install_erp.outcome == 'success'
         working-directory: erp
         run: node node_modules/tsx/dist/cli.mjs scripts/permissions/audit-frontend-page-catalog.ts

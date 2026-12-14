@@ -24,3 +24,7 @@ See [audit report](docs/ERP_AUDIT.md), [coverage](ERP_COVERAGE.json), [route inv
 ## Reconciled audit and source candidate mapping
 
 The 11 additions and 70 guard replacements are exactly accounted for by upstream reviewed deltas. See [reconciliation](audit/reconciliation.json) and [operation backlog](audit/operations.json). Run `npm run audit:source-map -- /path/to/pinned/erp /new/report.json` to scan exact literal callsites on a clean checkout. The isolated ERP audit workflow reproduces the evidence and runs upstream registration/permission checks without production credentials. Phase 2 acceptance still requires verified results and semantic review. No operation is enabled.
+
+## Isolated verification evidence
+
+[Verified run evidence](audit/verification-evidence.json) records 45 passed upstream tests, the literal source scan and the failed standalone frontend permission audit. The test-only registration tracer in the isolated workflow records actual source frames for generated route paths; its new run is not yet verified. The ERP-side compatibility gate is proposed in [draft PR #3929](https://github.com/hassandakik/ERP-FACTORY-SYSTEM/pull/3929), not active on main.
