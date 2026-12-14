@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 - Phase 5 scoped read foundation (development; phase not complete)
+
+- Add explicit, isolated, source-pinned read binding assembly, bounded closed schemas, per-row authorization, read projection validation and canonical permission rechecks.
+- Preserve a fail-closed candidate matrix for 94 view and 48 export actions across 30 resources; do not auto-register ERP routes or old AI helpers.
+- 15 focused synthetic V8 cases passed. Native tests, actual ERP service binding, per-operation semantic review and authoritative data parity remain pending. Production remains disabled.
+
 ## 0.4.0 - Core MCP engine and isolated host assembly
 
 - Implement modern and legacy Streamable HTTP JSON-response protocol handling, discovery, deterministic tool listing, reviewed registry and bounded schema/JSON validation.

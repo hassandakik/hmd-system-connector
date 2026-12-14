@@ -34,7 +34,7 @@ function createErpSecurityPorts(services){
   },
   async projectRead(ctx,actor,intent,result){
    const access=await company(ctx,actor.employeeId,intent.companyId);
-   if(!access||await services.allowResourceAction(ctx,access,intent)!==true||await services.allowRecordScope(ctx,access,intent)!==true)throw Error("Read projection denied");
+   if(!access||await services.allowResourceAction(ctx,access,intent)!==true||await services.allowRecordScope(ctx,access,intent)!==true||await services.allowInputFields(ctx,access,intent)!==true||await services.allowOperationalGuards(ctx,access,intent)!==true)throw Error("Read projection denied");
    // Must be a positive field allowlist in the host, not just regex redaction.
    return services.projectAuthorizedRead(ctx,access,intent,result);
   }

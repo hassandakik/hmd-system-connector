@@ -214,5 +214,14 @@
     "frontend-permission-audit-findings",
     "permission-mode-and-field-scope-verification",
     "erp-side-gate-pr-not-merged"
-  ]
+  ],
+  "phase5": {
+    "status": "scoped_read_layer_implemented_canonical_bindings_pending",
+    "auditFile": "audit/phase5-read-coverage.json",
+    "candidatePageReadActions": 142,
+    "viewActions": 94,
+    "exportActions": 48,
+    "enabledOperations": 0,
+    "verifiedCanonicalReadOperations": 0
+  }
 }

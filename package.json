@@ -1,9 +1,9 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "HMD AI connector isolated security and MCP transport foundation",
+  "description": "HMD AI connector isolated security, MCP and scoped read foundation",
   "engines": {
     "node": "^22.0.0 || ^24.0.0"
   },
@@ -59,6 +59,10 @@
     "./mcp/erp-host": {
       "types": "./src/mcp/erp-host.d.mts",
       "import": "./src/mcp/erp-host.mjs"
+    },
+    "./reads": {
+      "types": "./src/reads/index.d.mts",
+      "import": "./src/reads/index.mjs"
     }
   },
   "scripts": {
@@ -69,7 +73,8 @@
     "audit:erp": "node scripts/audit-erp.mjs",
     "audit:source-map": "node scripts/audit-source-map.mjs",
     "test:security": "node --test tests/security.test.mjs",
-    "test:mcp": "node --test tests/mcp.test.mjs tests/mcp-native-boundary.test.mjs"
+    "test:mcp": "node --test tests/mcp.test.mjs tests/mcp-native-boundary.test.mjs",
+    "test:reads": "node --test tests/reads.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

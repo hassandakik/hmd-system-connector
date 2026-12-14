@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "connectorBase": "8062074abad3f9e494be00e4f5bbdcd2e16cef04",
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "environment": "synthetic V8 execution of staged pure modules; no Node build or ERP database",
+  "focusedCases": [
+    {
+      "name": "audited page and export counts; no write actions",
+      "status": "passed"
+    },
+    {
+      "name": "empty default registry remains empty",
+      "status": "passed"
+    },
+    {
+      "name": "production and stale ERP pin denied",
+      "status": "passed"
+    },
+    {
+      "name": "unknown page, write action, duplicate, unknown route, no source evidence denied",
+      "status": "passed"
+    },
+    {
+      "name": "requires explicit row authorization and closed schemas",
+      "status": "passed"
+    },
+    {
+      "name": "read-only MCP registration uses canonical action and bounded projected data",
+      "status": "passed"
+    },
+    {
+      "name": "cross-company and missing membership denied before service",
+      "status": "passed"
+    },
+    {
+      "name": "future company uses fresh canonical membership, not a fixed company list",
+      "status": "passed"
+    },
+    {
+      "name": "all four canonical checks fail closed",
+      "status": "passed"
+    },
+    {
+      "name": "unknown filters, company overrides, unbounded pages and write parameters rejected",
+      "status": "passed"
+    },
+    {
+      "name": "foreign company, duplicate rows, oversized result, inconsistent paging denied",
+      "status": "passed"
+    },
+    {
+      "name": "denied row aborts whole page before projection",
+      "status": "passed"
+    },
+    {
+      "name": "projection rejects extra fields, foreign rows, removed rows, company and metadata changes",
+      "status": "passed"
+    },
+    {
+      "name": "recheck current operational and field permissions before projecting",
+      "status": "passed"
+    },
+    {
+      "name": "export registration retains export permission instead of view",
+      "status": "passed"
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "productionEnabled": false,
+  "operationalToolCount": 0,
+  "verificationPending": [
+    "native Node test:reads including manifest test",
+    "TypeScript and full CI",
+    "canonical service binding and source hash review per read operation",
+    "actual HMD company, record and field permission parity",
+    "authoritative values and export parity",
+    "isolated HMD database integration",
+    "Phase 2 semantic review and frontend audit findings"
+  ]
+}

@@ -19,3 +19,7 @@ See [security design](SECURITY.md). The isolated security library implements gra
 ## Implemented Phase 4 MCP foundation
 
 The isolated core now exposes a stateless JSON-response MCP transport with modern/legacy protocol handling, an explicit reviewed tool registry, OAuth-compatible metadata/token endpoints and browser consent. The Node host assembly connects the Phase 3 security ports and a host-owned transaction store; it installs no listener and has no production mode. An optional isolated attachment vault is bounded and scoped. Actual HMD host adapters, routes, database policy and tool implementations are not mounted. See docs/MCP_ENGINE.md and docs/mcp/ISOLATED_HOST.md.
+
+## Phase 5 scoped read foundation
+
+The isolated assembly can accept explicit, pinned read bindings. Audited page/action metadata is a candidate allowlist only; canonical permission and service checks, per-row authorization and positive field projection are still mandatory. The real ERP operation bindings and actual comparison evidence remain incomplete. See docs/PHASE5_READS.md. No production activation.

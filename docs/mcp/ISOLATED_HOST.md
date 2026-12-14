@@ -12,3 +12,7 @@ This is a host integration contract, not a live installation. The connector pack
 Phase 4 did not change the main ERP repository, its routes, service settings, database or deploy configuration. The actual binding to the canonical ERP implementation, migration/tenant-policy review, native end-to-end tests, client registration/installation and deployment remain required. See Phase 13 and 14 acceptance gates.
 
 `npm run test:mcp` contains fictional-data protocol and loopback HTTP tests. It starts an ephemeral localhost server in the test only, uses registered fictional callback URLs without following them, and creates no production connection.
+
+## Phase 5 read layer (development)
+
+Optionally supply the `reads` configuration with the audited ERP revision and an explicitly reviewed, trusted host binding list. See [Phase 5 read contracts](../PHASE5_READS.md). The default remains empty. Bind only canonical transaction-bound queries with explicit company and record scope before pagination, per-record checks, and positive field projections. Never construct bindings from AI input or auto-register routes; exports require export permission. The HMD service is still unmounted and no canonical read operation has been enabled.

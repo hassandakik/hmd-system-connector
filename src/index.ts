@@ -52,3 +52,12 @@ export const mcpFoundationStatus = Object.freeze({
   productionEnabled: false,
   operationalToolCount: 0,
 } as const);
+
+/** Phase 5 scoped read layer is implemented; canonical operation bindings remain open. */
+export const readFoundationStatus = Object.freeze({
+  phase: 5,
+  implementation: "isolated_scoped_read_layer",
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

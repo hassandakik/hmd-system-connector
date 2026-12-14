@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -52,3 +52,14 @@ assert.equal(mcpFoundationStatus.hostIntegrationReady,false);
 assert.equal(mcpFoundationStatus.isolatedAssemblyImplemented,true);
 for(const path of ['src/mcp/index.mjs','src/mcp/index.d.mts','src/mcp/protocol.mjs','src/mcp/oauth-http.mjs','src/mcp/node-http.mjs','src/mcp/erp-host.mjs','src/mcp/isolated-files.mjs','tests/mcp.test.mjs','tests/mcp-native-boundary.test.mjs','tsconfig.mcp.json','docs/MCP_ENGINE.md','docs/verification/PHASE4_MCP.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 console.log('Phase 4 isolated MCP metadata validated; no live operations.');
+
+assert.equal(readFoundationStatus.productionEnabled,false);
+assert.equal(readFoundationStatus.operationalToolCount,0);
+assert.equal(readFoundationStatus.hostIntegrationReady,false);
+const readAudit=JSON.parse(read('audit/phase5-read-coverage.json'));
+assert.equal(readAudit.erpCommit,auditLock.erpCommit);
+assert.equal(readAudit.enabledOperations,0);
+assert.equal(readAudit.productionEnabled,false);
+assert.equal(readAudit.pageReads.length,readAudit.summary.pageReadActions);
+assert.ok(readAudit.pageReads.every(x=>x.status==='blocked_pending_semantic_review_and_host_binding'));
+console.log('Phase 5 scoped read foundation metadata validated; no real operations bound.');

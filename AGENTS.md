@@ -23,3 +23,7 @@ Read docs/SECURITY.md and docs/security/ERP_HOST_INTEGRATION.md before adding tr
 ## Phase 4 MCP implementation
 
 Read docs/MCP_ENGINE.md and docs/mcp/ISOLATED_HOST.md before adding tools. Do not expose generic SQL, HTTP, arbitrary file paths, enrollment, proof issuance or approval decision tools. Register each reviewed operation with a closed bounded schema, explicit company and canonical permission/service mapping. Sensitive operations must use separate prepare and exact approved execute tools. Preserve strict headers, body bounds, origin/host policy, safe errors, token resource binding and default empty real operation registry. Attachment references are temporary, trusted-host-only and scoped; never fetch arbitrary URLs. Keep production disabled and the actual HMD mount unactivated until all release gates pass. Run focused checks when possible and record the actual test scope; comprehensive CI remains deferred to Phase 13.
+
+## Phase 5 scoped reads
+
+Read docs/PHASE5_READS.md and audit/phase5-read-coverage.json. Never generate a callable tool from an audited route or page alone. Require exact source review and canonical transaction-bound, pre-pagination company/record/field scope, per-record authorization, distinct export permission and positive output projection. Do not use the global database AI helpers as external tools. Keep unsupported/unclassified operations blocked; preserve zero production activation and record actual verification.

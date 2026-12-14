@@ -4,6 +4,7 @@ import type { SecurityPgClient, SecurityPgPool } from "../security/postgres-stor
 import type { IsolatedMcpHost, McpLimits, McpToolDefinition } from "./index.mjs";
 import type { BrowserSession, VerifiedConsentDecision } from "./browser-consent.mjs";
 import type { NodeMcpHandler, NodeRequestLike, NodeResponseLike } from "./node-http.mjs";
+import type { Phase5ReadConfig } from "../reads/index.mjs";
 import type { AttachmentAuthorization, IsolatedFileVault } from "./isolated-files.mjs";
 export interface CanonicalBrowserHost<C, R extends NodeRequestLike> {
   resolveBrowserContext(request: R): MaybePromise<unknown>;
@@ -20,6 +21,7 @@ export type ErpMcpConfig<C, A extends CompanyContext, R extends NodeRequestLike>
   readonly browserHost: CanonicalBrowserHost<C,R>;
   readonly clients: readonly ClientDefinition[];
   readonly tools?: readonly McpToolDefinition<C>[];
+  readonly reads?: Phase5ReadConfig<C,A>;
   readonly clock?: { now(): number };
   readonly allowedHosts?: readonly string[];
   readonly allowedOrigins?: readonly string[];

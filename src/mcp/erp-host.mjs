@@ -7,6 +7,7 @@ import { createIsolatedBrowserConsent } from "./browser-consent.mjs";
 import { createNodeMcpWire, digestFileBytes } from "./node-wire.mjs";
 import { createNodeMcpHandler } from "./node-http.mjs";
 import { createIsolatedFileVault } from "./isolated-files.mjs";
+import { createPhase5ReadLayer } from "../reads/index.mjs";
 
 /**
  * Trusted-server assembly for an isolated ERP host. It starts no listener,
@@ -24,7 +25,8 @@ function createIsolatedErpMcpIntegration(config) {
     readEmployee:(ctx,id)=>services.readEmployee(ctx,id),
     verifyHumanIntent:(ctx,context,purpose,binding)=>browserHost.verifyHumanIntent(ctx,context,purpose,binding)
   }});
-  const ports=createErpSecurityPorts({...services,verifyBrowserProof:(tx,proof,purpose,binding)=>proofs.consume(tx,proof,purpose,binding)});
+  const reads=config.reads===undefined?null:createPhase5ReadLayer({environment:"isolated",productionEnabled:false,erpCommit:config.reads.erpCommit,bindings:config.reads.bindings,canonicalServices:services});
+  const ports=createErpSecurityPorts({...services,...(reads?{projectAuthorizedRead:reads.projectAuthorizedRead}:{}),verifyBrowserProof:(tx,proof,purpose,binding)=>proofs.consume(tx,proof,purpose,binding)});
   const consent=createIsolatedBrowserConsent({clock,crypto,readSession:context=>browserHost.readSession(context),issueProof:async(context,request,decision)=>{
     const confirmation=await browserHost.confirmConsent(context,request,decision);
     if(confirmation==null)return null;
@@ -38,7 +40,7 @@ function createIsolatedErpMcpIntegration(config) {
     ...(config.allowedOrigins?{allowedOrigins:config.allowedOrigins}:{}),
     ...Object.fromEntries(Object.entries(config.limits??{}).filter(([k])=>["maxBody","maxInFlight","pageSize","requestsPerMinute","actorRequestsPerMinute"].includes(k))),
     security:{environment:"isolated",resource:config.issuer+"/mcp",store,crypto,clock,...ports,clients:config.clients,operations:[],allowSelfApproval:config.allowSelfApproval===true},
-    tools:config.tools??[],
+    tools:[...(config.tools??[]),...(reads?.tools??[])],
     wire:createNodeMcpWire(),
     browserFactory:()=>consent
   });

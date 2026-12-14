@@ -44,3 +44,7 @@ Read [security design](docs/SECURITY.md), [canonical ERP host integration](docs/
 The package exports `hmd-system-connector/mcp`, `/mcp/erp-host`, `/mcp/node-http`, `/mcp/node-wire`, `/mcp/schema`, `/mcp/browser-consent` and `/mcp/isolated-files`. The transport supports a bounded modern and legacy MCP JSON-response subset, OAuth metadata and PKCE endpoints, explicit reviewed tool registration, strict input validation, separate sensitive prepare/execute tools, authenticated browser consent, rate limits, and company/employee-scoped temporary attachment references. The trusted assembly defaults to an empty operation list and rejects production mode.
 
 Read [MCP engine](docs/MCP_ENGINE.md), [isolated HMD mount contract](docs/mcp/ISOLATED_HOST.md), and [verification evidence](docs/verification/PHASE4_MCP.json). Use `npm run test:mcp` for the native tests. No real ERP service, browser identity, migration, operation or client installation is enabled. Full certification is deferred to Phase 13; existing CI workflows are unchanged.
+
+## Phase 5 — scoped read layer (v0.5.0 development)
+
+The package exports `hmd-system-connector/reads` for explicit source-reviewed read bindings with bounded paging, canonical row authorization and closed output validation. See [read implementation and blockers](docs/PHASE5_READS.md), [candidate coverage](audit/phase5-read-coverage.json) and [focused evidence](docs/verification/PHASE5_READS.json). No real operation has been bound or enabled; comprehensive CI remains deferred to Phase 13.
