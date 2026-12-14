@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "productionEnabled": false,
+  "enabledOperations": 0,
+  "resource": "erp.purchase_orders",
+  "pageId": "erp.purchase-orders.import",
+  "routes": [
+    {
+      "id": "POST /api/po-import/parse#1",
+      "status": "adapter_required",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "POST /api/po-import/validate#1",
+      "status": "adapter_required",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "POST /api/po-import/import#1",
+      "status": "blocked_legacy_multiple_transactions",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "GET /api/po-import/template#1",
+      "status": "not_bound",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "POST /api/po-import/backfill#1",
+      "status": "excluded_from_initial_purchase_contract",
+      "permission": "act_import_data"
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "server/routes/import/poImportExcelParser.ts",
+      "blobSha": "bc27bc487b31d29073f69a9270f308947871fd8c"
+    },
+    {
+      "path": "server/routes/import/po-import-preview.ts",
+      "blobSha": "64419978f4ece1f2920b4bc0aa0be56e810df8fc"
+    },
+    {
+      "path": "server/routes/import/po-import-validate.ts",
+      "blobSha": "c995b661ccf65e866489f2d8f11c202b94f88a68"
+    },
+    {
+      "path": "server/routes/import/po-import.ts",
+      "blobSha": "c512002d85e3b8530128d3a57c7b1349c6a3ba31"
+    },
+    {
+      "path": "server/routes/import/poImportStep.ts",
+      "blobSha": "0aa19c7ecf61772043387c7e1e82fe9894f0c183"
+    },
+    {
+      "path": "server/routes/import/poImportStepValidation.ts",
+      "blobSha": "e6e9ce07ad8bf08dde50ffc748fe571322538aca"
+    },
+    {
+      "path": "server/routes/import/poImportCurrency.ts",
+      "blobSha": "529dabbbedeb3aef9d13545a5aa3bf469b04e6ae"
+    },
+    {
+      "path": "server/routes/import/poChargeAllocation.ts",
+      "blobSha": "2d0384e51eb345f8f32a2ac5630ccac56f3b4427"
+    },
+    {
+      "path": "server/storage/containers-store/purchase-orders.ts",
+      "blobSha": "0450a98e2e950d9ff95ea7a100df3fcec43e7d31"
+    }
+  ],
+  "scope": "initial isolated ordinary single-company USD import; no real canonical services bound",
+  "blockedSpecialWorkflows": [
+    "ZMW / historical FX",
+    "parent-company freight or credit postings",
+    "Properties enrollment / linked trade",
+    "Factory dispatch origin receipts",
+    "negative quantities / returns",
+    "multi-container workbooks",
+    "backfill / repair"
+  ]
+}

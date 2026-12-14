@@ -16,3 +16,7 @@ Phase 4 did not change the main ERP repository, its routes, service settings, da
 ## Phase 5 read layer (development)
 
 Optionally supply the `reads` configuration with the audited ERP revision and an explicitly reviewed, trusted host binding list. See [Phase 5 read contracts](../PHASE5_READS.md). The default remains empty. Bind only canonical transaction-bound queries with explicit company and record scope before pagination, per-record checks, and positive field projections. Never construct bindings from AI input or auto-register routes; exports require export permission. The HMD service is still unmounted and no canonical read operation has been enabled.
+
+## Phase 6 optional purchasing integration (development)
+
+A reviewed host may supply `purchasing` with the pinned ERP revision, review ID and canonical service adapter, and must supply `authorizeAttachment` for the shared scoped vault. Without this configuration, the purchase tools are absent. The adapter must implement safe XLSX decoding, canonical import authorization, read-only purchase planning and atomic posting in the supplied transaction. Do not mount the legacy import route or bypass the security kernel. Scope and remaining blockers are in [Phase 6 purchasing](../PHASE6_PURCHASING.md). No real ERP bindings or production endpoint installed.

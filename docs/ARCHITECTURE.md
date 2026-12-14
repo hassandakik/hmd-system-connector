@@ -23,3 +23,7 @@ The isolated core now exposes a stateless JSON-response MCP transport with moder
 ## Phase 5 scoped read foundation
 
 The isolated assembly can accept explicit, pinned read bindings. Audited page/action metadata is a candidate allowlist only; canonical permission and service checks, per-row authorization and positive field projection are still mandatory. The real ERP operation bindings and actual comparison evidence remain incomplete. See docs/PHASE5_READS.md. No production activation.
+
+## Phase 6 purchase import foundation
+
+The optional isolated purchasing layer accepts scoped attachments, validates an ordinary USD purchase document, checks a canonical plan and issues an ephemeral exact-preview reference. The existing security kernel controls human approval and idempotent receipt; posting must revalidate all data and use a real transaction-bound canonical adapter. No ERP route is invoked, no actual canonical services are bound, and specialized workflows remain blocked. See docs/PHASE6_PURCHASING.md.

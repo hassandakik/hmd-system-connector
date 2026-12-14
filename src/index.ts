@@ -61,3 +61,12 @@ export const readFoundationStatus = Object.freeze({
   productionEnabled: false,
   operationalToolCount: 0,
 } as const);
+
+/** Phase 6 initial isolated purchasing pipeline; no canonical ERP services bound. */
+export const purchasingFoundationStatus = Object.freeze({
+  phase: 6,
+  implementation: "isolated_purchase_import_foundation",
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

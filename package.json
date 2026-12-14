@@ -1,9 +1,9 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
-  "description": "HMD AI connector isolated security, MCP and scoped read foundation",
+  "description": "HMD AI connector isolated security, MCP, reads and purchase-import foundation",
   "engines": {
     "node": "^22.0.0 || ^24.0.0"
   },
@@ -63,6 +63,10 @@
     "./reads": {
       "types": "./src/reads/index.d.mts",
       "import": "./src/reads/index.mjs"
+    },
+    "./purchasing": {
+      "types": "./src/purchasing/index.d.mts",
+      "import": "./src/purchasing/index.mjs"
     }
   },
   "scripts": {
@@ -74,7 +78,8 @@
     "audit:source-map": "node scripts/audit-source-map.mjs",
     "test:security": "node --test tests/security.test.mjs",
     "test:mcp": "node --test tests/mcp.test.mjs tests/mcp-native-boundary.test.mjs",
-    "test:reads": "node --test tests/reads.test.mjs"
+    "test:reads": "node --test tests/reads.test.mjs",
+    "test:purchasing": "node --test tests/purchasing.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

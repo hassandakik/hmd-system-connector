@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 - Phase 6 isolated purchase import foundation (development; phase not complete)
+
+- Add strict CSV and bounded literal workbook-matrix normalization for ordinary USD purchases, exact decimal totals and charge reconciliation, code/alias mapping coverage and balanced journal validation.
+- Add optional pinned purchasing host adapter, scoped attachment previews, exact actor-bound ephemeral approval payload, canonical read projection, revalidation and financial approval/receipt boundary; no live tools or database writes enabled.
+- Record pinned ERP import route/source evidence and block legacy multi-transaction posting and specialized workflows until reviewed canonical services exist.
+- 18 focused synthetic cases passed, including approval tampering, transactional rollback and replay. Native XLSX integration, ERP parity, canonical adapters and comprehensive Phase 13 CI remain pending.
+
 ## 0.5.0 - Phase 5 scoped read foundation (development; phase not complete)
 
 - Add explicit, isolated, source-pinned read binding assembly, bounded closed schemas, per-row authorization, read projection validation and canonical permission rechecks.

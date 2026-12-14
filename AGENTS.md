@@ -27,3 +27,7 @@ Read docs/MCP_ENGINE.md and docs/mcp/ISOLATED_HOST.md before adding tools. Do no
 ## Phase 5 scoped reads
 
 Read docs/PHASE5_READS.md and audit/phase5-read-coverage.json. Never generate a callable tool from an audited route or page alone. Require exact source review and canonical transaction-bound, pre-pagination company/record/field scope, per-record authorization, distinct export permission and positive output projection. Do not use the global database AI helpers as external tools. Keep unsupported/unclassified operations blocked; preserve zero production activation and record actual verification.
+
+## Phase 6 purchasing
+
+Read docs/PHASE6_PURCHASING.md and audit/phase6-purchasing.json. Use canonical ERP supplier and stock-alias policies, currency/period and exact posting rules, explicit company and scoped attachment authorization. Reject unsupported special purchase workflows; never treat a raw client preview as canonical. Financial posting requires the server-issued exact plan, separate human approval, revalidation, natural import uniqueness and all effects in the same transaction as approval consumption/receipt. Never use the legacy multi-transaction route as an atomic adapter. No implicit item/alias creation, no external workbook links/formulas, no production mount. Carry Phase 5 and Phase 13 blockers forward.

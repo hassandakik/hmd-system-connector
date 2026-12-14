@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.5.0 (Phase 5 in progress).
+Target: v1.0.0. Current development version: v0.6.0 (Phase 5 and Phase 6 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -11,7 +11,7 @@ Progress counts delivered development milestones out of 15, not production readi
 | 3. Authentication and security | Isolated security foundation implemented; 45 focused cases passed; canonical HMD binding and real database verification pending |
 | 4. Core MCP engine | Protocol/HTTP/OAuth/registry/isolated assembly implemented; 39 focused cases passed; full native suite, canonical HMD binding and client conformance pending |
 | 5. Universal read access | Scoped read layer implemented; 142 page/action candidates blocked; canonical ERP read implementations and parity evidence pending |
-| 6. Purchasing and Excel imports | Pending |
+| 6. Purchasing and Excel imports | Initial isolated CSV/workbook-matrix validation, preview, exact approved posting boundary implemented; actual XLSX decoder, canonical ERP services and specialized workflows pending |
 | 7. Tracking and inventory | Pending |
 | 8. Accounting and financial operations | Pending |
 | 9. Factory operations | Pending |
@@ -31,5 +31,7 @@ Phase 3: 45 focused synthetic cases passed; native crypto algorithm checks passe
 Phase 4: 34 synthetic OAuth/MCP integration cases and one mutable-identity file-scope case passed against exact staged sources in V8. Four native Node wire/HTTP boundary tests passed over a real loopback connection using a mock host. Total focused checks: 39 passed, zero failures. Native Node full end-to-end suite, final TypeScript build, real canonical HMD integration and client interoperability are not verified. See docs/MCP_ENGINE.md and docs/verification/PHASE4_MCP.json.
 
 Phase 5: 15 focused synthetic V8 cases passed against staged source; zero failures. Native Node focused suite, TypeScript and comprehensive CI not verified in this turn. Candidate matrix includes 94 views and 48 exports across 30 resources; no real service bound. See docs/PHASE5_READS.md and docs/verification/PHASE5_READS.json. Phase 5 is not counted as delivered until canonical bindings and parity/permission evidence are complete.
+
+Phase 6: 18 focused synthetic V8 cases passed against staged source and the real connector operation service with a transactional memory store. No native Node/TypeScript or actual ERP database verification performed in this turn. The conditional preview/prepare/execute tools are disabled by default. Scope is ordinary single-company USD purchasing only; actual XLSX decoder and canonical transaction-bound planner/posting adapters, supplier and alias resolution, monetary/journal parity, natural-key uniqueness and specialized workflows remain open. The source-reviewed legacy import handler spans separate transactions and must not be reused directly for approved posting. See docs/PHASE6_PURCHASING.md, audit/phase6-purchasing.json and docs/verification/PHASE6_PURCHASING.json. Phase 6 is not counted as completed; Phase 5 remains open as directed by the owner to proceed with Phase 6 development.
 
 Production endpoint: not installed. Actual ERP tools registered: 0. Actual employees enrolled: 0 by this work. Production or ERP database changes: none. No migration applied. Continue the next development phase without waiting for comprehensive CI; never bypass or represent a failed or unrun check as passed.

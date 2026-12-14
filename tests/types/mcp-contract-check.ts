@@ -17,3 +17,8 @@ export function assemble<C>(config: IsolatedMcpConfig<C>): IsolatedMcpHost {
 export function bind<C,A extends CompanyContext>(config: ErpMcpConfig<C,A,NodeRequestLike>): ErpMcpIntegration<NodeRequestLike,NodeResponseLike> {
   return createIsolatedErpMcpIntegration<C,A>(config);
 }
+
+import type { Phase6PurchaseConfig } from "../../src/purchasing/index.mjs";
+export function bindPurchasing<C,A extends CompanyContext>(config: ErpMcpConfig<C,A,NodeRequestLike>, purchasing: Phase6PurchaseConfig<C>): ErpMcpIntegration<NodeRequestLike,NodeResponseLike> {
+  return createIsolatedErpMcpIntegration<C,A>({...config,purchasing});
+}

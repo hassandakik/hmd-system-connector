@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -63,3 +63,14 @@ assert.equal(readAudit.productionEnabled,false);
 assert.equal(readAudit.pageReads.length,readAudit.summary.pageReadActions);
 assert.ok(readAudit.pageReads.every(x=>x.status==='blocked_pending_semantic_review_and_host_binding'));
 console.log('Phase 5 scoped read foundation metadata validated; no real operations bound.');
+
+assert.equal(purchasingFoundationStatus.productionEnabled,false);
+assert.equal(purchasingFoundationStatus.operationalToolCount,0);
+assert.equal(purchasingFoundationStatus.hostIntegrationReady,false);
+const purchaseAudit=JSON.parse(read('audit/phase6-purchasing.json'));
+assert.equal(purchaseAudit.erpCommit,auditLock.erpCommit);
+assert.equal(purchaseAudit.enabledOperations,0);
+assert.equal(purchaseAudit.productionEnabled,false);
+assert.equal(purchaseAudit.routes.length,5);
+assert.ok(purchaseAudit.routes.some(x=>x.status==='blocked_legacy_multiple_transactions'));
+console.log('Phase 6 isolated purchasing foundation validated; no real operations bound.');
