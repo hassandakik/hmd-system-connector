@@ -1,4 +1,4 @@
-# Cross-repository compatibility gate (design, not activated)
+# Cross-repository compatibility gate (connector verification configured; ERP gate pending)
 
 Use immutable ERP and connector commits for contract qualification; never import mutable main during a production build. The existing HMD service owns runtime business logic and security and will integrate a pinned connector package revision. No separate permanent Render service.
 
@@ -8,4 +8,4 @@ Proposed ERP CI: regenerate authoritative route/access manifests using ERP-owned
 
 Proposed connector CI: reproduce inventory from a matching checkout using audit:erp, run schema and permission contract tests against an isolated ERP, then run per-operation read/write/approval/negative-company and field tests. Fail on missing reviewed coverage or incompatible schemas. Use least-privilege read access to both repositories; no secrets in public CI logs or artifacts. Publish versioned, immutable build artifacts only after tests pass. Record hashes and rollout/rollback evidence.
 
-Current status: design only; ERP CI, Render configuration and production deployment are unchanged. Exact CI job wiring, repository access and authenticated integration tests need review after manifest discrepancies and operation mappings are resolved.
+Current status: connector-side isolated pinned source reproduction, source scan, and upstream route/access/frontend checks are configured in .github/workflows/erp-audit.yml. Actual run results must be verified. The ERP-side required compatibility check, reviewed service contracts and authenticated integration tests remain pending. ERP CI, Render configuration and production deployment are unchanged.

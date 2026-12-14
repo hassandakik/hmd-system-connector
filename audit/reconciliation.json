@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "sources": [
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "a9ab7ef8663b5e6d9df9689dffcd837bc17f40f9"
+    },
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "747a3917b468de044080e2bfb6222bfea84cab56"
+    },
+    {
+      "path": "config/ratchets.json",
+      "blobSha": "16d3ee7d93de520f6e7dabff292e07c74b4163d4"
+    }
+  ],
+  "baselineRegistrations": 2611,
+  "accessRegistrations": 2622,
+  "reviewedAdditions": 11,
+  "reviewedGuardReplacements": 70,
+  "reviewedMountAdditions": 0,
+  "unexplainedRouteDifferences": 0,
+  "exactRegistrationOrder": true,
+  "status": "static_reconciled",
+  "scope": "comparison of committed snapshots and reviewed deltas, not runtime registration certification"
+}

@@ -1,11 +1,11 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.2.0. Progress is completed phases / 15, not a time or effort estimate.
+Target: v1.0.0. Current development version: v0.2.1. Progress is completed phases / 15, not a time or effort estimate.
 
 | Phase | Status |
 | --- | --- |
 | 1. Project foundation | Implemented; see verification evidence for test and CI results |
-| 2. Complete ERP audit | Static baseline implemented; full verification open |
+| 2. Complete ERP audit | Static reconciliation and operation backlog implemented; final semantic and isolated verification open |
 | 3. Authentication and security | Pending |
 | 4. Core MCP engine | Pending |
 | 5. Universal read access | Pending |
@@ -20,6 +20,4 @@ Target: v1.0.0. Current development version: v0.2.0. Progress is completed phase
 | 14. Plugin packaging and installation | Pending |
 | 15. Production rollout | Pending |
 
-Phase 1 deliverables: source scaffold, reproducible dependency lock, documentation, coverage seed, agent instructions, version consistency check, tests and CI configuration. No actual ERP operations or deployments. Verify with npm run verify; inspect the commit's CI runs separately. Phase 2 now has a pinned static inventory and compatibility-gate design. See docs/ERP_AUDIT.md for open verification work. Phase 1 local verification was reported passed; GitHub CI remained queued at the last check.
-
-Phase 2: 2,622 route records, 94 catalog pages, 340 page/action entries, 13 existing AI registry definitions. 11 access-only entries and 70 guard-chain mismatches remain unresolved. No production or permission certification. Overall completed implementation phases: 1/15; Phase 2 inventory delivered, phase acceptance pending.
+Phase 1 CI passed. Initial Phase 2 CI passed. New ERP pin: f97c2af3fff76080f9b1eaefb549faa21662d926. 11 reviewed additions and 70 reviewed guard replacements reconciled exactly; zero unexplained differences. All 2,622 route records and 340 cataloged page/actions have a backlog entry; 137 route registrations have upstream action candidates, 2,485 require action or exclusion review. Connector isolated audit workflow configured; its results and upstream semantic review remain pending. No ERP production or repository change. Completed implementation phases: 1/15; Phase 2 advanced, final acceptance open.

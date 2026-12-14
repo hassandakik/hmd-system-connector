@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "inventoryStatus": "static_baseline_review_required",
-  "erpCommit": "13a13b444bafe3f48b7167d2074d1790124e4eed",
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
   "enabledOperations": 0,
   "summary": {
     "registeredRoutes": 2611,
@@ -202,13 +202,14 @@
     "audit/routes.json",
     "audit/catalog.json",
     "audit/source-lock.json",
-    "audit/navigation.json"
+    "audit/navigation.json",
+    "audit/reconciliation.json",
+    "audit/operations.json"
   ],
   "blockers": [
-    "route-manifest-drift",
     "dynamic-ui-resolution",
     "handler-business-action-mapping",
     "permission-mode-and-field-scope-verification",
-    "runtime-and-cross-repository-gate-not-run"
+    "isolated-upstream-checks-and-cross-repository-gate-not-certified"
   ]
 }

@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { validateCoverageSeed } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
+import { validateOperations } from './audit-operations.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -27,3 +28,14 @@ const auditLock=JSON.parse(read('audit/source-lock.json'));
 validateAudit(JSON.parse(read('audit/routes.json')),JSON.parse(read('audit/catalog.json')),auditLock,JSON.parse(read('ERP_COVERAGE.json')));
 validateNavigation(JSON.parse(read('audit/navigation.json')),auditLock.erpCommit);
 console.log('Phase 2 static audit consistency passed; no operations enabled.');
+
+const reconciliation=JSON.parse(read('audit/reconciliation.json'));
+assert.equal(reconciliation.erpCommit,auditLock.erpCommit);
+assert.equal(reconciliation.baselineRegistrations,auditLock.summary.registeredRoutes);
+assert.equal(reconciliation.accessRegistrations,auditLock.summary.accessRules);
+assert.equal(reconciliation.reviewedAdditions,auditLock.summary.accessOnly);
+assert.equal(reconciliation.reviewedGuardReplacements,auditLock.summary.guardDifferences);
+assert.equal(reconciliation.unexplainedRouteDifferences,0);
+assert.equal(reconciliation.exactRegistrationOrder,true);
+validateOperations(JSON.parse(read('audit/operations.json')),JSON.parse(read('audit/routes.json')),JSON.parse(read('audit/catalog.json')),auditLock.erpCommit);
+console.log('Reconciled route evidence and operation backlog validated.');

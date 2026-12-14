@@ -1,48 +1,48 @@
-# Phase 2 — pinned static ERP inventory
+# Phase 2 — ERP audit and reconciliation
 
-ERP revision: `13a13b444bafe3f48b7167d2074d1790124e4eed`. Evidence comes from immutable repository files, not a live database or production probing. Six core and eighteen navigation/catalog source hashes plus eleven selected permission source references are recorded under audit/ (some overlap). The generated core and navigation inventories were validated against retrieved files. This is a static implementation baseline, not an exhaustive handler or runtime certification.
+ERP revision: `f97c2af3fff76080f9b1eaefb549faa21662d926`. The 32 distinct previously audited source blobs are unchanged from the initial pin. The full tracked tree has 14,094 blobs. No production database, secret, ERP user, or transaction was accessed.
 
-| Metric | Count |
-|---|---:|
-| Registered route snapshot | 2,611 |
-| Access-rule snapshot / union records | 2,622 |
-| Unique registered method/path pairs | 2,544 |
-| Middleware mounts | 89 |
-| Shared route guard-chain differences | 70 |
-| Access-only / registration-only | 11 / 0 |
-| Cataloged business pages | 94 |
-| Cataloged page-path entries | 216 |
-| Cataloged page/action entries | 340 |
-| Frontend literal Route path occurrences | 308 |
-| Distinct literal Route paths in selected entry files | 270 |
-| Dynamic Route path occurrences in selected entry files | 1 |
-| Factory canonical page keys | 62 |
-| Properties navigation paths | 38 |
-| ERP feature keys | 21 |
-| Factory permission keys found in selected catalog | 84 |
-| V2 policy actions / resources | 13 / 33 |
-| V2 candidate route/action keys | 116 |
+## Inventory and confirmed static reconciliation
+
+| Measure | Count |
+| --- | ---: |
+| Baseline route registrations | 2,611 |
+| Access manifest / union route records | 2,622 |
+| Explicitly reviewed route additions | 11 |
+| Explicitly reviewed guard replacements | 70 |
+| Unexplained route differences after reviewed deltas | 0 |
+| Cataloged pages | 94 |
+| Cataloged page actions | 340 |
 | Existing AI registry entries | 13 |
-| Enabled connector operations | 0 |
+| Distinct literal UI paths in selected files | 270 |
+| Factory page keys | 62 |
+| Properties navigation paths | 38 |
+| Route records with existing resource/action candidates | 137 |
+| Route records without a declared candidate action | 2,485 |
+| Page actions with resource/action candidate links | 105 |
+| Page actions without such links | 235 |
+| Enabled operations | 0 |
 
-## Evidence and scope
+The prior 81 apparent discrepancies are not unexplained drift: the ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
 
-- The route inventory is the union of both existing ERP manifests, numbered by registration occurrence; duplicate method/path registrations remain distinct. Guard chains are compared but not copied. Recorded auth, company scope and permission keys are evidence only; none authorizes a connector call.
-- The frontend catalog declares 43 ERP, 36 Factory, 5 POS/Retail, 8 Properties and 2 Supplier Partner business pages. Navigation extracts include additional literal paths and Factory/Properties catalogs; they overlap and must not be summed into a total page count. Dynamic paths and aliases require resolution. The UI catalog is not a server authorization policy.
-- The candidate route review is explicitly candidate-only upstream. It is not a verified mapping for every route. POST may be an export/read, edit, finalize or reversal; HTTP method alone cannot define intent.
-- Existing AI Command Center registry: 9 read and 4 draft entries. All 13 names have corresponding executor switch cases. Reuse only after evaluating exact permissions, company/record scope, field/cost visibility, validations, transaction behavior and approval enforcement.
-- Identified permission architecture sources include effective permission evaluator, role permissions, Factory page/action/field catalogs, ERP write guards, AI access and redaction. Legacy and V2 effective behavior is configuration-dependent; do not assume a role or permission merely from source names.
-- The source tree comprises 14,085 tracked blobs, including 2,129 under server/routes and 1,709 under server/services. These include tests and non-runtime files, not verified handlers.
-- The seed families remain review_required; they do not constitute a one-to-one mapping of modules or all calculations. No operation is exposed; no production data or credentials are used.
+`audit/operations.json` contains every numbered route, every cataloged page/action, and the existing AI registry entries. Resource/action links are exact upstream candidate matches; they are not proof that a page actually invokes a given handler. Action categories are conservative planning labels, not permission or approval decisions. All rows remain disabled. Unclassified routes are not implicitly reads, writes, or exclusions.
 
-## Outstanding acceptance work
+`scripts/audit-erp.mjs` reproduces the inventories, source pin, and reconciliation using immutable Git objects. `scripts/audit-source-map.mjs` scans a clean pinned checkout for literal route callsites, named handlers, inline call candidates, local imports, and page API references. Computed paths and dynamic registrations require additional review. Source candidates remain distinct from verified service contracts.
 
-1. Reconcile 11 access-only records and 70 changed guard strings against actual route registration at the pinned revision; determine intended versions and regenerate upstream manifests with their owning tests. Do not edit ERP in this audit.
-2. Resolve dynamic frontend paths, catalog aliases, routes outside selected entry files, page-only presentation operations and new pages missing from the upstream catalog.
-3. For each applicable action, map actual request handler and canonical business service, exact read/write/sensitive classification, company and record scope, field/export permissions, input/output schemas, posting/reversal and idempotency requirements, or propose an explicitly reviewed non-tool exclusion. Identify authoritative calculation services for reports.
-4. Run the ERP's route, access, frontend catalog and relevant contract tests on an isolated checkout; verify actual registration and effective permissions. No production data.
-5. Activate the compatibility gate described in COMPATIBILITY_GATE.md in both repositories in a reviewed change.
+## Verification status
 
-## Reproduction and verification
+- Phase 1 CI succeeded: https://github.com/hassandakik/hmd-system-connector/actions/runs/49269723205
+- Initial Phase 2 CI succeeded: https://github.com/hassandakik/hmd-system-connector/actions/runs/49271447161
+- Exact reviewed-delta reconciliation and operation inventory generation passed on the retrieved pinned sources; seven negative validation cases rejected malformed inputs.
+- New isolated ERP audit workflow added. Its run and actual ERP tests must be verified before claiming success. The workflow checks out the pinned public ERP source with read-only permissions and no production credentials, uses the ERP's existing no-database route access checks, and retains candidate-only source evidence.
+- The original additional retrieval error was caused by an incorrectly shortened commit ref in a follow-up call; the new pin and source hashes were checked.
 
-Run `npm run audit:erp -- /path/to/erp-git-checkout` with the pinned commit available locally. The script checks source blob hashes, reproduces core and navigation evidence, and checks tracked file counts using Git objects. It does not execute ERP code or contact the ERP service. `npm run verify` checks internal consistency and rejects enabling unaudited records. Core build and validation plus six negative checks were executed against the retrieved source; navigation build and validation plus a negative count check were also executed. Full Node CI and isolated upstream ERP checks have not been confirmed. A further source retrieval returned a ref-not-found error; do not assume the pinned revision is still available remotely until verified. Upstream drift reconciliation and complete semantic review are required before accepting Phase 2 as fully complete.
+## Remaining acceptance criteria
+
+1. Confirm isolated runtime registration, access declarations, frontend permission catalog, and source scan results.
+2. Resolve dynamic UI paths, aliases, missing catalog entries, and ambiguous or nonliteral route registrations.
+3. Complete the handler/business-service, schema, company/record/field permission, risk, approval, and idempotency mapping for applicable actions; explicitly document and review non-tool exclusions. A candidate link is not a verified contract.
+4. Enable a reviewed compatibility gate on the ERP side. The connector now has a pinned verification workflow; it does not yet block unrelated ERP changes.
+5. Do not enable MCP or production access until the appropriate authentication, operation implementation, security and rollout gates have passed.
+
+Phase 2 is still open for final acceptance. The reconciled static inventory and operation backlog are implemented; no ERP production deployment or ERP repository change has been made.

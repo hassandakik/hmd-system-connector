@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { buildAudit, validateAudit } from './audit-core.mjs';
 import { buildNavigation, validateNavigation } from './audit-navigation.mjs';
+import { reconcileManifests, buildOperations, validateOperations } from './audit-operations.mjs';
 const root=new URL('../',import.meta.url);
 const load=path=>JSON.parse(readFileSync(new URL(path,root),'utf8'));
 const lock=load('audit/source-lock.json'), coverage=load('ERP_COVERAGE.json'), navigation=load('audit/navigation.json'), permission=load('audit/permission-sources.json'), tree=load('audit/source-tree.json');
@@ -26,3 +27,14 @@ const rows=git('ls-tree','-r','-z',ref).split('\0').filter(Boolean).filter(line=
 assert.equal(rows.length,tree.totalTrackedBlobs);
 for(const [path,count] of Object.entries(tree.selectedFolderBlobCounts))assert.equal(rows.filter(p=>p.startsWith(path+'/')).length,count,path);
 console.log('Pinned ERP source inventory reproduced: '+ref);
+
+const reconciliation=load('audit/reconciliation.json');
+assert.equal(reconciliation.erpCommit,ref);
+const facts=readSources(reconciliation.sources);
+const input=p=>JSON.parse(facts[p].content);
+const reconciled=reconcileManifests(input('config/route-manifest.json'),input('config/route-access-manifest.json'),input('config/ratchets.json'));
+for(const [key,value] of Object.entries(reconciled))assert.deepEqual(reconciliation[key],value,key);
+const operations=load('audit/operations.json');
+validateOperations(operations,generated.routes,generated.catalog,ref);
+assert.deepEqual(buildOperations(generated.routes,generated.catalog,ref),operations);
+console.log('Reviewed route deltas and operation inventory reproduced; no operations enabled.');

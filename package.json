@@ -1,6 +1,6 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "HMD AI connector development foundation",
@@ -18,7 +18,8 @@
     "build": "tsc",
     "test": "npm run build && node --test tests/*.test.mjs",
     "verify": "npm run typecheck && npm test && node scripts/check-project.mjs",
-    "audit:erp": "node scripts/audit-erp.mjs"
+    "audit:erp": "node scripts/audit-erp.mjs",
+    "audit:source-map": "node scripts/audit-source-map.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

@@ -11,3 +11,5 @@
 ## Phase 2 audit contract
 
 Read docs/ERP_AUDIT.md and docs/COMPATIBILITY_GATE.md. Preserve pinned evidence under audit/. Run npm run audit:erp against the matching ERP git revision; it reads Git objects and never starts the ERP. Never treat an HTTP verb, a page catalog entry, or a candidate route permission as verified business authorization. Keep drift and dynamic paths visible, and require a reviewed per-operation contract before registration. Do not copy secrets, guard implementation details or production data into audit evidence.
+
+For v0.2.1 and later, reproduce audit/reconciliation.json against the ERP ratchet allowances and validate audit/operations.json. Do not mistake candidate action links or literal source matches for verified services or authorization. Do not mark Phase 2 complete until isolated evidence and semantic review are recorded. Do not change production to make a test pass.

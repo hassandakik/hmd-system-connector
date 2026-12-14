@@ -1,0 +1,74 @@
+name: Isolated ERP audit verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'audit/**'
+      - 'scripts/audit-*.mjs'
+      - '.github/workflows/erp-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: isolated-erp-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify-pinned-erp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_ENV: test
+      DATABASE_URL: ""
+      ENABLE_SCHEDULERS: "false"
+      SKIP_GIT_HOOKS: "1"
+      SESSION_SECRET: disposable-audit-test-secret-not-production
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Checkout connector
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          path: connector
+      - name: Read immutable ERP pin
+        id: pin
+        working-directory: connector
+        run: |
+          node -e 'const x=require("./audit/source-lock.json");if(x.erpRepository!=="hassandakik/ERP-FACTORY-SYSTEM"||!/^[a-f0-9]{40}$/.test(x.erpCommit))process.exit(1);console.log("sha="+x.erpCommit)' >> "$GITHUB_OUTPUT"
+      - name: Checkout isolated ERP source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: hassandakik/ERP-FACTORY-SYSTEM
+          ref: ${{ steps.pin.outputs.sha }}
+          persist-credentials: false
+          path: erp
+      - name: Set up canonical ERP Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: erp/.node-version
+      - name: Verify connector and source evidence
+        working-directory: connector
+        run: |
+          npm ci --ignore-scripts
+          npm run verify
+          npm run audit:erp -- ../erp
+          npm run audit:source-map -- ../erp "$RUNNER_TEMP/hmd-source-candidates.json"
+      - name: Retain candidate-only source inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-source-candidates
+          path: ${{ runner.temp }}/hmd-source-candidates.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Install ERP test dependencies (no production credentials)
+        working-directory: erp
+        run: npm ci --no-audit --bin-links=true
+      - name: ERP registered route and access contract tests
+        working-directory: erp
+        run: |
+          test -z "$DATABASE_URL"
+          npm run verify:route-access-coverage
+          node node_modules/vitest/vitest.mjs run tests/route-manifest.test.ts tests/access-control-v2-frontend-page-catalog.test.ts
+      - name: ERP frontend permission audit
+        working-directory: erp
+        run: node node_modules/tsx/dist/cli.mjs scripts/permissions/audit-frontend-page-catalog.ts
