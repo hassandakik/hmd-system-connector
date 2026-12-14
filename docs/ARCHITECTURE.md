@@ -1,0 +1,13 @@
+# Architecture and boundaries
+
+## Target (not implemented)
+
+Compatible AI client -> authenticated MCP endpoint inside the existing ERP service -> explicit tool registry -> ERP identity and permission checks -> approval/validation and existing business services -> ERP database. Keep the connector code in its own repository and integrate a pinned, tested revision into the existing service. No separate permanent service is required by the plan. Transport, SDK selection, authentication and actual integration contracts are deferred to their respective phases.
+
+Selected employees use individual ERP identities; all current and future companies are discoverable only within their actual permissions. Tool availability never grants additional permissions. Reads and ordinary allowed writes do not require extra ERP approval; sensitive, financial, destructive, permission-changing and bulk operations require server-side approval tied to exact action, target, payload and actor, with expiry, replay protection and reauthorization at execution. Client confirmation is separate. Use transactional rollback, idempotency, audit events and explicit operation outcomes. Do not promise physical deletion where ERP retention rules require reversals or soft deletion.
+
+## Environments and deployment
+
+Start with synthetic data and isolated infrastructure. Production activation is disabled until authentication, access checks, contract tests, accounting integrity, load tests, employee installation eligibility and rollback are verified. Apply rate limits, bounded queues, cancellation, observability and a kill switch. Store secrets only in protected environment configuration. Scheduled jobs have an owner, scoped permission, job history and approval enforcement; revocation must stop future runs. External results are untrusted; avoid sending unnecessary ERP data to AI clients. Cross-repository compatibility must be enforced with CI using pinned revisions; Phase 2 defines the authoritative contract inventory and subsequent implementation activates the gate.
+
+Phase 1 has no server, database client, MCP tool, network access or operational credentials. Its source validates a seed inventory only; it is not an authorization system.

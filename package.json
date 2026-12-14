@@ -1,0 +1,16 @@
+{
+  "name": "hmd-system-connector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HMD AI connector development foundation",
+  "engines": { "node": "^22.0.0 || ^24.0.0" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "verify": "npm run typecheck && npm test && node scripts/check-project.mjs"
+  },
+  "devDependencies": { "typescript": "5.8.3" }
+}

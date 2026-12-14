@@ -1,0 +1,35 @@
+export const foundationStatus = Object.freeze({
+  phase: 1,
+  transportReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);
+
+type SeedModule = Readonly<{ id: string; status: "pending_audit" }>;
+export type CoverageSeed = Readonly<{
+  schemaVersion: 1;
+  inventoryStatus: "seed";
+  modules: readonly SeedModule[];
+}>;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Phase 1 only: reject claims of audited or operational coverage. */
+export function validateCoverageSeed(value: unknown): CoverageSeed {
+  if (!isRecord(value) || value.schemaVersion !== 1 || value.inventoryStatus !== "seed" || !Array.isArray(value.modules) || value.modules.length === 0) {
+    throw new Error("Expected a nonempty phase-1 coverage seed");
+  }
+  const ids = new Set<string>();
+  const modules: SeedModule[] = [];
+  for (const item of value.modules) {
+    if (!isRecord(item) || typeof item.id !== "string" || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(item.id) || item.status !== "pending_audit" || ids.has(item.id) || Object.keys(item).length !== 2) {
+      throw new Error("Invalid or duplicate pending module");
+    }
+    ids.add(item.id);
+    modules.push(Object.freeze({ id: item.id, status: "pending_audit" }));
+  }
+  if (Object.keys(value).length !== 3) throw new Error("Unexpected coverage fields");
+  return Object.freeze({ schemaVersion: 1, inventoryStatus: "seed", modules: Object.freeze(modules) });
+}
