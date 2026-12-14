@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.2.2. Progress is completed phases / 15, not a time or effort estimate.
+Target: v1.0.0. Current development version: v0.2.3. Progress is completed phases / 15, not a time or effort estimate.
 
 | Phase | Status |
 | --- | --- |
@@ -21,3 +21,5 @@ Target: v1.0.0. Current development version: v0.2.2. Progress is completed phase
 | 15. Production rollout | Pending |
 
 Phase 1 CI passed. Connector v0.2.0 and v0.2.1 CI passed. Isolated pinned ERP run 49273640473 reproduced inventory and passed 45 upstream tests; source scan matched 2,309 literal route candidates and 87 pages. Standalone frontend permission audit failed (30 findings, 26 pages); review remains open. The reviewed Properties dynamic aliases are resolved. Runtime registration tracer added; new run pending. ERP compatibility gate draft PR #3929 is not merged. All 2,622 route records and 340 page actions remain disabled until reviewed operation contracts, permission checks and implementation gates pass. No production change. Completed implementation phases: 1/15; Phase 2 acceptance open.
+
+Existing AI registry reuse review completed for all 13 source entries; eight query/validation tools, one guidance-only placeholder and four preview tools. Reuse requires canonical service and permission tests; no operation enabled. See docs/EXISTING_AI_TOOL_REVIEW.md.

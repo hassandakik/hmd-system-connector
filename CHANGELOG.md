@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 - Existing AI tool reuse review
+
+- Review all 13 existing AI tools and their task/approval execution source.
+- Document actual query, preview and placeholder behavior and canonical service/permission acceptance requirements.
+- No operational or production change; Phase 2 final acceptance remains open.
+
 ## 0.2.2 - Isolated ERP verification and runtime source tracing
 
 - Record the 45 passing isolated ERP tests, reproduced source audit, 2,309 literal registration candidates and the 30 frontend permission audit findings.

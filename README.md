@@ -28,3 +28,5 @@ The 11 additions and 70 guard replacements are exactly accounted for by upstream
 ## Isolated verification evidence
 
 [Verified run evidence](audit/verification-evidence.json) records 45 passed upstream tests, the literal source scan and the failed standalone frontend permission audit. The test-only registration tracer in the isolated workflow records actual source frames for generated route paths; its new run is not yet verified. The ERP-side compatibility gate is proposed in [draft PR #3929](https://github.com/hassandakik/ERP-FACTORY-SYSTEM/pull/3929), not active on main.
+
+[Existing AI tool reuse review](docs/EXISTING_AI_TOOL_REVIEW.md) covers all 13 current registry entries and identifies preview/placeholder behavior before external reuse.
