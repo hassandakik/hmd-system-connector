@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 - Phase 10 isolated Retail, POS and remaining modules foundation (development; phase not complete)
+
+- Add 25 explicit contracts, 11 reads, four ordinary writes and ten sensitive operations (45 conditional MCP definitions, absent by default). Include Retail/ERP POS, drafts, exact refunds, verified physical counts, Properties rental receipts and retirement, employee/party metadata and restricted named-permission revocation.
+- Require canonical scope, exact stock/price/tender/accounting effects, original-sale and payment evidence, balanced entries, nonfinancial draft and metadata invariants, exact approved plan, independent read-back, atomic natural identity and receipts. No grant, role change, unsupported workflow or production activation.
+- Record all 94 original pages and 340 action dispositions, distinguishing narrow candidates, earlier unbound work, reporting deferrals and blocked unmapped operations. No actual operation verified or enabled.
+- Final focused V8 suite 26/26 passed; fixed shared test fixture mutation in initial run. Native Node/TypeScript, actual HMD adapters and DB parity remain pending; comprehensive Phase 13 CI deferred and automatic workflows unchanged.
+
 ## 0.9.0 - Phase 9 isolated Factory foundation (development; phase not complete)
 
 - Add seventeen explicit Factory contracts: eight reads, two ordinary writes and seven sensitive operations, up to 31 conditional MCP definitions, absent by default.

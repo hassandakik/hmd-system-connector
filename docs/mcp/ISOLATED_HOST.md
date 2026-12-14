@@ -32,3 +32,7 @@ A reviewed host may supply `accounting` with the pinned ERP revision and explici
 ## Phase 9 optional Factory integration (development)
 
 A reviewed host may supply `factory` with the pinned ERP revision and explicit per-operation bindings. Empty or omitted configuration registers no Factory tools. Require exact company/tab/action and target permissions, authoritative scan evidence, Beirut business date, canonical source identity, transaction-owned lifecycle and independent read-back. Do not supply simulated scan evidence or legacy wrappers as real adapters. Existing purchasing, inventory and accounting policy layers remain composed. See [Phase 9 scope and blockers](../PHASE9_FACTORY.md).
+
+## Phase 10 optional Retail, POS and remaining modules (development)
+
+A reviewed host may supply `remaining` with the pinned ERP revision and explicit binding list. Empty or omitted config adds no tools. Require actual transaction-bound canonical ERP policy, source identities, price and account evidence, physical count verification, receipt and exact actual effect read-back. The layer rejects unmodeled financial/access changes. Named permission revocation must use a reviewed atomic security-audit and immediate session/epoch revocation adapter; do not call legacy route wrappers. Existing earlier policy layers remain composed. See [Phase 10 scope and blockers](../PHASE10_REMAINING.md).

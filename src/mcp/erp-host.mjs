@@ -12,6 +12,7 @@ import { createPhase6Purchasing } from "../purchasing/index.mjs";
 import { createPhase7Inventory } from "../inventory/index.mjs";
 import { createPhase8Accounting } from "../accounting/index.mjs";
 import { createPhase9Factory } from "../factory/index.mjs";
+import { createPhase10Remaining } from "../remaining/index.mjs";
 
 /**
  * Trusted-server assembly for an isolated ERP host. It starts no listener,
@@ -35,12 +36,14 @@ function createIsolatedErpMcpIntegration(config) {
   const inventory=config.inventory===undefined?null:createPhase7Inventory({environment:"isolated",productionEnabled:false,erpCommit:config.inventory.erpCommit,bindings:config.inventory.bindings,clock,crypto});
   const accounting=config.accounting===undefined?null:createPhase8Accounting({environment:"isolated",productionEnabled:false,erpCommit:config.accounting.erpCommit,bindings:config.accounting.bindings,clock,crypto});
   const factory=config.factory===undefined?null:createPhase9Factory({environment:"isolated",productionEnabled:false,erpCommit:config.factory.erpCommit,bindings:config.factory.bindings,clock,crypto});
+  const remaining=config.remaining===undefined?null:createPhase10Remaining({environment:"isolated",productionEnabled:false,erpCommit:config.remaining.erpCommit,bindings:config.remaining.bindings,clock,crypto});
+  if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase10.remaining.")||t.name?.startsWith("hmd_remaining_")))throw Error("Reserved remaining tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase9.factory.")||t.name?.startsWith("hmd_factory_")))throw Error("Reserved factory tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase8.accounting.")||t.name?.startsWith("hmd_accounting_")))throw Error("Reserved accounting tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase7.inventory.")||t.name?.startsWith("hmd_inventory_")))throw Error("Reserved inventory tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase6.purchase.")||t.name?.startsWith("hmd_purchase_import_")))throw Error("Reserved purchase tool namespace");
   const ports=createErpSecurityPorts({...services,...(reads?{projectAuthorizedRead:reads.projectAuthorizedRead}:{}),verifyBrowserProof:(tx,proof,purpose,binding)=>proofs.consume(tx,proof,purpose,binding)});
-  const layers=[purchasing,inventory,accounting,factory].filter(Boolean);
+  const layers=[purchasing,inventory,accounting,factory,remaining].filter(Boolean);
   const policy=layers.length?Object.freeze({...ports.policy,
     async allowOperation(ctx,actor,intent){return layers.every(l=>l.checkApprovalIntent(actor,intent))&&await ports.policy.allowOperation(ctx,actor,intent)===true},
     async projectRead(ctx,actor,intent,result){const projected=await ports.policy.projectRead(ctx,actor,intent,result);return layers.reduce((value,l)=>l.checkProjection(intent,result,value),projected)}
@@ -58,7 +61,7 @@ function createIsolatedErpMcpIntegration(config) {
     ...(config.allowedOrigins?{allowedOrigins:config.allowedOrigins}:{}),
     ...Object.fromEntries(Object.entries(config.limits??{}).filter(([k])=>["maxBody","maxInFlight","pageSize","requestsPerMinute","actorRequestsPerMinute"].includes(k))),
     security:{environment:"isolated",resource:config.issuer+"/mcp",store,crypto,clock,...ports,policy,clients:config.clients,operations:[],allowSelfApproval:config.allowSelfApproval===true},
-    tools:[...(config.tools??[]),...(reads?.tools??[]),...(purchasing?.tools??[]),...(inventory?.tools??[]),...(accounting?.tools??[]),...(factory?.tools??[])],
+    tools:[...(config.tools??[]),...(reads?.tools??[]),...(purchasing?.tools??[]),...(inventory?.tools??[]),...(accounting?.tools??[]),...(factory?.tools??[]),...(remaining?.tools??[])],
     wire:createNodeMcpWire(),
     browserFactory:()=>consent
   });

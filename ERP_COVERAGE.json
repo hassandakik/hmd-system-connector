@@ -255,5 +255,17 @@
     "conditionalToolDefinitions": 31,
     "enabledOperations": 0,
     "verifiedCanonicalFactoryOperations": 0
+  },
+  "phase10": {
+    "status": "isolated_remaining_modules_foundation_implemented_canonical_adapters_pending",
+    "auditFile": "audit/phase10-remaining.json",
+    "pageDispositionFile": "audit/phase10-page-disposition.json",
+    "operationContracts": 25,
+    "conditionalToolDefinitions": 45,
+    "auditedPages": 94,
+    "auditedPageActions": 340,
+    "enabledOperations": 0,
+    "verifiedCanonicalRemainingOperations": 0,
+    "verifiedPageActions": 0
   }
 }

@@ -64,3 +64,7 @@ The package exports `hmd-system-connector/accounting` for isolated statement pag
 ## Phase 9 — Factory operations foundation (v0.9.0 development)
 
 The package exports `hmd-system-connector/factory` for isolated production, bale, pressing, dispatch, invoice, sheets/sacks, attendance and bonus contracts. See [scope and blockers](docs/PHASE9_FACTORY.md), [source evidence](audit/phase9-factory.json) and [focused tests](docs/verification/PHASE9_FACTORY.json). Seventeen contracts produce up to 31 conditional tools. No real Factory service is bound or verified; earlier phases remain open.
+
+## Phase 10 — Retail, POS and remaining modules foundation (v0.10.0 development)
+
+The package exports `hmd-system-connector/remaining` for isolated Retail/ERP POS sales, drafts, returns, stock counts, Properties rental, employee/party and restricted administration contracts. See [scope and blockers](docs/PHASE10_REMAINING.md), [source evidence](audit/phase10-remaining.json), [complete page-action disposition](audit/phase10-page-disposition.json) and [focused tests](docs/verification/PHASE10_REMAINING.json). 25 contracts produce up to 45 conditional definitions; none is bound to real ERP. All 340 original page/action candidates remain unverified or blocked; previous phases remain open.

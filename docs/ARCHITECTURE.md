@@ -39,3 +39,7 @@ Optional isolated bindings expose exact bounded financial reads and approval-con
 ## Phase 9 Factory foundation
 
 Optional isolated Factory bindings expose scoped reads, independently evidenced physical pressing confirmation, same-day attendance and approval-controlled production closure, pending bale creation, pressing finalization, dispatch, invoicing, sacks stock movement and bonus payout. Validate exact quantities/values, identities, state transitions and actual persisted effects; trusted canonical services must enforce the complete Factory lifecycle and caller-transaction boundary. No real ERP binding or production mount. See docs/PHASE9_FACTORY.md.
+
+## Phase 10 remaining modules foundation
+
+Optional explicit remaining-module bindings cover narrow Retail/ERP POS, draft, refund, stock count, Properties, HR/party and named permission operations. Enforce exact actor/company/location and canonical stock/payment/ledger effects, physical count evidence, current approvals and independent transactional read-back. Named permission revocation is a restricted non-escalating contract, not a general admin tool. The page/action disposition records all original audit actions with no verified operational coverage. Actual adapters remain unbound and production disabled. See docs/PHASE10_REMAINING.md.

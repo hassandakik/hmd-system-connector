@@ -1,0 +1,5148 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "scope": "All original audited ERP page actions; candidate associations are not semantic permission or capability verification.",
+  "productionEnabled": false,
+  "pageCount": 94,
+  "pageActionCount": 340,
+  "summary": {
+    "earlier_candidate_unbound": 102,
+    "blocked_no_reviewed_contract": 153,
+    "reporting_or_export_deferred_phase11": 54,
+    "phase10_narrow_contract_candidate_unbound": 31
+  },
+  "enabledPageActions": 0,
+  "verifiedPageActions": 0,
+  "records": [
+    {
+      "id": "erp.accounts:view",
+      "pageId": "erp.accounts",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "statement",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "trial_balance",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "fx_rate_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts:create",
+      "pageId": "erp.accounts",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts:edit",
+      "pageId": "erp.accounts",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "reconciliation_match",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_void",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts:delete",
+      "pageId": "erp.accounts",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts:export",
+      "pageId": "erp.accounts",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts.historical-openings:view",
+      "pageId": "erp.accounts.historical-openings",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "statement",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "trial_balance",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "fx_rate_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts.historical-openings:edit",
+      "pageId": "erp.accounts.historical-openings",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "reconciliation_match",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_void",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts.ledger:view",
+      "pageId": "erp.accounts.ledger",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "statement",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "trial_balance",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "fx_rate_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounts.ledger:export",
+      "pageId": "erp.accounts.ledger",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:view",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "voucher_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:create",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "journal_post",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "receipt_post",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "payment_post",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:edit",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:delete",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:approve",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:finalize",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:reverse",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "transfer_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 7,
+          "key": "adjustment_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "voucher_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:void",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.create:export",
+      "pageId": "erp.vouchers.create",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.edit:view",
+      "pageId": "erp.vouchers.edit",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "voucher_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.edit:edit",
+      "pageId": "erp.vouchers.edit",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.edit:delete",
+      "pageId": "erp.vouchers.edit",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.edit:reverse",
+      "pageId": "erp.vouchers.edit",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "transfer_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 7,
+          "key": "adjustment_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "voucher_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.detail:view",
+      "pageId": "erp.vouchers.detail",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "voucher_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.detail:export",
+      "pageId": "erp.vouchers.detail",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.optional:view",
+      "pageId": "erp.vouchers.optional",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "voucher_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.optional:approve",
+      "pageId": "erp.vouchers.optional",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.optional:finalize",
+      "pageId": "erp.vouchers.optional",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.vouchers.optional:delete",
+      "pageId": "erp.vouchers.optional",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounting.create:view",
+      "pageId": "erp.accounting.create",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "statement",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "trial_balance",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "fx_rate_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.accounting.create:create",
+      "pageId": "erp.accounting.create",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.parties:view",
+      "pageId": "erp.parties",
+      "area": "erp",
+      "resource": "erp.customers",
+      "action": "view",
+      "phase10Candidates": [
+        "customer",
+        "supplier"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.parties:create",
+      "pageId": "erp.parties",
+      "area": "erp",
+      "resource": "erp.customers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.parties:edit",
+      "pageId": "erp.parties",
+      "area": "erp",
+      "resource": "erp.customers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.parties:delete",
+      "pageId": "erp.parties",
+      "area": "erp",
+      "resource": "erp.customers",
+      "action": "delete",
+      "phase10Candidates": [
+        "customer_retire",
+        "supplier_retire"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.parties:export",
+      "pageId": "erp.parties",
+      "area": "erp",
+      "resource": "erp.customers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.suppliers.edit:view",
+      "pageId": "erp.suppliers.edit",
+      "area": "erp",
+      "resource": "erp.suppliers",
+      "action": "view",
+      "phase10Candidates": [
+        "supplier"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.suppliers.edit:edit",
+      "pageId": "erp.suppliers.edit",
+      "area": "erp",
+      "resource": "erp.suppliers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.suppliers.proformas:view",
+      "pageId": "erp.suppliers.proformas",
+      "area": "erp",
+      "resource": "erp.suppliers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.suppliers.proformas:create",
+      "pageId": "erp.suppliers.proformas",
+      "area": "erp",
+      "resource": "erp.suppliers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.suppliers.proformas:edit",
+      "pageId": "erp.suppliers.proformas",
+      "area": "erp",
+      "resource": "erp.suppliers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.suppliers.proformas:delete",
+      "pageId": "erp.suppliers.proformas",
+      "area": "erp",
+      "resource": "erp.suppliers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.suppliers.proformas:export",
+      "pageId": "erp.suppliers.proformas",
+      "area": "erp",
+      "resource": "erp.suppliers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.purchase-orders.import:view",
+      "pageId": "erp.purchase-orders.import",
+      "area": "erp",
+      "resource": "erp.purchase_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 6,
+          "key": "purchase_import",
+          "relationship": "narrow_candidate_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.purchase-orders.import:import",
+      "pageId": "erp.purchase-orders.import",
+      "area": "erp",
+      "resource": "erp.purchase_orders",
+      "action": "import",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 6,
+          "key": "purchase_import",
+          "relationship": "narrow_candidate_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.purchase-orders.edit:view",
+      "pageId": "erp.purchase-orders.edit",
+      "area": "erp",
+      "resource": "erp.purchase_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.purchase-orders.edit:edit",
+      "pageId": "erp.purchase-orders.edit",
+      "area": "erp",
+      "resource": "erp.purchase_orders",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.purchase-orders.edit:delete",
+      "pageId": "erp.purchase-orders.edit",
+      "area": "erp",
+      "resource": "erp.purchase_orders",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.pos:view",
+      "pageId": "erp.sales.pos",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "view",
+      "phase10Candidates": [
+        "pos_draft"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.pos:create",
+      "pageId": "erp.sales.pos",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "create",
+      "phase10Candidates": [
+        "draft_create",
+        "erp_pos_post"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.pos-edit:view",
+      "pageId": "erp.sales.pos-edit",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.pos-edit:edit",
+      "pageId": "erp.sales.pos-edit",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.pos-edit:void",
+      "pageId": "erp.sales.pos-edit",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.item-replacement:view",
+      "pageId": "erp.sales.item-replacement",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.item-replacement:edit",
+      "pageId": "erp.sales.item-replacement",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.pos-import:view",
+      "pageId": "erp.sales.pos-import",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.pos-import:import",
+      "pageId": "erp.sales.pos-import",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "import",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.reports:view",
+      "pageId": "erp.sales.reports",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.reports:export",
+      "pageId": "erp.sales.reports",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.analysis:view",
+      "pageId": "erp.sales.analysis",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.analysis:export",
+      "pageId": "erp.sales.analysis",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.tools:view",
+      "pageId": "erp.sales.tools",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.tools:create",
+      "pageId": "erp.sales.tools",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.tools:edit",
+      "pageId": "erp.sales.tools",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.tools:approve",
+      "pageId": "erp.sales.tools",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.sales.tools:export",
+      "pageId": "erp.sales.tools",
+      "area": "erp",
+      "resource": "erp.sales",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.inventory:view",
+      "pageId": "erp.inventory",
+      "area": "erp",
+      "resource": "erp.inventory",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "stock_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.inventory:export",
+      "pageId": "erp.inventory",
+      "area": "erp",
+      "resource": "erp.inventory",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock:view",
+      "pageId": "erp.stock",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock:create",
+      "pageId": "erp.stock",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock:edit",
+      "pageId": "erp.stock",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "stock_adjust",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock:delete",
+      "pageId": "erp.stock",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock:export",
+      "pageId": "erp.stock",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.detail:view",
+      "pageId": "erp.stock.detail",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.detail:export",
+      "pageId": "erp.stock.detail",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.import:view",
+      "pageId": "erp.stock.import",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.import:import",
+      "pageId": "erp.stock.import",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "import",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.opening-closing:view",
+      "pageId": "erp.stock.opening-closing",
+      "area": "erp",
+      "resource": "erp.inventory",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "stock_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.opening-closing:export",
+      "pageId": "erp.stock.opening-closing",
+      "area": "erp",
+      "resource": "erp.inventory",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.closing-summary:view",
+      "pageId": "erp.stock.closing-summary",
+      "area": "erp",
+      "resource": "erp.inventory",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "stock_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.closing-summary:edit",
+      "pageId": "erp.stock.closing-summary",
+      "area": "erp",
+      "resource": "erp.inventory",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.closing-summary:export",
+      "pageId": "erp.stock.closing-summary",
+      "area": "erp",
+      "resource": "erp.inventory",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.barcodes:view",
+      "pageId": "erp.stock.barcodes",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock.barcodes:edit",
+      "pageId": "erp.stock.barcodes",
+      "area": "erp",
+      "resource": "erp.stock_items",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "stock_adjust",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock-transfers.create:view",
+      "pageId": "erp.stock-transfers.create",
+      "area": "erp",
+      "resource": "erp.stock_transfers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock-transfers.create:create",
+      "pageId": "erp.stock-transfers.create",
+      "area": "erp",
+      "resource": "erp.stock_transfers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "stock_transfer",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.stock-transfers.create:approve",
+      "pageId": "erp.stock-transfers.create",
+      "area": "erp",
+      "resource": "erp.stock_transfers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:view",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "tracking_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 7,
+          "key": "offload_charges_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:create",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:edit",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "tracking_update",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:delete",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:approve",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:finalize",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "container_offload",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:reverse",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "offload_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:void",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers:export",
+      "pageId": "erp.containers",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:view",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "tracking_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 7,
+          "key": "offload_charges_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:create",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:edit",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "tracking_update",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:delete",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:approve",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:finalize",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "container_offload",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:reverse",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "offload_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:void",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.detail:export",
+      "pageId": "erp.containers.detail",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.verification:view",
+      "pageId": "erp.containers.verification",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "tracking_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 7,
+          "key": "offload_charges_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.verification:approve",
+      "pageId": "erp.containers.verification",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.git:view",
+      "pageId": "erp.containers.git",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "tracking_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 7,
+          "key": "offload_charges_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.git:create",
+      "pageId": "erp.containers.git",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.git:edit",
+      "pageId": "erp.containers.git",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "tracking_update",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.git:delete",
+      "pageId": "erp.containers.git",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.containers.git:export",
+      "pageId": "erp.containers.git",
+      "area": "erp",
+      "resource": "erp.containers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:view",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "voucher_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:create",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "journal_post",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "receipt_post",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "payment_post",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:edit",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:delete",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:approve",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:finalize",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:reverse",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 7,
+          "key": "transfer_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 7,
+          "key": "adjustment_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "voucher_reverse",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:void",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.daybook:export",
+      "pageId": "erp.daybook",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.transaction-journal:view",
+      "pageId": "erp.transaction-journal",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "voucher_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.transaction-journal:export",
+      "pageId": "erp.transaction-journal",
+      "area": "erp",
+      "resource": "erp.vouchers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.reports.analytics:view",
+      "pageId": "erp.reports.analytics",
+      "area": "erp",
+      "resource": "erp.analytics",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.reports.analytics:export",
+      "pageId": "erp.reports.analytics",
+      "area": "erp",
+      "resource": "erp.analytics",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.reports.financial-overview:view",
+      "pageId": "erp.reports.financial-overview",
+      "area": "erp",
+      "resource": "erp.analytics",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.reports.financial-overview:export",
+      "pageId": "erp.reports.financial-overview",
+      "area": "erp",
+      "resource": "erp.analytics",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.transporter-statement:view",
+      "pageId": "erp.transporter-statement",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "statement",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "trial_balance",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "fx_rate_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.transporter-statement:create",
+      "pageId": "erp.transporter-statement",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.transporter-statement:edit",
+      "pageId": "erp.transporter-statement",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 8,
+          "key": "reconciliation_match",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 8,
+          "key": "reconciliation_void",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.transporter-statement:delete",
+      "pageId": "erp.transporter-statement",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.transporter-statement:export",
+      "pageId": "erp.transporter-statement",
+      "area": "erp",
+      "resource": "erp.accounts",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.payroll:view",
+      "pageId": "erp.payroll",
+      "area": "erp",
+      "resource": "erp.payroll",
+      "action": "view",
+      "phase10Candidates": [
+        "employee"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.payroll:create",
+      "pageId": "erp.payroll",
+      "area": "erp",
+      "resource": "erp.payroll",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.payroll:approve",
+      "pageId": "erp.payroll",
+      "area": "erp",
+      "resource": "erp.payroll",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.payroll:export",
+      "pageId": "erp.payroll",
+      "area": "erp",
+      "resource": "erp.payroll",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals:view",
+      "pageId": "erp.rentals",
+      "area": "erp",
+      "resource": "properties.units",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals:create",
+      "pageId": "erp.rentals",
+      "area": "erp",
+      "resource": "properties.units",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals:edit",
+      "pageId": "erp.rentals",
+      "area": "erp",
+      "resource": "properties.units",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals:delete",
+      "pageId": "erp.rentals",
+      "area": "erp",
+      "resource": "properties.units",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals:export",
+      "pageId": "erp.rentals",
+      "area": "erp",
+      "resource": "properties.units",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals.payments:view",
+      "pageId": "erp.rentals.payments",
+      "area": "erp",
+      "resource": "properties.payments",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals.payments:create",
+      "pageId": "erp.rentals.payments",
+      "area": "erp",
+      "resource": "properties.payments",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.rentals.payments:reverse",
+      "pageId": "erp.rentals.payments",
+      "area": "erp",
+      "resource": "properties.payments",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.conflicts:view",
+      "pageId": "erp.conflicts",
+      "area": "erp",
+      "resource": "system.maintenance",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.conflicts:repair",
+      "pageId": "erp.conflicts",
+      "area": "erp",
+      "resource": "system.maintenance",
+      "action": "repair",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.settings:view",
+      "pageId": "erp.settings",
+      "area": "erp",
+      "resource": "system.settings",
+      "action": "view",
+      "phase10Candidates": [
+        "company",
+        "user_permissions"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.settings:manage_settings",
+      "pageId": "erp.settings",
+      "area": "erp",
+      "resource": "system.settings",
+      "action": "manage_settings",
+      "phase10Candidates": [
+        "permission_revoke"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.repair:view",
+      "pageId": "erp.repair",
+      "area": "erp",
+      "resource": "system.maintenance",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "erp.repair:repair",
+      "pageId": "erp.repair",
+      "area": "erp",
+      "resource": "system.maintenance",
+      "action": "repair",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory:view",
+      "pageId": "factory.inventory",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "sacks_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory:create",
+      "pageId": "factory.inventory",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory:edit",
+      "pageId": "factory.inventory",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "sacks_move",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory:delete",
+      "pageId": "factory.inventory",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory:export",
+      "pageId": "factory.inventory",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory.opening-edit:view",
+      "pageId": "factory.inventory.opening-edit",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "sacks_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory.opening-edit:edit",
+      "pageId": "factory.inventory.opening-edit",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "sacks_move",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory.recalculate:view",
+      "pageId": "factory.inventory.recalculate",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "sacks_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.inventory.recalculate:repair",
+      "pageId": "factory.inventory.recalculate",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "repair",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation:view",
+      "pageId": "factory.stock-allocation",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_preview_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation:create",
+      "pageId": "factory.stock-allocation",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation:edit",
+      "pageId": "factory.stock-allocation",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation:delete",
+      "pageId": "factory.stock-allocation",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-new:view",
+      "pageId": "factory.stock-allocation.proforma-new",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_preview_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-new:create",
+      "pageId": "factory.stock-allocation.proforma-new",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-edit:view",
+      "pageId": "factory.stock-allocation.proforma-edit",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_preview_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-edit:edit",
+      "pageId": "factory.stock-allocation.proforma-edit",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:view",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_preview_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:create",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:edit",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:delete",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:approve",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:finalize",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_ride",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_generate",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:reverse",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:void",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.invoicing:export",
+      "pageId": "factory.invoicing",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.sales.new:view",
+      "pageId": "factory.sales.new",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_preview_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.sales.new:create",
+      "pageId": "factory.sales.new",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.sales.verify:view",
+      "pageId": "factory.sales.verify",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_preview_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.sales.verify:approve",
+      "pageId": "factory.sales.verify",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.sales.verify:finalize",
+      "pageId": "factory.sales.verify",
+      "area": "factory",
+      "resource": "factory.customer_orders",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "dispatch_ride",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "invoice_generate",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.bales:view",
+      "pageId": "factory.bales",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "bale_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.bales:create",
+      "pageId": "factory.bales",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "bale_batch_create",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.bales:edit",
+      "pageId": "factory.bales",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.bales:delete",
+      "pageId": "factory.bales",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.bales:export",
+      "pageId": "factory.bales",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.bales.relabel:view",
+      "pageId": "factory.bales.relabel",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "bale_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.bales.relabel:edit",
+      "pageId": "factory.bales.relabel",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.entry:view",
+      "pageId": "factory.production.entry",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "production_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "pressing_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.entry:create",
+      "pageId": "factory.production.entry",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "pressing_confirm",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.pressing:view",
+      "pageId": "factory.production.pressing",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "production_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "pressing_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.pressing:create",
+      "pageId": "factory.production.pressing",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "pressing_confirm",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.pressing:edit",
+      "pageId": "factory.production.pressing",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.finalize:view",
+      "pageId": "factory.production.finalize",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "production_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "pressing_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.finalize:finalize",
+      "pageId": "factory.production.finalize",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "production_end",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "pressing_finalize",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.reports:view",
+      "pageId": "factory.production.reports",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "production_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        },
+        {
+          "phase": 9,
+          "key": "pressing_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.production.reports:export",
+      "pageId": "factory.production.reports",
+      "area": "factory",
+      "resource": "factory.production",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.mixing:view",
+      "pageId": "factory.mixing",
+      "area": "factory",
+      "resource": "factory.mix_batches",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.mixing:create",
+      "pageId": "factory.mixing",
+      "area": "factory",
+      "resource": "factory.mix_batches",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.mixing:edit",
+      "pageId": "factory.mixing",
+      "area": "factory",
+      "resource": "factory.mix_batches",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:view",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:create",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:edit",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:delete",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:approve",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:finalize",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:reverse",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:void",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers:export",
+      "pageId": "factory.containers",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers.new:view",
+      "pageId": "factory.containers.new",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.containers.new:create",
+      "pageId": "factory.containers.new",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.loading:view",
+      "pageId": "factory.loading",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.loading:create",
+      "pageId": "factory.loading",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.loading:edit",
+      "pageId": "factory.loading",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.loading:finalize",
+      "pageId": "factory.loading",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.loading.scan:view",
+      "pageId": "factory.loading.scan",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.loading.scan:create",
+      "pageId": "factory.loading.scan",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.loading.scan:edit",
+      "pageId": "factory.loading.scan",
+      "area": "factory",
+      "resource": "factory.containers",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.workers:view",
+      "pageId": "factory.workers",
+      "area": "factory",
+      "resource": "factory.employees",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "attendance_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.workers:create",
+      "pageId": "factory.workers",
+      "area": "factory",
+      "resource": "factory.employees",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.workers:edit",
+      "pageId": "factory.workers",
+      "area": "factory",
+      "resource": "factory.employees",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "attendance_set",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.workers:delete",
+      "pageId": "factory.workers",
+      "area": "factory",
+      "resource": "factory.employees",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.workers:export",
+      "pageId": "factory.workers",
+      "area": "factory",
+      "resource": "factory.employees",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.payroll:view",
+      "pageId": "factory.payroll",
+      "area": "factory",
+      "resource": "factory.payroll",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "bonus_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.payroll:create",
+      "pageId": "factory.payroll",
+      "area": "factory",
+      "resource": "factory.payroll",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.payroll:edit",
+      "pageId": "factory.payroll",
+      "area": "factory",
+      "resource": "factory.payroll",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.payroll:approve",
+      "pageId": "factory.payroll",
+      "area": "factory",
+      "resource": "factory.payroll",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "bonus_pay",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": false,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.payroll:export",
+      "pageId": "factory.payroll",
+      "area": "factory",
+      "resource": "factory.payroll",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.scanning:view",
+      "pageId": "factory.scanning",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "bale_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.scanning:export",
+      "pageId": "factory.scanning",
+      "area": "factory",
+      "resource": "factory.bales",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.accounting:view",
+      "pageId": "factory.accounting",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.accounting:create",
+      "pageId": "factory.accounting",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.accounting:edit",
+      "pageId": "factory.accounting",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.accounting:delete",
+      "pageId": "factory.accounting",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.accounting:export",
+      "pageId": "factory.accounting",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:view",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:create",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:edit",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:delete",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:approve",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:finalize",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:reverse",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:void",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.create:export",
+      "pageId": "factory.vouchers.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.edit:view",
+      "pageId": "factory.vouchers.edit",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.edit:edit",
+      "pageId": "factory.vouchers.edit",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.edit:delete",
+      "pageId": "factory.vouchers.edit",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.edit:reverse",
+      "pageId": "factory.vouchers.edit",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.detail:view",
+      "pageId": "factory.vouchers.detail",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.vouchers.detail:export",
+      "pageId": "factory.vouchers.detail",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.accounting.create:view",
+      "pageId": "factory.accounting.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.accounting.create:create",
+      "pageId": "factory.accounting.create",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:view",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:create",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:edit",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:delete",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:approve",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:finalize",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:reverse",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:void",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.daybook:export",
+      "pageId": "factory.daybook",
+      "area": "factory",
+      "resource": "factory.accounting",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.reports:view",
+      "pageId": "factory.reports",
+      "area": "factory",
+      "resource": "factory.analytics",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.reports:export",
+      "pageId": "factory.reports",
+      "area": "factory",
+      "resource": "factory.analytics",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.pos:view",
+      "pageId": "factory.pos",
+      "area": "factory",
+      "resource": "retail.pos",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.pos:create",
+      "pageId": "factory.pos",
+      "area": "factory",
+      "resource": "retail.pos",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.import:view",
+      "pageId": "factory.import",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [
+        {
+          "phase": 9,
+          "key": "sacks_read",
+          "relationship": "resource_action_only_not_semantic_proof"
+        }
+      ],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.import:import",
+      "pageId": "factory.import",
+      "area": "factory",
+      "resource": "factory.raw_stock",
+      "action": "import",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals:view",
+      "pageId": "factory.rentals",
+      "area": "factory",
+      "resource": "properties.units",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals:create",
+      "pageId": "factory.rentals",
+      "area": "factory",
+      "resource": "properties.units",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals:edit",
+      "pageId": "factory.rentals",
+      "area": "factory",
+      "resource": "properties.units",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals:delete",
+      "pageId": "factory.rentals",
+      "area": "factory",
+      "resource": "properties.units",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals:export",
+      "pageId": "factory.rentals",
+      "area": "factory",
+      "resource": "properties.units",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals.payments:view",
+      "pageId": "factory.rentals.payments",
+      "area": "factory",
+      "resource": "properties.payments",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals.payments:create",
+      "pageId": "factory.rentals.payments",
+      "area": "factory",
+      "resource": "properties.payments",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.rentals.payments:reverse",
+      "pageId": "factory.rentals.payments",
+      "area": "factory",
+      "resource": "properties.payments",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.settings:view",
+      "pageId": "factory.settings",
+      "area": "factory",
+      "resource": "system.settings",
+      "action": "view",
+      "phase10Candidates": [
+        "company",
+        "user_permissions"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.settings:manage_settings",
+      "pageId": "factory.settings",
+      "area": "factory",
+      "resource": "system.settings",
+      "action": "manage_settings",
+      "phase10Candidates": [
+        "permission_revoke"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.repair:view",
+      "pageId": "factory.repair",
+      "area": "factory",
+      "resource": "system.maintenance",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "factory.repair:repair",
+      "pageId": "factory.repair",
+      "area": "factory",
+      "resource": "system.maintenance",
+      "action": "repair",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.pos:view",
+      "pageId": "retail.pos",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "view",
+      "phase10Candidates": [
+        "retail_item",
+        "retail_sale"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.pos:create",
+      "pageId": "retail.pos",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "create",
+      "phase10Candidates": [
+        "retail_sale_post"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.pos:void",
+      "pageId": "retail.pos",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "void",
+      "phase10Candidates": [
+        "retail_return"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.products:view",
+      "pageId": "retail.products",
+      "area": "pos_retail",
+      "resource": "retail.stock_items",
+      "action": "view",
+      "phase10Candidates": [
+        "retail_item"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.products:create",
+      "pageId": "retail.products",
+      "area": "pos_retail",
+      "resource": "retail.stock_items",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.products:edit",
+      "pageId": "retail.products",
+      "area": "pos_retail",
+      "resource": "retail.stock_items",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.products:delete",
+      "pageId": "retail.products",
+      "area": "pos_retail",
+      "resource": "retail.stock_items",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.products:export",
+      "pageId": "retail.products",
+      "area": "pos_retail",
+      "resource": "retail.stock_items",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.stock-count:view",
+      "pageId": "retail.stock-count",
+      "area": "pos_retail",
+      "resource": "retail.stock_items",
+      "action": "view",
+      "phase10Candidates": [
+        "stock_count"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.stock-count:edit",
+      "pageId": "retail.stock-count",
+      "area": "pos_retail",
+      "resource": "retail.stock_items",
+      "action": "edit",
+      "phase10Candidates": [
+        "count_finalize"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.history:view",
+      "pageId": "retail.history",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "view",
+      "phase10Candidates": [
+        "retail_sale"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.history:void",
+      "pageId": "retail.history",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "void",
+      "phase10Candidates": [
+        "retail_return"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "retail.history:export",
+      "pageId": "retail.history",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "pos.role-workspace:view",
+      "pageId": "pos.role-workspace",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "view",
+      "phase10Candidates": [
+        "retail_item",
+        "retail_sale",
+        "pos_draft"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "pos.role-workspace:create",
+      "pageId": "pos.role-workspace",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "create",
+      "phase10Candidates": [
+        "draft_create",
+        "retail_sale_post",
+        "erp_pos_post"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "pos.role-workspace:edit",
+      "pageId": "pos.role-workspace",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "edit",
+      "phase10Candidates": [
+        "draft_update"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "pos.role-workspace:void",
+      "pageId": "pos.role-workspace",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "void",
+      "phase10Candidates": [
+        "retail_return"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "pos.role-workspace:approve",
+      "pageId": "pos.role-workspace",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "pos.role-workspace:export",
+      "pageId": "pos.role-workspace",
+      "area": "pos_retail",
+      "resource": "retail.pos",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.dashboard:view",
+      "pageId": "properties.dashboard",
+      "area": "properties",
+      "resource": "properties.analytics",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.dashboard:export",
+      "pageId": "properties.dashboard",
+      "area": "properties",
+      "resource": "properties.analytics",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.rentals:view",
+      "pageId": "properties.rentals",
+      "area": "properties",
+      "resource": "properties.contracts",
+      "action": "view",
+      "phase10Candidates": [
+        "rental_unit"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.rentals:create",
+      "pageId": "properties.rentals",
+      "area": "properties",
+      "resource": "properties.contracts",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.rentals:edit",
+      "pageId": "properties.rentals",
+      "area": "properties",
+      "resource": "properties.contracts",
+      "action": "edit",
+      "phase10Candidates": [
+        "rental_note"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.rentals:delete",
+      "pageId": "properties.rentals",
+      "area": "properties",
+      "resource": "properties.contracts",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.rentals:export",
+      "pageId": "properties.rentals",
+      "area": "properties",
+      "resource": "properties.contracts",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.accounts:view",
+      "pageId": "properties.accounts",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "view",
+      "phase10Candidates": [
+        "rental_payment"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.accounts:create",
+      "pageId": "properties.accounts",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "create",
+      "phase10Candidates": [
+        "rental_receive"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.accounts:edit",
+      "pageId": "properties.accounts",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.accounts:delete",
+      "pageId": "properties.accounts",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "delete",
+      "phase10Candidates": [
+        "rental_reverse"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.accounts:export",
+      "pageId": "properties.accounts",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:view",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "view",
+      "phase10Candidates": [
+        "rental_payment"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:create",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:edit",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:delete",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:approve",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:finalize",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:reverse",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "reverse",
+      "phase10Candidates": [
+        "rental_reverse"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:void",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.daybook:export",
+      "pageId": "properties.daybook",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:view",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:create",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:edit",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:delete",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:approve",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "approve",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:finalize",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "finalize",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:reverse",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:void",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "void",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.create:export",
+      "pageId": "properties.vouchers.create",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.edit:view",
+      "pageId": "properties.vouchers.edit",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.edit:edit",
+      "pageId": "properties.vouchers.edit",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "edit",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.edit:delete",
+      "pageId": "properties.vouchers.edit",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "delete",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.edit:reverse",
+      "pageId": "properties.vouchers.edit",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "reverse",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.detail:view",
+      "pageId": "properties.vouchers.detail",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.vouchers.detail:export",
+      "pageId": "properties.vouchers.detail",
+      "area": "properties",
+      "resource": "properties.payments",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.settings:view",
+      "pageId": "properties.settings",
+      "area": "properties",
+      "resource": "system.settings",
+      "action": "view",
+      "phase10Candidates": [
+        "company",
+        "user_permissions"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "properties.settings:manage_settings",
+      "pageId": "properties.settings",
+      "area": "properties",
+      "resource": "system.settings",
+      "action": "manage_settings",
+      "phase10Candidates": [
+        "permission_revoke"
+      ],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "phase10_narrow_contract_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "sp.overview:view",
+      "pageId": "sp.overview",
+      "area": "supplier_partner",
+      "resource": "retail.pos",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "sp.overview:create",
+      "pageId": "sp.overview",
+      "area": "supplier_partner",
+      "resource": "retail.pos",
+      "action": "create",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "sp.overview:export",
+      "pageId": "sp.overview",
+      "area": "supplier_partner",
+      "resource": "retail.pos",
+      "action": "export",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "reporting_or_export_deferred_phase11",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "sp.setup:view",
+      "pageId": "sp.setup",
+      "area": "supplier_partner",
+      "resource": "system.settings",
+      "action": "view",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": true,
+      "status": "earlier_candidate_unbound",
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "id": "sp.setup:manage_settings",
+      "pageId": "sp.setup",
+      "area": "supplier_partner",
+      "resource": "system.settings",
+      "action": "manage_settings",
+      "phase10Candidates": [],
+      "priorRelatedContracts": [],
+      "phase5ReadCandidate": false,
+      "status": "blocked_no_reviewed_contract",
+      "enabled": false,
+      "verified": false
+    }
+  ],
+  "routeOnlyCandidates": [
+    {
+      "key": "employee_department",
+      "reason": "No exact page-action association asserted; review canonical route-level permission and UI mapping before binding."
+    },
+    {
+      "key": "draft_delete",
+      "reason": "No exact page-action association asserted; review canonical route-level permission and UI mapping before binding."
+    }
+  ]
+}

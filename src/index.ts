@@ -97,3 +97,12 @@ export const factoryFoundationStatus = Object.freeze({
   productionEnabled: false,
   operationalToolCount: 0,
 } as const);
+
+/** Phase 10 isolated remaining-module contracts; no real ERP services bound. */
+export const remainingFoundationStatus = Object.freeze({
+  phase: 10,
+  implementation: "isolated_remaining_modules_foundation",
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

@@ -1,9 +1,9 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
-  "description": "HMD AI connector isolated security, MCP, read, purchasing, inventory, accounting and Factory foundation",
+  "description": "HMD AI connector isolated business workflow foundations through Phase 10",
   "engines": {
     "node": "^22.0.0 || ^24.0.0"
   },
@@ -79,6 +79,10 @@
     "./factory": {
       "types": "./src/factory/index.d.mts",
       "import": "./src/factory/index.mjs"
+    },
+    "./remaining": {
+      "types": "./src/remaining/index.d.mts",
+      "import": "./src/remaining/index.mjs"
     }
   },
   "scripts": {
@@ -94,7 +98,8 @@
     "test:purchasing": "node --test tests/purchasing.test.mjs",
     "test:inventory": "node --test tests/inventory.test.mjs",
     "test:accounting": "node --test tests/accounting.test.mjs",
-    "test:factory": "node --test tests/factory.test.mjs"
+    "test:factory": "node --test tests/factory.test.mjs",
+    "test:remaining": "node --test tests/remaining.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

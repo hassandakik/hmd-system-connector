@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "productionEnabled": false,
+  "enabledOperations": 0,
+  "operationContracts": 25,
+  "conditionalToolDefinitions": 45,
+  "readContracts": 11,
+  "ordinaryWriteContracts": 4,
+  "sensitiveContracts": 10,
+  "distinctCandidateRoutes": 27,
+  "originalAuditRouteCount": 2622,
+  "operations": [
+    {
+      "key": "retail_item",
+      "resource": "retail.stock_items",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/pos/retail/items#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/retail/products/:id#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Exact company, variant, location and sellable stock; do not confuse shelf stock with sack custody, cost or other locations."
+    },
+    {
+      "key": "retail_sale",
+      "resource": "retail.pos",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/pos/retail/sales#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Bounded authorized sale and original line/payment/return evidence. Canonical location/shift and history access."
+    },
+    {
+      "key": "pos_draft",
+      "resource": "retail.pos",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/pos/drafts/:id#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Own or explicitly delegated draft only, exact location; no posted-sale access."
+    },
+    {
+      "key": "stock_count",
+      "resource": "retail.stock_items",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/pos/retail/stock-counts/:id#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/pos/retail/stock-counts/:id/variance#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Complete bounded session and all scoped lines; no incomplete count advertised as final."
+    },
+    {
+      "key": "rental_unit",
+      "resource": "properties.contracts",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/properties/rental/units/:id/detail#1",
+          "permissions": [
+            "mod_properties"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Properties module only; authoritative as-of posted versus scheduled ledger amounts; no inherited or shared data leakage."
+    },
+    {
+      "key": "rental_payment",
+      "resource": "properties.payments",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/properties/rental/payments#1",
+          "permissions": [
+            "mod_properties"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Exact owned payment row and posting/voucher evidence; distinguish scheduled/historical."
+    },
+    {
+      "key": "employee",
+      "resource": "erp.payroll",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/employees#1",
+          "permissions": [
+            "mod_erp"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Provisional page resource; authorized minimal metadata only, no salary/contact/document contents."
+    },
+    {
+      "key": "customer",
+      "resource": "erp.customers",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/customers/:id#1",
+          "permissions": [
+            "mod_erp"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical company and party scope; minimal metadata."
+    },
+    {
+      "key": "supplier",
+      "resource": "erp.suppliers",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/suppliers/:id#1",
+          "permissions": [
+            "mod_erp"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical supplierCompanyScope ownership/parent policy, mark inherited as nonowned."
+    },
+    {
+      "key": "user_permissions",
+      "resource": "system.settings",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/admin/users/:userId/security-permissions#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Admin/Developer, security.permissions.manage and exact active target membership; not all effective permissions or global roles."
+    },
+    {
+      "key": "company",
+      "resource": "system.settings",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/companies/:id#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical accessible-company policy plus scoped minimal projection."
+    },
+    {
+      "key": "draft_create",
+      "resource": "retail.pos",
+      "action": "create",
+      "risk": "write",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/pos/drafts#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Own nonfinancial draft only. Reprice and validate again before any separate approved sale. Existing wrapper needs caller transaction."
+    },
+    {
+      "key": "draft_update",
+      "resource": "retail.pos",
+      "action": "edit",
+      "risk": "write",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "PATCH /api/pos/drafts/:id#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Lock exact own draft and revision, scoped location and items; no stock or ledger change."
+    },
+    {
+      "key": "rental_note",
+      "resource": "properties.contracts",
+      "action": "edit",
+      "risk": "write",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "PATCH /api/properties/rental/contracts/:id/note#1",
+          "permissions": [
+            "mod_properties"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Local contract note only; tenant/module predicate, lock, audit and no financial side effects."
+    },
+    {
+      "key": "employee_department",
+      "resource": "erp.payroll",
+      "action": "edit",
+      "risk": "write",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "PATCH /api/employees/:id#1",
+          "permissions": [
+            "mod_erp"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Route-only candidate; page audit does not expose erp.payroll:edit. Do not bind until precise V2/legacy authorization proven. No payroll/access effects."
+    },
+    {
+      "key": "retail_sale_post",
+      "resource": "retail.pos",
+      "action": "create",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/pos/retail/sales#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical retail pricing and createRetailSaleInTx/settleRetailSaleTx, location, shift, discount and payment policies. Ordinary USD no-discount/no-tax/no-sack, single tender only."
+    },
+    {
+      "key": "erp_pos_post",
+      "resource": "erp.sales",
+      "action": "create",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/pos/sales#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "ERP POS createPosSale owns transaction; extract reviewed full lifecycle, preserve stock, account, shift and canonical pricing policy. No card/credit or specialized POS."
+    },
+    {
+      "key": "retail_return",
+      "resource": "retail.pos",
+      "action": "void",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/pos/retail/sales/:saleId/returns#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Caller transaction includes createRetailReturnInTx, validateRetailShiftTx, refundRetailPaymentsTx and refund accounting. Exact original tender, quantity/value and live eligibility; canonical return/void permission, not generic cancellation."
+    },
+    {
+      "key": "draft_delete",
+      "resource": "retail.pos",
+      "action": "delete",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "DELETE /api/pos/drafts/:id#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Route-only candidate; page catalog does not list retail.pos delete. Require exact actual delete policy, own unposted draft, no ledger or stock effect."
+    },
+    {
+      "key": "count_finalize",
+      "resource": "retail.stock_items",
+      "action": "edit",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/pos/retail/stock-counts/:id/finalize#1",
+          "permissions": [
+            "mod_pos"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical reviewed complete count, physical evidence, revision and exact live/expected quantities, stock value/movement/journal. Existing service owns transaction."
+    },
+    {
+      "key": "rental_receive",
+      "resource": "properties.payments",
+      "action": "create",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/properties/rental/payments#1",
+          "permissions": [
+            "mod_properties"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Single local due ledger row, ordinary USD receipt without prepaid/guarantee/auto-transfer. Existing group allocation owns transaction; extract full canonical lifecycle."
+    },
+    {
+      "key": "rental_reverse",
+      "resource": "properties.payments",
+      "action": "reverse",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "DELETE /api/properties/rental/payments/:id#1",
+          "permissions": [
+            "mod_properties"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical rental group retirement (not generic voucher reverse), require actual deletion and reversal permission, exact single payment, voucher retirement and recalculated ledger; no linked/legacy/scheduled effects."
+    },
+    {
+      "key": "customer_retire",
+      "resource": "erp.customers",
+      "action": "delete",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "DELETE /api/customers/:id#1",
+          "permissions": [
+            "mod_erp"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "deleteCustomerTx candidate; owned zero balance and no dependent records, enforce historical/account locks and audit. No hard-delete bypass."
+    },
+    {
+      "key": "supplier_retire",
+      "resource": "erp.suppliers",
+      "action": "delete",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "DELETE /api/suppliers/:id#1",
+          "permissions": [
+            "mod_erp"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "deleteSupplierTx candidate, canonical company ownership, no inherited/shared party, no dependent records, zero balance and audit."
+    },
+    {
+      "key": "permission_revoke",
+      "resource": "system.settings",
+      "action": "manage_settings",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "PUT /api/admin/users/:userId/security-permissions#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Only remove exact existing named permissions from nonprotected nonself member, never security.permissions.manage; require canonical administrator/approver policy and atomic security audit, role lock, durable epoch/session revocation. Existing route invalidates sessions after its own transaction; refactor before binding."
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "server/routes/pos/registerRetailSaleCreateRoutes.ts",
+      "blobSha": "98dc3d33c27f12e9a7cfeb8f17483e4a7dbac75e",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/pos/registerRetailSaleReturnRoutes.ts",
+      "blobSha": "1d757be76b1c4706809500857e4c0be5fe067c0d",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/pos/registerRetailCartRoutes.ts",
+      "blobSha": "363b49a35a129828609eb964af5ac0a3a7fb9c0c",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/pos/registerRetailItemRoutes.ts",
+      "blobSha": "f7d190cf2562af4aa194c7e0d15e5b7168ec003f",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/pos/retailLocationAccess.ts",
+      "blobSha": "58f894665d463ef2649ba63dd9510fba319a91d6",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/pos/posDraftRoutes.ts",
+      "blobSha": "d4f62e7a2a13e781cdf30525fec2f2bd988c82ff",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/pos/posSalesRoutes.ts",
+      "blobSha": "275fb51dc24071665bc0a56ce7e235a10cf8a730",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/pos/createSaleService.ts",
+      "blobSha": "98371ad6b82f8234d485294b9c80dc2a747b63ac",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/pos/validateSaleRequest.ts",
+      "blobSha": "77bb167b8f6863612a0ecd63734e544be421cf82",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/retail/retail-sale/createRetailSaleInTx.ts",
+      "blobSha": "c73f328a3eae7f0eebdf1f00646776ffcd374b49",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/retail/retail-sale/retailSaleService.ts",
+      "blobSha": "44bb294f69dc4d4dedfa0361c4c34f445a0220a0",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/retail/retail-sale/retailSaleServiceLoadSaleResponse.ts",
+      "blobSha": "9a9838c46d6b0da10f25631bb0e6a695e9ebc650",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/retail/retail-financial/settleRetailSaleTx.ts",
+      "blobSha": "42b6198a5034769f4e8ecda44050da701382b0a9",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/retail/retail-financial/refundRetailPaymentsTx.ts",
+      "blobSha": "3d63a35f7b7ddcbf646f8badacae10fb0b136ea1",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/pos/registerRetailStockCountSessionRoutes.ts",
+      "blobSha": "66b07a90d9a3bd96e7dbde3614994a2903785c95",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/retail/retail-stock-count/retailStockCount.ts",
+      "blobSha": "111a5f375cdfb5a060754226bb587e216b2faef9",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/rental/registerRentalUnitDetailRoutes.ts",
+      "blobSha": "583640b06b9034e57c28aec0c7362dcf4a1bd063",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/rental/registerRentalPaymentRoutes.ts",
+      "blobSha": "13bfe74a06f5f599d7f0b99b3e6ffb2b2ec501ca",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/rental/units-contracts/contract-notes.ts",
+      "blobSha": "e8d2912ff34d753d53b751226667c76da1fe58c9",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/rental/centralRentalPaymentDeletionRoute.ts",
+      "blobSha": "27b62eafbbcb8d13f95d6c6d5fa8f190cf9783e5",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/rental/rentalRoutePermissions.ts",
+      "blobSha": "b85d70d5ac11aca8188bc077127326dbf0d4e834",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/rental/rentalPaymentPostingService.ts",
+      "blobSha": "4079df16722d1e845822425074806666a0187186",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/rental/allocateRentalPaymentGroup.ts",
+      "blobSha": "642d85884e0345bfd08bd94a2fc679aff6d1fb4f",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/rental/rentalPaymentDeletionService.ts",
+      "blobSha": "b07d6ccff61081e6bc63502f67cc1f82086b8425",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/employee/employeeRoutes.ts",
+      "blobSha": "2ea47036a6f0994de458e87019c02a5ae6070273",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/employee/registerEmployeeUpdateRoutes.ts",
+      "blobSha": "28434a24bc3a85783806e14af6fcc37b99b5daec",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/customers/customerMasterRoutes.ts",
+      "blobSha": "543e006498a7e4bc73040dd1e5bb6313ab806385",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/customers/customerService.ts",
+      "blobSha": "0780ea98fe1b9da020c13b7ea728aad7c2c57ee7",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/supplierRoutes.ts",
+      "blobSha": "01a61cd65aa12cd9db82ec8328b5663711dda468",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/suppliers/supplierService.ts",
+      "blobSha": "6c7b27ed1c1ebd4ca38b23faa655c208836efd7b",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/admin/registerUserManagementRoutes.ts",
+      "blobSha": "1ef5e0acd2c7ae886aab21275083f3f24dc03595",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/admin/registerUserFeatureOverrideRoutes.ts",
+      "blobSha": "93fb25a2448011e17f4588f8eee994fdb6126992",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/admin/securityPermissionRoutes.ts",
+      "blobSha": "babaea0b51f09639534e94c502e2b9ebfadc7644",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/security/namedPermissionService.ts",
+      "blobSha": "110f2bbe728e834ac0dab3222352bc18964a790f",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/auth/registerCompanyRecordRoutes.ts",
+      "blobSha": "351f69de747173dd8b4a54120e60840173440659",
+      "status": "source_inspected_not_canonical_binding_verified"
+    }
+  ],
+  "fullPageDispositionFile": "audit/phase10-page-disposition.json",
+  "excluded": [
+    "Retail promotions, manual discount/approval, tax, non-USD/FX, card/credit/split tender, sack custody and special returns/cancellation, transfers, shifts and cash-control lifecycle",
+    "ERP POS sale edits/voids, item replacements, credit and specialized settlement/linked stock",
+    "Physical count creation/scans/recounts and evidence capture adapter",
+    "Retail catalog creation/edit/delete, promotions, media, supplier catalog, procurement, reports/exports",
+    "Properties creation/termination/guarantees, scheduled/prepaid/accrual/auto-transfer/linked/ERP/Factory rental workflows, complex group reversal and document access",
+    "HR/payroll salary/bonus/payments, employee creation/termination and docs",
+    "User/role/company management, permission grants, feature overrides, protected administrators, remote support, passwords, reset/repair and company deletion",
+    "Supplier Partner specialized workflows, supplier proformas, master data creation/edit/merge and other unresolved catalog actions",
+    "All earlier phases' unbound canonical operations and real production activation"
+  ]
+}
