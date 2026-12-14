@@ -10,7 +10,7 @@ test('foundation exposes no operational or production capability', () => {
   assert.ok(Object.isFrozen(foundationStatus));
 });
 test('committed module seed validates', () => {
-  const value = JSON.parse(readFileSync(new URL('../ERP_COVERAGE.json', import.meta.url), 'utf8'));
+  const value = JSON.parse(readFileSync(new URL('../audit/phase1-seed.json', import.meta.url), 'utf8'));
   assert.equal(validateCoverageSeed(value).modules.length, value.modules.length);
 });
 test('validation returns immutable defensive copies', () => {

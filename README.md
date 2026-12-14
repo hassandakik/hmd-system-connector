@@ -16,3 +16,7 @@ Use Node.js 22 or 24 and npm. Run `npm ci`, then `npm run verify` (strict typech
 - [Changelog](CHANGELOG.md) and [version](VERSION)
 
 The coverage seed is a list of proposed module families, not evidence of API coverage. Phase 2 must discover actual pages, actions and permissions. No operation is enabled by this foundation. Never commit production data, credentials, exports, real user identifiers or deployment configuration containing secrets.
+
+## Phase 2 audit baseline
+
+See [audit report](docs/ERP_AUDIT.md), [coverage](ERP_COVERAGE.json), [route inventory](audit/routes.json), [page and tool catalog](audit/catalog.json), [navigation evidence](audit/navigation.json) and [source lock](audit/source-lock.json). Run `npm run audit:erp -- /path/to/erp-git-checkout` to reproduce the snapshot from the pinned revision; no ERP code is executed. The inventory is static, not production authorization. Phase 2 verification remains open; no MCP tools are enabled.

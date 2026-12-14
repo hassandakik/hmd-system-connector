@@ -7,3 +7,7 @@
 5. For any connector release change, update package.json, package-lock.json (root and package entry), VERSION and CHANGELOG.md together using semantic versioning. Do not reset or fabricate progress. Update PROGRESS.md with evidence and blockers after each phase. Report completed phases out of 15.
 6. Run npm run verify before committing. Changes to live ERP or production activation require explicit rollout approval, isolated tests and a rollback plan. Keep production access off until the approved release gates pass. Never bypass a required check.
 7. Use narrowly scoped operations; classify reads, ordinary writes and sensitive actions. Sensitive and financial actions require a server-enforced approval bound to exact parameters and the authorized employee. Use idempotency and atomic transactions for writes. Scheduled tasks must obey the same rules.
+
+## Phase 2 audit contract
+
+Read docs/ERP_AUDIT.md and docs/COMPATIBILITY_GATE.md. Preserve pinned evidence under audit/. Run npm run audit:erp against the matching ERP git revision; it reads Git objects and never starts the ERP. Never treat an HTTP verb, a page catalog entry, or a candidate route permission as verified business authorization. Keep drift and dynamic paths visible, and require a reviewed per-operation contract before registration. Do not copy secrets, guard implementation details or production data into audit evidence.

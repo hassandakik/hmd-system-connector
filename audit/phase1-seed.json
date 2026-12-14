@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "inventoryStatus": "seed",
+  "modules": [
+    {
+      "id": "dashboard",
+      "status": "pending_audit"
+    },
+    {
+      "id": "purchasing",
+      "status": "pending_audit"
+    },
+    {
+      "id": "tracking",
+      "status": "pending_audit"
+    },
+    {
+      "id": "offloading",
+      "status": "pending_audit"
+    },
+    {
+      "id": "suppliers",
+      "status": "pending_audit"
+    },
+    {
+      "id": "customers",
+      "status": "pending_audit"
+    },
+    {
+      "id": "accounting",
+      "status": "pending_audit"
+    },
+    {
+      "id": "daybook",
+      "status": "pending_audit"
+    },
+    {
+      "id": "net-position",
+      "status": "pending_audit"
+    },
+    {
+      "id": "expenses",
+      "status": "pending_audit"
+    },
+    {
+      "id": "inventory",
+      "status": "pending_audit"
+    },
+    {
+      "id": "locations",
+      "status": "pending_audit"
+    },
+    {
+      "id": "products",
+      "status": "pending_audit"
+    },
+    {
+      "id": "factory",
+      "status": "pending_audit"
+    },
+    {
+      "id": "production",
+      "status": "pending_audit"
+    },
+    {
+      "id": "pressing",
+      "status": "pending_audit"
+    },
+    {
+      "id": "loading",
+      "status": "pending_audit"
+    },
+    {
+      "id": "dispatches",
+      "status": "pending_audit"
+    },
+    {
+      "id": "factory-invoices",
+      "status": "pending_audit"
+    },
+    {
+      "id": "sheets-sacks",
+      "status": "pending_audit"
+    },
+    {
+      "id": "retail",
+      "status": "pending_audit"
+    },
+    {
+      "id": "pos",
+      "status": "pending_audit"
+    },
+    {
+      "id": "properties",
+      "status": "pending_audit"
+    },
+    {
+      "id": "employees",
+      "status": "pending_audit"
+    },
+    {
+      "id": "reports",
+      "status": "pending_audit"
+    },
+    {
+      "id": "settings",
+      "status": "pending_audit"
+    },
+    {
+      "id": "user-management",
+      "status": "pending_audit"
+    }
+  ]
+}

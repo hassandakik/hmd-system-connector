@@ -1,33 +1,214 @@
 {
-  "schemaVersion": 1,
-  "inventoryStatus": "seed",
+  "schemaVersion": 2,
+  "inventoryStatus": "static_baseline_review_required",
+  "erpCommit": "13a13b444bafe3f48b7167d2074d1790124e4eed",
+  "enabledOperations": 0,
+  "summary": {
+    "registeredRoutes": 2611,
+    "accessRules": 2622,
+    "unionRouteRecords": 2622,
+    "uniqueRegisteredMethodPaths": 2544,
+    "duplicateRegisteredMethodPaths": 52,
+    "middlewareMounts": 89,
+    "registrationOnly": 0,
+    "accessOnly": 11,
+    "guardDifferences": 70,
+    "matchedOrder": true,
+    "registeredMethods": {
+      "ACL": 1,
+      "BIND": 1,
+      "CHECKOUT": 1,
+      "CONNECT": 1,
+      "COPY": 1,
+      "DELETE": 176,
+      "GET": 1190,
+      "HEAD": 2,
+      "LINK": 1,
+      "LOCK": 1,
+      "M-SEARCH": 1,
+      "MERGE": 1,
+      "MKACTIVITY": 1,
+      "MKCALENDAR": 1,
+      "MKCOL": 1,
+      "MOVE": 1,
+      "NOTIFY": 1,
+      "OPTIONS": 1,
+      "PATCH": 181,
+      "POST": 941,
+      "PROPFIND": 1,
+      "PROPPATCH": 1,
+      "PURGE": 1,
+      "PUT": 92,
+      "QUERY": 1,
+      "REBIND": 1,
+      "REPORT": 1,
+      "SEARCH": 1,
+      "SOURCE": 1,
+      "SUBSCRIBE": 1,
+      "TRACE": 1,
+      "UNBIND": 1,
+      "UNLINK": 1,
+      "UNLOCK": 1,
+      "UNSUBSCRIBE": 1
+    },
+    "pages": 94,
+    "pagePaths": 216,
+    "pageActions": 340,
+    "pagesByArea": {
+      "erp": 43,
+      "factory": 36,
+      "pos_retail": 5,
+      "properties": 8,
+      "supplier_partner": 2
+    },
+    "pageActionTypes": {
+      "approve": 18,
+      "create": 47,
+      "delete": 31,
+      "edit": 47,
+      "export": 48,
+      "finalize": 14,
+      "import": 4,
+      "manage_settings": 4,
+      "repair": 4,
+      "reverse": 15,
+      "view": 94,
+      "void": 14
+    },
+    "pageResources": 30,
+    "candidateReviewKeys": 116,
+    "candidateKeysWithoutRoute": 0,
+    "existingAiTools": 13,
+    "existingAiToolsByType": {
+      "draft": 4,
+      "read": 9
+    },
+    "aiExecutorCases": 13,
+    "aiRegistryWithoutCase": 0,
+    "aiCasesWithoutRegistry": 0,
+    "enabledOperations": 0
+  },
   "modules": [
-    { "id": "dashboard", "status": "pending_audit" },
-    { "id": "purchasing", "status": "pending_audit" },
-    { "id": "tracking", "status": "pending_audit" },
-    { "id": "offloading", "status": "pending_audit" },
-    { "id": "suppliers", "status": "pending_audit" },
-    { "id": "customers", "status": "pending_audit" },
-    { "id": "accounting", "status": "pending_audit" },
-    { "id": "daybook", "status": "pending_audit" },
-    { "id": "net-position", "status": "pending_audit" },
-    { "id": "expenses", "status": "pending_audit" },
-    { "id": "inventory", "status": "pending_audit" },
-    { "id": "locations", "status": "pending_audit" },
-    { "id": "products", "status": "pending_audit" },
-    { "id": "factory", "status": "pending_audit" },
-    { "id": "production", "status": "pending_audit" },
-    { "id": "pressing", "status": "pending_audit" },
-    { "id": "loading", "status": "pending_audit" },
-    { "id": "dispatches", "status": "pending_audit" },
-    { "id": "factory-invoices", "status": "pending_audit" },
-    { "id": "sheets-sacks", "status": "pending_audit" },
-    { "id": "retail", "status": "pending_audit" },
-    { "id": "pos", "status": "pending_audit" },
-    { "id": "properties", "status": "pending_audit" },
-    { "id": "employees", "status": "pending_audit" },
-    { "id": "reports", "status": "pending_audit" },
-    { "id": "settings", "status": "pending_audit" },
-    { "id": "user-management", "status": "pending_audit" }
+    {
+      "id": "dashboard",
+      "status": "review_required"
+    },
+    {
+      "id": "purchasing",
+      "status": "review_required"
+    },
+    {
+      "id": "tracking",
+      "status": "review_required"
+    },
+    {
+      "id": "offloading",
+      "status": "review_required"
+    },
+    {
+      "id": "suppliers",
+      "status": "review_required"
+    },
+    {
+      "id": "customers",
+      "status": "review_required"
+    },
+    {
+      "id": "accounting",
+      "status": "review_required"
+    },
+    {
+      "id": "daybook",
+      "status": "review_required"
+    },
+    {
+      "id": "net-position",
+      "status": "review_required"
+    },
+    {
+      "id": "expenses",
+      "status": "review_required"
+    },
+    {
+      "id": "inventory",
+      "status": "review_required"
+    },
+    {
+      "id": "locations",
+      "status": "review_required"
+    },
+    {
+      "id": "products",
+      "status": "review_required"
+    },
+    {
+      "id": "factory",
+      "status": "review_required"
+    },
+    {
+      "id": "production",
+      "status": "review_required"
+    },
+    {
+      "id": "pressing",
+      "status": "review_required"
+    },
+    {
+      "id": "loading",
+      "status": "review_required"
+    },
+    {
+      "id": "dispatches",
+      "status": "review_required"
+    },
+    {
+      "id": "factory-invoices",
+      "status": "review_required"
+    },
+    {
+      "id": "sheets-sacks",
+      "status": "review_required"
+    },
+    {
+      "id": "retail",
+      "status": "review_required"
+    },
+    {
+      "id": "pos",
+      "status": "review_required"
+    },
+    {
+      "id": "properties",
+      "status": "review_required"
+    },
+    {
+      "id": "employees",
+      "status": "review_required"
+    },
+    {
+      "id": "reports",
+      "status": "review_required"
+    },
+    {
+      "id": "settings",
+      "status": "review_required"
+    },
+    {
+      "id": "user-management",
+      "status": "review_required"
+    }
+  ],
+  "inventoryFiles": [
+    "audit/routes.json",
+    "audit/catalog.json",
+    "audit/source-lock.json",
+    "audit/navigation.json"
+  ],
+  "blockers": [
+    "route-manifest-drift",
+    "dynamic-ui-resolution",
+    "handler-business-action-mapping",
+    "permission-mode-and-field-scope-verification",
+    "runtime-and-cross-repository-gate-not-run"
   ]
 }

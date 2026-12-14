@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - Phase 2 static ERP audit baseline
+
+- Pin the ERP revision; inventory both route manifests, page/action catalog, navigation and existing AI tool registry.
+- Add reproducible read-only inventory tooling, evidence and negative validation tests.
+- Record unresolved manifest drift, semantic mappings and runtime verification. No operations enabled.
+
 ## 0.1.0 - Phase 1 foundation
 
 - Initialize a private npm package, strict TypeScript build, pinned development dependency and Node 22/24 CI.

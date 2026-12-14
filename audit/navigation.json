@@ -1,0 +1,951 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "13a13b444bafe3f48b7167d2074d1790124e4eed",
+  "sources": [
+    {
+      "path": "client/src/App.tsx",
+      "blobSha": "dd9d51b1a418345caaf712b4bc60fe2a95c1ba42"
+    },
+    {
+      "path": "client/src/AppHelpers.tsx",
+      "blobSha": "d506e604af90417d9b81c9ea96549f56b9563dc7"
+    },
+    {
+      "path": "client/src/app/PropertiesRoutes.tsx",
+      "blobSha": "277f6bef2de1b0e0d88eac20afd7cea3581bcf13"
+    },
+    {
+      "path": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
+      "blobSha": "5fb04c0f22cc4c6b6a52f03adca3a0adb847cc2f"
+    },
+    {
+      "path": "client/src/components/FactoryRoutes.tsx",
+      "blobSha": "959938cf4eb1b1720fbdd2d51f0fbe02368218b6"
+    },
+    {
+      "path": "client/src/properties/config/propertiesNavigation.ts",
+      "blobSha": "32d7219335d890459a5f9c6621bcf080ce2e657f"
+    },
+    {
+      "path": "client/src/properties/config/propertiesNavigationHelpers.ts",
+      "blobSha": "c1a47889b830b7469ea84d0b44e422a766d4f74e"
+    },
+    {
+      "path": "client/src/routes/AppRoutes.tsx",
+      "blobSha": "0b8c4d84ac2675e980f22f7ccc8593ed31d2ecf8"
+    },
+    {
+      "path": "client/src/routes/ErpRoutes.tsx",
+      "blobSha": "755a4c82445addee15f3f5961e0ad7df06441eed"
+    },
+    {
+      "path": "client/src/routes/PosRoutes.tsx",
+      "blobSha": "525d3770dff2f26742ed552e52c85ca0c816186c"
+    },
+    {
+      "path": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
+      "blobSha": "e9d81230fe0ee6120b546068849ab8821d178e1b"
+    },
+    {
+      "path": "shared/accessControlV2.ts",
+      "blobSha": "9c283324996e7751b46151187997d3b2e26d860c"
+    },
+    {
+      "path": "shared/erpFeatureCatalog.ts",
+      "blobSha": "a8db322f155f78d224e27456713303b5a27696b9"
+    },
+    {
+      "path": "shared/factoryAccessPagesFinanceOther.ts",
+      "blobSha": "5b8d0a2883da658a30dee9094d1dab3a18d90662"
+    },
+    {
+      "path": "shared/factoryAccessPagesFinanceOtherSystem.ts",
+      "blobSha": "cab44e0cb20960985384b88e8b90bd3800fcb0d3"
+    },
+    {
+      "path": "shared/factoryAccessPagesPrimary.ts",
+      "blobSha": "a16410ac9caeeadf99753f0181fa465b21e62a38"
+    },
+    {
+      "path": "shared/factoryActionCapabilities.ts",
+      "blobSha": "0b7989cfce20ff2a31926a61b6831a5330c2803b"
+    },
+    {
+      "path": "shared/factoryPermissionCatalog.ts",
+      "blobSha": "313556d7193216d6a4cea3ed9aa3748d44b0475c"
+    }
+  ],
+  "summary": {
+    "frontendLiteralOccurrences": 308,
+    "frontendUniqueLiteralPaths": 270,
+    "frontendDynamicOccurrences": 1,
+    "factoryPageKeys": 62,
+    "propertiesNavigationPaths": 38,
+    "factoryPermissionKeys": 84,
+    "erpFeatureKeys": 21,
+    "policyActions": 13,
+    "policyResources": 33,
+    "factoryActionKeys": 4
+  },
+  "frontend": [
+    {
+      "source": "client/src/App.tsx",
+      "literalOccurrences": 1,
+      "dynamicOccurrences": 0,
+      "paths": [
+        "/login"
+      ]
+    },
+    {
+      "source": "client/src/app/PropertiesRoutes.tsx",
+      "literalOccurrences": 55,
+      "dynamicOccurrences": 1,
+      "paths": [
+        "/properties/account-groups",
+        "/properties/accounting/cash-bank",
+        "/properties/accounting/consolidation",
+        "/properties/accounting/dashboard",
+        "/properties/accounting/fiscal-review",
+        "/properties/accounting/history",
+        "/properties/accounting/monetary-fx",
+        "/properties/accounting/open-items",
+        "/properties/accounting/rentals",
+        "/properties/accounting/rollout",
+        "/properties/accounting/statements",
+        "/properties/accounting/toolbox",
+        "/properties/accounts",
+        "/properties/agents",
+        "/properties/analytics",
+        "/properties/balance-repair",
+        "/properties/chatbot-settings",
+        "/properties/company-data-reset",
+        "/properties/container-trading",
+        "/properties/containers",
+        "/properties/containers/:containerId/verification",
+        "/properties/containers/:id",
+        "/properties/create",
+        "/properties/dashboard",
+        "/properties/daybook",
+        "/properties/deleted-items",
+        "/properties/help-training",
+        "/properties/import-cycle-diagnostics",
+        "/properties/import-stock-items",
+        "/properties/intercompany-lifecycle",
+        "/properties/intercompany-payments",
+        "/properties/inventory-repair",
+        "/properties/ledger-monthly/:accountId",
+        "/properties/ledger-vouchers/:accountId/:year/:month",
+        "/properties/linked-trades",
+        "/properties/master-data",
+        "/properties/my-settings",
+        "/properties/net-position-details",
+        "/properties/offloads/:id",
+        "/properties/orphaned-records",
+        "/properties/po-import",
+        "/properties/purchase-orders/:id/edit",
+        "/properties/rentals",
+        "/properties/settings",
+        "/properties/stock",
+        "/properties/stock-query/:id",
+        "/properties/supplier-profit-check",
+        "/properties/suppliers",
+        "/properties/suppliers/:id/edit",
+        "/properties/suppliers/:supplierId/proformas",
+        "/properties/tracking",
+        "/properties/transfer",
+        "/properties/voucher-detail/:voucherId",
+        "/properties/vouchers",
+        "/properties/vouchers/:id/edit"
+      ]
+    },
+    {
+      "source": "client/src/AppHelpers.tsx",
+      "literalOccurrences": 0,
+      "dynamicOccurrences": 0,
+      "paths": []
+    },
+    {
+      "source": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
+      "literalOccurrences": 66,
+      "dynamicOccurrences": 0,
+      "paths": [
+        "/balance-repair",
+        "/factory/bale-ledger",
+        "/factory/bale-product-images",
+        "/factory/bale-relabeling",
+        "/factory/bale-relabeling/wipers-re-entry",
+        "/factory/barcode-lookup",
+        "/factory/broker-visual-statement",
+        "/factory/catalog-translations",
+        "/factory/chat",
+        "/factory/chatbot-settings",
+        "/factory/company-data-reset",
+        "/factory/conflicts",
+        "/factory/customer-logos",
+        "/factory/customers",
+        "/factory/customers/:id",
+        "/factory/deleted-items",
+        "/factory/employees",
+        "/factory/employees/:id",
+        "/factory/financial-snapshot",
+        "/factory/import",
+        "/factory/import-cycle-diagnostics",
+        "/factory/insurance",
+        "/factory/intelligence/alerts",
+        "/factory/intelligence/cashflow",
+        "/factory/intelligence/dashboard",
+        "/factory/intelligence/financial-hub",
+        "/factory/intelligence/kpis",
+        "/factory/intelligence/mhd-view",
+        "/factory/intelligence/mix-optimizer",
+        "/factory/intelligence/production-hub",
+        "/factory/intelligence/profitability",
+        "/factory/intelligence/settings",
+        "/factory/intelligence/supplier-hub",
+        "/factory/intelligence/supplier-scores",
+        "/factory/intelligence/waste",
+        "/factory/inventory-repair",
+        "/factory/label-banners",
+        "/factory/ledger-monthly/:accountId",
+        "/factory/ledger-vouchers/:accountId/:year/:month",
+        "/factory/merge-bale-products",
+        "/factory/net-position",
+        "/factory/net-position-details",
+        "/factory/net-profit-analytics",
+        "/factory/orphaned-records",
+        "/factory/others",
+        "/factory/parties",
+        "/factory/payroll-hub",
+        "/factory/pos",
+        "/factory/production-comparison",
+        "/factory/production-report",
+        "/factory/rental/payments",
+        "/factory/rental/shops",
+        "/factory/rental/warehouses",
+        "/factory/settings",
+        "/factory/sheets-sacks",
+        "/factory/spreadsheet",
+        "/factory/supplier-report",
+        "/factory/supplier-statement",
+        "/factory/users",
+        "/factory/waste-dispatch",
+        "/factory/worker-payroll",
+        "/factory/workers",
+        "/factory/workers/:id",
+        "/intercompany-links",
+        "/intercompany-requests",
+        "/my-settings"
+      ]
+    },
+    {
+      "source": "client/src/components/FactoryRoutes.tsx",
+      "literalOccurrences": 86,
+      "dynamicOccurrences": 0,
+      "paths": [
+        "/factory/account-groups",
+        "/factory/accounting/cash-bank",
+        "/factory/accounting/consolidation",
+        "/factory/accounting/dashboard",
+        "/factory/accounting/fiscal-review",
+        "/factory/accounting/history",
+        "/factory/accounting/monetary-fx",
+        "/factory/accounting/open-items",
+        "/factory/accounting/production",
+        "/factory/accounting/rentals",
+        "/factory/accounting/rollout",
+        "/factory/accounting/statements",
+        "/factory/accounting/toolbox",
+        "/factory/accounts",
+        "/factory/agents",
+        "/factory/analytics",
+        "/factory/balance-repair",
+        "/factory/bale-product-history/:productId/:locationId",
+        "/factory/bale-product-history/:productId/:locationId/:year/:month",
+        "/factory/bale-product-history/:productId/:locationId/:year/all",
+        "/factory/bale-products",
+        "/factory/bale-tracking",
+        "/factory/bales-history",
+        "/factory/bales-hub",
+        "/factory/contacts",
+        "/factory/containers",
+        "/factory/containers-hub",
+        "/factory/containers/new",
+        "/factory/cost-centers",
+        "/factory/create",
+        "/factory/daybook",
+        "/factory/dispatch-batches",
+        "/factory/dispatch-batches/:batchId/rides/:rideId/scan",
+        "/factory/dispatch-batches/:id",
+        "/factory/finalize",
+        "/factory/finance",
+        "/factory/help-training",
+        "/factory/invoices/:id/loading-scan",
+        "/factory/invoicing",
+        "/factory/invoicing/proformas/:id/edit",
+        "/factory/location-inventory",
+        "/factory/location-inventory-mockup",
+        "/factory/monthly-production-matrix",
+        "/factory/monthly-production-matrix/:productId/bales/:workerId",
+        "/factory/monthly-production-matrix/:productId/workers",
+        "/factory/optional-vouchers",
+        "/factory/payroll",
+        "/factory/pressing",
+        "/factory/price-list",
+        "/factory/production-bonuses",
+        "/factory/production-summary",
+        "/factory/raw-materials",
+        "/factory/raw-stock",
+        "/factory/raw-stock/opening-balance/:id/edit",
+        "/factory/raw-stock/recalculate",
+        "/factory/reprint-labels",
+        "/factory/sales/invoices/:id",
+        "/factory/sales/loading/dispatch/:orderId",
+        "/factory/sales/loading/dispatch/:orderId/:dispatchId",
+        "/factory/sales/loading/dispatch/:orderId/:dispatchId/compare",
+        "/factory/sales/loading/dispatch/:orderId/:dispatchId/report",
+        "/factory/sales/loading/dispatch/:orderId/compare",
+        "/factory/sales/loading/dispatch/:orderId/report",
+        "/factory/sales/loading/new",
+        "/factory/sales/loading/pending",
+        "/factory/sales/loadings",
+        "/factory/sales/new",
+        "/factory/sales/pending-invoices/:id/verify",
+        "/factory/sales/proformas/:proformaId/add-line",
+        "/factory/stock-allocation",
+        "/factory/stock-allocation-v3",
+        "/factory/stock-allocation-v5",
+        "/factory/stock-allocation-v5/proformas/:id/edit",
+        "/factory/stock-allocation-v5/proformas/new",
+        "/factory/stock-bale-list",
+        "/factory/stock-entry",
+        "/factory/stock-otw",
+        "/factory/stock-query",
+        "/factory/stock-query/:id",
+        "/factory/suppliers",
+        "/factory/tickets",
+        "/factory/tickets/new",
+        "/factory/transporters",
+        "/factory/voucher-detail/:voucherId",
+        "/factory/vouchers",
+        "/factory/vouchers/:id/edit"
+      ]
+    },
+    {
+      "source": "client/src/routes/AppRoutes.tsx",
+      "literalOccurrences": 0,
+      "dynamicOccurrences": 0,
+      "paths": []
+    },
+    {
+      "source": "client/src/routes/ErpRoutes.tsx",
+      "literalOccurrences": 42,
+      "dynamicOccurrences": 0,
+      "paths": [
+        "/",
+        "/agents",
+        "/customers",
+        "/daybook",
+        "/help-training",
+        "/inventory",
+        "/ledger-monthly/:accountId",
+        "/ledger-vouchers/:accountId/:year/:month",
+        "/location-inventory",
+        "/parties",
+        "/pos",
+        "/pos-item-replacement",
+        "/pos/edit/:id",
+        "/sold-containers",
+        "/stock",
+        "/stock-items",
+        "/stock-otw",
+        "/stock-query/:id",
+        "/suppliers",
+        "/tickets",
+        "/tickets/new",
+        "/tracking",
+        "/voucher-detail/:voucherId",
+        "/vouchers"
+      ]
+    },
+    {
+      "source": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
+      "literalOccurrences": 33,
+      "dynamicOccurrences": 0,
+      "paths": [
+        "/bale-products",
+        "/bales",
+        "/combined-inventory",
+        "/conflicts",
+        "/erp/rental/payments",
+        "/erp/rental/shops",
+        "/erp/rental/warehouses",
+        "/factory-production",
+        "/intercompany-requests",
+        "/location-summary",
+        "/offload-item-search",
+        "/pos-daybook",
+        "/pos-price-list",
+        "/price-list",
+        "/production-bales",
+        "/sales-tools",
+        "/sp",
+        "/sp/aliases",
+        "/sp/gc-migration",
+        "/sp/golden-coast",
+        "/sp/migration",
+        "/sp/opening-stock",
+        "/sp/reports",
+        "/sp/setup",
+        "/stock-query",
+        "/stock-transfer-order",
+        "/stock-transfers"
+      ]
+    },
+    {
+      "source": "client/src/routes/PosRoutes.tsx",
+      "literalOccurrences": 25,
+      "dynamicOccurrences": 0,
+      "paths": [
+        "/",
+        "/help-training",
+        "/location-inventory",
+        "/locations/:locationId/stock-items/:stockItemId/history",
+        "/locations/:locationId/stock-items/:stockItemId/vouchers/:year/:month",
+        "/my-settings",
+        "/pos",
+        "/pos-chat",
+        "/pos-containers",
+        "/pos-containers/:id",
+        "/pos-customers",
+        "/pos-dashboard",
+        "/pos-daybook",
+        "/pos-import",
+        "/pos-price-list",
+        "/pos-settings",
+        "/pos-transfer-orders",
+        "/pos/edit/:id",
+        "/retail/pos",
+        "/retail/stock-count",
+        "/vouchers"
+      ]
+    }
+  ],
+  "factoryPages": [
+    {
+      "key": "factory/help-training",
+      "path": "/factory/help-training",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/tickets",
+      "path": "/factory/tickets",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/production-report",
+      "path": "/factory/production-report",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/agents",
+      "path": "/factory/agents",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/accounts",
+      "path": "/factory/accounts",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/cost-centers",
+      "path": "/factory/cost-centers",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/daybook",
+      "path": "/factory/daybook",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/vouchers",
+      "path": "/factory/vouchers",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/stock-entry",
+      "path": "/factory/stock-entry",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/production-bonuses",
+      "path": "/factory/production-bonuses",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/raw-materials",
+      "path": "/factory/raw-materials",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/waste-dispatch",
+      "path": "/factory/waste-dispatch",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/bales-hub",
+      "path": "/factory/bales-hub",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/bale-relabeling",
+      "path": "/factory/bale-relabeling",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/production-comparison",
+      "path": "/factory/production-comparison",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/pos",
+      "path": "/factory/pos",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/invoicing",
+      "path": "/factory/invoicing",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/price-list",
+      "path": "/factory/price-list",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/dispatch-batches",
+      "path": "/factory/dispatch-batches",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/location-inventory",
+      "path": "/factory/location-inventory",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/containers-hub",
+      "path": "/factory/containers-hub",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/stock-allocation-v5",
+      "path": "/factory/stock-allocation-v5",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/sheets-sacks",
+      "path": "/factory/sheets-sacks",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/monthly-production-matrix",
+      "path": "/factory/monthly-production-matrix",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/stock-query",
+      "path": "/factory/stock-query",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/stock-bale-list",
+      "path": "/factory/stock-bale-list",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/bale-tracking",
+      "path": "/factory/bale-tracking",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/import",
+      "path": "/factory/import",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/merge-bale-products",
+      "path": "/factory/merge-bale-products",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/bale-product-images",
+      "path": "/factory/bale-product-images",
+      "source": "shared/factoryAccessPagesPrimary.ts"
+    },
+    {
+      "key": "factory/parties",
+      "path": "/factory/parties",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/contacts",
+      "path": "/factory/contacts",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/payroll-hub",
+      "path": "/factory/payroll-hub",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/analytics",
+      "path": "/factory/analytics",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/transporters",
+      "path": "/factory/transporters",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/broker-visual-statement",
+      "path": "/factory/broker-visual-statement",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/rental/shops",
+      "path": "/factory/rental/shops",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/rental/warehouses",
+      "path": "/factory/rental/warehouses",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/rental/payments",
+      "path": "/factory/rental/payments",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/dashboard",
+      "path": "/factory/intelligence/dashboard",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/kpis",
+      "path": "/factory/intelligence/kpis",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/supplier-hub",
+      "path": "/factory/intelligence/supplier-hub",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/financial-hub",
+      "path": "/factory/intelligence/financial-hub",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/production-hub",
+      "path": "/factory/intelligence/production-hub",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/alerts",
+      "path": "/factory/intelligence/alerts",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/mhd-view",
+      "path": "/factory/intelligence/mhd-view",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/intelligence/settings",
+      "path": "/factory/intelligence/settings",
+      "source": "shared/factoryAccessPagesFinanceOther.ts"
+    },
+    {
+      "key": "factory/accounting/toolbox",
+      "path": "/factory/accounting/toolbox",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/balance-repair",
+      "path": "/factory/balance-repair",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/net-position-details",
+      "path": "/factory/net-position-details",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/conflicts",
+      "path": "/factory/conflicts",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/settings",
+      "path": "/factory/settings",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/spreadsheet",
+      "path": "/factory/spreadsheet",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/chat",
+      "path": "/factory/chat",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/location-inventory-mockup",
+      "path": "/factory/location-inventory-mockup",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/account-groups",
+      "path": "/factory/account-groups",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/deleted-items",
+      "path": "/factory/deleted-items",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/orphaned-records",
+      "path": "/factory/orphaned-records",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/chatbot-settings",
+      "path": "/factory/chatbot-settings",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/import-cycle-diagnostics",
+      "path": "/factory/import-cycle-diagnostics",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/inventory-repair",
+      "path": "/factory/inventory-repair",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    },
+    {
+      "key": "factory/company-data-reset",
+      "path": "/factory/company-data-reset",
+      "source": "shared/factoryAccessPagesFinanceOtherSystem.ts"
+    }
+  ],
+  "propertiesNavigationPaths": [
+    "/properties/account-groups",
+    "/properties/accounts",
+    "/properties/agents",
+    "/properties/analytics",
+    "/properties/container-trading",
+    "/properties/containers",
+    "/properties/containers/:containerId/verification",
+    "/properties/containers/:id",
+    "/properties/create",
+    "/properties/dashboard",
+    "/properties/daybook",
+    "/properties/help-training",
+    "/properties/import-stock-items",
+    "/properties/intercompany-lifecycle",
+    "/properties/intercompany-payments",
+    "/properties/ledger-monthly/:accountId",
+    "/properties/ledger-vouchers/:accountId/:year/:month",
+    "/properties/linked-trades",
+    "/properties/master-data",
+    "/properties/my-settings",
+    "/properties/offloads/:id",
+    "/properties/po-import",
+    "/properties/purchase-orders/:id/edit",
+    "/properties/rentals",
+    "/properties/rentals?tab=payments",
+    "/properties/rentals?tab=shops",
+    "/properties/settings",
+    "/properties/stock",
+    "/properties/stock-query/:id",
+    "/properties/supplier-profit-check",
+    "/properties/suppliers",
+    "/properties/suppliers/:id/edit",
+    "/properties/suppliers/:supplierId/proformas",
+    "/properties/tracking",
+    "/properties/transfer",
+    "/properties/voucher-detail/:voucherId",
+    "/properties/vouchers",
+    "/properties/vouchers/:id/edit"
+  ],
+  "factoryPermissionKeys": [
+    "hide_invoicing_invoices_tab",
+    "hide_invoicing_loadings_tab",
+    "hide_invoicing_proformas_tab",
+    "hide_tab_accounts_find_voucher",
+    "hide_tab_accounts_view",
+    "hide_tab_advances_advances",
+    "hide_tab_advances_deductions",
+    "hide_tab_advances_repayments",
+    "hide_tab_bales_barcode",
+    "hide_tab_bales_customer_loading",
+    "hide_tab_bales_history",
+    "hide_tab_bales_products",
+    "hide_tab_customer_pricelist",
+    "hide_tab_customer_statement",
+    "hide_tab_daybook_activity",
+    "hide_tab_daybook_transactions",
+    "hide_tab_dispatch_batches",
+    "hide_tab_dispatch_reports",
+    "hide_tab_employees_advances",
+    "hide_tab_employees_attendance",
+    "hide_tab_employees_bonuses",
+    "hide_tab_employees_employees",
+    "hide_tab_employees_payroll",
+    "hide_tab_employees_withdrawals",
+    "hide_tab_import_bales",
+    "hide_tab_import_ob_edit",
+    "hide_tab_import_opening_stock",
+    "hide_tab_import_raw_stock",
+    "hide_tab_import_suppliers",
+    "hide_tab_kpis_daily",
+    "hide_tab_kpis_mix_efficiency",
+    "hide_tab_kpis_worker_performance",
+    "hide_tab_loadings_pending",
+    "hide_tab_overview_comparison",
+    "hide_tab_overview_monthly_production",
+    "hide_tab_overview_otw_tracking",
+    "hide_tab_overview_product_comparison",
+    "hide_tab_overview_production",
+    "hide_tab_overview_sheets",
+    "hide_tab_overview_sheets_sacks",
+    "hide_tab_overview_shipping",
+    "hide_tab_parties_customers",
+    "hide_tab_parties_suppliers",
+    "hide_tab_payroll_records",
+    "hide_tab_payrollhub_employees",
+    "hide_tab_payrollhub_insurance",
+    "hide_tab_payrollhub_workers",
+    "hide_tab_production_intel_container_tracking",
+    "hide_tab_production_intel_mix",
+    "hide_tab_production_intel_summary",
+    "hide_tab_production_intel_waste",
+    "hide_tab_relabeling_main",
+    "hide_tab_relabeling_wipers",
+    "hide_tab_sheets_movements",
+    "hide_tab_sheets_stock",
+    "hide_tab_stockentry_daily_scan",
+    "hide_tab_stockentry_entry",
+    "hide_tab_stockentry_ground_scan",
+    "hide_tab_stockentry_history",
+    "hide_tab_stockentry_pressing_machines",
+    "hide_tab_stockentry_production_targets",
+    "hide_tab_supplier_intel_report",
+    "hide_tab_supplier_intel_scores",
+    "hide_tab_supplier_intel_statement",
+    "hide_tab_vouchers_adjustment",
+    "hide_tab_vouchers_creditnote",
+    "hide_tab_vouchers_journal",
+    "hide_tab_vouchers_payment",
+    "hide_tab_vouchers_receipt",
+    "hide_tab_vouchers_transfer",
+    "hide_tab_vouchers_transferorder",
+    "hide_tab_workerdetail_advances",
+    "hide_tab_workerdetail_bales",
+    "hide_tab_workerdetail_documents",
+    "hide_tab_workerdetail_profile",
+    "hide_tab_workerdetail_statement",
+    "hide_tab_workers_advances",
+    "hide_tab_workers_attendance",
+    "hide_tab_workers_bonuses",
+    "hide_tab_workers_categories",
+    "hide_tab_workers_list",
+    "hide_tab_workers_payroll",
+    "hide_tab_workers_report",
+    "hide_tab_workers_workers"
+  ],
+  "erpFeatures": [
+    "dashboard",
+    "pos",
+    "pos_daybook",
+    "stock_items",
+    "location_inventory",
+    "containers",
+    "stock_otw",
+    "factory_production",
+    "analytics",
+    "accounts",
+    "suppliers",
+    "customers",
+    "vouchers",
+    "daybook",
+    "payroll",
+    "create",
+    "stock_query",
+    "location_summary",
+    "sales_report",
+    "settings",
+    "optional_vouchers"
+  ],
+  "policyActions": [
+    "view",
+    "create",
+    "edit",
+    "delete",
+    "approve",
+    "finalize",
+    "void",
+    "reverse",
+    "import",
+    "export",
+    "manage_settings",
+    "manage_users",
+    "repair"
+  ],
+  "policyResources": [
+    "erp.vouchers",
+    "erp.accounts",
+    "erp.suppliers",
+    "erp.customers",
+    "erp.stock_items",
+    "erp.inventory",
+    "erp.stock_transfers",
+    "erp.purchase_orders",
+    "erp.containers",
+    "erp.sales",
+    "erp.payroll",
+    "erp.analytics",
+    "factory.raw_stock",
+    "factory.mix_batches",
+    "factory.production",
+    "factory.bales",
+    "factory.containers",
+    "factory.customer_orders",
+    "factory.accounting",
+    "factory.employees",
+    "factory.payroll",
+    "factory.analytics",
+    "retail.stock_items",
+    "retail.stock_imports",
+    "retail.pos",
+    "retail.transfers",
+    "properties.units",
+    "properties.contracts",
+    "properties.payments",
+    "properties.analytics",
+    "system.users",
+    "system.settings",
+    "system.maintenance"
+  ],
+  "factoryActions": [
+    "dispatch.close",
+    "dispatch.approve-discrepancy",
+    "dispatch.reopen",
+    "production.manage-bonuses"
+  ],
+  "status": "review_required"
+}

@@ -1,0 +1,1927 @@
+{
+  "pages": [
+    {
+      "id": "erp.accounts",
+      "area": "erp",
+      "label": "Accounts",
+      "resource": "erp.accounts",
+      "paths": [
+        "/accounts"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.accounts.historical-openings",
+      "area": "erp",
+      "label": "Historical opening balances",
+      "resource": "erp.accounts",
+      "paths": [
+        "/accounts/historical-openings"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.accounts.ledger",
+      "area": "erp",
+      "label": "Account ledger",
+      "resource": "erp.accounts",
+      "paths": [
+        "/ledger-monthly/:accountId",
+        "/ledger-vouchers/:accountId/:year/:month"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create",
+      "area": "erp",
+      "label": "Vouchers (journal, transfer, adjustment forms)",
+      "resource": "erp.vouchers",
+      "paths": [
+        "/vouchers"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.edit",
+      "area": "erp",
+      "label": "Edit voucher",
+      "resource": "erp.vouchers",
+      "paths": [
+        "/vouchers/:id/edit"
+      ],
+      "actions": [
+        "view",
+        "edit",
+        "delete",
+        "reverse"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.detail",
+      "area": "erp",
+      "label": "Voucher detail",
+      "resource": "erp.vouchers",
+      "paths": [
+        "/voucher-detail/:voucherId"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.optional",
+      "area": "erp",
+      "label": "Optional vouchers",
+      "resource": "erp.vouchers",
+      "paths": [
+        "/optional-vouchers"
+      ],
+      "actions": [
+        "view",
+        "approve",
+        "finalize",
+        "delete"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.accounting.create",
+      "area": "erp",
+      "label": "Create master data",
+      "resource": "erp.accounts",
+      "paths": [
+        "/create"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.parties",
+      "area": "erp",
+      "label": "Customers and suppliers",
+      "resource": "erp.customers",
+      "paths": [
+        "/parties"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.edit",
+      "area": "erp",
+      "label": "Edit supplier",
+      "resource": "erp.suppliers",
+      "paths": [
+        "/suppliers/:id/edit"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.proformas",
+      "area": "erp",
+      "label": "Supplier proformas",
+      "resource": "erp.suppliers",
+      "paths": [
+        "/suppliers/:supplierId/proformas"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.purchase-orders.import",
+      "area": "erp",
+      "label": "Purchase order import",
+      "resource": "erp.purchase_orders",
+      "paths": [
+        "/po-import"
+      ],
+      "actions": [
+        "view",
+        "import"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.purchase-orders.edit",
+      "area": "erp",
+      "label": "Edit purchase order",
+      "resource": "erp.purchase_orders",
+      "paths": [
+        "/purchase-orders/:id/edit"
+      ],
+      "actions": [
+        "view",
+        "edit",
+        "delete"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos",
+      "area": "erp",
+      "label": "POS sale",
+      "resource": "erp.sales",
+      "paths": [
+        "/pos"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-edit",
+      "area": "erp",
+      "label": "Edit POS sale",
+      "resource": "erp.sales",
+      "paths": [
+        "/pos/edit/:id"
+      ],
+      "actions": [
+        "view",
+        "edit",
+        "void"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.item-replacement",
+      "area": "erp",
+      "label": "POS item replacement",
+      "resource": "erp.sales",
+      "paths": [
+        "/pos-item-replacement"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-import",
+      "area": "erp",
+      "label": "POS import",
+      "resource": "erp.sales",
+      "paths": [
+        "/pos-import"
+      ],
+      "actions": [
+        "view",
+        "import"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.reports",
+      "area": "erp",
+      "label": "Sales reports",
+      "resource": "erp.sales",
+      "paths": [
+        "/sales-report",
+        "/sales-report/detail",
+        "/sales-report/comparison",
+        "/stock-in-sales-report",
+        "/supplier-profit-reconciliation"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.analysis",
+      "area": "erp",
+      "label": "Item market analysis and supplier profit check",
+      "resource": "erp.sales",
+      "paths": [
+        "/item-market-analysis",
+        "/supplier-profit-check"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.tools",
+      "area": "erp",
+      "label": "Sales tools (daybook, price list, transfers)",
+      "resource": "erp.sales",
+      "paths": [
+        "/sales-tools"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "approve",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.inventory",
+      "area": "erp",
+      "label": "Inventory",
+      "resource": "erp.inventory",
+      "paths": [
+        "/inventory"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.stock",
+      "area": "erp",
+      "label": "Stock items",
+      "resource": "erp.stock_items",
+      "paths": [
+        "/stock"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.detail",
+      "area": "erp",
+      "label": "Stock item detail and history",
+      "resource": "erp.stock_items",
+      "paths": [
+        "/stock-query/:id",
+        "/stock-items/:id/history",
+        "/stock-items/:id/history/:year/:month",
+        "/stock-items/:stockItemId/monthly-summary",
+        "/locations/:locationId/stock-items/:stockItemId/history",
+        "/locations/:locationId/stock-items/:stockItemId/vouchers/:year/:month"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.import",
+      "area": "erp",
+      "label": "Import stock items",
+      "resource": "erp.stock_items",
+      "paths": [
+        "/import-stock-items"
+      ],
+      "actions": [
+        "view",
+        "import"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.opening-closing",
+      "area": "erp",
+      "label": "Opening and closing stock",
+      "resource": "erp.inventory",
+      "paths": [
+        "/opening-stock",
+        "/opening-stock/:groupId",
+        "/closing-stock/:groupId",
+        "/bale-ledger"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.closing-summary",
+      "area": "erp",
+      "label": "Closing stock summary",
+      "resource": "erp.inventory",
+      "paths": [
+        "/closing-stock-summary"
+      ],
+      "actions": [
+        "view",
+        "edit",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.barcodes",
+      "area": "erp",
+      "label": "Barcode manager",
+      "resource": "erp.stock_items",
+      "paths": [
+        "/barcode-manager"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.stock-transfers.create",
+      "area": "erp",
+      "label": "Stock transfer order",
+      "resource": "erp.stock_transfers",
+      "paths": [
+        "/stock-transfer-order"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "approve"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.containers",
+      "area": "erp",
+      "label": "Containers",
+      "resource": "erp.containers",
+      "paths": [
+        "/containers"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail",
+      "area": "erp",
+      "label": "Container and offload detail",
+      "resource": "erp.containers",
+      "paths": [
+        "/containers/:id",
+        "/offloads/:id"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.verification",
+      "area": "erp",
+      "label": "Container verification",
+      "resource": "erp.containers",
+      "paths": [
+        "/containers/:containerId/verification"
+      ],
+      "actions": [
+        "view",
+        "approve"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.git",
+      "area": "erp",
+      "label": "Goods in transit containers",
+      "resource": "erp.containers",
+      "paths": [
+        "/git",
+        "/mock-git",
+        "/containers-otw",
+        "/mock-containers-otw"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook",
+      "area": "erp",
+      "label": "Daybook",
+      "resource": "erp.vouchers",
+      "paths": [
+        "/daybook"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.transaction-journal",
+      "area": "erp",
+      "label": "Transaction journal",
+      "resource": "erp.vouchers",
+      "paths": [
+        "/transaction-journal"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.reports.analytics",
+      "area": "erp",
+      "label": "Analytics",
+      "resource": "erp.analytics",
+      "paths": [
+        "/analytics"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.reports.financial-overview",
+      "area": "erp",
+      "label": "Financial overview",
+      "resource": "erp.analytics",
+      "paths": [
+        "/financial-overview"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.transporter-statement",
+      "area": "erp",
+      "label": "Tracking hub and transporter statement",
+      "resource": "erp.accounts",
+      "paths": [
+        "/tracking"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.payroll",
+      "area": "erp",
+      "label": "Payroll",
+      "resource": "erp.payroll",
+      "paths": [
+        "/payroll"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "approve",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals",
+      "area": "erp",
+      "label": "ERP rentals",
+      "resource": "properties.units",
+      "paths": [
+        "/erp/rental/warehouses",
+        "/erp/rental/shops"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals.payments",
+      "area": "erp",
+      "label": "ERP rental payments",
+      "resource": "properties.payments",
+      "paths": [
+        "/erp/rental/payments"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "reverse"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.conflicts",
+      "area": "erp",
+      "label": "Offline conflict center",
+      "resource": "system.maintenance",
+      "paths": [
+        "/conflicts"
+      ],
+      "actions": [
+        "view",
+        "repair"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.settings",
+      "area": "erp",
+      "label": "Settings and administration",
+      "resource": "system.settings",
+      "paths": [
+        "/settings",
+        "/intercompany-links",
+        "/chatbot-settings",
+        "/notification-settings",
+        "/account-groups"
+      ],
+      "actions": [
+        "view",
+        "manage_settings"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "erp.repair",
+      "area": "erp",
+      "label": "Repair and maintenance",
+      "resource": "system.maintenance",
+      "paths": [
+        "/orphaned-records",
+        "/deleted-items",
+        "/import-cycle-diagnostics",
+        "/inventory-repair",
+        "/balance-repair",
+        "/convergence-reconciliation",
+        "/company-data-reset",
+        "/account-migration",
+        "/account-transfer",
+        "/company-transfer"
+      ],
+      "actions": [
+        "view",
+        "repair"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory",
+      "area": "factory",
+      "label": "Factory inventory",
+      "resource": "factory.raw_stock",
+      "paths": [
+        "/factory/raw-stock",
+        "/factory/raw-materials",
+        "/factory/location-inventory",
+        "/factory/stock-query",
+        "/factory/stock-query/:id",
+        "/factory/stock-otw"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory.opening-edit",
+      "area": "factory",
+      "label": "Edit raw-stock opening balance",
+      "resource": "factory.raw_stock",
+      "paths": [
+        "/factory/raw-stock/opening-balance/:id/edit"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory.recalculate",
+      "area": "factory",
+      "label": "Raw-stock recalculation",
+      "resource": "factory.raw_stock",
+      "paths": [
+        "/factory/raw-stock/recalculate"
+      ],
+      "actions": [
+        "view",
+        "repair"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation",
+      "area": "factory",
+      "label": "Stock allocation",
+      "resource": "factory.customer_orders",
+      "paths": [
+        "/factory/stock-allocation",
+        "/factory/stock-allocation-v3",
+        "/factory/stock-allocation-v5"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-new",
+      "area": "factory",
+      "label": "New proforma",
+      "resource": "factory.customer_orders",
+      "paths": [
+        "/factory/stock-allocation-v5/proformas/new"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-edit",
+      "area": "factory",
+      "label": "Edit proforma",
+      "resource": "factory.customer_orders",
+      "paths": [
+        "/factory/stock-allocation-v5/proformas/:id/edit",
+        "/factory/invoicing/proformas/:id/edit",
+        "/factory/sales/proformas/:proformaId/add-line"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing",
+      "area": "factory",
+      "label": "Invoicing",
+      "resource": "factory.customer_orders",
+      "paths": [
+        "/factory/invoicing",
+        "/factory/sales/invoices/:id",
+        "/factory/price-list"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.sales.new",
+      "area": "factory",
+      "label": "New customer order",
+      "resource": "factory.customer_orders",
+      "paths": [
+        "/factory/sales/new"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.sales.verify",
+      "area": "factory",
+      "label": "Verify pending invoice",
+      "resource": "factory.customer_orders",
+      "paths": [
+        "/factory/sales/pending-invoices/:id/verify"
+      ],
+      "actions": [
+        "view",
+        "approve",
+        "finalize"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.bales",
+      "area": "factory",
+      "label": "Bale explorer, list, tracking and history",
+      "resource": "factory.bales",
+      "paths": [
+        "/factory/bales-hub",
+        "/factory/stock-bale-list",
+        "/factory/bale-tracking",
+        "/factory/bales-history",
+        "/factory/bale-product-history/:productId/:locationId",
+        "/factory/bale-product-history/:productId/:locationId/:year/:month",
+        "/factory/bale-product-history/:productId/:locationId/:year/all",
+        "/factory/bale-ledger",
+        "/factory/reprint-labels",
+        "/factory/bale-products"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.bales.relabel",
+      "area": "factory",
+      "label": "Bale relabeling and merging",
+      "resource": "factory.bales",
+      "paths": [
+        "/factory/bale-relabeling",
+        "/factory/bale-relabeling/wipers-re-entry",
+        "/factory/merge-bale-products"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.production.entry",
+      "area": "factory",
+      "label": "Bale production entry",
+      "resource": "factory.production",
+      "paths": [
+        "/factory/stock-entry"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.production.pressing",
+      "area": "factory",
+      "label": "Pressing and scanning",
+      "resource": "factory.production",
+      "paths": [
+        "/factory/pressing"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.production.finalize",
+      "area": "factory",
+      "label": "Finalize production",
+      "resource": "factory.production",
+      "paths": [
+        "/factory/finalize"
+      ],
+      "actions": [
+        "view",
+        "finalize"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.production.reports",
+      "area": "factory",
+      "label": "Production reports",
+      "resource": "factory.production",
+      "paths": [
+        "/factory/production-report",
+        "/factory/production-summary",
+        "/factory/production-comparison",
+        "/factory/monthly-production-matrix",
+        "/factory/monthly-production-matrix/:productId/workers",
+        "/factory/monthly-production-matrix/:productId/bales/:workerId"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.mixing",
+      "area": "factory",
+      "label": "Mixing and mix optimizer",
+      "resource": "factory.mix_batches",
+      "paths": [
+        "/factory/intelligence/mix-optimizer"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.containers",
+      "area": "factory",
+      "label": "Containers",
+      "resource": "factory.containers",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.containers.new",
+      "area": "factory",
+      "label": "New container",
+      "resource": "factory.containers",
+      "paths": [
+        "/factory/containers/new"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.loading",
+      "area": "factory",
+      "label": "Loading",
+      "resource": "factory.containers",
+      "paths": [
+        "/factory/sales/loadings",
+        "/factory/sales/loading/pending",
+        "/factory/dispatch-batches",
+        "/factory/dispatch-batches/:id"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "finalize"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.loading.scan",
+      "area": "factory",
+      "label": "Loading scan",
+      "resource": "factory.containers",
+      "paths": [
+        "/factory/sales/loading/new",
+        "/factory/invoices/:id/loading-scan",
+        "/factory/dispatch-batches/:batchId/rides/:rideId/scan"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.workers",
+      "area": "factory",
+      "label": "Workers and employees",
+      "resource": "factory.employees",
+      "paths": [
+        "/factory/employees",
+        "/factory/employees/:id",
+        "/factory/workers",
+        "/factory/workers/:id",
+        "/factory/insurance"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.payroll",
+      "area": "factory",
+      "label": "Attendance, payroll, targets and bonuses",
+      "resource": "factory.payroll",
+      "paths": [
+        "/factory/payroll-hub",
+        "/factory/worker-payroll",
+        "/factory/payroll",
+        "/factory/production-bonuses"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "approve",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.scanning",
+      "area": "factory",
+      "label": "Barcode lookup",
+      "resource": "factory.bales",
+      "paths": [
+        "/factory/barcode-lookup"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting",
+      "area": "factory",
+      "label": "Factory accounts and ledger",
+      "resource": "factory.accounting",
+      "paths": [
+        "/factory/accounts",
+        "/factory/ledger-monthly/:accountId",
+        "/factory/ledger-vouchers/:accountId/:year/:month",
+        "/factory/contacts",
+        "/factory/parties",
+        "/factory/customers/:id",
+        "/factory/transporters"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create",
+      "area": "factory",
+      "label": "Factory vouchers",
+      "resource": "factory.accounting",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit",
+      "area": "factory",
+      "label": "Edit factory voucher",
+      "resource": "factory.accounting",
+      "paths": [
+        "/factory/vouchers/:id/edit"
+      ],
+      "actions": [
+        "view",
+        "edit",
+        "delete",
+        "reverse"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.detail",
+      "area": "factory",
+      "label": "Factory voucher detail",
+      "resource": "factory.accounting",
+      "paths": [
+        "/factory/voucher-detail/:voucherId"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting.create",
+      "area": "factory",
+      "label": "Factory create master data",
+      "resource": "factory.accounting",
+      "paths": [
+        "/factory/create"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook",
+      "area": "factory",
+      "label": "Factory daybook",
+      "resource": "factory.accounting",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.reports",
+      "area": "factory",
+      "label": "Factory analytics and intelligence",
+      "resource": "factory.analytics",
+      "paths": [
+        "/factory/analytics",
+        "/factory/intelligence/dashboard",
+        "/factory/intelligence/kpis",
+        "/factory/intelligence/alerts",
+        "/factory/intelligence/supplier-hub",
+        "/factory/intelligence/financial-hub",
+        "/factory/intelligence/production-hub",
+        "/factory/net-position-details",
+        "/factory/financial-snapshot",
+        "/factory/broker-visual-statement"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.pos",
+      "area": "factory",
+      "label": "Factory POS",
+      "resource": "retail.pos",
+      "paths": [
+        "/factory/pos"
+      ],
+      "actions": [
+        "view",
+        "create"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.import",
+      "area": "factory",
+      "label": "Factory import",
+      "resource": "factory.raw_stock",
+      "paths": [
+        "/factory/import"
+      ],
+      "actions": [
+        "view",
+        "import"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals",
+      "area": "factory",
+      "label": "Factory rentals",
+      "resource": "properties.units",
+      "paths": [
+        "/factory/rental/warehouses",
+        "/factory/rental/shops"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals.payments",
+      "area": "factory",
+      "label": "Factory rental payments",
+      "resource": "properties.payments",
+      "paths": [
+        "/factory/rental/payments"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "reverse"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.settings",
+      "area": "factory",
+      "label": "Factory settings and catalogs",
+      "resource": "system.settings",
+      "paths": [
+        "/factory/settings",
+        "/factory/catalog-translations",
+        "/factory/bale-product-images",
+        "/factory/customer-logos",
+        "/factory/label-banners",
+        "/factory/intelligence/settings",
+        "/factory/users",
+        "/factory/account-groups",
+        "/factory/chatbot-settings"
+      ],
+      "actions": [
+        "view",
+        "manage_settings"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "factory.repair",
+      "area": "factory",
+      "label": "Factory repair and maintenance",
+      "resource": "system.maintenance",
+      "paths": [
+        "/factory/deleted-items",
+        "/factory/orphaned-records",
+        "/factory/inventory-repair",
+        "/factory/company-data-reset",
+        "/factory/import-cycle-diagnostics",
+        "/factory/balance-repair",
+        "/factory/conflicts"
+      ],
+      "actions": [
+        "view",
+        "repair"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "retail.pos",
+      "area": "pos_retail",
+      "label": "Retail POS",
+      "resource": "retail.pos",
+      "paths": [
+        "/retail/pos"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "void"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "retail.products",
+      "area": "pos_retail",
+      "label": "Retail products and inventory",
+      "resource": "retail.stock_items",
+      "paths": [
+        "/retail",
+        "/retail/inventory",
+        "/retail/products/:id"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "retail.stock-count",
+      "area": "pos_retail",
+      "label": "Retail stock count",
+      "resource": "retail.stock_items",
+      "paths": [
+        "/retail/stock-count"
+      ],
+      "actions": [
+        "view",
+        "edit"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "retail.history",
+      "area": "pos_retail",
+      "label": "Retail sales history and reports",
+      "resource": "retail.pos",
+      "paths": [
+        "/retail/history",
+        "/retail/reports"
+      ],
+      "actions": [
+        "view",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "pos.role-workspace",
+      "area": "pos_retail",
+      "label": "POS role workspace (daybook, pricing, discounts, refunds, transfers, payments)",
+      "resource": "retail.pos",
+      "paths": [
+        "/pos-daybook",
+        "/pos-dashboard",
+        "/pos-customers",
+        "/pos-price-list",
+        "/pos-transfer-orders",
+        "/pos-settings",
+        "/pos-containers",
+        "/pos-containers/:id"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "void",
+        "approve",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.dashboard",
+      "area": "properties",
+      "label": "Properties dashboard and reports",
+      "resource": "properties.analytics",
+      "paths": [
+        "/properties/dashboard",
+        "/properties/analytics"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.rentals",
+      "area": "properties",
+      "label": "Properties, units, tenants and contracts",
+      "resource": "properties.contracts",
+      "paths": [
+        "/properties/rentals"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.accounts",
+      "area": "properties",
+      "label": "Properties accounts and ledger",
+      "resource": "properties.payments",
+      "paths": [
+        "/properties/accounts",
+        "/properties/ledger-monthly/:accountId",
+        "/properties/ledger-vouchers/:accountId/:year/:month"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook",
+      "area": "properties",
+      "label": "Properties daybook",
+      "resource": "properties.payments",
+      "paths": [
+        "/properties/daybook"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create",
+      "area": "properties",
+      "label": "Properties vouchers and payments",
+      "resource": "properties.payments",
+      "paths": [
+        "/properties/vouchers",
+        "/properties/create"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "finalize",
+        "reverse",
+        "void",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.edit",
+      "area": "properties",
+      "label": "Edit properties voucher",
+      "resource": "properties.payments",
+      "paths": [
+        "/properties/vouchers/:id/edit"
+      ],
+      "actions": [
+        "view",
+        "edit",
+        "delete",
+        "reverse"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.detail",
+      "area": "properties",
+      "label": "Properties voucher detail",
+      "resource": "properties.payments",
+      "paths": [
+        "/properties/voucher-detail/:voucherId"
+      ],
+      "actions": [
+        "view",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "properties.settings",
+      "area": "properties",
+      "label": "Properties settings and transfer",
+      "resource": "system.settings",
+      "paths": [
+        "/properties/settings",
+        "/properties/transfer",
+        "/properties/balance-repair"
+      ],
+      "actions": [
+        "view",
+        "manage_settings"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "sp.overview",
+      "area": "supplier_partner",
+      "label": "Supplier partner sales and reports",
+      "resource": "retail.pos",
+      "paths": [
+        "/sp",
+        "/sp/golden-coast",
+        "/sp/reports"
+      ],
+      "actions": [
+        "view",
+        "create",
+        "export"
+      ],
+      "status": "review_required",
+      "enabled": false
+    },
+    {
+      "id": "sp.setup",
+      "area": "supplier_partner",
+      "label": "Supplier partner setup",
+      "resource": "system.settings",
+      "paths": [
+        "/sp/opening-stock",
+        "/sp/aliases",
+        "/sp/setup"
+      ],
+      "actions": [
+        "view",
+        "manage_settings"
+      ],
+      "status": "review_required",
+      "enabled": false
+    }
+  ],
+  "existingAiTools": [
+    {
+      "name": "searchStockItems",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "searchSuppliers",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "searchCustomers",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "searchLedgerAccounts",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "searchVouchers",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "validateItemCodes",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "getBusinessAlerts",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "validateImportJob",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "prepareVoucherDraft",
+      "type": "draft",
+      "requiresApproval": true,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "preparePurchaseOrderDraft",
+      "type": "draft",
+      "requiresApproval": true,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "preparePriceUpdateDraft",
+      "type": "draft",
+      "requiresApproval": true,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "prepareStockAdjustmentDraft",
+      "type": "draft",
+      "requiresApproval": true,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    },
+    {
+      "name": "compareExcelFiles",
+      "type": "read",
+      "requiresApproval": false,
+      "executorCase": true,
+      "status": "reuse_review_required",
+      "enabled": false
+    }
+  ],
+  "executorCases": [
+    "compareExcelFiles",
+    "getBusinessAlerts",
+    "preparePriceUpdateDraft",
+    "preparePurchaseOrderDraft",
+    "prepareStockAdjustmentDraft",
+    "prepareVoucherDraft",
+    "searchCustomers",
+    "searchLedgerAccounts",
+    "searchStockItems",
+    "searchSuppliers",
+    "searchVouchers",
+    "validateImportJob",
+    "validateItemCodes"
+  ],
+  "candidateReviewKeys": [
+    "DELETE /api/customers/:id",
+    "DELETE /api/daybook/retail-transfers/:id",
+    "DELETE /api/factory/bales/:id",
+    "DELETE /api/factory/containers/:id",
+    "DELETE /api/factory/customer-orders/:id",
+    "DELETE /api/factory/customer-orders/:id/bales/:baleId",
+    "DELETE /api/factory/mix-batches/:id",
+    "DELETE /api/factory/production-positions/:id",
+    "DELETE /api/factory/raw-stock/adjustments/:id",
+    "DELETE /api/factory/raw-stock/receipts/:rawStockId",
+    "DELETE /api/properties/rental/payments/:id",
+    "DELETE /api/properties/rental/units/:id",
+    "DELETE /api/stock-items/:id",
+    "DELETE /api/suppliers/:id",
+    "DELETE /api/vouchers/:id",
+    "PATCH /api/daybook/retail-transfers/:id",
+    "PATCH /api/erp/rental/units/:id",
+    "PATCH /api/factory/bales/:id/status",
+    "PATCH /api/factory/containers/:id",
+    "PATCH /api/factory/customer-orders/:id/change-customer",
+    "PATCH /api/factory/customer-orders/:id/date",
+    "PATCH /api/factory/mix-batches/:id",
+    "PATCH /api/factory/payrolls/:id/fix-accounting",
+    "PATCH /api/factory/payrolls/:id/mark-paid",
+    "PATCH /api/factory/production-positions/:id",
+    "PATCH /api/factory/raw-stock/receipts/:rawStockId",
+    "PATCH /api/properties/rental/contracts/:id/rent",
+    "PATCH /api/properties/rental/units/:id",
+    "PATCH /api/retail/products/:id",
+    "PATCH /api/stock-items/:id",
+    "PATCH /api/suppliers/:id",
+    "PATCH /api/vouchers/:id",
+    "PATCH /api/vouchers/:id/adjustment",
+    "PATCH /api/vouchers/:id/journal",
+    "PATCH /api/vouchers/:id/payment-receipt",
+    "PATCH /api/vouchers/:id/transfer",
+    "POST /api/accounting/cash-bank/import",
+    "POST /api/accounting/fiscal-review/close",
+    "POST /api/accounting/perpetual-inventory/apply",
+    "POST /api/customers",
+    "POST /api/erp/rental/contracts",
+    "POST /api/erp/rental/payments",
+    "POST /api/erp/rental/units",
+    "POST /api/factory/bales/:id/restore-to-stock",
+    "POST /api/factory/bales/:id/return-to-stock",
+    "POST /api/factory/bales/backfill-costs",
+    "POST /api/factory/bales/create-batch",
+    "POST /api/factory/bales/swap",
+    "POST /api/factory/containers",
+    "POST /api/factory/containers/:id/move-supplier",
+    "POST /api/factory/containers/:id/other-charges/sync",
+    "POST /api/factory/containers/:id/reverse-offload",
+    "POST /api/factory/containers/bulk-delete",
+    "POST /api/factory/containers/import-excel",
+    "POST /api/factory/customer-orders",
+    "POST /api/factory/customer-orders/:id/bales",
+    "POST /api/factory/customer-orders/:id/cancel",
+    "POST /api/factory/customer-orders/:id/finalize",
+    "POST /api/factory/customer-orders/:id/finalize-loading",
+    "POST /api/factory/customer-orders/:id/reprice",
+    "POST /api/factory/customer-orders/:id/return-to-loading",
+    "POST /api/factory/customer-orders/:id/unfinalize",
+    "POST /api/factory/mix-batches",
+    "POST /api/factory/mix-batches/:id/assign-bales",
+    "POST /api/factory/mix-batches/:id/finalize",
+    "POST /api/factory/mix-batches/:id/top-up",
+    "POST /api/factory/payrolls/generate-bulk",
+    "POST /api/factory/production-positions",
+    "POST /api/factory/raw-stock/adjustment",
+    "POST /api/factory/raw-stock/deduct-received",
+    "POST /api/factory/raw-stock/offload",
+    "POST /api/factory/raw-stock/post-offload/repair",
+    "POST /api/factory/raw-stock/recalculate-bale-costs",
+    "POST /api/factory/raw-stock/recalculate-used",
+    "POST /api/factory/raw-stock/update-cost",
+    "POST /api/pos/retail/sales",
+    "POST /api/pos/retail/sales/:saleId/cancel",
+    "POST /api/pos/retail/sales/:saleId/returns",
+    "POST /api/pos/retail/transfers",
+    "POST /api/pos/retail/transfers/:id/receive",
+    "POST /api/pos/retail/transfers/dispatch",
+    "POST /api/pos/sales",
+    "POST /api/pos/shifts/:id/close",
+    "POST /api/pos/shifts/open",
+    "POST /api/properties/rental/contracts",
+    "POST /api/properties/rental/contracts/:id/end",
+    "POST /api/properties/rental/payments",
+    "POST /api/properties/rental/units",
+    "POST /api/retail/import",
+    "POST /api/retail/products",
+    "POST /api/retail/supplier-import/confirm",
+    "POST /api/sp/sales",
+    "POST /api/sp/sales/:id/reverse",
+    "POST /api/stock-adjustments/bulk-correction/apply",
+    "POST /api/stock-adjustments/bulk-correction/preview",
+    "POST /api/stock-items",
+    "POST /api/stock-items/:id/merge",
+    "POST /api/stock-items/bulk-delete",
+    "POST /api/stock-items/bulk-merge",
+    "POST /api/stock-items/import",
+    "POST /api/stock-items/import-opening-balances",
+    "POST /api/stock-transfers/:id/approve",
+    "POST /api/stock-transfers/:transferId/revisions",
+    "POST /api/suppliers",
+    "POST /api/vouchers",
+    "POST /api/vouchers/:id/finalize",
+    "POST /api/vouchers/:id/reverse",
+    "POST /api/vouchers/:voucherId/exact-reversal",
+    "POST /api/vouchers/bulk-delete",
+    "POST /api/vouchers/journal",
+    "POST /api/vouchers/payment-receipt",
+    "POST /api/vouchers/with-entries",
+    "PUT /api/customers/:id",
+    "PUT /api/settings/role-permissions",
+    "PUT /api/stock-transfers/:id",
+    "PUT /api/vouchers/:id/with-entries"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "13a13b444bafe3f48b7167d2074d1790124e4eed",
+  "status": "source_identified_review_required",
+  "files": [
+    {
+      "path": "shared/effectivePermissions.ts",
+      "blobSha": "7aa46dade960eaf4829c4e91ef7fd3b18e532a9f",
+      "identifiedSymbols": [
+        "computeEffectivePermissions",
+        "effectiveDecisionFor",
+        "isHardRestricted",
+        "legacyModuleForResource"
+      ]
+    },
+    {
+      "path": "shared/accessControlV2.ts",
+      "blobSha": "9c283324996e7751b46151187997d3b2e26d860c",
+      "identifiedSymbols": [
+        "ACCESS_CONTROL_ACTIONS",
+        "ACCESS_CONTROL_RESOURCES",
+        "evaluateAccessControl"
+      ]
+    },
+    {
+      "path": "shared/accessControlV2RolePermissions.ts",
+      "blobSha": "c7cec520c7facd782c1d77c1a5fa31ad841f916b",
+      "identifiedSymbols": [
+        "ROLE_PERMISSIONS",
+        "hasRolePermission",
+        "hasRolePermissionIgnoringCase"
+      ]
+    },
+    {
+      "path": "shared/factoryAccessRegistry.ts",
+      "blobSha": "4b18b677973ae3f5b182ebc42e1b5f8ba8bf53e8",
+      "identifiedSymbols": [
+        "FACTORY_ACCESS_REGISTRY",
+        "resolveFactoryPage"
+      ]
+    },
+    {
+      "path": "shared/factoryActionCapabilities.ts",
+      "blobSha": "0b7989cfce20ff2a31926a61b6831a5330c2803b",
+      "identifiedSymbols": [
+        "factoryActionCapabilities"
+      ]
+    },
+    {
+      "path": "server/authWriteGuards.ts",
+      "blobSha": "993df8d4b53e7f313e7f6cb5c65bae559e1d5450",
+      "identifiedSymbols": [
+        "blockErpTesterSettings",
+        "blockViewOnlyWrites",
+        "blockUnverifiedCreateOnlyWrites",
+        "requireNonPOS"
+      ]
+    },
+    {
+      "path": "server/chat/chatAccess.ts",
+      "blobSha": "2585887a6cd4940c917d0890057ab7c21d66dab8",
+      "identifiedSymbols": [
+        "chatAccessFor",
+        "resolveChatAccess",
+        "applyChatAccessToResult"
+      ]
+    },
+    {
+      "path": "server/chat/chatRedaction.ts",
+      "blobSha": "b6c27a018c8dda604f1f7960f1a7719c50da445e",
+      "identifiedSymbols": [
+        "redactCostFields",
+        "buildVendorPayload",
+        "redactSecretsInText",
+        "maskContactDetails"
+      ]
+    },
+    {
+      "path": "server/routes.ts",
+      "blobSha": "1ef16080b65e9a59f614d8e26882e612081022f3",
+      "identifiedSymbols": [
+        "registerRoutes"
+      ]
+    },
+    {
+      "path": "server/aiTools.ts",
+      "blobSha": "abef088d55876ee283ce30fe0d88656ed533ede3",
+      "identifiedSymbols": [
+        "getStockByLocation",
+        "searchSuppliers"
+      ]
+    },
+    {
+      "path": "server/aiAgentTools.ts",
+      "blobSha": "22aa800eccf9aa10a4ab6116d360b1c6af357ec6",
+      "identifiedSymbols": [
+        "runTool",
+        "TOOL_REGISTRY_MAP"
+      ]
+    }
+  ],
+  "notes": [
+    "Selected source identifiers, not a complete export list or a permission grant.",
+    "Authorization, company/record scope, field access, approval and handler behavior still require verification."
+  ]
+}
