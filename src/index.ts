@@ -33,3 +33,12 @@ export function validateCoverageSeed(value: unknown): CoverageSeed {
   if (Object.keys(value).length !== 3) throw new Error("Unexpected coverage fields");
   return Object.freeze({ schemaVersion: 1, inventoryStatus: "seed", modules: Object.freeze(modules) });
 }
+
+/** Phase 3 library metadata. The host and production integrations are not bound. */
+export const securityFoundationStatus = Object.freeze({
+  phase: 3,
+  implementation: "isolated_security_foundation",
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -39,3 +39,9 @@ assert.equal(reconciliation.unexplainedRouteDifferences,0);
 assert.equal(reconciliation.exactRegistrationOrder,true);
 validateOperations(JSON.parse(read('audit/operations.json')),JSON.parse(read('audit/routes.json')),JSON.parse(read('audit/catalog.json')),auditLock.erpCommit);
 console.log('Reconciled route evidence and operation backlog validated.');
+
+assert.equal(securityFoundationStatus.productionEnabled,false);
+assert.equal(securityFoundationStatus.operationalToolCount,0);
+assert.equal(securityFoundationStatus.hostIntegrationReady,false);
+for(const path of ['src/security/index.mjs','src/security/index.d.mts','src/security/node-crypto.mjs','src/security/postgres-store.mjs','src/security/erp-ports.mjs','src/security/browser-proof.mjs','schema/security-store.sql','tsconfig.security.json','tests/security.test.mjs','docs/SECURITY.md','docs/verification/PHASE3_SECURITY.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
+console.log('Phase 3 isolated security foundation metadata validated; no live operations.');

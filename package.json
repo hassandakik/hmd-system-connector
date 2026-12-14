@@ -1,9 +1,9 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "HMD AI connector development foundation",
+  "description": "HMD AI connector development and isolated security foundation",
   "engines": {
     "node": "^22.0.0 || ^24.0.0"
   },
@@ -11,15 +11,36 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./security": {
+      "types": "./src/security/index.d.mts",
+      "import": "./src/security/index.mjs"
+    },
+    "./security/node-crypto": {
+      "types": "./src/security/node-crypto.d.mts",
+      "import": "./src/security/node-crypto.mjs"
+    },
+    "./security/postgres": {
+      "types": "./src/security/postgres-store.d.mts",
+      "import": "./src/security/postgres-store.mjs"
+    },
+    "./security/erp-ports": {
+      "types": "./src/security/erp-ports.d.mts",
+      "import": "./src/security/erp-ports.mjs"
+    },
+    "./security/browser-proof": {
+      "types": "./src/security/browser-proof.d.mts",
+      "import": "./src/security/browser-proof.mjs"
     }
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.security.json",
     "build": "tsc",
     "test": "npm run build && node --test tests/*.test.mjs",
     "verify": "npm run typecheck && npm test && node scripts/check-project.mjs",
     "audit:erp": "node scripts/audit-erp.mjs",
-    "audit:source-map": "node scripts/audit-source-map.mjs"
+    "audit:source-map": "node scripts/audit-source-map.mjs",
+    "test:security": "node --test tests/security.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

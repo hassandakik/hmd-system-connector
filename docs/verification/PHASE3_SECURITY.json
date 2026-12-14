@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "phase": 3,
+  "version": "0.3.0",
+  "sourceTreeTested": "ae87132ec8435baa3eb0534974fae5666a370d3e",
+  "verificationPolicy": "Focused development checks now; comprehensive CI/certification deferred by owner to phase 13.",
+  "focusedResults": {
+    "kernelBehavior": {
+      "passed": 29,
+      "failed": 0,
+      "crypto": "synthetic deterministic test adapter",
+      "store": "isolated memory transaction fixture"
+    },
+    "postgresAndErpPortBehavior": {
+      "passed": 9,
+      "failed": 0,
+      "store": "mocked PostgreSQL client; no actual database"
+    },
+    "browserProofBehavior": {
+      "passed": 7,
+      "failed": 0,
+      "store": "synthetic transaction fixture"
+    },
+    "totalPassed": 45,
+    "exactStagedSourceReexecution": true,
+    "nativeNodeCrypto": {
+      "runtime": "v22.16.0",
+      "knownAnswerPkceS256": "passed",
+      "entropyFormatAnd128SampleUniqueness": "passed",
+      "constantTimeComparisonAdapter": "passed",
+      "scope": "standalone execution of the same adapter algorithm; full repository native test command not run"
+    }
+  },
+  "checksNotRun": [
+    "Full npm ci/npm run verify for final repository revision",
+    "Full TypeScript build and declaration integration check for final revision",
+    "Native Node run of the complete committed security test suite",
+    "Actual PostgreSQL schema, role/RLS, isolation, rollback and concurrent refresh/approval/idempotency tests",
+    "Canonical HMD browser session, employee identity/auth epoch, effective permission and operation adapters",
+    "OAuth HTTP transport, metadata, client interoperability and deployment"
+  ],
+  "production": {
+    "enabled": false,
+    "registeredOperationalTools": 0,
+    "erpModified": false,
+    "dbMigrationApplied": false
+  },
+  "carriedForward": [
+    "Phase 2 frontend permission audit: 30 findings across 26 pages",
+    "Unfinished handler/business-service and action/field mappings",
+    "ERP compatibility gate draft PR #3929 is not merged"
+  ],
+  "status": "security_foundation_implemented_isolated_host_binding_and_final_verification_pending"
+}

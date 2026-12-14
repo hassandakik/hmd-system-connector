@@ -32,3 +32,9 @@ The 11 additions and 70 guard replacements are exactly accounted for by upstream
 [Existing AI tool reuse review](docs/EXISTING_AI_TOOL_REVIEW.md) covers all 13 current registry entries and identifies preview/placeholder behavior before external reuse.
 
 [Verified runtime route trace](docs/verification/PHASE2_RUNTIME_TRACE.json) captures the actual registration callsites of all 2,622 routes, including all paths not found by the initial literal scan. The independent frontend permission audit remains failing; Phase 2 acceptance remains open.
+
+## Phase 3 — security foundation (v0.3.0)
+
+The private package exports `hmd-system-connector/security`, `/security/node-crypto`, `/security/postgres`, `/security/erp-ports`, and `/security/browser-proof` with typed contracts. The security kernel supports isolated employee enrollment, authorization-code + S256 PKCE, rotating/revocable opaque credentials, company/action/record/field checks through trusted ERP ports, human approval proofs, atomic approval execution and idempotent receipts. It does not install an OAuth or MCP endpoint and refuses production mode. No actual ERP operation is registered and no SQL migration has been applied.
+
+Read [security design](docs/SECURITY.md), [canonical ERP host integration](docs/security/ERP_HOST_INTEGRATION.md) and [verification evidence](docs/verification/PHASE3_SECURITY.json). Run `npm run test:security` for the focused native suite. Comprehensive CI is deferred to Phase 13; existing automatic workflows and safety gates remain unchanged.

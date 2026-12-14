@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - Authentication and security foundation
+
+- Implement explicit employee enrollment, short-lived S256 PKCE authorization codes, opaque access and refresh tokens, family revocation, refresh replay protection and identity/enrollment epochs.
+- Implement trusted canonical ERP permission ports, strict reviewed operation descriptors, human browser proofs, sensitive approval binding, atomic idempotent execution, read projection and sanitized audit events.
+- Add a Node cryptographic adapter, injected PostgreSQL transaction adapter, un-applied schema proposal, typed integration contracts and focused tests.
+- 45 focused synthetic cases passed against exact staged sources; native cryptographic algorithm checks passed. Real host and database binding, final native repository checks and comprehensive certification remain pending. Production is disabled.
+
 ## 0.2.4 - Verified complete runtime registration trace
 
 - Record verified source callsites for 2,622 of 2,622 runtime registrations, across 1,007 registration files, with zero guard-chain mismatches.
