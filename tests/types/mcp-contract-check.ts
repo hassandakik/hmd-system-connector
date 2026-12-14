@@ -32,3 +32,8 @@ import type { Phase8AccountingConfig } from "../../src/accounting/index.mjs";
 export function bindAccounting<C,A extends CompanyContext>(config: ErpMcpConfig<C,A,NodeRequestLike>, accounting: Phase8AccountingConfig<C>): ErpMcpIntegration<NodeRequestLike,NodeResponseLike> {
   return createIsolatedErpMcpIntegration<C,A>({...config,accounting});
 }
+
+import type { Phase9FactoryConfig } from "../../src/factory/index.mjs";
+export function bindFactory<C,A extends CompanyContext>(config: ErpMcpConfig<C,A,NodeRequestLike>, factory: Phase9FactoryConfig<C>): ErpMcpIntegration<NodeRequestLike,NodeResponseLike> {
+  return createIsolatedErpMcpIntegration<C,A>({...config,factory});
+}

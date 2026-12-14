@@ -88,3 +88,12 @@ export const accountingFoundationStatus = Object.freeze({
   productionEnabled: false,
   operationalToolCount: 0,
 } as const);
+
+/** Phase 9 isolated Factory workflow contracts; no real ERP services bound. */
+export const factoryFoundationStatus = Object.freeze({
+  phase: 9,
+  implementation: "isolated_factory_foundation",
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

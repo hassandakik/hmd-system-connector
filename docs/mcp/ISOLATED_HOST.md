@@ -28,3 +28,7 @@ A reviewed host may supply `inventory` with the pinned ERP revision and an expli
 ## Phase 8 optional accounting integration (development)
 
 A reviewed host may supply `accounting` with the pinned ERP revision and explicit per-operation bindings. No configuration or an empty list registers no accounting tools. Bind exact canonical account/financial permissions, current period guards and caller-owned transactions. Recompute actual persisted effects after posting; never echo the plan. Do not use generic voucher endpoints or direct SQL to bypass business services, and do not disable database locks. See [Phase 8 scope and blockers](../PHASE8_ACCOUNTING.md). Existing read, purchasing and inventory policies remain composed.
+
+## Phase 9 optional Factory integration (development)
+
+A reviewed host may supply `factory` with the pinned ERP revision and explicit per-operation bindings. Empty or omitted configuration registers no Factory tools. Require exact company/tab/action and target permissions, authoritative scan evidence, Beirut business date, canonical source identity, transaction-owned lifecycle and independent read-back. Do not supply simulated scan evidence or legacy wrappers as real adapters. Existing purchasing, inventory and accounting policy layers remain composed. See [Phase 9 scope and blockers](../PHASE9_FACTORY.md).

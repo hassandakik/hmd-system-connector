@@ -35,3 +35,7 @@ Optional isolated bindings expose bounded reads, a revision-checked ordinary tra
 ## Phase 8 accounting foundation
 
 Optional isolated bindings expose exact bounded financial reads and approval-controlled posting/reversal/reconciliation. The connector validates statement and trial-balance arithmetic, fixed-scale balanced journals and exact plan/source identity, compares independently reported persisted effects with the approved plan, and aborts on mismatch. The host must use authoritative account attribution, permissions, period locks, transaction and business workflows; no real bindings or production endpoint installed. See docs/PHASE8_ACCOUNTING.md.
+
+## Phase 9 Factory foundation
+
+Optional isolated Factory bindings expose scoped reads, independently evidenced physical pressing confirmation, same-day attendance and approval-controlled production closure, pending bale creation, pressing finalization, dispatch, invoicing, sacks stock movement and bonus payout. Validate exact quantities/values, identities, state transitions and actual persisted effects; trusted canonical services must enforce the complete Factory lifecycle and caller-transaction boundary. No real ERP binding or production mount. See docs/PHASE9_FACTORY.md.

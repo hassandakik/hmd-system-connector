@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "productionEnabled": false,
+  "enabledOperations": 0,
+  "operationContracts": 17,
+  "conditionalToolDefinitions": 31,
+  "readContracts": 8,
+  "ordinaryWriteContracts": 2,
+  "sensitiveContracts": 7,
+  "operations": [
+    {
+      "key": "production_read",
+      "resource": "factory.production",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/stock-entry/production-session#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/factory/bales/daily-summary#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical session and authorized finalized-bale grouping; do not expose global totals over restricted records."
+    },
+    {
+      "key": "bale_read",
+      "resource": "factory.bales",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/bales/lookup/:barcode#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Require unique exact reference and company scope on all joins and label fallback; do not select first ambiguous article match."
+    },
+    {
+      "key": "pressing_read",
+      "resource": "factory.production",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/pressing-batches/:id#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Scoped batch and exact pending bale set; no pagination truncation presented as complete."
+    },
+    {
+      "key": "dispatch_read",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/dispatch-batches/:id#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Ordinary dispatch batches only; complete scoped rides and active bale scans."
+    },
+    {
+      "key": "invoice_preview_read",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/dispatch-batches/:id/invoice-preview#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical ordinary USD price/cost preview; all financial fields require permission."
+    },
+    {
+      "key": "sacks_read",
+      "resource": "factory.raw_stock",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/sheets-sacks#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Provisional resource mapping; exact item, quantity, pack and unit price scope."
+    },
+    {
+      "key": "attendance_read",
+      "resource": "factory.employees",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/attendance#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "One worker/date; do not expose employee PII or broader roster; actual inactive-date rules required."
+    },
+    {
+      "key": "bonus_read",
+      "resource": "factory.payroll",
+      "action": "view",
+      "risk": "read",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "GET /api/factory/staff-tracking/production-bonuses#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/factory/production-target-bonuses/category-reviews#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Canonical worker/day immutable review and payout state; verify exact tab and financial field permissions."
+    },
+    {
+      "key": "production_end",
+      "resource": "factory.production",
+      "action": "finalize",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/stock-entry/end-production#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Extract caller-owned transactional close with concurrency and durable date identity; no WhatsApp, no automatic stock changes."
+    },
+    {
+      "key": "bale_batch_create",
+      "resource": "factory.bales",
+      "action": "create",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/bales/create-batch#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Preserve create-only verified-create, product scope and locked per-company sequence; explicit bulk approval; no print/daybook side effects."
+    },
+    {
+      "key": "pressing_confirm",
+      "resource": "factory.production",
+      "action": "create",
+      "risk": "write",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/pressing-machines/confirm#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Actual operator scan must be independently verified and consumed; use lockPressingConfirmationTx and recordPressingConfirmationTx with canonical role and offline/outbox guards; no fabricated device time."
+    },
+    {
+      "key": "pressing_finalize",
+      "resource": "factory.production",
+      "action": "finalize",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/finalize#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Use full canonical finalize lifecycle including mix, bale, stock, daybook and journal effects. finalizePressingBalesTx alone is not equivalent."
+    },
+    {
+      "key": "dispatch_ride",
+      "resource": "factory.customer_orders",
+      "action": "finalize",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/dispatch-truck-rides/:id/dispatch#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Extract full caller-owned lock/state/active-scan checks; no automatic invoice or reopening."
+    },
+    {
+      "key": "invoice_generate",
+      "resource": "factory.customer_orders",
+      "action": "finalize",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/dispatch-batches/:id/generate-invoice#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Preserve batch/proforma capacity locks, exact scanned bale and customer balance effects, sales/COGS and inventory posting, all on caller transaction; initial unlinked ordinary USD only."
+    },
+    {
+      "key": "sacks_move",
+      "resource": "factory.raw_stock",
+      "action": "edit",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "PATCH /api/factory/sheets-sacks/:id/restock#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "PATCH /api/factory/sheets-sacks/:id/deduct#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Legacy raw pool opens its own transaction and clamps insufficient deductions; extract reviewed exact movement and matching log into caller transaction, reject shortages."
+    },
+    {
+      "key": "attendance_set",
+      "resource": "factory.employees",
+      "action": "edit",
+      "risk": "write",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/attendance/bulk#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Single same-day Beirut record only. Preserve worker active state, actual tab/role, revision, audit and date checks. No Admin password handling or historical edits."
+    },
+    {
+      "key": "bonus_pay",
+      "resource": "factory.payroll",
+      "action": "approve",
+      "risk": "sensitive",
+      "status": "canonical_binding_and_parity_pending",
+      "enabled": false,
+      "candidates": [
+        {
+          "id": "POST /api/factory/staff-tracking/production-bonuses/pay#1",
+          "permissions": [
+            "mod_factory"
+          ],
+          "companyScope": "pinned-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "postTargetBonusPaymentsInTransaction is a candidate; preserve immutable approved review, current approver/tab role, cash leaf, payroll collision, period, unique claim, journal, daybook and audit. No bonus review or payout reversal."
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "server/routes/factory/endProductionRoutes.ts",
+      "blobSha": "9d244fba87ee3a5ccdb86d5fb52d7c5b4e2831b9",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/bales/registerBaleBarcodeLookupRoute.ts",
+      "blobSha": "db5d830e01839936b684fe909415a2cf4b80b4e7",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/bales/balesPressingRoutes.ts",
+      "blobSha": "f77ab1ba7efaab8d6dc6168082b87c195fa098dc",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/bales/balesPressingRoutesSchemas.ts",
+      "blobSha": "ec4925fe2c1c8db95efea900639334620748cc98",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/bales/registerBaleBatchCreationRoutes.ts",
+      "blobSha": "9745870efd4236d63f4e56acee621c094ed22f6a",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/registerFactoryPressingConfirmRoutes.ts",
+      "blobSha": "909e302d296a6daf5874499e14d13c394ff62d10",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/lockPressingConfirmationTx.ts",
+      "blobSha": "abbaf465a58df6f283d23f942c2a59d8eb1d36f4",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/recordPressingConfirmationTx.ts",
+      "blobSha": "8fbe31ba45a5c554b2689fda3e1d8ea6e5228a30",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/factoryPressingConfirmationRoutesReceipt.ts",
+      "blobSha": "a136d253d46391194aaed5858aad5122631c5672",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/bales/balesFinalizeRoutes.ts",
+      "blobSha": "55cdfad00591c0301978c374837d164d52569a0e",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/bales/finalizePressingBalesTx.ts",
+      "blobSha": "e79b8added47a9efd1ba67227d43db805b1bf5e4",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/dispatch-batches/dispatch.ts",
+      "blobSha": "e6722777baa4a317ef8e52ee7987bfb52d8f7524",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/dispatch-batches/registerDispatchBatchCreateAndDetailRoutes.ts",
+      "blobSha": "159c567e89760c583ea63adddcc64436ed71b3d4",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/dispatch-batches/batches.ts",
+      "blobSha": "4d4a13be0b29eff7d39434b7f9f8206615ee77a8",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/dispatch-batches/invoicing.ts",
+      "blobSha": "06b70ebfb256aa563d9844f9f2f4e31a0934e3fd",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/dispatch-batches/loadDispatchInvoiceBatchTx.ts",
+      "blobSha": "8a6d19b7533360be37ca536dda813346fd82f12d",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/dispatch-batches/settleDispatchInvoiceTx.ts",
+      "blobSha": "e69dc31e6735135d26e886afe9b449514cddcf5e",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/sheets-and-sacks/factorySheetsAndSacksRoutes.ts",
+      "blobSha": "eabbc7b515de06c591cb0316630a6bac912da89e",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/sheets-and-sacks/factorySheetsAndSacksRoutesSchemas.ts",
+      "blobSha": "eafd63fc942746c32a4052c6861d102e2ccf5c89",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory-attendance/factoryAttendanceDailyBatch.ts",
+      "blobSha": "f05e1e04554a41a1f494c95b85e8353e0ca44b6e",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory-attendance/registerFactoryAttendanceDailyRoutes.ts",
+      "blobSha": "6927b0e200de28d6062d63fcb520ada9556e754b",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/attendanceEditPolicy.ts",
+      "blobSha": "0ff7f4c31eb102cff3a1d2e88283997686e9ced8",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/factoryTargetBonusPaymentRoutes.ts",
+      "blobSha": "52429a2d7bc2fbe4d5d5bca8c18dacb8562c346d",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/factory/targetBonusPaymentPolicy.ts",
+      "blobSha": "6802f031d3f4a70baa91d9627bb895724937ab22",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/factory/target-bonus-payment/targetBonusPaymentService.ts",
+      "blobSha": "403c2d89ad3e990a69644a9c649afdb65ce25d45",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/factory/staff-tracking/productionBonusCategoryReviewRoutes.ts",
+      "blobSha": "d3d0276d06d738db8728c86ae89f1f2e9781d3e3",
+      "status": "source_inspected_not_canonical_binding_verified"
+    }
+  ],
+  "excluded": [
+    "raw stock mixing and production/position planning, raw stock import and offload workflows",
+    "bulk imports and edits, re-cost, corrections, relabel, restore and historical repairs",
+    "physical scan without trusted independent evidence, offline/device capture replay",
+    "proforma allocations, linked trades, combined and non-USD invoices, specialized dispatch/loading workflows",
+    "dispatch reopen/cancel and invoice returns/credit notes",
+    "sheets/sacks item creation or deletion and unsupported pack models",
+    "historical attendance, Admin-password approval, future attendance, bulk payroll operations",
+    "bonus review decisions and payment reversal, weekly and other bonus methods",
+    "reports/exports, printing and outbound messages",
+    "durable preview and expired receipt reconciliation"
+  ]
+}

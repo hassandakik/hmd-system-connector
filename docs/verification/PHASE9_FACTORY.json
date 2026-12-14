@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "connectorBase": "72685dad6bad2cdd6b839d8da3f8ad8e04278b2f",
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "environment": "V8 synthetic execution of staged pure modules and actual connector operation service with a transactional memory store; not native Node or real ERP",
+  "focusedCases": [
+    {
+      "name": "empty configuration, 31 conditional tools and correct risk classification",
+      "status": "passed"
+    },
+    {
+      "name": "production, stale ERP pin, unknown and duplicate binding denied",
+      "status": "passed"
+    },
+    {
+      "name": "all eight read contracts scoped and nonmutating",
+      "status": "passed"
+    },
+    {
+      "name": "wrong company, record, unauthorized fields and malformed read projection denied",
+      "status": "passed"
+    },
+    {
+      "name": "bale read cannot substitute barcode, wrong batch state or invalid weight",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate bale scan, invalid invoice read totals and attendance status rejected",
+      "status": "passed"
+    },
+    {
+      "name": "production closure requires positive production evidence and exact revision/source",
+      "status": "passed"
+    },
+    {
+      "name": "bale creation enforces integer count, positive exact weights, sequence and unique labels",
+      "status": "passed"
+    },
+    {
+      "name": "pressing scan requires dedicated physical evidence, real actor and no finalization",
+      "status": "passed"
+    },
+    {
+      "name": "pressing finalization matches exact bales, mix kg, WIP value and journals",
+      "status": "passed"
+    },
+    {
+      "name": "dispatch exact ride and nonempty unique bale set",
+      "status": "passed"
+    },
+    {
+      "name": "invoice requires all dispatched rides, exact sold bales, customer debit, cost and balanced journals",
+      "status": "passed"
+    },
+    {
+      "name": "sacks reject clamped deductions, incorrect pack arithmetic or mismatched movement log",
+      "status": "passed"
+    },
+    {
+      "name": "same-day attendance only, no credentials, inactive worker cannot be present",
+      "status": "passed"
+    },
+    {
+      "name": "Beirut midnight date boundary is enforced",
+      "status": "passed"
+    },
+    {
+      "name": "bonus requires immutable reviewed amount, no payroll conflict, exact cash/expense sides",
+      "status": "passed"
+    },
+    {
+      "name": "blocked plan cannot issue preview; all seven sensitive previews have no writes",
+      "status": "passed"
+    },
+    {
+      "name": "all seven sensitive operations require approval and commit exact plan",
+      "status": "passed"
+    },
+    {
+      "name": "forged preview, modified plan and cross-operation substitution denied",
+      "status": "passed"
+    },
+    {
+      "name": "changed canonical plan, role, field, approver or actor epoch denies posting",
+      "status": "passed"
+    },
+    {
+      "name": "post read-back mismatch rolls back sensitive and ordinary writes",
+      "status": "passed"
+    },
+    {
+      "name": "transaction failure, idempotent replay and duplicate source",
+      "status": "passed"
+    },
+    {
+      "name": "preview projection must authorize the entire plan",
+      "status": "passed"
+    }
+  ],
+  "passed": 23,
+  "failed": 0,
+  "productionEnabled": false,
+  "operationalToolCount": 0,
+  "pending": [
+    "native Node focused suite, TypeScript and Phase 13 comprehensive CI",
+    "actual HMD identity and canonical factory company/tab/action/record/field permissions",
+    "real Factory caller-transaction adapters and source-reviewed effect read-back, physical scan proof, attendance clock/policy",
+    "production and pressing cost parity, dispatch/invoice and ledger parity, sheets/sacks logs, immutable bonus review and payout",
+    "actual DB concurrency and rollback, durable receipt reconciliation and source idempotency",
+    "historical attendance approvals, bonus reversal, production planner and mixing, proforma/linked workflows, other special factory scope and prior phase blockers"
+  ]
+}

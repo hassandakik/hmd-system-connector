@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 - Phase 9 isolated Factory foundation (development; phase not complete)
+
+- Add seventeen explicit Factory contracts: eight reads, two ordinary writes and seven sensitive operations, up to 31 conditional MCP definitions, absent by default.
+- Validate exact production/session identity, pending bale count and sequence, independent physical pressing scan, mix mass and WIP value conservation, dispatch scan sets, invoice and COGS totals, sacks movement/log quantities, same-day Beirut attendance and immutable approved USD bonus payments.
+- Require exact actor-bound approval for sensitive/bulk operations, revalidation and actual-effect read-back within caller-owned transaction. Keep unsupported, historical, correction and linked workflows blocked.
+- Record source/route candidates and 23 passing focused synthetic cases. Actual Factory adapters, business/permission parity, real database and native Node/TypeScript verification remain pending. Comprehensive CI deferred to Phase 13. No production or ERP database changes.
+
 ## 0.8.0 - Phase 8 isolated accounting foundation (development; phase not complete)
 
 - Add eleven explicit revision-pinned financial contracts: five reads and six approval-controlled mutations, up to 23 conditional MCP tools, absent by default.

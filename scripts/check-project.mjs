@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus, factoryFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -98,3 +98,15 @@ assert.equal(accountingAudit.operations.length,11);
 assert.equal(accountingAudit.conditionalToolDefinitions,23);
 assert.ok(accountingAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
 console.log('Phase 8 isolated accounting foundation validated; no real operations bound.');
+
+assert.equal(factoryFoundationStatus.productionEnabled,false);
+assert.equal(factoryFoundationStatus.operationalToolCount,0);
+assert.equal(factoryFoundationStatus.hostIntegrationReady,false);
+const factoryAudit=JSON.parse(read('audit/phase9-factory.json'));
+assert.equal(factoryAudit.erpCommit,auditLock.erpCommit);
+assert.equal(factoryAudit.enabledOperations,0);
+assert.equal(factoryAudit.productionEnabled,false);
+assert.equal(factoryAudit.operations.length,17);
+assert.equal(factoryAudit.conditionalToolDefinitions,31);
+assert.ok(factoryAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
+console.log('Phase 9 isolated Factory foundation validated; no real operations bound.');
