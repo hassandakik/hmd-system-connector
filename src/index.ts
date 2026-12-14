@@ -79,3 +79,12 @@ export const inventoryFoundationStatus = Object.freeze({
   productionEnabled: false,
   operationalToolCount: 0,
 } as const);
+
+/** Phase 8 isolated financial contracts; no real accounting adapters bound. */
+export const accountingFoundationStatus = Object.freeze({
+  phase: 8,
+  implementation: "isolated_accounting_foundation",
+  hostIntegrationReady: false,
+  productionEnabled: false,
+  operationalToolCount: 0,
+} as const);

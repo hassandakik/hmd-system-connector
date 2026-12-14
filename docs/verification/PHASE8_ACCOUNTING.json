@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "connectorBase": "4cce5359a25df5eb60f14b3aa396ae1d119ac01f",
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "environment": "V8 synthetic execution of staged pure modules and real connector operation service with transactional memory store; not native Node or real ERP",
+  "focusedCases": [
+    {
+      "name": "default empty; full isolated catalog has 23 tools and six sensitive operations",
+      "status": "passed"
+    },
+    {
+      "name": "reject production, wrong pin, unknown and duplicate binding",
+      "status": "passed"
+    },
+    {
+      "name": "all five read contracts return validated data and never write",
+      "status": "passed"
+    },
+    {
+      "name": "company, record, permissions and altered projection fail closed",
+      "status": "passed"
+    },
+    {
+      "name": "statement running balance, range, limit, duplication and chronology",
+      "status": "passed"
+    },
+    {
+      "name": "trial balance exposes actual imbalance and validates arithmetic; no balancing plug",
+      "status": "passed"
+    },
+    {
+      "name": "FX exact pair, positive recorded rate and no future effective date",
+      "status": "passed"
+    },
+    {
+      "name": "journal exact cents, positive amounts, closed schema and balance",
+      "status": "passed"
+    },
+    {
+      "name": "journal canonical effect cannot change targets, amounts, date or source identity",
+      "status": "passed"
+    },
+    {
+      "name": "receipt and payment cash direction and counterpart exactness",
+      "status": "passed"
+    },
+    {
+      "name": "exact append reversal swaps original entries, rejects chain, draft, target, revision and wrong source",
+      "status": "passed"
+    },
+    {
+      "name": "reconciliation requires exact signed native amount, currency, live entry and revision",
+      "status": "passed"
+    },
+    {
+      "name": "closed period and other blocked plan cannot create approval reference",
+      "status": "passed"
+    },
+    {
+      "name": "all six sensitive operations preview, require approval, post once",
+      "status": "passed"
+    },
+    {
+      "name": "forged preview, modified plan and cross-operation substitution denied",
+      "status": "passed"
+    },
+    {
+      "name": "changed period, employee family, action, guard or field permissions deny posting",
+      "status": "passed"
+    },
+    {
+      "name": "post read-back mismatch aborts voucher and reconciliation transaction",
+      "status": "passed"
+    },
+    {
+      "name": "failed transaction, idempotent replay, duplicate natural identity",
+      "status": "passed"
+    },
+    {
+      "name": "preview projection must authorize complete financial plan",
+      "status": "passed"
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "productionEnabled": false,
+  "operationalToolCount": 0,
+  "pending": [
+    "native Node focused suite, TypeScript and Phase 13 comprehensive CI",
+    "canonical HMD identity and source-specific permission/field/account scope",
+    "actual caller-transaction statement, trial balance, voucher, FX and cash/bank adapters",
+    "actual journal, payment, receipt, append-only reversal, reconciliation match/void transaction bindings and authoritative read-back comparison",
+    "ERP date locks, accounting parity, durable source identities and receipt reconciliation, concurrency and rollback",
+    "non-USD posting, multi-currency valuation/revaluation, FX write policy, complex linked and other module-specific posting, statement imports/exports and other deferred phase scope",
+    "all prior phase blockers"
+  ]
+}

@@ -24,3 +24,7 @@ A reviewed host may supply `purchasing` with the pinned ERP revision, review ID 
 ## Phase 7 optional tracking and inventory integration (development)
 
 A reviewed host may supply `inventory` with the pinned ERP revision and an explicit per-operation binding list. An empty list or omitted configuration adds no tools. The binding must enforce canonical operation and target authorization, and use the same host transaction for planning, revision checks, posting and idempotent audit/receipt. Do not call ERP wrappers that open independent transactions. Preserve Phase 6 purchasing and Phase 5 read policy composition. See [Phase 7 scope and blockers](../PHASE7_INVENTORY.md).
+
+## Phase 8 optional accounting integration (development)
+
+A reviewed host may supply `accounting` with the pinned ERP revision and explicit per-operation bindings. No configuration or an empty list registers no accounting tools. Bind exact canonical account/financial permissions, current period guards and caller-owned transactions. Recompute actual persisted effects after posting; never echo the plan. Do not use generic voucher endpoints or direct SQL to bypass business services, and do not disable database locks. See [Phase 8 scope and blockers](../PHASE8_ACCOUNTING.md). Existing read, purchasing and inventory policies remain composed.

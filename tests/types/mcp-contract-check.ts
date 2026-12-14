@@ -27,3 +27,8 @@ import type { Phase7InventoryConfig } from "../../src/inventory/index.mjs";
 export function bindInventory<C,A extends CompanyContext>(config: ErpMcpConfig<C,A,NodeRequestLike>, inventory: Phase7InventoryConfig<C>): ErpMcpIntegration<NodeRequestLike,NodeResponseLike> {
   return createIsolatedErpMcpIntegration<C,A>({...config,inventory});
 }
+
+import type { Phase8AccountingConfig } from "../../src/accounting/index.mjs";
+export function bindAccounting<C,A extends CompanyContext>(config: ErpMcpConfig<C,A,NodeRequestLike>, accounting: Phase8AccountingConfig<C>): ErpMcpIntegration<NodeRequestLike,NodeResponseLike> {
+  return createIsolatedErpMcpIntegration<C,A>({...config,accounting});
+}

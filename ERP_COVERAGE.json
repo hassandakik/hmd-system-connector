@@ -239,5 +239,13 @@
     "conditionalToolDefinitions": 22,
     "enabledOperations": 0,
     "verifiedCanonicalInventoryOperations": 0
+  },
+  "phase8": {
+    "status": "isolated_accounting_foundation_implemented_canonical_adapters_pending",
+    "auditFile": "audit/phase8-accounting.json",
+    "operationContracts": 11,
+    "conditionalToolDefinitions": 23,
+    "enabledOperations": 0,
+    "verifiedCanonicalAccountingOperations": 0
   }
 }

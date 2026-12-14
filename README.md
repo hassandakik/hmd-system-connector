@@ -56,3 +56,7 @@ The package exports `hmd-system-connector/purchasing` for an isolated ordinary U
 ## Phase 7 — tracking and inventory foundation (v0.7.0 development)
 
 The package exports `hmd-system-connector/inventory` for isolated, explicit stored tracking/stock/offload-charge reads, revision-checked tracking metadata edits and exact approval-controlled stock transfers, adjustments, offloads and reversals. See [scope and blockers](docs/PHASE7_INVENTORY.md), [source evidence](audit/phase7-inventory.json) and [focused tests](docs/verification/PHASE7_INVENTORY.json). Ten contracts produce up to 22 conditional tools. None is bound to real ERP. Actual service/permission and valuation parity, specialized workflows, and prior phases remain open.
+
+## Phase 8 — accounting and financial operations foundation (v0.8.0 development)
+
+The package exports `hmd-system-connector/accounting` for isolated statement pages, trial balance, ordinary USD voucher detail, recorded FX and reconciliation reads; approval-controlled ordinary USD journals, receipts, payments, append-only exact voucher reversal and exact cash/bank reconciliation match/void. See [scope and blockers](docs/PHASE8_ACCOUNTING.md), [source evidence](audit/phase8-accounting.json) and [focused tests](docs/verification/PHASE8_ACCOUNTING.json). Eleven contracts produce up to 23 conditional tools. None is bound to real ERP. Actual permission/ledger parity, caller-owned transaction adapters and prior phases remain open.

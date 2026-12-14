@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 - Phase 8 isolated accounting foundation (development; phase not complete)
+
+- Add eleven explicit revision-pinned financial contracts: five reads and six approval-controlled mutations, up to 23 conditional MCP tools, absent by default.
+- Validate statement running balances, trial-balance totals and actual differences, exact recorded FX pair/date, positive cent-scale balanced journals and receipt/payment direction, source identity, original-voucher exact reversals, and exact signed cash/bank matching.
+- Require exact actor-bound financial plan, period/revision revalidation and actual-effect read-back comparison in caller-owned transaction. Reconciliation metadata must not post ledger entries. Preserve existing phase approval and permission composition.
+- Add source/route candidate audit and 19 passing synthetic cases. Native Node/TypeScript, canonical ERP bindings, valuation/accounting parity, broader FX workflows and comprehensive Phase 13 CI remain pending. No production or ERP database changes.
+
 ## 0.7.0 - Phase 7 isolated tracking and inventory foundation (development; phase not complete)
 
 - Add ten explicit revision-pinned operation contracts: three reads, one ordinary metadata edit and six approval-controlled inventory mutations. Up to 22 conditional MCP definitions, absent by default.

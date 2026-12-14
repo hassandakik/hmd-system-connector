@@ -31,3 +31,7 @@ The optional isolated purchasing layer accepts scoped attachments, validates an 
 ## Phase 7 tracking and inventory foundation
 
 Optional isolated bindings expose bounded reads, a revision-checked ordinary tracking edit, and sensitive preview/approval/execute tools. Stock plans carry exact before/after quantities and values, journals, and original movement/voucher retirement evidence. The connector checks structural invariants and exact revalidation; the trusted host must enforce authoritative business rules, locks, natural identities, all accounting effects and the caller transaction. No real ERP binding or production endpoint is installed. See docs/PHASE7_INVENTORY.md.
+
+## Phase 8 accounting foundation
+
+Optional isolated bindings expose exact bounded financial reads and approval-controlled posting/reversal/reconciliation. The connector validates statement and trial-balance arithmetic, fixed-scale balanced journals and exact plan/source identity, compares independently reported persisted effects with the approved plan, and aborts on mismatch. The host must use authoritative account attribution, permissions, period locks, transaction and business workflows; no real bindings or production endpoint installed. See docs/PHASE8_ACCOUNTING.md.

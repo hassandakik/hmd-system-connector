@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -86,3 +86,15 @@ assert.equal(inventoryAudit.operations.length,10);
 assert.equal(inventoryAudit.conditionalToolDefinitions,22);
 assert.ok(inventoryAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
 console.log('Phase 7 isolated tracking/inventory foundation validated; no real operations bound.');
+
+assert.equal(accountingFoundationStatus.productionEnabled,false);
+assert.equal(accountingFoundationStatus.operationalToolCount,0);
+assert.equal(accountingFoundationStatus.hostIntegrationReady,false);
+const accountingAudit=JSON.parse(read('audit/phase8-accounting.json'));
+assert.equal(accountingAudit.erpCommit,auditLock.erpCommit);
+assert.equal(accountingAudit.enabledOperations,0);
+assert.equal(accountingAudit.productionEnabled,false);
+assert.equal(accountingAudit.operations.length,11);
+assert.equal(accountingAudit.conditionalToolDefinitions,23);
+assert.ok(accountingAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
+console.log('Phase 8 isolated accounting foundation validated; no real operations bound.');
