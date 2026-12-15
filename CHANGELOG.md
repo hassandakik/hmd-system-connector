@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 - ERP audit evidence refresh
+
+- Refresh the pinned ERP static evidence to `e82a2aa88b69db311f8878f76053e9295c320be7` (ERP 3.7.0) so the ERP-side compatibility gate (ERP PR #3929) reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.
+- Inventory 3 new API routes (2,629 → 2,632 access records; 2,618 → 2,621 registrations): the Ignore Proforma approval read and request routes, `GET`/`POST /api/factory/customer-orders/:id/ignore-proforma`, and the signed-link Shared Online Retail catalog route, `GET /shared-stock/data`. They are unclassified, disabled and require business-action or exclusion review. The literal frontend path `/global-ledger` is no longer referenced (272 → 271 unique literal paths). Reconciled route deltas are unchanged (11 additions, 70 guard replacements, zero unexplained differences).
+- No operation, permission mapping or tool is enabled. The isolated CI run evidence, runtime registration trace and semantic contracts still refer to the earlier ERP revision and remain pending. Production is disabled.
+
 ## 0.4.1 - ERP audit evidence refresh
 
 - Refresh the pinned ERP static evidence to `b22b2d1ce2e434656546a8f80a3966c745b8d647` so the ERP-side compatibility gate (ERP PR #3929) reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.

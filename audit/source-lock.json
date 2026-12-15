@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
   "sources": [
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "cdcf279e2b2149bf89b0cd66b6c77fb69b0eb0c9"
+      "blobSha": "65c8768da0c2e9bdd16210de353a3344f233b3c7"
     },
     {
       "path": "config/route-manifest.json",
-      "blobSha": "237284b89ea5c3ebefc7c32c1f8235c87c7caf8e"
+      "blobSha": "d0ab0d4dcaacc8356aa43a1f850990416954a0fc"
     },
     {
       "path": "server/aiAgentTools.ts",
@@ -21,7 +21,7 @@
     },
     {
       "path": "shared/access-control-v2-route-review.json",
-      "blobSha": "0fd7e701bd0ca7127b4b307c125898074ca736de"
+      "blobSha": "9b3dc3ca17dd210d17d4b213dcd9546a359734d3"
     },
     {
       "path": "shared/permissions-v2-page-catalog.json",
@@ -29,10 +29,10 @@
     }
   ],
   "summary": {
-    "registeredRoutes": 2618,
-    "accessRules": 2629,
-    "unionRouteRecords": 2629,
-    "uniqueRegisteredMethodPaths": 2551,
+    "registeredRoutes": 2621,
+    "accessRules": 2632,
+    "unionRouteRecords": 2632,
+    "uniqueRegisteredMethodPaths": 2554,
     "duplicateRegisteredMethodPaths": 52,
     "middlewareMounts": 89,
     "registrationOnly": 0,
@@ -46,7 +46,7 @@
       "CONNECT": 1,
       "COPY": 1,
       "DELETE": 176,
-      "GET": 1194,
+      "GET": 1196,
       "HEAD": 2,
       "LINK": 1,
       "LOCK": 1,
@@ -59,7 +59,7 @@
       "NOTIFY": 1,
       "OPTIONS": 1,
       "PATCH": 182,
-      "POST": 941,
+      "POST": 942,
       "PROPFIND": 1,
       "PROPPATCH": 1,
       "PURGE": 1,
@@ -101,7 +101,7 @@
       "void": 14
     },
     "pageResources": 30,
-    "candidateReviewKeys": 116,
+    "candidateReviewKeys": 118,
     "candidateKeysWithoutRoute": 0,
     "existingAiTools": 13,
     "existingAiToolsByType": {
