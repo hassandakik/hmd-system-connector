@@ -289,8 +289,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Only exact posted stock-adjustment vouchers; existing deleteStockAdjustmentVoucher supports caller transaction. Actual route registration, delete/reversal permissions, exact type and dependency checks pending. Not quick-adjust reversal.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified conservative same-day exact-value reversal of nonoptional/unmigrated ordinary stock-adjustment vouchers through deleteStockAdjustmentVoucher with exact persisted value, current stock/dependency checks, original Inventory ledger evidence, retirement and residual-journal planning, current role recheck, rollback, audit, read-back and replay prevention. Legacy estimated, duplicate-item, supplier-partner and dependent shapes remain blocked. Not quick-adjust reversal.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     }
   ],

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0 - Exact stock-adjustment reversal
+
+- Bind `adjustment_reverse` to the ERP's caller-owned stock-adjustment deletion service for exact, non-legacy Production, Consumption and Mixed voucher lifecycles.
+- Plan persisted `value_moved`, current nonnegative stock/value, original voucher Inventory entries, residual journal policy and exact voucher retirement before separate human approval.
+- Lock and recompute the entire approved image, reject optional/migrated/deleted/legacy/dependent shapes, reverse through the canonical exact-value service, and read back stock, lifecycle retirement and any residual journal on the connector transaction.
+- Qualify cross-company denial, altered approval, current role revocation, forced post-write rollback, exact voucher retirement, durable movement/audit and replay prevention on PostgreSQL 18 after all 84 migrations.
+- Keep four Phase 7 contracts and broader permission/workflow parity open; production remains disabled.
+
 ## 0.17.0 - Canonical stock adjustment
 
 - Bind `stock_adjust` to the ERP's caller-owned quick-adjustment service with a new canonical non-mutating planner that uses the same quantity and average-cost rules as execution.

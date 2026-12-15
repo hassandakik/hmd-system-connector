@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.17.0",
-  "connectorCommitUnderTest": "working-tree-after-f681af135",
-  "erpCommitUnderTest": "working-tree-after-4d9568c489",
+  "connectorVersion": "0.18.0",
+  "connectorCommitUnderTest": "working-tree-after-e7f4b971c",
+  "erpCommitUnderTest": "working-tree-after-8adbf8f4e",
   "staticAuditCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "database": {
     "engine": "PostgreSQL 18",
@@ -11,8 +11,8 @@
     "productionAccessed": false
   },
   "verified": {
-    "canonicalInventoryBindings": ["tracking_read", "tracking_update", "stock_transfer", "stock_adjust", "transfer_reverse"],
-    "databaseCases": { "passed": 3, "failed": 0 },
+    "canonicalInventoryBindings": ["tracking_read", "tracking_update", "stock_transfer", "stock_adjust", "transfer_reverse", "adjustment_reverse"],
+    "databaseCases": { "passed": 4, "failed": 0 },
     "erpTypecheck": "passed"
   },
   "publicEntryPointEvidence": [
@@ -20,12 +20,13 @@
     "Tracking foreign-company access, role revocation, stale and altered payloads were denied; forced connector-audit failure rolled back both metadata and ERP audit before a successful retry and replay.",
     "Stock transfer/reversal used exact approval, locked plan recomputation, canonical transaction services, durable source identity, persisted stock/value read-back and exact reversal.",
     "Stock adjustment used canonical average-cost planning and execution, an exact balanced perpetual journal, stale-plan and current-role denial, one-winner concurrent execution, replay prevention and persisted stock/journal read-back.",
+    "Stock-adjustment reversal bound exact persisted value, original Inventory ledger evidence, current stock, residual-journal policy and voucher retirement to approval before canonical exact-value deletion and read-back.",
     "A forced connector-audit failure after each business write rolled the whole transaction back."
   ],
   "limits": [
     "Only current active Admin/Developer membership is accepted until canonical V2/legacy permission equivalence is reviewed.",
     "Tracking provider refresh, linked/shared containers, closed records and fee/lifecycle mutation remain blocked.",
-    "Five Phase 7 contracts, broader financial/permission parity and concurrent tracking-write qualification remain incomplete.",
+    "Four Phase 7 contracts, broader financial/permission parity and concurrent tracking-write qualification remain incomplete.",
     "No production endpoint, credentials, migration, deployment or provider call was accessed or enabled."
   ]
 }
