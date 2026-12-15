@@ -2,6 +2,13 @@
   "name": "hmd-system-connector",
   "version": "0.12.1",
   "private": true,
+  "files": [
+    "dist",
+    "src/**/*.mjs",
+    "src/**/*.d.mts",
+    "README.md",
+    "VERSION"
+  ],
   "type": "module",
   "description": "HMD AI connector isolated business workflow foundations through Phase 11",
   "engines": {

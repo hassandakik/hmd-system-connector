@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "version": "0.12.1",
+  "pack": { "files": 61, "compressedBytesApprox": 69000, "unpackedBytesApprox": 288200 },
+  "isolatedInstall": {
+    "freshProject": true,
+    "rootExport": "passed",
+    "reportsExport": "passed",
+    "automationExport": "passed",
+    "defaultEmpty": "passed",
+    "productionRefusal": "passed"
+  },
+  "initialFailure": "dist directory omitted before package files allowlist",
+  "chatgpt": { "installed": false, "published": false, "workspaceTierVerified": false },
+  "productionAccessed": false
+}

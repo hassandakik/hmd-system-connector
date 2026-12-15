@@ -137,3 +137,6 @@ console.log('Phase 11 isolated reporting foundation validated; no canonical repo
 assert.equal(automationFoundationStatus.productionEnabled,false);assert.equal(automationFoundationStatus.operationalToolCount,0);assert.equal(automationFoundationStatus.hostIntegrationReady,false);
 for(const path of ['src/automation/index.mjs','src/automation/index.d.mts','tests/automation.test.mjs','docs/PHASE12_AUTOMATION.md'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 console.log('Phase 12 isolated automation foundation validated; no scheduled writes enabled.');
+for(const path of ['docs/PHASE14_PACKAGING.md','docs/verification/PHASE14_PACKAGE.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
+assert.ok(Array.isArray(pkg.files)&&pkg.files.includes('dist')&&pkg.files.includes('src/**/*.mjs'));
+console.log('Phase 14 package allowlist validated; ChatGPT installation remains unverified.');
