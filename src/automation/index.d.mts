@@ -1,0 +1,1 @@
+export function validateJob(value:unknown):Readonly<Record<string,unknown>>;export function createPhase12Automation(config:unknown):Readonly<{environment:"isolated";productionEnabled:false;runDue(limit?:number):Promise<readonly unknown[]>}>;

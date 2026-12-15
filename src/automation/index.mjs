@@ -1,0 +1,24 @@
+import {mcpAssert,mcpFields,mcpCopy,mcpFreeze,mcpId,mcpText} from "../mcp/common.mjs";
+const PIN="b22b2d1ce2e434656546a8f80a3966c745b8d647";
+const allowed=new Set(["read","alert","prepare_sensitive"]);
+function validateJob(value){
+ const job=mcpFreeze(mcpCopy(value,64000));mcpFields(job,["jobId","companyId","ownerEmployeeId","operationId","mode","schedule","enabled","maxAttempts","nextRunAt"]);
+ mcpAssert(mcpId(job.jobId)&&Number.isSafeInteger(job.companyId)&&job.companyId>0&&mcpId(job.ownerEmployeeId)&&mcpId(job.operationId)&&allowed.has(job.mode)&&typeof job.enabled==="boolean"&&Number.isSafeInteger(job.maxAttempts)&&job.maxAttempts>=1&&job.maxAttempts<=5&&typeof job.nextRunAt==="string","invalid_automation_job");
+ mcpFields(job.schedule,["kind","expression","timeZone"]);mcpAssert(["interval","cron"].includes(job.schedule.kind)&&mcpText(job.schedule.expression,100)&&mcpText(job.schedule.timeZone,100),"invalid_automation_job");return job;
+}
+function createPhase12Automation(config){
+ mcpFields(config,["environment","productionEnabled","erpCommit","store","authorize","executeRead","prepareSensitive","sendAlert","clock"]);
+ mcpAssert(config.environment==="isolated"&&config.productionEnabled===false&&config.erpCommit===PIN&&config.store&&["claimDue","complete","fail","disable"].every(k=>typeof config.store[k]==="function")&&typeof config.authorize==="function"&&typeof config.executeRead==="function"&&typeof config.prepareSensitive==="function"&&typeof config.sendAlert==="function"&&typeof config.clock.now==="function","invalid_automation_host");
+ async function runDue(limit=20){
+  mcpAssert(Number.isSafeInteger(limit)&&limit>=1&&limit<=100,"invalid_automation_limit");const claimed=await config.store.claimDue(config.clock.now(),limit);mcpAssert(Array.isArray(claimed)&&claimed.length<=limit,"invalid_automation_store");const results=[];
+  for(const raw of claimed){const job=validateJob(raw);try{if(!job.enabled)throw Error("disabled");const access=await config.authorize(job);if(!access||access.active!==true||access.companyId!==job.companyId||access.employeeId!==job.ownerEmployeeId)throw Error("revoked");let result;
+    if(job.mode==="read")result=await config.executeRead(job,access);
+    else if(job.mode==="alert")result=await config.sendAlert(job,access);
+    else result=await config.prepareSensitive(job,access); // preparation only: never approve or execute
+    await config.store.complete(job.jobId,result);results.push({jobId:job.jobId,status:"completed"});
+   }catch(error){await config.store.fail(job.jobId,String(error?.message??"failed"));if(["revoked","disabled"].includes(error?.message))await config.store.disable(job.jobId);results.push({jobId:job.jobId,status:"failed"})}}
+  return Object.freeze(results);
+ }
+ return Object.freeze({environment:"isolated",productionEnabled:false,runDue});
+}
+export {createPhase12Automation,validateJob};

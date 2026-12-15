@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 - Phase 12 isolated automation foundation (development; phase not complete)
+
+- Add a durable-store scheduler boundary for authorized reads, alerts and sensitive-action preparation only.
+- Recheck owner identity, company and active access on every run; disable revoked jobs and never approve or execute a sensitive write.
+
 ## 0.11.0 - Phase 11 isolated reporting foundation (development; phase not complete)
 
 - Add explicit, optional report bindings with bounded filters, row schemas, per-record authorization, export permissions and source provenance.

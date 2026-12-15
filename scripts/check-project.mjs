@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus, factoryFoundationStatus, remainingFoundationStatus, reportingFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus, factoryFoundationStatus, remainingFoundationStatus, reportingFoundationStatus, automationFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -134,3 +134,6 @@ assert.equal(reportingFoundationStatus.operationalToolCount,0);
 assert.equal(reportingFoundationStatus.hostIntegrationReady,false);
 for(const path of ['src/reports/index.mjs','src/reports/index.d.mts','tests/reports.test.mjs','docs/PHASE11_REPORTING.md'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 console.log('Phase 11 isolated reporting foundation validated; no canonical reports bound.');
+assert.equal(automationFoundationStatus.productionEnabled,false);assert.equal(automationFoundationStatus.operationalToolCount,0);assert.equal(automationFoundationStatus.hostIntegrationReady,false);
+for(const path of ['src/automation/index.mjs','src/automation/index.d.mts','tests/automation.test.mjs','docs/PHASE12_AUTOMATION.md'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
+console.log('Phase 12 isolated automation foundation validated; no scheduled writes enabled.');

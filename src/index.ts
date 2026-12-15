@@ -109,3 +109,4 @@ export const remainingFoundationStatus = Object.freeze({
 
 /** Phase 11 reporting contracts; canonical report bindings remain host-owned. */
 export const reportingFoundationStatus = Object.freeze({phase:11,implementation:"isolated_reporting_foundation",hostIntegrationReady:false,productionEnabled:false,operationalToolCount:0} as const);
+export const automationFoundationStatus = Object.freeze({phase:12,implementation:"isolated_automation_foundation",hostIntegrationReady:false,productionEnabled:false,operationalToolCount:0} as const);

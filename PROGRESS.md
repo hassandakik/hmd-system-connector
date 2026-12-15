@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.11.0 (Phases 5–11 in progress).
+Target: v1.0.0. Current development version: v0.12.0 (Phases 5–12 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -17,7 +17,7 @@ Progress counts delivered development milestones out of 15, not production readi
 | 9. Factory operations | Isolated production, bales, pressing, dispatch, invoice, sacks, attendance and bonus contracts implemented; actual canonical Factory services and ERP parity pending |
 | 10. Retail, POS and remaining modules | Isolated Retail/ERP POS sale, return, draft, stock-count, Properties rental, employee/party and restricted admin contracts; complete 340-page-action disposition; actual adapters and uncovered workflows pending |
 | 11. Reporting and business intelligence | Isolated bounded report/export contracts implemented; canonical ERP report services, rendered export parity and database qualification pending |
-| 12. Automation and advanced workflows | Pending |
+| 12. Automation and advanced workflows | Isolated durable scheduler boundary implemented; canonical persistent store, delivery adapters and database qualification pending |
 | 13. Security and comprehensive testing | Pending — full CI, all deferred verification, real-db and security/client protocol checks |
 | 14. Plugin packaging and installation | Pending — actual client provisioning and installation |
 | 15. Production rollout | Pending |
