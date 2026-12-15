@@ -1,6 +1,6 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "private": true,
   "files": [
     "dist",
@@ -91,8 +91,22 @@
       "types": "./src/remaining/index.d.mts",
       "import": "./src/remaining/index.mjs"
     },
-    "./reports": { "types": "./src/reports/index.d.mts", "import": "./src/reports/index.mjs" },
-    "./automation": { "types": "./src/automation/index.d.mts", "import": "./src/automation/index.mjs" }
+    "./reports": {
+      "types": "./src/reports/index.d.mts",
+      "import": "./src/reports/index.mjs"
+    },
+    "./automation": {
+      "types": "./src/automation/index.d.mts",
+      "import": "./src/automation/index.mjs"
+    },
+    "./automation/postgres": {
+      "types": "./src/automation/postgres-store.d.mts",
+      "import": "./src/automation/postgres-store.mjs"
+    },
+    "./automation/postgres-schema": {
+      "types": "./src/automation/postgres-schema.d.mts",
+      "import": "./src/automation/postgres-schema.mjs"
+    }
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc -p tsconfig.security.json && tsc -p tsconfig.mcp.json",

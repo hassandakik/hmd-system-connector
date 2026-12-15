@@ -2,8 +2,8 @@ import {mcpAssert,mcpFields,mcpCopy,mcpFreeze,mcpId,mcpText} from "../mcp/common
 const PIN="b22b2d1ce2e434656546a8f80a3966c745b8d647";
 const allowed=new Set(["read","alert","prepare_sensitive"]);
 function validateJob(value){
- const job=mcpFreeze(mcpCopy(value,64000));mcpFields(job,["jobId","companyId","ownerEmployeeId","operationId","mode","schedule","enabled","maxAttempts","nextRunAt"]);
- mcpAssert(mcpId(job.jobId)&&Number.isSafeInteger(job.companyId)&&job.companyId>0&&mcpId(job.ownerEmployeeId)&&mcpId(job.operationId)&&allowed.has(job.mode)&&typeof job.enabled==="boolean"&&Number.isSafeInteger(job.maxAttempts)&&job.maxAttempts>=1&&job.maxAttempts<=5&&typeof job.nextRunAt==="string","invalid_automation_job");
+ const job=mcpFreeze(mcpCopy(value,64000));mcpFields(job,["jobId","claimToken","companyId","ownerEmployeeId","operationId","mode","schedule","enabled","maxAttempts","nextRunAt"]);
+ mcpAssert(mcpId(job.jobId)&&mcpId(job.claimToken)&&Number.isSafeInteger(job.companyId)&&job.companyId>0&&mcpId(job.ownerEmployeeId)&&mcpId(job.operationId)&&allowed.has(job.mode)&&typeof job.enabled==="boolean"&&Number.isSafeInteger(job.maxAttempts)&&job.maxAttempts>=1&&job.maxAttempts<=5&&typeof job.nextRunAt==="string","invalid_automation_job");
  mcpFields(job.schedule,["kind","expression","timeZone"]);mcpAssert(["interval","cron"].includes(job.schedule.kind)&&mcpText(job.schedule.expression,100)&&mcpText(job.schedule.timeZone,100),"invalid_automation_job");return job;
 }
 function createPhase12Automation(config){
@@ -15,8 +15,8 @@ function createPhase12Automation(config){
     if(job.mode==="read")result=await config.executeRead(job,access);
     else if(job.mode==="alert")result=await config.sendAlert(job,access);
     else result=await config.prepareSensitive(job,access); // preparation only: never approve or execute
-    await config.store.complete(job.jobId,result);results.push({jobId:job.jobId,status:"completed"});
-   }catch(error){await config.store.fail(job.jobId,String(error?.message??"failed"));if(["revoked","disabled"].includes(error?.message))await config.store.disable(job.jobId);results.push({jobId:job.jobId,status:"failed"})}}
+    await config.store.complete(job.jobId,job.claimToken,result);results.push({jobId:job.jobId,status:"completed"});
+   }catch(error){await config.store.fail(job.jobId,job.claimToken,String(error?.message??"failed"));if(["revoked","disabled"].includes(error?.message))await config.store.disable(job.jobId,job.claimToken);results.push({jobId:job.jobId,status:"failed"})}}
   return Object.freeze(results);
  }
  return Object.freeze({environment:"isolated",productionEnabled:false,runDue});

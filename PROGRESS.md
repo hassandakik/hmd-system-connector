@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.12.1 (Phases 5–12 in progress).
+Target: v1.0.0. Current development version: v0.13.0 (Phases 5–13 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -17,7 +17,7 @@ Progress counts delivered development milestones out of 15, not production readi
 | 9. Factory operations | Isolated production, bales, pressing, dispatch, invoice, sacks, attendance and bonus contracts implemented; actual canonical Factory services and ERP parity pending |
 | 10. Retail, POS and remaining modules | Isolated Retail/ERP POS sale, return, draft, stock-count, Properties rental, employee/party and restricted admin contracts; complete 340-page-action disposition; actual adapters and uncovered workflows pending |
 | 11. Reporting and business intelligence | Canonical history, real XLSX download, and a 14-source current-state read adapter batch verified on migrated PostgreSQL; financial/period BI coverage pending |
-| 12. Automation and advanced workflows | Canonical scheduled-report authorization, revocation, concurrency and rollback verified on migrated PostgreSQL; connector job persistence and external delivery remain pending |
+| 12. Automation and advanced workflows | Canonical authorization plus fenced durable interval-job claims, completion, retry and revocation disablement verified on migrated PostgreSQL; cron calculation and external delivery remain pending |
 | 13. Security and comprehensive testing | Pending — full CI, all deferred verification, real-db and security/client protocol checks |
 | 14. Plugin packaging and installation | Corrected tarball passed isolated installation and entry-point checks; eligible ChatGPT workspace and identity matrix verification pending |
 | 15. Production rollout | Observe-only pilot, controlled expansion and rollback runbook prepared; execution not authorized |

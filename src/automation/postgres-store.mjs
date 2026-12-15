@@ -1,0 +1,34 @@
+const ident=value=>{if(typeof value!=="string"||!/^[a-z][a-z0-9_]{0,62}$/.test(value))throw Error("invalid_automation_table");return '"'+value+'"'};
+const changed=(result,code)=>{if(result?.rowCount!==1)throw Error(code)};
+
+function createPostgresAutomationStore(pool,{table="hmd_connector_automation_jobs",leaseMs=300000,randomToken}={}){
+ const q=ident(table);
+ if(!pool||typeof pool.connect!=="function"||typeof pool.query!=="function"||!Number.isSafeInteger(leaseMs)||leaseMs<30000||leaseMs>3600000||typeof randomToken!=="function")throw Error("invalid_automation_store");
+ return Object.freeze({
+  async claimDue(now,limit){
+   if(!Number.isSafeInteger(now)||now<0||!Number.isSafeInteger(limit)||limit<1||limit>100)throw Error("invalid_automation_claim");
+   const client=await pool.connect();
+   try{
+    await client.query("BEGIN");
+    const due=await client.query(`SELECT job_id FROM ${q} WHERE enabled=true AND schedule->>'kind'='interval' AND next_run_at<=to_timestamp($1/1000.0) AND (state='scheduled' OR (state='running' AND lease_expires_at<=to_timestamp($1/1000.0))) ORDER BY next_run_at,job_id FOR UPDATE SKIP LOCKED LIMIT $2`,[now,limit]);
+    const jobs=[];
+    for(const row of due.rows){
+     const claimToken=randomToken();if(typeof claimToken!=="string"||claimToken.length<32||claimToken.length>200)throw Error("invalid_automation_claim_token");
+     const claimed=await client.query(`UPDATE ${q} SET state='running',claim_token=$2,lease_expires_at=to_timestamp($3/1000.0),attempt_count=attempt_count+1,updated_at=now() WHERE job_id=$1 AND enabled=true RETURNING job_id AS "jobId",claim_token AS "claimToken",company_id AS "companyId",owner_employee_id AS "ownerEmployeeId",operation_id AS "operationId",mode,schedule,enabled,max_attempts AS "maxAttempts",to_char(next_run_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS "nextRunAt"`,[row.job_id,claimToken,now+leaseMs]);
+     changed(claimed,"automation_claim_lost");jobs.push(claimed.rows[0]);
+    }
+    await client.query("COMMIT");return jobs;
+   }catch(error){await client.query("ROLLBACK").catch(()=>{});throw error}finally{client.release()}
+  },
+  async complete(jobId,claimToken,result){
+   const done=await pool.query(`UPDATE ${q} SET state='scheduled',claim_token=NULL,lease_expires_at=NULL,attempt_count=0,last_error=NULL,last_result=$3::jsonb,last_completed_at=now(),next_run_at=next_run_at+(schedule->>'expression')::interval,updated_at=now() WHERE job_id=$1 AND state='running' AND claim_token=$2 AND schedule->>'kind'='interval'`,[jobId,claimToken,JSON.stringify(result??null)]);changed(done,"automation_claim_lost");
+  },
+  async fail(jobId,claimToken,message){
+   const failed=await pool.query(`UPDATE ${q} SET state=CASE WHEN attempt_count>=max_attempts THEN 'failed' ELSE 'scheduled' END,claim_token=NULL,lease_expires_at=NULL,last_error=left($3,1000),next_run_at=CASE WHEN attempt_count>=max_attempts THEN next_run_at ELSE now()+interval '5 minutes' END,updated_at=now() WHERE job_id=$1 AND state='running' AND claim_token=$2`,[jobId,claimToken,String(message)]);changed(failed,"automation_claim_lost");
+  },
+  async disable(jobId,claimToken){
+   const disabled=await pool.query(`UPDATE ${q} SET enabled=false,state='disabled',claim_token=NULL,lease_expires_at=NULL,updated_at=now() WHERE job_id=$1 AND (claim_token=$2 OR claim_token IS NULL)`,[jobId,claimToken]);changed(disabled,"automation_disable_lost");
+  }
+ });
+}
+export {createPostgresAutomationStore};

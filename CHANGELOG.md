@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0 - Durable isolated automation qualification
+
+- Add an explicit PostgreSQL automation schema and injected store with `FOR UPDATE SKIP LOCKED`, durable leases and exact claim-token fencing.
+- Pass the claim token through completion, failure and revocation disablement so a stale worker cannot commit another worker's outcome.
+- Verify competing claims, interval advancement, stale-token refusal and durable disablement after current authorization revocation on disposable migrated PostgreSQL.
+- Exercise all 14 current-state canonical ERP bindings with non-empty synthetic fixtures and immediate role-revocation denial; sensitive writes and production remain disabled.
+
 ## 0.12.1 - Canonical PostgreSQL report and automation qualification
 
 - Pin Phase 11 separately to ERP `e82a2aa88b69db311f8878f76053e9295c320be7` while preserving the repository-wide static audit at `b22b2d1ce2e434656546a8f80a3966c745b8d647`.
