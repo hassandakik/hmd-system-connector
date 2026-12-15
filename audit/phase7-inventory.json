@@ -125,8 +125,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Provisional V2 resource/action mapping; canonical act_adjust_stock and company/role/location guards required. applyQuickAdjustmentCoreTx candidate.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified conservative same-day ordinary-company adjustment through the canonical planner and applyQuickAdjustmentCoreTx with exact approval, current actor/company/role recheck, locked costing recomputation, no negative stock, balanced perpetual journal, audit, rollback, read-back, concurrent one-winner execution and replay prevention. Broader permission, periodic/missing-account, LAN/offline and correction workflows remain pending.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {

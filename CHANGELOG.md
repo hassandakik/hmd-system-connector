@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 - Canonical stock adjustment
+
+- Bind `stock_adjust` to the ERP's caller-owned quick-adjustment service with a new canonical non-mutating planner that uses the same quantity and average-cost rules as execution.
+- Restrict the initial binding to current-day, ordinary-company adjustments with no negative stock and, for nonzero value, active perpetual inventory plus existing exact Inventory and Inventory Adjustment accounts.
+- Bind separate human approval to the exact stock and balanced journal effect, then lock and recompute it before canonical movement, journal, inventory-value evidence and ERP audit commit on the connector transaction.
+- Qualify company isolation, altered/stale payload denial, current role revocation, forced post-write rollback, one-winner concurrent execution and replay without duplicate movement or journal on PostgreSQL 18 after all 84 migrations.
+- Keep the other five Phase 7 contracts and broader permission/workflow parity open; production remains disabled.
+
 ## 0.16.0 - Canonical container tracking metadata
 
 - Bind `tracking_read` and ordinary `tracking_update` to a new ERP caller-owned service restricted to ETA, transporter, number plate, tracking location, border date and documents-sent date.

@@ -87,10 +87,10 @@ assert.equal(inventoryAudit.conditionalToolDefinitions,22);
 assert.ok(inventoryAudit.operations.every(x=>x.enabled===false));
 assert.deepEqual(
   inventoryAudit.operations.filter(x=>x.status==='verified_canonical_binding_isolated_postgresql').map(x=>x.key).sort(),
-  ['stock_transfer','tracking_read','tracking_update','transfer_reverse']
+  ['stock_adjust','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
-assert.ok(inventoryAudit.operations.filter(x=>!['stock_transfer','tracking_read','tracking_update','transfer_reverse'].includes(x.key)).every(x=>x.status==='canonical_binding_and_parity_pending'));
-console.log('Phase 7 package defaults closed; ERP feature branch qualifies four explicit canonical bindings.');
+assert.ok(inventoryAudit.operations.filter(x=>!['stock_adjust','stock_transfer','tracking_read','tracking_update','transfer_reverse'].includes(x.key)).every(x=>x.status==='canonical_binding_and_parity_pending'));
+console.log('Phase 7 package defaults closed; ERP feature branch qualifies five explicit canonical bindings.');
 
 assert.equal(accountingFoundationStatus.productionEnabled,false);
 assert.equal(accountingFoundationStatus.operationalToolCount,0);
