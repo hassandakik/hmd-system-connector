@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.20.0 - Approval-bound container charges
+
+- Extend the conservative first ordinary USD `container_offload` binding to explicit duties, transport, office, transfer and additional charges using only pre-existing active company accounts.
+- Bind approval to the exact landed stock value, split stock-in journal and each balanced charge voucher; recheck every account before the canonical caller-owned lifecycle writes.
+- Extend `offload_reverse` to bind and retire the exact stock-in and charge voucher set, with persisted charge-total parity and independent read-back.
+- Qualify account revocation, altered approval, forced rollback, concurrent one-winner execution, replay prevention and no duplicate stock or charge work on disposable migrated PostgreSQL.
+- Keep replacement/correction, linked/intercompany and other specialized lifecycle contracts blocked pending dedicated connector schemas and reviewed accounting semantics; production remains disabled.
+
 ## 0.19.0 - Canonical inventory reads and container offload lifecycle
 
 - Bind `stock_read` and `offload_charges_read` to real company-scoped PostgreSQL reads with current active membership, explicit `mod_inventory` permission, POS exclusion and immediate revocation checks.

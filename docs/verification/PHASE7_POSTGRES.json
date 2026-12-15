@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.19.0",
-  "connectorCommitUnderTest": "working-tree-after-84377edb4",
-  "erpCommitUnderTest": "b81acb00a7072896a6a1275083bd39628770dec5",
+  "connectorVersion": "0.20.0",
+  "connectorCommitUnderTest": "working-tree-after-b61b4cc6a",
+  "erpCommitUnderTest": "working-tree-after-b81acb00a",
   "staticAuditCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "database": {
     "engine": "PostgreSQL 18",
@@ -13,7 +13,11 @@
   "verified": {
     "canonicalInventoryBindings": ["tracking_read", "stock_read", "offload_charges_read", "tracking_update", "stock_transfer", "stock_adjust", "container_offload", "offload_reverse", "transfer_reverse", "adjustment_reverse"],
     "databaseCases": { "passed": 6, "failed": 0 },
-    "erpTypecheck": "passed"
+    "nativeOffloadCases": { "passed": 17, "failed": 0 },
+    "erpTypecheck": "passed",
+    "erpTestTypeRatchet": { "errors": 722, "baseline": 722, "newErrors": 0 },
+    "focusedSecurity": { "passed": 124, "skipped": 5, "failed": 0 },
+    "rawSqlAudit": { "sites": 1534, "autoVerified": 757, "reviewed": 777, "outstanding": 0 }
   },
   "publicEntryPointEvidence": [
     "Tracking read/edit used the ERP-owned company-scoped loader and caller-owned metadata service, preserving status, fees, offload state and all unrequested fields.",
@@ -22,14 +26,14 @@
     "Stock adjustment used canonical average-cost planning and execution, an exact balanced perpetual journal, stale-plan and current-role denial, one-winner concurrent execution, replay prevention and persisted stock/journal read-back.",
     "Stock-adjustment reversal bound exact persisted value, original Inventory ledger evidence, current stock, residual-journal policy and voucher retirement to approval before canonical exact-value deletion and read-back.",
     "Stock and offload-charge reads used current active company membership, explicit mod_inventory permission and exact company/item/location/container scoping; foreign records and post-revocation requests were denied.",
-    "Container offload used the canonical caller-owned lifecycle for a first same-day ordinary USD receipt, with exact stock and balanced stock-in journal approval, forced rollback, one-winner concurrency and replay prevention.",
-    "Offload reversal bound exact persisted value_moved, current stock and live stock-in voucher retirement before the complete caller-owned downstream-guard, reversal, state-transition and perpetual-ledger lifecycle.",
+    "Container offload used the canonical caller-owned lifecycle for a first same-day ordinary USD receipt with explicit charges, binding exact landed stock, split stock-in entries and every separate balanced charge voucher to approval; current account revocation, forced rollback, one-winner concurrency and replay prevention were verified.",
+    "Offload reversal bound exact persisted value_moved, current stock, stored charge-total parity and the live stock-in plus charge-voucher retirement set before the complete caller-owned downstream-guard, reversal, state-transition and perpetual-ledger lifecycle.",
     "A forced connector-audit failure after each business write rolled the whole transaction back."
   ],
   "limits": [
     "Only current active Admin/Developer membership is accepted until canonical V2/legacy permission equivalence is reviewed.",
     "Tracking provider refresh, linked/shared containers, closed records and fee/lifecycle mutation remain blocked.",
-    "All ten contracts have isolated bindings, but broader permission equivalence, nonzero connector-supplied offload charges, replacement/correction, linked/specialized workflows and concurrent tracking-write qualification remain incomplete.",
+    "All ten contracts have isolated bindings, including the supported explicit-charge ordinary offload; broader permission equivalence, pre-existing container charges, replacement/correction, linked/intercompany/specialized workflows and concurrent tracking-write qualification remain incomplete.",
     "No production endpoint, credentials, migration, deployment or provider call was accessed or enabled."
   ]
 }
