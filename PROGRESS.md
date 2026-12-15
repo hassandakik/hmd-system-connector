@@ -20,7 +20,7 @@ Progress counts delivered development milestones out of 15, not production readi
 | 12. Automation and advanced workflows | Canonical scheduled-report authorization, revocation, concurrency and rollback verified on migrated PostgreSQL; connector job persistence and external delivery remain pending |
 | 13. Security and comprehensive testing | Pending — full CI, all deferred verification, real-db and security/client protocol checks |
 | 14. Plugin packaging and installation | Corrected tarball passed isolated installation and entry-point checks; eligible ChatGPT workspace and identity matrix verification pending |
-| 15. Production rollout | Pending |
+| 15. Production rollout | Observe-only pilot, controlled expansion and rollback runbook prepared; execution not authorized |
 
 Development milestones delivered: 4/15 (26.7%). Final acceptance is not implied.
 

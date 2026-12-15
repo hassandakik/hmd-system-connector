@@ -140,3 +140,5 @@ console.log('Phase 12 isolated automation foundation validated; no scheduled wri
 for(const path of ['docs/PHASE14_PACKAGING.md','docs/verification/PHASE14_PACKAGE.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 assert.ok(Array.isArray(pkg.files)&&pkg.files.includes('dist')&&pkg.files.includes('src/**/*.mjs'));
 console.log('Phase 14 package allowlist validated; ChatGPT installation remains unverified.');
+assert.ok(existsSync(new URL('docs/PHASE15_ROLLOUT.md',root)));
+console.log('Phase 15 rollout and rollback runbook present; execution remains unauthorized.');
