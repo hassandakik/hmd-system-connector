@@ -7,7 +7,7 @@ Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7
 | Phase/domain | Operation | Kind | Canonical disposition |
 | --- | --- | --- | --- |
 | 5 / cross-domain reads | ERP logistics, SP logistics, Factory tracking, agent adjustments | read/export | `verified-read` through the Report Builder source engine; closed projections, repeatable-read transaction, current membership and role revocation |
-| 5 / inventory | ERP containers, Factory containers, stock item master | read/export | `verified-read` adapter batch; stock-item end-to-end database fixture executed, remaining schemas registered from the same canonical source engine |
+| 5 / inventory | ERP containers, Factory containers, stock item master | read/export | `verified-read` with one synthetic row per source through the connector entry point |
 | 5 / purchasing | Supplier Partner containers, prepayments | read/export | `verified-read` adapter batch; current-state register only, not purchase posting parity |
 | 5 / logistics | Transporter due dates, allocations | read/export | `verified-read` adapter batch; stored registers only |
 | 5 / Retail | Completed sales | read/export | `verified-read` adapter batch; gross completed-sale register only |
@@ -29,4 +29,4 @@ Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7
 | 10 / masters | customer_retire; supplier_retire | sensitive | `adapter-required` |
 | 10 / security | user_permissions; permission_revoke | read, sensitive | `adapter-required`; administrator authority, protected-member policy, audit and durable epoch invalidation required |
 
-The broad read adapter is deliberately limited to 14 `current-state` Report Builder sources. It rejects offset pagination, arbitrary SQL, routes, fields, period/financial sources and any production configuration. Each request constructs a fresh canonical worker grant, performs source authorization before the repeatable-read transaction, and rechecks current authorization per returned record. Source-specific ERP descriptor semantics remain part of the contract; exports must not be interpreted as posting, valuation, settlement or workflow parity.
+The broad read adapter is deliberately limited to 14 `current-state` Report Builder sources. It rejects offset pagination, arbitrary SQL, routes, fields, period/financial sources and any production configuration. Each request constructs a fresh canonical worker grant, performs source authorization before the repeatable-read transaction, and rechecks current authorization per returned record. All 14 bindings were exercised with non-empty synthetic fixtures through the connector entry point after all 84 migrations, then each was denied after current role revocation. Source-specific ERP descriptor semantics remain part of the contract; exports must not be interpreted as posting, valuation, settlement or workflow parity.
