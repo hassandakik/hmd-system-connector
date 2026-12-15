@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
   "sources": [
     {
       "path": "client/src/App.tsx",
@@ -36,7 +36,7 @@
     },
     {
       "path": "client/src/routes/ErpRoutes.tsx",
-      "blobSha": "f3ac3e0bfcec62b33d95106956fe4877214f4d60"
+      "blobSha": "4414a56826b0d8ba83101face1f8c6827538df63"
     },
     {
       "path": "client/src/routes/PosRoutes.tsx",
@@ -76,8 +76,8 @@
     }
   ],
   "summary": {
-    "frontendLiteralOccurrences": 310,
-    "frontendUniqueLiteralPaths": 272,
+    "frontendLiteralOccurrences": 309,
+    "frontendUniqueLiteralPaths": 271,
     "frontendDynamicOccurrences": 1,
     "factoryPageKeys": 62,
     "propertiesNavigationPaths": 39,
@@ -339,14 +339,13 @@
     },
     {
       "source": "client/src/routes/ErpRoutes.tsx",
-      "literalOccurrences": 43,
+      "literalOccurrences": 42,
       "dynamicOccurrences": 0,
       "paths": [
         "/",
         "/agents",
         "/customers",
         "/daybook",
-        "/global-ledger",
         "/help-training",
         "/inventory",
         "/ledger-monthly/:accountId",
