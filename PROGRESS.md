@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.12.0 (Phases 5–12 in progress).
+Target: v1.0.0. Current development version: v0.12.1 (Phases 5–12 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -16,8 +16,8 @@ Progress counts delivered development milestones out of 15, not production readi
 | 8. Accounting and financial operations | Isolated statement, trial balance, voucher, recorded FX and reconciliation reads; approved journal, receipt, payment, exact reversal and reconciliation match/void contracts implemented; canonical adapters and broader accounting scope pending |
 | 9. Factory operations | Isolated production, bales, pressing, dispatch, invoice, sacks, attendance and bonus contracts implemented; actual canonical Factory services and ERP parity pending |
 | 10. Retail, POS and remaining modules | Isolated Retail/ERP POS sale, return, draft, stock-count, Properties rental, employee/party and restricted admin contracts; complete 340-page-action disposition; actual adapters and uncovered workflows pending |
-| 11. Reporting and business intelligence | Isolated bounded report/export contracts implemented; canonical ERP report services, rendered export parity and database qualification pending |
-| 12. Automation and advanced workflows | Isolated durable scheduler boundary implemented; canonical persistent store, delivery adapters and database qualification pending |
+| 11. Reporting and business intelligence | Canonical Report Builder history vertical slice verified on migrated PostgreSQL; generated XLSX download and wider reporting coverage pending |
+| 12. Automation and advanced workflows | Canonical scheduled-report authorization, revocation, concurrency and rollback verified on migrated PostgreSQL; connector job persistence and external delivery remain pending |
 | 13. Security and comprehensive testing | Pending — full CI, all deferred verification, real-db and security/client protocol checks |
 | 14. Plugin packaging and installation | Pending — actual client provisioning and installation |
 | 15. Production rollout | Pending |

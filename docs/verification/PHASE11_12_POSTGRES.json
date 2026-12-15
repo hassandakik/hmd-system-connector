@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.12.1",
+  "connectorCommitUnderTest": "working-tree-after-1cf9b342843ce090523bbab3d461b3d0f36fbc1b",
+  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "staticAuditCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "database": {
+    "engine": "PostgreSQL 18",
+    "scope": "disposable loopback container with synthetic fixtures",
+    "migrationsApplied": { "first": "0001_baseline_schema", "last": "0084_transport_history", "count": 84 },
+    "productionAccessed": false
+  },
+  "verified": {
+    "connectorSuite": { "passed": 245, "failed": 0 },
+    "canonicalReportAdapter": { "passed": 2, "failed": 0 },
+    "canonicalReportAutomationRevocation": { "passed": 1, "failed": 0 },
+    "reportWorkerConcurrencyRollback": { "passed": 7, "failed": 0 },
+    "erpTypecheck": "passed"
+  },
+  "verticalSlice": [
+    "Connector Phase 11 operation invoked the ERP canonical Report Builder history service against migrated PostgreSQL.",
+    "Company, worker principal, named permission, private policy and role were rechecked by the ERP-owned grant.",
+    "Permission and role revocation denied the same connector operation immediately.",
+    "Scheduled worker concurrency, leases, rollback and retry behavior passed the ERP database suite."
+  ],
+  "limits": [
+    "The verified slice returns canonical report-history rows; generated XLSX artifact download through the connector remains unverified.",
+    "Phase 5-10 canonical ERP bindings remain incomplete.",
+    "One preliminary ERP test invocation omitted DATABASE_URL and failed with ECONNREFUSED; it was rerun against the disposable database and passed."
+  ]
+}

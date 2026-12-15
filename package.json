@@ -1,6 +1,6 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "private": true,
   "type": "module",
   "description": "HMD AI connector isolated business workflow foundations through Phase 11",

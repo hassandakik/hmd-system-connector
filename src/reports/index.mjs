@@ -1,7 +1,7 @@
 import { mcpAssert, mcpFields, mcpCopy, mcpFreeze, mcpId, mcpText } from "../mcp/common.mjs";
 import { compileClosedSchema, closedObject } from "../mcp/schema.mjs";
 
-const ERP_COMMIT="b22b2d1ce2e434656546a8f80a3966c745b8d647";
+const ERP_COMMIT="e82a2aa88b69db311f8878f76053e9295c320be7";
 const integer=(minimum,maximum)=>({type:"integer",minimum,maximum});
 const string=(maxLength)=>({type:"string",minLength:1,maxLength});
 

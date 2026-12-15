@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1 - Canonical PostgreSQL report and automation qualification
+
+- Pin Phase 11 separately to ERP `e82a2aa88b69db311f8878f76053e9295c320be7` while preserving the repository-wide static audit at `b22b2d1ce2e434656546a8f80a3966c745b8d647`.
+- Verify the connector report operation through the ERP-owned Report Builder authorization and history service on disposable migrated PostgreSQL 18.
+- Record immediate permission and role revocation plus canonical scheduled-worker concurrency and rollback evidence; generated XLSX download and Phase 5-10 bindings remain open.
+
 ## 0.12.0 - Phase 12 isolated automation foundation (development; phase not complete)
 
 - Add a durable-store scheduler boundary for authorized reads, alerts and sensitive-action preparation only.

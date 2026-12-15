@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";import {createPhase11Reporting} from "../src/reports/index.mjs";
-const pin="b22b2d1ce2e434656546a8f80a3966c745b8d647";
+const pin="e82a2aa88b69db311f8878f76053e9295c320be7";
 const binding=(patch={})=>({name:"hmd_report_inventory",description:"Synthetic inventory report",resource:"inventory",reviewId:"review-11",querySchema:{type:"object",additionalProperties:false,properties:{location:{type:"string",minLength:1,maxLength:40}},required:[]},rowSchema:{type:"object",additionalProperties:false,properties:{quantity:{type:"integer",minimum:0,maximum:999}},required:["quantity"]},run:async(_c,_a,i)=>({companyId:i.companyId,rows:[{recordId:"row-1",data:{quantity:2}}],hasMore:false,sourceRevision:pin,generatedAt:"2026-01-01T00:00:00Z",provenance:[{service:"inventory-service",version:"v1"}]}),authorizeRow:async()=>true,...patch});
 const make=(b=binding())=>createPhase11Reporting({environment:"isolated",productionEnabled:false,erpCommit:pin,bindings:[b]});
 test("reporting defaults closed and refuses production",()=>{assert.equal(createPhase11Reporting({environment:"isolated",productionEnabled:false,erpCommit:pin,bindings:[]}).tools.length,0);assert.throws(()=>createPhase11Reporting({environment:"isolated",productionEnabled:true,erpCommit:pin,bindings:[]}))});
