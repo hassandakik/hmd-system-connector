@@ -1,6 +1,6 @@
 # Canonical ERP operation matrix
 
-This matrix separates connector contracts from callable ERP bindings. `verified-read` means the connector entry point exercised the real canonical ERP service on isolated migrated PostgreSQL with current authorization and revocation. `adapter-required` means only the closed connector contract exists. It is not enabled or complete. No write below is registered in production.
+This matrix separates connector contracts from callable ERP bindings. `verified-read` and `verified-mutation` mean the connector entry point exercised the real canonical ERP service on isolated migrated PostgreSQL with current authorization and revocation. `adapter-required` means only the closed connector contract exists. It is not enabled or complete. No write below is registered in production.
 
 Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7`. Static route-audit revision remains `b22b2d1ce2e434656546a8f80a3966c745b8d647`; it is not runtime truth.
 
@@ -15,7 +15,8 @@ Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7
 | 5 / Factory | Bale records | read/export | `verified-read` adapter batch; current non-deleted records only |
 | 6 / purchasing | purchase import preview; purchase import post | read, sensitive | `adapter-required`; XLSX decoding, supplier/alias policy, natural import identity and atomic canonical posting remain unbound |
 | 7 / inventory | tracking_read; stock_read; offload_charges_read; tracking_update | read, write | `adapter-required` |
-| 7 / inventory | stock_transfer; stock_adjust; container_offload; offload_reverse; transfer_reverse; adjustment_reverse | sensitive | `adapter-required`; exact financial/stock plan, approval, caller transaction and persisted effect parity required |
+| 7 / inventory | stock_transfer; transfer_reverse | sensitive | `verified-mutation`; exact preview and separate human approval, execution-time actor/company/role recheck, locked plan recomputation, canonical ERP caller transaction, nonnegative stock, durable natural identity, audit, forced rollback, persisted read-back, replay prevention and exact reversal verified on migrated PostgreSQL |
+| 7 / inventory | stock_adjust; container_offload; offload_reverse; adjustment_reverse | sensitive | `adapter-required`; exact financial/stock plan, approval, caller transaction and persisted effect parity required |
 | 8 / accounting | statement; trial_balance; voucher_read; fx_rate_read; reconciliation_read | read | `adapter-required`; Report Builder financial sources are intentionally not substituted for these distinct contracts |
 | 8 / accounting | journal_post; receipt_post; payment_post; voucher_reverse; reconciliation_match; reconciliation_void | sensitive | `adapter-required` |
 | 9 / Factory | production_read; bale_read; pressing_read; dispatch_read; invoice_preview_read; sacks_read; attendance_read; bonus_read | read | `adapter-required`; bale export does not complete these workflow reads |

@@ -1,11 +1,12 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "private": true,
   "files": [
     "dist",
     "src/**/*.mjs",
     "src/**/*.d.mts",
+    "schema/*.sql",
     "README.md",
     "VERSION"
   ],

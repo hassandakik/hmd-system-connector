@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0 - First canonical ERP mutations
+
+- Bind approved stock transfer creation and exact transfer reversal to the ERP's transaction-owned canonical services on isolated migrated PostgreSQL.
+- Recheck current active company membership at execution, lock and recompute the immutable approved stock/value plan, disable negative stock, verify persisted effects, and commit ERP audit, approval consumption and connector receipt atomically.
+- Qualify missing approval, altered payload, role revocation, forced post-write rollback, durable ERP and connector idempotency, exact reversal, and public MCP registry entry points with synthetic fixtures only.
+- Repair the isolated security-store SQL proposal so a fresh PostgreSQL installation parses and enforces its closed namespaces and key formats.
+
 ## 0.13.1 - Bounded timezone-aware cron
 
 - Add a closed five-field cron subset with IANA timezone evaluation, minute granularity, bounded search and explicit rejection of unsupported day/month or step syntax.
