@@ -1,6 +1,6 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "private": true,
   "files": [
     "dist",
@@ -106,6 +106,10 @@
     "./automation/postgres-schema": {
       "types": "./src/automation/postgres-schema.d.mts",
       "import": "./src/automation/postgres-schema.mjs"
+    },
+    "./automation/schedule": {
+      "types": "./src/automation/schedule.d.mts",
+      "import": "./src/automation/schedule.mjs"
     }
   },
   "scripts": {
@@ -128,5 +132,21 @@
   },
   "devDependencies": {
     "typescript": "5.8.3"
-  }
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hassandakik/hmd-system-connector.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/hassandakik/hmd-system-connector/issues"
+  },
+  "homepage": "https://github.com/hassandakik/hmd-system-connector#readme"
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.1 - Bounded timezone-aware cron
+
+- Add a closed five-field cron subset with IANA timezone evaluation, minute granularity, bounded search and explicit rejection of unsupported day/month or step syntax.
+- Calculate the next durable run in the fenced completion transaction for both intervals and cron schedules.
+- Verify spring-forward gaps and fall-back repeated local times, while retaining the no-write and no-external-delivery automation defaults.
+
 ## 0.13.0 - Durable isolated automation qualification
 
 - Add an explicit PostgreSQL automation schema and injected store with `FOR UPDATE SKIP LOCKED`, durable leases and exact claim-token fencing.

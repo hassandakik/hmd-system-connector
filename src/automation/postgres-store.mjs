@@ -1,3 +1,5 @@
+import {nextScheduleTime} from "./schedule.mjs";
+
 const ident=value=>{if(typeof value!=="string"||!/^[a-z][a-z0-9_]{0,62}$/.test(value))throw Error("invalid_automation_table");return '"'+value+'"'};
 const changed=(result,code)=>{if(result?.rowCount!==1)throw Error(code)};
 
@@ -10,7 +12,7 @@ function createPostgresAutomationStore(pool,{table="hmd_connector_automation_job
    const client=await pool.connect();
    try{
     await client.query("BEGIN");
-    const due=await client.query(`SELECT job_id FROM ${q} WHERE enabled=true AND schedule->>'kind'='interval' AND next_run_at<=to_timestamp($1/1000.0) AND (state='scheduled' OR (state='running' AND lease_expires_at<=to_timestamp($1/1000.0))) ORDER BY next_run_at,job_id FOR UPDATE SKIP LOCKED LIMIT $2`,[now,limit]);
+    const due=await client.query(`SELECT job_id FROM ${q} WHERE enabled=true AND next_run_at<=to_timestamp($1/1000.0) AND (state='scheduled' OR (state='running' AND lease_expires_at<=to_timestamp($1/1000.0))) ORDER BY next_run_at,job_id FOR UPDATE SKIP LOCKED LIMIT $2`,[now,limit]);
     const jobs=[];
     for(const row of due.rows){
      const claimToken=randomToken();if(typeof claimToken!=="string"||claimToken.length<32||claimToken.length>200)throw Error("invalid_automation_claim_token");
@@ -21,7 +23,7 @@ function createPostgresAutomationStore(pool,{table="hmd_connector_automation_job
    }catch(error){await client.query("ROLLBACK").catch(()=>{});throw error}finally{client.release()}
   },
   async complete(jobId,claimToken,result){
-   const done=await pool.query(`UPDATE ${q} SET state='scheduled',claim_token=NULL,lease_expires_at=NULL,attempt_count=0,last_error=NULL,last_result=$3::jsonb,last_completed_at=now(),next_run_at=next_run_at+(schedule->>'expression')::interval,updated_at=now() WHERE job_id=$1 AND state='running' AND claim_token=$2 AND schedule->>'kind'='interval'`,[jobId,claimToken,JSON.stringify(result??null)]);changed(done,"automation_claim_lost");
+   const client=await pool.connect();try{await client.query("BEGIN");const current=await client.query(`SELECT schedule,(extract(epoch from next_run_at)*1000)::bigint AS next_ms FROM ${q} WHERE job_id=$1 AND state='running' AND claim_token=$2 FOR UPDATE`,[jobId,claimToken]);if(current.rows.length!==1)throw Error("automation_claim_lost");const next=nextScheduleTime(current.rows[0].schedule,Number(current.rows[0].next_ms));const done=await client.query(`UPDATE ${q} SET state='scheduled',claim_token=NULL,lease_expires_at=NULL,attempt_count=0,last_error=NULL,last_result=$4::jsonb,last_completed_at=now(),next_run_at=to_timestamp($3/1000.0),updated_at=now() WHERE job_id=$1 AND state='running' AND claim_token=$2`,[jobId,claimToken,next,JSON.stringify(result??null)]);changed(done,"automation_claim_lost");await client.query("COMMIT")}catch(error){await client.query("ROLLBACK").catch(()=>{});throw error}finally{client.release()}
   },
   async fail(jobId,claimToken,message){
    const failed=await pool.query(`UPDATE ${q} SET state=CASE WHEN attempt_count>=max_attempts THEN 'failed' ELSE 'scheduled' END,claim_token=NULL,lease_expires_at=NULL,last_error=left($3,1000),next_run_at=CASE WHEN attempt_count>=max_attempts THEN next_run_at ELSE now()+interval '5 minutes' END,updated_at=now() WHERE job_id=$1 AND state='running' AND claim_token=$2`,[jobId,claimToken,String(message)]);changed(failed,"automation_claim_lost");

@@ -1,10 +1,11 @@
 import {mcpAssert,mcpFields,mcpCopy,mcpFreeze,mcpId,mcpText} from "../mcp/common.mjs";
+import {nextScheduleTime} from "./schedule.mjs";
 const PIN="b22b2d1ce2e434656546a8f80a3966c745b8d647";
 const allowed=new Set(["read","alert","prepare_sensitive"]);
 function validateJob(value){
  const job=mcpFreeze(mcpCopy(value,64000));mcpFields(job,["jobId","claimToken","companyId","ownerEmployeeId","operationId","mode","schedule","enabled","maxAttempts","nextRunAt"]);
  mcpAssert(mcpId(job.jobId)&&mcpId(job.claimToken)&&Number.isSafeInteger(job.companyId)&&job.companyId>0&&mcpId(job.ownerEmployeeId)&&mcpId(job.operationId)&&allowed.has(job.mode)&&typeof job.enabled==="boolean"&&Number.isSafeInteger(job.maxAttempts)&&job.maxAttempts>=1&&job.maxAttempts<=5&&typeof job.nextRunAt==="string","invalid_automation_job");
- mcpFields(job.schedule,["kind","expression","timeZone"]);mcpAssert(["interval","cron"].includes(job.schedule.kind)&&mcpText(job.schedule.expression,100)&&mcpText(job.schedule.timeZone,100),"invalid_automation_job");return job;
+ mcpFields(job.schedule,["kind","expression","timeZone"]);mcpAssert(["interval","cron"].includes(job.schedule.kind)&&mcpText(job.schedule.expression,100)&&mcpText(job.schedule.timeZone,100),"invalid_automation_job");try{nextScheduleTime(job.schedule,0)}catch{mcpAssert(false,"invalid_automation_job")}return job;
 }
 function createPhase12Automation(config){
  mcpFields(config,["environment","productionEnabled","erpCommit","store","authorize","executeRead","prepareSensitive","sendAlert","clock"]);
