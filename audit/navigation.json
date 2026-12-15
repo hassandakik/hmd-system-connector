@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "sources": [
     {
       "path": "client/src/App.tsx",
@@ -12,7 +12,7 @@
     },
     {
       "path": "client/src/app/PropertiesRoutes.tsx",
-      "blobSha": "277f6bef2de1b0e0d88eac20afd7cea3581bcf13"
+      "blobSha": "14bace80190b75b8e25aac9355c4d0a3c80e115b"
     },
     {
       "path": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
@@ -28,7 +28,7 @@
     },
     {
       "path": "client/src/properties/config/propertiesNavigationHelpers.ts",
-      "blobSha": "c1a47889b830b7469ea84d0b44e422a766d4f74e"
+      "blobSha": "51fe8f8bb3c4d1e31440bb202b6efbecdcd65995"
     },
     {
       "path": "client/src/routes/AppRoutes.tsx",
@@ -36,7 +36,7 @@
     },
     {
       "path": "client/src/routes/ErpRoutes.tsx",
-      "blobSha": "755a4c82445addee15f3f5961e0ad7df06441eed"
+      "blobSha": "f3ac3e0bfcec62b33d95106956fe4877214f4d60"
     },
     {
       "path": "client/src/routes/PosRoutes.tsx",
@@ -44,7 +44,7 @@
     },
     {
       "path": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
-      "blobSha": "e9d81230fe0ee6120b546068849ab8821d178e1b"
+      "blobSha": "ff198ffa1aa7cf3bf6579d83e56c758ebdee17b9"
     },
     {
       "path": "shared/accessControlV2.ts",
@@ -76,11 +76,11 @@
     }
   ],
   "summary": {
-    "frontendLiteralOccurrences": 308,
-    "frontendUniqueLiteralPaths": 270,
+    "frontendLiteralOccurrences": 310,
+    "frontendUniqueLiteralPaths": 272,
     "frontendDynamicOccurrences": 1,
     "factoryPageKeys": 62,
-    "propertiesNavigationPaths": 38,
+    "propertiesNavigationPaths": 39,
     "factoryPermissionKeys": 84,
     "erpFeatureKeys": 21,
     "policyActions": 13,
@@ -98,7 +98,7 @@
     },
     {
       "source": "client/src/app/PropertiesRoutes.tsx",
-      "literalOccurrences": 55,
+      "literalOccurrences": 56,
       "dynamicOccurrences": 1,
       "paths": [
         "/properties/account-groups",
@@ -127,6 +127,7 @@
         "/properties/dashboard",
         "/properties/daybook",
         "/properties/deleted-items",
+        "/properties/global-ledger",
         "/properties/help-training",
         "/properties/import-cycle-diagnostics",
         "/properties/import-stock-items",
@@ -338,13 +339,14 @@
     },
     {
       "source": "client/src/routes/ErpRoutes.tsx",
-      "literalOccurrences": 42,
+      "literalOccurrences": 43,
       "dynamicOccurrences": 0,
       "paths": [
         "/",
         "/agents",
         "/customers",
         "/daybook",
+        "/global-ledger",
         "/help-training",
         "/inventory",
         "/ledger-monthly/:accountId",
@@ -754,6 +756,7 @@
     "/properties/create",
     "/properties/dashboard",
     "/properties/daybook",
+    "/properties/global-ledger",
     "/properties/help-training",
     "/properties/import-stock-items",
     "/properties/intercompany-lifecycle",
