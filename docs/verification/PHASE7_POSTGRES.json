@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.18.0",
-  "connectorCommitUnderTest": "working-tree-after-e7f4b971c",
-  "erpCommitUnderTest": "working-tree-after-8adbf8f4e",
+  "connectorVersion": "0.19.0",
+  "connectorCommitUnderTest": "working-tree-after-84377edb4",
+  "erpCommitUnderTest": "b81acb00a7072896a6a1275083bd39628770dec5",
   "staticAuditCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "database": {
     "engine": "PostgreSQL 18",
@@ -11,8 +11,8 @@
     "productionAccessed": false
   },
   "verified": {
-    "canonicalInventoryBindings": ["tracking_read", "tracking_update", "stock_transfer", "stock_adjust", "transfer_reverse", "adjustment_reverse"],
-    "databaseCases": { "passed": 4, "failed": 0 },
+    "canonicalInventoryBindings": ["tracking_read", "stock_read", "offload_charges_read", "tracking_update", "stock_transfer", "stock_adjust", "container_offload", "offload_reverse", "transfer_reverse", "adjustment_reverse"],
+    "databaseCases": { "passed": 6, "failed": 0 },
     "erpTypecheck": "passed"
   },
   "publicEntryPointEvidence": [
@@ -21,12 +21,15 @@
     "Stock transfer/reversal used exact approval, locked plan recomputation, canonical transaction services, durable source identity, persisted stock/value read-back and exact reversal.",
     "Stock adjustment used canonical average-cost planning and execution, an exact balanced perpetual journal, stale-plan and current-role denial, one-winner concurrent execution, replay prevention and persisted stock/journal read-back.",
     "Stock-adjustment reversal bound exact persisted value, original Inventory ledger evidence, current stock, residual-journal policy and voucher retirement to approval before canonical exact-value deletion and read-back.",
+    "Stock and offload-charge reads used current active company membership, explicit mod_inventory permission and exact company/item/location/container scoping; foreign records and post-revocation requests were denied.",
+    "Container offload used the canonical caller-owned lifecycle for a first same-day ordinary USD receipt, with exact stock and balanced stock-in journal approval, forced rollback, one-winner concurrency and replay prevention.",
+    "Offload reversal bound exact persisted value_moved, current stock and live stock-in voucher retirement before the complete caller-owned downstream-guard, reversal, state-transition and perpetual-ledger lifecycle.",
     "A forced connector-audit failure after each business write rolled the whole transaction back."
   ],
   "limits": [
     "Only current active Admin/Developer membership is accepted until canonical V2/legacy permission equivalence is reviewed.",
     "Tracking provider refresh, linked/shared containers, closed records and fee/lifecycle mutation remain blocked.",
-    "Four Phase 7 contracts, broader financial/permission parity and concurrent tracking-write qualification remain incomplete.",
+    "All ten contracts have isolated bindings, but broader permission equivalence, nonzero connector-supplied offload charges, replacement/correction, linked/specialized workflows and concurrent tracking-write qualification remain incomplete.",
     "No production endpoint, credentials, migration, deployment or provider call was accessed or enabled."
   ]
 }

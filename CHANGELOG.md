@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.19.0 - Canonical inventory reads and container offload lifecycle
+
+- Bind `stock_read` and `offload_charges_read` to real company-scoped PostgreSQL reads with current active membership, explicit `mod_inventory` permission, POS exclusion and immediate revocation checks.
+- Bind the conservative first ordinary USD `container_offload` subset to the canonical caller-owned lifecycle with exact stock and balanced perpetual-journal approval, locked recomputation, audit, forced rollback, concurrent one-winner execution and replay prevention.
+- Bind `offload_reverse` to the complete caller-owned exact-value reversal lifecycle, including downstream guards, stock evidence, voucher retirement, container state, perpetual-ledger synchronization and independent read-back.
+- Qualify all ten Phase 7 contracts through the public connector entry point on PostgreSQL 18 after all 84 migrations; nonzero connector-supplied charges, linked/specialized workflows and broader permission equivalence remain blocked.
+- Keep production, external delivery and client publication disabled.
+
 ## 0.18.0 - Exact stock-adjustment reversal
 
 - Bind `adjustment_reverse` to the ERP's caller-owned stock-adjustment deletion service for exact, non-legacy Production, Consumption and Mixed voucher lifecycles.

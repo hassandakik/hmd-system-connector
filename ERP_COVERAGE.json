@@ -238,7 +238,7 @@
     "operationContracts": 10,
     "conditionalToolDefinitions": 22,
     "enabledOperations": 0,
-    "verifiedCanonicalInventoryOperations": 6
+    "verifiedCanonicalInventoryOperations": 10
   },
   "phase8": {
     "status": "isolated_accounting_foundation_implemented_canonical_adapters_pending",

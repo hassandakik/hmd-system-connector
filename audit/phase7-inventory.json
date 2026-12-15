@@ -48,8 +48,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Company, item and location scope; exact registration and valuation projection review pending.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified company/item/location-scoped current stock through the public connector entry point with active membership, explicit mod_inventory permission, optional value projection and immediate revocation denial.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
@@ -67,8 +67,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Only authorized stored USD amounts.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified one current ordinary stored USD offload record with company/container/location scope, explicit mod_inventory permission and immediate revocation denial.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
@@ -152,8 +152,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Only new ordinary local receipts; executeContainerOffloadLifecycleTx candidate, but exact route order, all accounting guards and receipt mode review pending.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified conservative first same-day ordinary USD receipt with zero connector-supplied charges through executeContainerOffloadLifecycleTx, exact stock and balanced perpetual-journal approval, locked recomputation, rollback, audit, concurrency, replay prevention and read-back. Nonzero charges, replacement/correction and special workflows remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
@@ -171,8 +171,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Route owns transaction and downstream checks; extract caller-owned canonical lifecycle; reverseExistingOffload alone is not the whole route.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified exact same-day zero-charge reversal through a complete caller-owned lifecycle covering downstream guards, persisted value_moved, stock reversal, voucher retirement, container state, perpetual-ledger sync, audit and read-back. Legacy-estimated, charged, linked and specialized workflows remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
