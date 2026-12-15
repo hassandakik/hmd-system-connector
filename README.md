@@ -55,7 +55,7 @@ The package exports `hmd-system-connector/purchasing` for an isolated ordinary U
 
 ## Phase 7 — tracking and inventory foundation (v0.7.0 development)
 
-The package exports `hmd-system-connector/inventory` for isolated, explicit stored tracking/stock/offload-charge reads, revision-checked tracking metadata edits and exact approval-controlled stock transfers, adjustments, offloads and reversals. See [scope and blockers](docs/PHASE7_INVENTORY.md), [source evidence](audit/phase7-inventory.json) and [focused tests](docs/verification/PHASE7_INVENTORY.json). Ten contracts produce up to 22 conditional tools. None is bound to real ERP. Actual service/permission and valuation parity, specialized workflows, and prior phases remain open.
+The package exports `hmd-system-connector/inventory` for isolated, explicit stored tracking/stock/offload-charge reads, revision-checked tracking metadata edits and exact approval-controlled stock transfers, adjustments, offloads and reversals. See [scope and blockers](docs/PHASE7_INVENTORY.md), [source evidence](audit/phase7-inventory.json), [focused contract tests](docs/verification/PHASE7_INVENTORY.json), and [PostgreSQL evidence](docs/verification/PHASE7_POSTGRES.json). Ten contracts produce up to 22 conditional tools. `tracking_read`, `tracking_update`, `stock_transfer` and `transfer_reverse` have real ERP bindings verified through the public connector entry point on disposable migrated PostgreSQL; the other six contracts and broader permission/valuation parity remain open.
 
 ## Phase 8 — accounting and financial operations foundation (v0.8.0 development)
 

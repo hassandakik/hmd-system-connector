@@ -14,7 +14,8 @@ Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7
 | 5 / Properties | Property contracts | read/export | `verified-read` adapter batch; current contract records only |
 | 5 / Factory | Bale records | read/export | `verified-read` adapter batch; current non-deleted records only |
 | 6 / purchasing | purchase import preview; purchase import post | read, sensitive | `adapter-required`; XLSX decoding, supplier/alias policy, natural import identity and atomic canonical posting remain unbound |
-| 7 / inventory | tracking_read; stock_read; offload_charges_read; tracking_update | read, write | `adapter-required` |
+| 7 / inventory | tracking_read; tracking_update | read, write | `verified-read` / `verified-mutation`; company-owned stored metadata only, complete tracking/lifecycle revision, row lock, current role recheck, preserved status/fees, audit, rollback and replay prevention verified on migrated PostgreSQL |
+| 7 / inventory | stock_read; offload_charges_read | read | `adapter-required` |
 | 7 / inventory | stock_transfer; transfer_reverse | sensitive | `verified-mutation`; exact preview and separate human approval, execution-time actor/company/role recheck, locked plan recomputation, canonical ERP caller transaction, nonnegative stock, durable natural identity, audit, forced rollback, persisted read-back, replay prevention and exact reversal verified on migrated PostgreSQL |
 | 7 / inventory | stock_adjust; container_offload; offload_reverse; adjustment_reverse | sensitive | `adapter-required`; exact financial/stock plan, approval, caller transaction and persisted effect parity required |
 | 8 / accounting | statement; trial_balance; voucher_read; fx_rate_read; reconciliation_read | read | `adapter-required`; Report Builder financial sources are intentionally not substituted for these distinct contracts |

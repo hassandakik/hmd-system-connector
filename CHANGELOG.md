@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0 - Canonical container tracking metadata
+
+- Bind `tracking_read` and ordinary `tracking_update` to a new ERP caller-owned service restricted to ETA, transporter, number plate, tracking location, border date and documents-sent date.
+- Hash the complete live tracking/lifecycle/fee snapshot into the revision, lock the company-owned container, reject closed/offloaded records and stale/no-op writes, preserve status and all fee/lifecycle fields, read back the exact result, and audit atomically.
+- Qualify foreign-company denial, role revocation, stale and altered payloads, replay prevention, forced post-write rollback and retry through the public connector entry point on PostgreSQL 18 after all 84 migrations.
+- Keep the other six Phase 7 contracts and broader permission/V2 parity open; production and provider refresh remain disabled.
+
 ## 0.15.0 - Canonical Factory attendance
 
 - Bind `attendance_read` and same-day Beirut `attendance_set` to the ERP's canonical attendance sheet and caller-owned batch service.

@@ -21,8 +21,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Stored data only; actual handler/projection binding pending.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified for one company-owned stored container through the public connector entry point on disposable migrated PostgreSQL; provider refresh is not invoked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
@@ -86,8 +86,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Narrow owned-container metadata edit, not broad tracking PATCH; require lock/CAS and canonical permissions.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified narrow company-owned metadata edit with full tracking/lifecycle revision, row lock, preserved status/fees, audit, rollback and replay prevention. Broader permission equivalence remains pending.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
@@ -105,8 +105,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "createStockTransferTx is a transaction-aware candidate. Review act_transfer_stock and voucher/lifecycle guards; explicitly set allowNegativeInventory=false, optional=false; no approval bypass.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified conservative same-company nonnegative ordinary transfer through createStockTransferTx with exact approval, locked recomputation, durable identity, audit, rollback and read-back. Broader permission and workflow parity remains pending.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
@@ -230,8 +230,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Canonical soft-retirement/deletion path; identify exact registered handler and enforce underlying delete and reversal policy, not generic voucher delete. Existing service owns transaction; caller-owned refactor required.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified conservative same-day exact-value reversal through the caller-owned transfer deletion service with approval, dependency checks, audit, rollback and read-back. Linked, optional, legacy-estimated and dependent shapes remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
     },
     {
