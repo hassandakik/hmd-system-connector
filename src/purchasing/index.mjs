@@ -3,7 +3,7 @@ import { mcpFreeze, mcpId, mcpOpaque, mcpFields, mcpText } from "../mcp/common.m
 import { compileClosedSchema, closedObject } from "../mcp/schema.mjs";
 import { limits, names, cents, fixed, money, decodeCsvText, normalizePurchaseSheet } from "./rows.mjs";
 
-const ERP_COMMIT="f97c2af3fff76080f9b1eaefb549faa21662d926";
+const ERP_COMMIT="b22b2d1ce2e434656546a8f80a3966c745b8d647";
 const PREVIEW="phase6.purchase.preview",POST="phase6.purchase.post";
 const text=(n,min=1)=>({type:"string",minLength:min,maxLength:n});
 const int=(minimum,maximum)=>({type:"integer",minimum,maximum});

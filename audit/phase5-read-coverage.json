@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "productionEnabled": false,
   "enabledOperations": 0,
   "summary": {
@@ -10,7 +10,7 @@
     "resources": 30,
     "registeredRouteRecords": 2622,
     "classifiedReadRouteCandidates": 1,
-    "unclassifiedRouteRecords": 2485
+    "unclassifiedRouteRecords": 2492
   },
   "pageReads": [
     {
@@ -2113,6 +2113,10 @@
     "GET /api/git/summary#1",
     "GET /api/git/transfer-wa-settings#1",
     "GET /api/git/truck-location#1",
+    "GET /api/global-ledger/:targetId/:type/:id/transactions#1",
+    "GET /api/global-ledger/:targetId/accounts#1",
+    "GET /api/global-ledger/companies#1",
+    "GET /api/global-ledger/pins#1",
     "GET /api/global/transactions#1",
     "GET /api/global/transactions/:voucherId/detail#1",
     "GET /api/global/transactions/:voucherId/view-entries#1",
@@ -2700,6 +2704,7 @@
     "PATCH /api/git/containers-wa-settings#1",
     "PATCH /api/git/sp-containers/:id/tracking#1",
     "PATCH /api/git/transfer-wa-settings/:companyId#1",
+    "PATCH /api/global-ledger/pins#1",
     "PATCH /api/insurance/members/:id#1",
     "PATCH /api/insurance/members/:id/toggle#1",
     "PATCH /api/intercompany-container-trading/linked-trades/:tradeId#1",
@@ -3750,6 +3755,8 @@
     "PUT /api/factory/users/:userId#1",
     "PUT /api/factory/v5/container-plans/:planId/containers/:containerId/allocations#1",
     "PUT /api/git/agent-note/:companyId/:agentName#1",
+    "PUT /api/global-ledger/groups#1",
+    "PUT /api/global-ledger/pins#1",
     "PUT /api/intercompany-links/:id#1",
     "PUT /api/intercompany-pos-config#1",
     "PUT /api/language-preference#1",

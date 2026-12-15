@@ -1,7 +1,7 @@
 import { canonical } from "../security/index.mjs";
 import { mcpFields, mcpId, mcpOpaque, mcpText, mcpFreeze } from "../mcp/common.mjs";
 import { specs, require, requestFor, readResult, verifyEffect, planParserFor, blockedParser } from "./contracts.mjs";
-const ERP_COMMIT="f97c2af3fff76080f9b1eaefb549faa21662d926";
+const ERP_COMMIT="b22b2d1ce2e434656546a8f80a3966c745b8d647";
 const prefix="phase7.inventory.";
 function createPhase7Inventory(config){
  mcpFields(config,["environment","productionEnabled","erpCommit","bindings","clock","crypto"]);
