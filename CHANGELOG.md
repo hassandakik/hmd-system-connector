@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.21.0 - Canonical accounting reads and current ERP audit
+
+- Reconcile owner main's deterministic v0.4.2 ERP audit refresh at immutable ERP `e82a2aa88b69db311f8878f76053e9295c320be7`; all 15 Phase 8 reviewed candidate source blobs are unchanged from the older contract-review pin.
+- Regenerate Phase 5 coverage against that pin, retaining both new Ignore Proforma routes as authenticated but blocked candidates across the six affected Factory pages; no operation is enabled.
+- Bind all five Phase 8 read contracts to canonical ERP services at runtime candidate `229354155e1ce233cef20d84f2ee1d3ecfed51d5`: bounded posted statements, complete trial balance, ordinary USD vouchers, exact recorded FX and cash/bank reconciliation state.
+- Enforce current company membership, `mod_accounting`, source-specific financial-field permissions, POS/Create Only exclusion, foreign-company denial and immediate permission revocation.
+- Qualify deterministic statement pagination and page-opening arithmetic, trial-balance parity without a plug, balanced voucher attribution, exact-pair FX, matched reconciliation evidence and fail-closed unsupported shapes through the public connector entry point on migrated disposable PostgreSQL.
+- Keep all six Phase 8 financial mutations, broader/multi-currency workflows, production, deployment and external publication disabled.
+
 ## 0.20.0 - Approval-bound container charges
 
 - Extend the conservative first ordinary USD `container_offload` binding to explicit duties, transport, office, transfer and additional charges using only pre-existing active company accounts.

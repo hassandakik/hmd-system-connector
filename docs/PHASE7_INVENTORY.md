@@ -1,6 +1,6 @@
 # Phase 7 — tracking and inventory (implementation in progress)
 
-ERP static audit pin: `b22b2d1ce2e434656546a8f80a3966c745b8d647`. Production remains disabled. All ten contracts now have isolated feature-branch bindings executing real ERP services with synthetic fixtures on disposable PostgreSQL; no production endpoint, employee, migration, listener or business data is enabled. Phase 5 and Phase 6 gaps remain open.
+ERP operation-contract review pin: `b22b2d1ce2e434656546a8f80a3966c745b8d647`; the repository-wide static audit has since advanced to descendant `e82a2aa88b69db311f8878f76053e9295c320be7`. Production remains disabled. All ten contracts now have isolated feature-branch bindings executing real ERP services with synthetic fixtures on disposable PostgreSQL; no production endpoint, employee, migration, listener or business data is enabled. Phase 5 and Phase 6 gaps remain open.
 
 ## Delivered isolated contracts
 

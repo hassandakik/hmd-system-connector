@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "connectorBase": "4cce5359a25df5eb60f14b3aa396ae1d119ac01f",
-  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
-  "environment": "V8 synthetic execution of staged pure modules and real connector operation service with transactional memory store; not native Node or real ERP",
+  "connectorBase": "ae4f4ac015daa9ac2cbe20a28892d2b932a24c9e",
+  "contractReviewErpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "staticAuditErpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "runtimeErpCommit": "229354155e1ce233cef20d84f2ee1d3ecfed51d5",
+  "environment": "V8 synthetic contract execution plus public connector entry-point and native canonical accounting suites on disposable loopback PostgreSQL 18 after all 84 migrations; synthetic fixtures only",
   "focusedCases": [
     {
       "name": "default empty; full isolated catalog has 23 tools and six sensitive operations",
@@ -83,15 +85,33 @@
   ],
   "passed": 19,
   "failed": 0,
+  "postgresql": {
+    "publicConnectorFiles": 1,
+    "publicConnectorCasesPassed": 1,
+    "publicConnectorCasesFailed": 0,
+    "canonicalReadBindings": 5,
+    "nativeAccountingFiles": 4,
+    "nativeAccountingCasesPassed": 30,
+    "nativeAccountingCasesFailed": 0,
+    "migrationsApplied": 84,
+    "companyIsolation": "passed",
+    "moduleRevocation": "passed",
+    "financialFieldRevocation": "passed",
+    "productionAccessed": false
+  },
+  "sourceCompatibility": {
+    "reviewedCandidateBlobs": 15,
+    "unchangedAtStaticAuditPin": 15,
+    "changedAtStaticAuditPin": 0,
+    "missingAtStaticAuditPin": 0
+  },
   "productionEnabled": false,
   "operationalToolCount": 0,
   "pending": [
-    "native Node focused suite, TypeScript and Phase 13 comprehensive CI",
-    "canonical HMD identity and source-specific permission/field/account scope",
-    "actual caller-transaction statement, trial balance, voucher, FX and cash/bank adapters",
     "actual journal, payment, receipt, append-only reversal, reconciliation match/void transaction bindings and authoritative read-back comparison",
-    "ERP date locks, accounting parity, durable source identities and receipt reconciliation, concurrency and rollback",
+    "ERP mutation date locks, durable source identities and receipt reconciliation, mutation concurrency and rollback",
     "non-USD posting, multi-currency valuation/revaluation, FX write policy, complex linked and other module-specific posting, statement imports/exports and other deferred phase scope",
+    "broader Phase 13 CI and native MCP client interoperability",
     "all prior phase blockers"
   ]
 }

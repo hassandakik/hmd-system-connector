@@ -59,7 +59,7 @@ The package exports `hmd-system-connector/inventory` for isolated, explicit stor
 
 ## Phase 8 — accounting and financial operations foundation (v0.8.0 development)
 
-The package exports `hmd-system-connector/accounting` for isolated statement pages, trial balance, ordinary USD voucher detail, recorded FX and reconciliation reads; approval-controlled ordinary USD journals, receipts, payments, append-only exact voucher reversal and exact cash/bank reconciliation match/void. See [scope and blockers](docs/PHASE8_ACCOUNTING.md), [source evidence](audit/phase8-accounting.json) and [focused tests](docs/verification/PHASE8_ACCOUNTING.json). Eleven contracts produce up to 23 conditional tools. None is bound to real ERP. Actual permission/ledger parity, caller-owned transaction adapters and prior phases remain open.
+The package exports `hmd-system-connector/accounting` for isolated statement pages, trial balance, ordinary USD voucher detail, recorded FX and reconciliation reads; approval-controlled ordinary USD journals, receipts, payments, append-only exact voucher reversal and exact cash/bank reconciliation match/void. See [scope and blockers](docs/PHASE8_ACCOUNTING.md), [source evidence](audit/phase8-accounting.json) and [focused tests](docs/verification/PHASE8_ACCOUNTING.json). Eleven contracts produce up to 23 conditional tools. All five reads have fail-closed canonical ERP bindings verified through the public connector entry point on migrated disposable PostgreSQL; the six financial mutations, multi-currency/specialized workflows and broader parity remain open.
 
 ## Phase 9 — Factory operations foundation (v0.9.0 development)
 

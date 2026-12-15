@@ -1,8 +1,16 @@
 {
   "schemaVersion": 1,
   "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "staticAuditCompatibilityCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "runtimeEvidenceCommit": "229354155e1ce233cef20d84f2ee1d3ecfed51d5",
+  "reviewedSourceCompatibility": {
+    "unchanged": 15,
+    "changed": 0,
+    "missing": 0
+  },
   "productionEnabled": false,
   "enabledOperations": 0,
+  "verifiedIsolatedBindings": 5,
   "operationContracts": 11,
   "conditionalToolDefinitions": 23,
   "operations": [
@@ -93,8 +101,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Use the authoritative posted balance engine, scope party attribution and page opening to authorized records; registration order and exact handler binding pending.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding uses the authoritative posted balance engine and shared party-attribution rules, deterministic entry ordering, exact offset-page opening, one-row hasMore proof and target-specific current financial-field permission.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -110,8 +118,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Full authorized company scope; preserve all rows and actual imbalance; unsupported rows or excessive size deny whole report. Actual report permission mapping pending.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding delegates to buildTrialBalance, preserves actual imbalance and denies null/unassigned or over-200-row reports. Complete disclosure conservatively requires all four financial-field permissions.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -153,8 +161,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Only ordinary ERP-module USD Journal/Payment/Receipt details, source and field projection; exact handler review pending.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding reads only live ordinary ERP USD Journal/Payment/Receipt evidence, applies canonical target priority, requires exact two-sided balance and conservatively requires all four financial-field permissions.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -184,8 +192,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Exact company/pair and recorded effective date <= as-of; no market, future, inverted or guessed rates. Endpoint/policy mapping still provisional.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding delegates to the recorded-rate store for the latest positive exact USD pair not after as-of; no market, future, cross-pair inversion or guessed rate.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -201,8 +209,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Authorized existing statement-line state; use canonical account attribution, currency and live-entry eligibility.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding delegates to cashBankStatementDetailTx, requires exact cent-scale unmatched or live matched evidence and current bank-balance permission, and fails closed on stale or mismatched currency/amount state.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -431,6 +439,28 @@
       "path": "server/services/accounting/exchange-rate-writes/saveCompanyExchangeRate.ts",
       "blobSha": "993a8c2c87883d0be67d9241e0d2ff23b5e242ce",
       "status": "source_inspected_not_canonical_binding_verified"
+    }
+  ],
+  "runtimeSourceReview": [
+    {
+      "path": "server/services/accounting/connectorAccountingReadService.ts",
+      "blobSha": "79680976085ab60f5271638f4adef1c5276d347e",
+      "status": "verified_isolated_read_service"
+    },
+    {
+      "path": "server/services/hmdConnector/accountingReadBindings.ts",
+      "blobSha": "6fe46616e2bc20c45f554bff159be3cce6d6e0cd",
+      "status": "verified_isolated_host_binding"
+    },
+    {
+      "path": "server/services/reportBuilder/source-engine/accountStatementSource.ts",
+      "blobSha": "0bd2cef3b7bb75b40641e69c619543a5dfbaf2dd",
+      "status": "verified_canonical_bounded_statement_service"
+    },
+    {
+      "path": "tests/hmd-connector-accounting-reads.database.test.ts",
+      "blobSha": "ef15997dcd8979fc374295fd8a8c4efaf3412e4a",
+      "status": "passed_public_connector_postgresql_fixture"
     }
   ],
   "excluded": [

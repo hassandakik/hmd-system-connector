@@ -25,9 +25,23 @@ const coverage = validateCoverageSeed(JSON.parse(read('audit/phase1-seed.json'))
 console.log('Project consistency passed: version ' + version + ', ' + coverage.modules.length + ' proposed module families, zero audited or enabled.');
 
 const auditLock=JSON.parse(read('audit/source-lock.json'));
+// Phase 6-10 operation contracts were reviewed against this immutable ancestor.
+// The repository-wide route inventory may advance independently only when its
+// compatibility evidence remains explicit and production stays closed.
+const contractReviewErpCommit='b22b2d1ce2e434656546a8f80a3966c745b8d647';
 validateAudit(JSON.parse(read('audit/routes.json')),JSON.parse(read('audit/catalog.json')),auditLock,JSON.parse(read('ERP_COVERAGE.json')));
 validateNavigation(JSON.parse(read('audit/navigation.json')),auditLock.erpCommit);
 console.log('Phase 2 static audit consistency passed; no operations enabled.');
+const auditCompatibility=JSON.parse(read('docs/verification/ERP_AUDIT_COMPATIBILITY.json'));
+assert.equal(auditCompatibility.staticAuditCommit,auditLock.erpCommit);
+assert.equal(auditCompatibility.operationContractReviewCommit,contractReviewErpCommit);
+assert.equal(auditCompatibility.reviewedPathCompatibility.total,105);
+assert.equal(auditCompatibility.reviewedPathCompatibility.changed,0);
+assert.equal(auditCompatibility.reviewedPathCompatibility.missing,0);
+assert.equal(auditCompatibility.recordedBlobVerification.matched,104);
+assert.equal(auditCompatibility.recordedBlobVerification.mismatched,1);
+assert.equal(auditCompatibility.phase5Coverage.enabledOperations,0);
+console.log('Static audit compatibility recorded; one Phase 10 source review remains explicitly stale and blocked.');
 
 const reconciliation=JSON.parse(read('audit/reconciliation.json'));
 assert.equal(reconciliation.erpCommit,auditLock.erpCommit);
@@ -68,7 +82,7 @@ assert.equal(purchasingFoundationStatus.productionEnabled,false);
 assert.equal(purchasingFoundationStatus.operationalToolCount,0);
 assert.equal(purchasingFoundationStatus.hostIntegrationReady,false);
 const purchaseAudit=JSON.parse(read('audit/phase6-purchasing.json'));
-assert.equal(purchaseAudit.erpCommit,auditLock.erpCommit);
+assert.equal(purchaseAudit.erpCommit,contractReviewErpCommit);
 assert.equal(purchaseAudit.enabledOperations,0);
 assert.equal(purchaseAudit.productionEnabled,false);
 assert.equal(purchaseAudit.routes.length,5);
@@ -79,7 +93,7 @@ assert.equal(inventoryFoundationStatus.productionEnabled,false);
 assert.equal(inventoryFoundationStatus.operationalToolCount,0);
 assert.equal(inventoryFoundationStatus.hostIntegrationReady,false);
 const inventoryAudit=JSON.parse(read('audit/phase7-inventory.json'));
-assert.equal(inventoryAudit.erpCommit,auditLock.erpCommit);
+assert.equal(inventoryAudit.erpCommit,contractReviewErpCommit);
 assert.equal(inventoryAudit.enabledOperations,0);
 assert.equal(inventoryAudit.productionEnabled,false);
 assert.equal(inventoryAudit.operations.length,10);
@@ -95,19 +109,25 @@ assert.equal(accountingFoundationStatus.productionEnabled,false);
 assert.equal(accountingFoundationStatus.operationalToolCount,0);
 assert.equal(accountingFoundationStatus.hostIntegrationReady,false);
 const accountingAudit=JSON.parse(read('audit/phase8-accounting.json'));
-assert.equal(accountingAudit.erpCommit,auditLock.erpCommit);
+assert.equal(accountingAudit.erpCommit,contractReviewErpCommit);
+assert.equal(accountingAudit.staticAuditCompatibilityCommit,auditLock.erpCommit);
 assert.equal(accountingAudit.enabledOperations,0);
 assert.equal(accountingAudit.productionEnabled,false);
 assert.equal(accountingAudit.operations.length,11);
 assert.equal(accountingAudit.conditionalToolDefinitions,23);
-assert.ok(accountingAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
-console.log('Phase 8 isolated accounting foundation validated; no real operations bound.');
+assert.ok(accountingAudit.operations.every(x=>x.enabled===false));
+assert.deepEqual(
+  accountingAudit.operations.filter(x=>x.status==='verified_isolated_binding').map(x=>x.key).sort(),
+  ['fx_rate_read','reconciliation_read','statement','trial_balance','voucher_read']
+);
+assert.equal(accountingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,6);
+console.log('Phase 8 package defaults closed; ERP feature branch qualifies all five canonical reads.');
 
 assert.equal(factoryFoundationStatus.productionEnabled,false);
 assert.equal(factoryFoundationStatus.operationalToolCount,0);
 assert.equal(factoryFoundationStatus.hostIntegrationReady,false);
 const factoryAudit=JSON.parse(read('audit/phase9-factory.json'));
-assert.equal(factoryAudit.erpCommit,auditLock.erpCommit);
+assert.equal(factoryAudit.erpCommit,contractReviewErpCommit);
 assert.equal(factoryAudit.enabledOperations,0);
 assert.equal(factoryAudit.productionEnabled,false);
 assert.equal(factoryAudit.operations.length,17);
@@ -125,12 +145,12 @@ assert.equal(remainingFoundationStatus.operationalToolCount,0);
 assert.equal(remainingFoundationStatus.hostIntegrationReady,false);
 const remainingAudit=JSON.parse(read('audit/phase10-remaining.json'));
 const remainingPages=JSON.parse(read('audit/phase10-page-disposition.json'));
-assert.equal(remainingAudit.erpCommit,auditLock.erpCommit);
+assert.equal(remainingAudit.erpCommit,contractReviewErpCommit);
 assert.equal(remainingAudit.enabledOperations,0);
 assert.equal(remainingAudit.operations.length,25);
 assert.equal(remainingAudit.conditionalToolDefinitions,45);
 assert.ok(remainingAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
-assert.equal(remainingPages.erpCommit,auditLock.erpCommit);
+assert.equal(remainingPages.erpCommit,contractReviewErpCommit);
 assert.equal(remainingPages.pageCount,94);
 assert.equal(remainingPages.records.length,340);
 assert.equal(new Set(remainingPages.records.map(x=>x.id)).size,340);

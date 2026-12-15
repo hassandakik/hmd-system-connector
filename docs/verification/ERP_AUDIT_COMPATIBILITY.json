@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "staticAuditCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "operationContractReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "phase5Coverage": {
+    "pageReadActions": 142,
+    "authenticatedRouteIds": 2618,
+    "registeredRouteRecords": 2632,
+    "classifiedReadRouteCandidates": 2,
+    "unclassifiedRouteRecords": 2493,
+    "newBlockedAuthenticatedRoutes": [
+      "GET /api/factory/customer-orders/:id/ignore-proforma#1",
+      "POST /api/factory/customer-orders/:id/ignore-proforma#1"
+    ],
+    "enabledOperations": 0
+  },
+  "reviewedPathCompatibility": {
+    "phase6": { "paths": 9, "unchangedFromContractReviewToStaticAudit": 9 },
+    "phase7": { "paths": 20, "unchangedFromContractReviewToStaticAudit": 20 },
+    "phase8": { "paths": 15, "unchangedFromContractReviewToStaticAudit": 15 },
+    "phase9": { "paths": 26, "unchangedFromContractReviewToStaticAudit": 26 },
+    "phase10": { "paths": 35, "unchangedFromContractReviewToStaticAudit": 35 },
+    "total": 105,
+    "changed": 0,
+    "missing": 0
+  },
+  "recordedBlobVerification": {
+    "matched": 104,
+    "mismatched": 1,
+    "mismatch": {
+      "phase": 10,
+      "path": "server/routes/pos/posDraftRoutes.ts",
+      "recordedBlob": "d4f62e7a2a13e781cdf30525fec2f2bd988c82ff",
+      "contractReviewCommitBlob": "8940bcd2fb829ef46d3acf2a38de5dc401f9c93d",
+      "reason": "The recorded source predates the contract-review pin and lacks later draft currency metadata. Phase 10 POS draft parity remains unverified and blocked pending a renewed semantic review."
+    }
+  },
+  "deterministicStaticAuditReproduced": true,
+  "productionEnabled": false,
+  "productionAccessed": false
+}

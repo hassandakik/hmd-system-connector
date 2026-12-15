@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
   "productionEnabled": false,
   "enabledOperations": 0,
   "summary": {
@@ -8,9 +8,9 @@
     "viewActions": 94,
     "exportActions": 48,
     "resources": 30,
-    "registeredRouteRecords": 2622,
-    "classifiedReadRouteCandidates": 1,
-    "unclassifiedRouteRecords": 2492
+    "registeredRouteRecords": 2632,
+    "classifiedReadRouteCandidates": 2,
+    "unclassifiedRouteRecords": 2493
   },
   "pageReads": [
     {
@@ -598,7 +598,9 @@
       "pageId": "factory.stock-allocation",
       "resource": "factory.customer_orders",
       "action": "view",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "status": "blocked_pending_semantic_review_and_host_binding"
     },
     {
@@ -606,7 +608,9 @@
       "pageId": "factory.stock-allocation.proforma-new",
       "resource": "factory.customer_orders",
       "action": "view",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "status": "blocked_pending_semantic_review_and_host_binding"
     },
     {
@@ -614,7 +618,9 @@
       "pageId": "factory.stock-allocation.proforma-edit",
       "resource": "factory.customer_orders",
       "action": "view",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "status": "blocked_pending_semantic_review_and_host_binding"
     },
     {
@@ -622,7 +628,9 @@
       "pageId": "factory.invoicing",
       "resource": "factory.customer_orders",
       "action": "view",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "status": "blocked_pending_semantic_review_and_host_binding"
     },
     {
@@ -638,7 +646,9 @@
       "pageId": "factory.sales.new",
       "resource": "factory.customer_orders",
       "action": "view",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "status": "blocked_pending_semantic_review_and_host_binding"
     },
     {
@@ -646,7 +656,9 @@
       "pageId": "factory.sales.verify",
       "resource": "factory.customer_orders",
       "action": "view",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "status": "blocked_pending_semantic_review_and_host_binding"
     },
     {
@@ -1767,6 +1779,7 @@
     "GET /api/factory/customer-orders/:id/export/excel#1",
     "GET /api/factory/customer-orders/:id/export/excel#2",
     "GET /api/factory/customer-orders/:id/finalize-preview#1",
+    "GET /api/factory/customer-orders/:id/ignore-proforma#1",
     "GET /api/factory/customer-orders/:id/loading-dispatches#1",
     "GET /api/factory/customer-orders/:id/loading-dispatches/:dispatchId#1",
     "GET /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/allocations#1",
@@ -3043,6 +3056,7 @@
     "POST /api/factory/customer-orders/:id/finalize#1",
     "POST /api/factory/customer-orders/:id/finalize-loading#1",
     "POST /api/factory/customer-orders/:id/force-sync-bale-status#1",
+    "POST /api/factory/customer-orders/:id/ignore-proforma#1",
     "POST /api/factory/customer-orders/:id/loading-dispatches#1",
     "POST /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/cancel#1",
     "POST /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/close#1",

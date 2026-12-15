@@ -2,7 +2,7 @@
 
 This matrix separates connector contracts from callable ERP bindings. `verified-read` and `verified-mutation` mean the connector entry point exercised the real canonical ERP service on isolated migrated PostgreSQL with current authorization and revocation. `adapter-required` means only the closed connector contract exists. It is not enabled or complete. No write below is registered in production.
 
-Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7`. Static route-audit revision remains `b22b2d1ce2e434656546a8f80a3966c745b8d647`; it is not runtime truth.
+Repository-wide static route-audit revision: `e82a2aa88b69db311f8878f76053e9295c320be7`. Phase 6–10 operation-contract source review remains separately pinned to its ancestor `b22b2d1ce2e434656546a8f80a3966c745b8d647`; the 15 Phase 8 reviewed candidate blobs are byte-identical at the newer static pin. Current Phase 8 runtime evidence revision: `229354155e1ce233cef20d84f2ee1d3ecfed51d5`. None is production truth.
 
 | Phase/domain | Operation | Kind | Canonical disposition |
 | --- | --- | --- | --- |
@@ -20,14 +20,14 @@ Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7
 | 7 / inventory | stock_adjust | sensitive | `verified-mutation`; same-day ordinary-company subset, canonical average-cost planner, exact stock and balanced perpetual-journal approval, current actor/company/role recheck, locked recomputation, canonical movement/journal/value evidence, forced rollback, persisted read-back, concurrent one-winner execution and replay prevention verified on migrated PostgreSQL |
 | 7 / inventory | adjustment_reverse | sensitive | `verified-mutation`; exact persisted non-legacy stock/value and original Inventory ledger evidence, voucher retirement and residual-journal policy bound to approval; optional/migrated/deleted/dependent shapes blocked; canonical exact-value service, rollback, read-back, audit and replay prevention verified on migrated PostgreSQL |
 | 7 / inventory | container_offload; offload_reverse | sensitive | `verified-mutation`; conservative first same-day ordinary USD receipt with explicit pre-existing charge accounts, exact landed stock and balanced stock-in/charge-voucher approval, canonical lifecycle, downstream reversal guards, exact voucher-set retirement, rollback, one-winner concurrency, replay prevention and persisted read-back verified; replacement/correction and linked/intercompany/specialized workflows remain blocked |
-| 8 / accounting | statement; trial_balance; voucher_read; fx_rate_read; reconciliation_read | read | `adapter-required`; Report Builder financial sources are intentionally not substituted for these distinct contracts |
+| 8 / accounting | statement; trial_balance; voucher_read; fx_rate_read; reconciliation_read | read | `verified-read`; canonical posted attribution/balance engine, trial-balance service, ordinary USD voucher evidence, recorded-rate store and cash/bank reconciliation service; exact current membership/module/financial-field permissions, foreign-company denial and revocation verified on migrated PostgreSQL; unsupported shapes fail closed |
 | 8 / accounting | journal_post; receipt_post; payment_post; voucher_reverse; reconciliation_match; reconciliation_void | sensitive | `adapter-required` |
 | 9 / Factory | attendance_read | read | `verified-read`; one company-owned worker/date through the canonical attendance sheet, with current membership and role revocation |
 | 9 / Factory | production_read; bale_read; pressing_read; dispatch_read; invoice_preview_read; sacks_read; bonus_read | read | `adapter-required`; bale export does not complete these workflow reads |
 | 9 / Factory | attendance_set | write | `verified-mutation`; same-day Beirut only, exact revision, current actor/company recheck, worker lock, canonical caller transaction, persisted read-back, audit, rollback and replay prevention verified on migrated PostgreSQL |
 | 9 / Factory | pressing_confirm | write | `adapter-required`; independently verified physical scan evidence remains unbound |
 | 9 / Factory | production_end; bale_batch_create; pressing_finalize; dispatch_ride; invoice_generate; sacks_move; bonus_pay | sensitive | `adapter-required` |
-| 10 / Retail and POS | retail_item; retail_sale; pos_draft; stock_count; draft_create; draft_update | read, write | `adapter-required` |
+| 10 / Retail and POS | retail_item; retail_sale; pos_draft; stock_count; draft_create; draft_update | read, write | `adapter-required`; the recorded `posDraftRoutes.ts` review predates the declared contract pin's currency metadata and is explicitly stale pending renewed semantic review |
 | 10 / Retail and POS | retail_sale_post; erp_pos_post; retail_return; draft_delete; count_finalize | sensitive | `adapter-required` |
 | 10 / Properties | rental_unit; rental_payment; rental_note | read, write | `adapter-required`; contract export is not rental ledger parity |
 | 10 / Properties | rental_receive; rental_reverse | sensitive | `adapter-required` |
