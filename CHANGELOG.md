@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 - Phase 11 isolated reporting foundation (development; phase not complete)
+
+- Add explicit, optional report bindings with bounded filters, row schemas, per-record authorization, export permissions and source provenance.
+- Reject production, cross-company results, unauthorized rows, duplicate records, unbounded output and reports without canonical source revisions.
+- Keep actual ERP report services, rendered-file parity and PostgreSQL integration pending; no operation is enabled by default.
+
 ## 0.10.0 - Phase 10 isolated Retail, POS and remaining modules foundation (development; phase not complete)
 
 - Add 25 explicit contracts, 11 reads, four ordinary writes and ten sensitive operations (45 conditional MCP definitions, absent by default). Include Retail/ERP POS, drafts, exact refunds, verified physical counts, Properties rental receipts and retirement, employee/party metadata and restricted named-permission revocation.

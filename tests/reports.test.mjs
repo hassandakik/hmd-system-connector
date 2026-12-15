@@ -1,0 +1,16 @@
+import test from "node:test";import assert from "node:assert/strict";import {createPhase11Reporting} from "../src/reports/index.mjs";
+const pin="b22b2d1ce2e434656546a8f80a3966c745b8d647";
+const binding=(patch={})=>({name:"hmd_report_inventory",description:"Synthetic inventory report",resource:"inventory",reviewId:"review-11",querySchema:{type:"object",additionalProperties:false,properties:{location:{type:"string",minLength:1,maxLength:40}},required:[]},rowSchema:{type:"object",additionalProperties:false,properties:{quantity:{type:"integer",minimum:0,maximum:999}},required:["quantity"]},run:async(_c,_a,i)=>({companyId:i.companyId,rows:[{recordId:"row-1",data:{quantity:2}}],hasMore:false,sourceRevision:pin,generatedAt:"2026-01-01T00:00:00Z",provenance:[{service:"inventory-service",version:"v1"}]}),authorizeRow:async()=>true,...patch});
+const make=(b=binding())=>createPhase11Reporting({environment:"isolated",productionEnabled:false,erpCommit:pin,bindings:[b]});
+test("reporting defaults closed and refuses production",()=>{assert.equal(createPhase11Reporting({environment:"isolated",productionEnabled:false,erpCommit:pin,bindings:[]}).tools.length,0);assert.throws(()=>createPhase11Reporting({environment:"isolated",productionEnabled:true,erpCommit:pin,bindings:[]}))});
+test("authoritative report preserves provenance and bounded export",async()=>{const layer=make(),op=layer.tools[0].operation;const out=await op.execute({}, {}, {operationId:op.id,version:op.version,resource:"inventory",action:"export",risk:"read",companyId:7,input:{limit:10,offset:0,format:"xlsx",filters:{}}});assert.equal(out.companyId,7);assert.equal(out.provenance[0].service,"inventory-service")});
+test("cross-company and unauthorized rows fail closed",async()=>{
+ const cases=[
+  binding({run:async(_c,_a,i)=>({companyId:i.companyId+1,rows:[],hasMore:false,sourceRevision:pin,generatedAt:"2026-01-01T00:00:00Z",provenance:[{service:"inventory-service",version:"v1"}]})}),
+  binding({authorizeRow:async()=>false})
+ ];
+ for(const b of cases){
+  const op=make(b).tools[0].operation;
+  await assert.rejects(()=>op.execute({}, {}, {operationId:op.id,version:op.version,resource:"inventory",action:"export",risk:"read",companyId:7,input:{limit:10,offset:0,format:"json",filters:{}}}));
+ }
+});

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus, factoryFoundationStatus, remainingFoundationStatus } from '../dist/index.js';
+import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus, factoryFoundationStatus, remainingFoundationStatus, reportingFoundationStatus } from '../dist/index.js';
 import { validateAudit } from './audit-core.mjs';
 import { validateNavigation } from './audit-navigation.mjs';
 import { validateOperations } from './audit-operations.mjs';
@@ -128,3 +128,9 @@ assert.equal(new Set(remainingPages.records.map(x=>x.id)).size,340);
 assert.ok(remainingPages.records.every(x=>x.enabled===false&&x.verified===false));
 assert.equal(Object.values(remainingPages.summary).reduce((s,n)=>s+n,0),340);
 console.log('Phase 10 isolated remaining-module foundation and page dispositions validated; no real operations bound.');
+
+assert.equal(reportingFoundationStatus.productionEnabled,false);
+assert.equal(reportingFoundationStatus.operationalToolCount,0);
+assert.equal(reportingFoundationStatus.hostIntegrationReady,false);
+for(const path of ['src/reports/index.mjs','src/reports/index.d.mts','tests/reports.test.mjs','docs/PHASE11_REPORTING.md'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
+console.log('Phase 11 isolated reporting foundation validated; no canonical reports bound.');

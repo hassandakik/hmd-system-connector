@@ -13,6 +13,7 @@ import { createPhase7Inventory } from "../inventory/index.mjs";
 import { createPhase8Accounting } from "../accounting/index.mjs";
 import { createPhase9Factory } from "../factory/index.mjs";
 import { createPhase10Remaining } from "../remaining/index.mjs";
+import { createPhase11Reporting } from "../reports/index.mjs";
 
 /**
  * Trusted-server assembly for an isolated ERP host. It starts no listener,
@@ -37,6 +38,8 @@ function createIsolatedErpMcpIntegration(config) {
   const accounting=config.accounting===undefined?null:createPhase8Accounting({environment:"isolated",productionEnabled:false,erpCommit:config.accounting.erpCommit,bindings:config.accounting.bindings,clock,crypto});
   const factory=config.factory===undefined?null:createPhase9Factory({environment:"isolated",productionEnabled:false,erpCommit:config.factory.erpCommit,bindings:config.factory.bindings,clock,crypto});
   const remaining=config.remaining===undefined?null:createPhase10Remaining({environment:"isolated",productionEnabled:false,erpCommit:config.remaining.erpCommit,bindings:config.remaining.bindings,clock,crypto});
+  const reports=config.reports===undefined?null:createPhase11Reporting({environment:"isolated",productionEnabled:false,erpCommit:config.reports.erpCommit,bindings:config.reports.bindings});
+  if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase11.report.")||t.name?.startsWith("hmd_report_")))throw Error("Reserved report tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase10.remaining.")||t.name?.startsWith("hmd_remaining_")))throw Error("Reserved remaining tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase9.factory.")||t.name?.startsWith("hmd_factory_")))throw Error("Reserved factory tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase8.accounting.")||t.name?.startsWith("hmd_accounting_")))throw Error("Reserved accounting tool namespace");
@@ -61,7 +64,7 @@ function createIsolatedErpMcpIntegration(config) {
     ...(config.allowedOrigins?{allowedOrigins:config.allowedOrigins}:{}),
     ...Object.fromEntries(Object.entries(config.limits??{}).filter(([k])=>["maxBody","maxInFlight","pageSize","requestsPerMinute","actorRequestsPerMinute"].includes(k))),
     security:{environment:"isolated",resource:config.issuer+"/mcp",store,crypto,clock,...ports,policy,clients:config.clients,operations:[],allowSelfApproval:config.allowSelfApproval===true},
-    tools:[...(config.tools??[]),...(reads?.tools??[]),...(purchasing?.tools??[]),...(inventory?.tools??[]),...(accounting?.tools??[]),...(factory?.tools??[]),...(remaining?.tools??[])],
+    tools:[...(config.tools??[]),...(reads?.tools??[]),...(purchasing?.tools??[]),...(inventory?.tools??[]),...(accounting?.tools??[]),...(factory?.tools??[]),...(remaining?.tools??[]),...(reports?.tools??[])],
     wire:createNodeMcpWire(),
     browserFactory:()=>consent
   });

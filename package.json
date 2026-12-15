@@ -1,9 +1,9 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
-  "description": "HMD AI connector isolated business workflow foundations through Phase 10",
+  "description": "HMD AI connector isolated business workflow foundations through Phase 11",
   "engines": {
     "node": "^22.0.0 || ^24.0.0"
   },
@@ -83,7 +83,8 @@
     "./remaining": {
       "types": "./src/remaining/index.d.mts",
       "import": "./src/remaining/index.mjs"
-    }
+    },
+    "./reports": { "types": "./src/reports/index.d.mts", "import": "./src/reports/index.mjs" }
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc -p tsconfig.security.json && tsc -p tsconfig.mcp.json",
@@ -99,7 +100,8 @@
     "test:inventory": "node --test tests/inventory.test.mjs",
     "test:accounting": "node --test tests/accounting.test.mjs",
     "test:factory": "node --test tests/factory.test.mjs",
-    "test:remaining": "node --test tests/remaining.test.mjs"
+    "test:remaining": "node --test tests/remaining.test.mjs",
+    "test:reports": "node --test tests/reports.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"
