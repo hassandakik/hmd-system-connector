@@ -4,6 +4,7 @@
   "private": true,
   "files": [
     "dist",
+    "audit/phase5-read-coverage.json",
     "src/**/*.mjs",
     "src/**/*.d.mts",
     "schema/*.sql",

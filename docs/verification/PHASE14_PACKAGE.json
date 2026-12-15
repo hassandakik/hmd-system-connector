@@ -1,16 +1,24 @@
 {
   "schemaVersion": 1,
-  "version": "0.12.1",
-  "pack": { "files": 61, "compressedBytesApprox": 69000, "unpackedBytesApprox": 288200 },
+  "version": "0.20.0",
+  "pack": {
+    "files": 69,
+    "compressedBytes": 94004,
+    "unpackedBytes": 471915,
+    "sha1": "9370f47704cb3be1e6585da8c8124de8988780a7",
+    "sha512": "hFKhyzmOc8RqCcYJg2x2hDaZSpSV7UE+wOUazKUlca+7G8LIE3HK0OoF/0K+oPD+rvSbrhVcxXXf3EUNH7xBOg=="
+  },
   "isolatedInstall": {
     "freshProject": true,
-    "rootExport": "passed",
-    "reportsExport": "passed",
-    "automationExport": "passed",
+    "declaredExports": 24,
+    "allExportImports": "passed",
     "defaultEmpty": "passed",
     "productionRefusal": "passed"
   },
-  "initialFailure": "dist directory omitted before package files allowlist",
+  "failuresFoundAndFixed": [
+    "v0.12.1: dist directory omitted before package files allowlist",
+    "v0.20.0: audit/phase5-read-coverage.json omitted while required by the reads export"
+  ],
   "chatgpt": { "installed": false, "published": false, "workspaceTierVerified": false },
   "productionAccessed": false
 }

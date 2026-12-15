@@ -1,7 +1,7 @@
 # Phase 14 — isolated client packaging
 
-Version 0.12.1 was built and packed into a private tarball, installed into a fresh temporary Node project, and imported through the package root, `hmd-system-connector/reports`, and `hmd-system-connector/automation`. The installed package preserved the default-empty tool registry and rejected production automation configuration.
+Version 0.20.0 was built and packed into a private tarball, installed into a fresh temporary Node project, and imported through all 24 declared package entry points. The installed package preserved the default-empty foundation metadata and production-disabled boundaries.
 
-The first pack attempt exposed that `dist/` was excluded by gitignore fallback. The package allowlist now includes compiled root exports and runtime `.mjs`/`.d.mts` contracts. The corrected tarball contained 61 files, was 69.0 kB compressed and 288.2 kB unpacked, and passed the isolated entry-point check.
+The original v0.12.1 pack attempt exposed that `dist/` was excluded by gitignore fallback. The v0.20.0 all-entry-point check then exposed that `src/reads/coverage.mjs` imported `audit/phase5-read-coverage.json` while the manifest omitted that runtime file. The package allowlist now includes the compiled root exports, runtime `.mjs`/`.d.mts` contracts and the exact Phase 5 coverage manifest. The corrected v0.20.0 tarball passed installation and all-entry-point import in a fresh temporary project.
 
 ChatGPT installation is not complete. Official eligibility requires an eligible Business or Enterprise/Edu workspace and the corresponding owner/admin or RBAC authorization. The current workspace tier, enrolled test identity, non-enrolled identity and revoked identity were not available for verification. No app was created, installed, published or upgraded.
