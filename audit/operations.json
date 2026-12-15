@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
   "status": "static_review_backlog",
   "summary": {
-    "routeRecords": 2629,
-    "routeActionCandidates": 137,
-    "routeActionUnclassified": 2492,
+    "routeRecords": 2632,
+    "routeActionCandidates": 139,
+    "routeActionUnclassified": 2493,
     "pageActionRecords": 340,
-    "pageActionsWithResourceActionCandidates": 105,
-    "pageActionsWithoutCandidateRoute": 235,
+    "pageActionsWithResourceActionCandidates": 111,
+    "pageActionsWithoutCandidateRoute": 229,
     "pageActionClassification": {
       "read_candidate": 142,
       "sensitive_candidate": 104,
@@ -5118,6 +5118,15 @@
       "action": null,
       "classification": "unclassified",
       "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/factory/customer-orders/:id/ignore-proforma#1",
+      "resource": "factory.customer_orders",
+      "action": "view",
+      "classification": "read_candidate",
+      "disposition": "candidate_action_requires_handler_review",
       "approval": "not_decided",
       "enabled": false
     },
@@ -12466,6 +12475,15 @@
       "enabled": false
     },
     {
+      "routeId": "GET /shared-stock/data#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
       "routeId": "HEAD /api/sp/migration/cutover#1",
       "resource": null,
       "action": null,
@@ -16683,6 +16701,15 @@
       "action": null,
       "classification": "unclassified",
       "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "POST /api/factory/customer-orders/:id/ignore-proforma#1",
+      "resource": "factory.customer_orders",
+      "action": "edit",
+      "classification": "write_needs_risk_review",
+      "disposition": "candidate_action_requires_handler_review",
       "approval": "not_decided",
       "enabled": false
     },
@@ -25639,7 +25666,9 @@
       "resource": "factory.customer_orders",
       "action": "view",
       "classification": "read_candidate",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "disposition": "requires_handler_and_scope_review",
       "approval": "not_decided",
       "enabled": false
@@ -25668,6 +25697,7 @@
         "PATCH /api/factory/customer-orders/:id/change-customer#1",
         "PATCH /api/factory/customer-orders/:id/date#1",
         "POST /api/factory/customer-orders/:id/bales#1",
+        "POST /api/factory/customer-orders/:id/ignore-proforma#1",
         "POST /api/factory/customer-orders/:id/reprice#1"
       ],
       "disposition": "requires_handler_and_scope_review",
@@ -25693,7 +25723,9 @@
       "resource": "factory.customer_orders",
       "action": "view",
       "classification": "read_candidate",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "disposition": "requires_handler_and_scope_review",
       "approval": "not_decided",
       "enabled": false
@@ -25717,7 +25749,9 @@
       "resource": "factory.customer_orders",
       "action": "view",
       "classification": "read_candidate",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "disposition": "requires_handler_and_scope_review",
       "approval": "not_decided",
       "enabled": false
@@ -25733,6 +25767,7 @@
         "PATCH /api/factory/customer-orders/:id/change-customer#1",
         "PATCH /api/factory/customer-orders/:id/date#1",
         "POST /api/factory/customer-orders/:id/bales#1",
+        "POST /api/factory/customer-orders/:id/ignore-proforma#1",
         "POST /api/factory/customer-orders/:id/reprice#1"
       ],
       "disposition": "requires_handler_and_scope_review",
@@ -25745,7 +25780,9 @@
       "resource": "factory.customer_orders",
       "action": "view",
       "classification": "read_candidate",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "disposition": "requires_handler_and_scope_review",
       "approval": "not_decided",
       "enabled": false
@@ -25774,6 +25811,7 @@
         "PATCH /api/factory/customer-orders/:id/change-customer#1",
         "PATCH /api/factory/customer-orders/:id/date#1",
         "POST /api/factory/customer-orders/:id/bales#1",
+        "POST /api/factory/customer-orders/:id/ignore-proforma#1",
         "POST /api/factory/customer-orders/:id/reprice#1"
       ],
       "disposition": "requires_handler_and_scope_review",
@@ -25862,7 +25900,9 @@
       "resource": "factory.customer_orders",
       "action": "view",
       "classification": "read_candidate",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "disposition": "requires_handler_and_scope_review",
       "approval": "not_decided",
       "enabled": false
@@ -25886,7 +25926,9 @@
       "resource": "factory.customer_orders",
       "action": "view",
       "classification": "read_candidate",
-      "candidateRouteIds": [],
+      "candidateRouteIds": [
+        "GET /api/factory/customer-orders/:id/ignore-proforma#1"
+      ],
       "disposition": "requires_handler_and_scope_review",
       "approval": "not_decided",
       "enabled": false
