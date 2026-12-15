@@ -19,8 +19,10 @@ Current runtime ERP evidence revision: `e82a2aa88b69db311f8878f76053e9295c320be7
 | 7 / inventory | stock_adjust; container_offload; offload_reverse; adjustment_reverse | sensitive | `adapter-required`; exact financial/stock plan, approval, caller transaction and persisted effect parity required |
 | 8 / accounting | statement; trial_balance; voucher_read; fx_rate_read; reconciliation_read | read | `adapter-required`; Report Builder financial sources are intentionally not substituted for these distinct contracts |
 | 8 / accounting | journal_post; receipt_post; payment_post; voucher_reverse; reconciliation_match; reconciliation_void | sensitive | `adapter-required` |
-| 9 / Factory | production_read; bale_read; pressing_read; dispatch_read; invoice_preview_read; sacks_read; attendance_read; bonus_read | read | `adapter-required`; bale export does not complete these workflow reads |
-| 9 / Factory | pressing_confirm; attendance_set | write | `adapter-required` |
+| 9 / Factory | attendance_read | read | `verified-read`; one company-owned worker/date through the canonical attendance sheet, with current membership and role revocation |
+| 9 / Factory | production_read; bale_read; pressing_read; dispatch_read; invoice_preview_read; sacks_read; bonus_read | read | `adapter-required`; bale export does not complete these workflow reads |
+| 9 / Factory | attendance_set | write | `verified-mutation`; same-day Beirut only, exact revision, current actor/company recheck, worker lock, canonical caller transaction, persisted read-back, audit, rollback and replay prevention verified on migrated PostgreSQL |
+| 9 / Factory | pressing_confirm | write | `adapter-required`; independently verified physical scan evidence remains unbound |
 | 9 / Factory | production_end; bale_batch_create; pressing_finalize; dispatch_ride; invoice_generate; sacks_move; bonus_pay | sensitive | `adapter-required` |
 | 10 / Retail and POS | retail_item; retail_sale; pos_draft; stock_count; draft_create; draft_update | read, write | `adapter-required` |
 | 10 / Retail and POS | retail_sale_post; erp_pos_post; retail_return; draft_delete; count_finalize | sensitive | `adapter-required` |

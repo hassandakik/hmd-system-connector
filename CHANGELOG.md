@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 - Canonical Factory attendance
+
+- Bind `attendance_read` and same-day Beirut `attendance_set` to the ERP's canonical attendance sheet and caller-owned batch service.
+- Recheck active Admin/Developer company membership, preserve company/worker scope and inactive-worker rules, lock per worker, compare an exact source revision, read back the persisted row, and audit within the connector security transaction.
+- Qualify the public MCP registry path on PostgreSQL 18 after all 84 migrations, including cross-company denial, current role revocation, stale and altered payload denial, replay prevention, forced post-write rollback, retry, and durable business audit evidence.
+- Keep the remaining fifteen Phase 9 contracts, broader permission-role equivalence, historical attendance and production/payroll parity open; production remains disabled.
+
 ## 0.14.0 - First canonical ERP mutations
 
 - Bind approved stock transfer creation and exact transfer reversal to the ERP's transaction-owned canonical services on isolated migrated PostgreSQL.

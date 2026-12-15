@@ -238,7 +238,7 @@
     "operationContracts": 10,
     "conditionalToolDefinitions": 22,
     "enabledOperations": 0,
-    "verifiedCanonicalInventoryOperations": 0
+    "verifiedCanonicalInventoryOperations": 2
   },
   "phase8": {
     "status": "isolated_accounting_foundation_implemented_canonical_adapters_pending",
@@ -254,7 +254,7 @@
     "operationContracts": 17,
     "conditionalToolDefinitions": 31,
     "enabledOperations": 0,
-    "verifiedCanonicalFactoryOperations": 0
+    "verifiedCanonicalFactoryOperations": 2
   },
   "phase10": {
     "status": "isolated_remaining_modules_foundation_implemented_canonical_adapters_pending",

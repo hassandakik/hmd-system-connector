@@ -136,7 +136,7 @@
       "resource": "factory.employees",
       "action": "view",
       "risk": "read",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false,
       "candidates": [
         {
@@ -148,7 +148,7 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "One worker/date; do not expose employee PII or broader roster; actual inactive-date rules required."
+      "notes": "Verified through the public connector entry point on disposable migrated PostgreSQL for one company-owned worker/date, current membership and revocation. Broader role equivalence remains pending."
     },
     {
       "key": "bonus_read",
@@ -323,7 +323,7 @@
       "resource": "factory.employees",
       "action": "edit",
       "risk": "write",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false,
       "candidates": [
         {
@@ -335,7 +335,7 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Single same-day Beirut record only. Preserve worker active state, actual tab/role, revision, audit and date checks. No Admin password handling or historical edits."
+      "notes": "Verified for one same-day Beirut record through the canonical caller-owned batch service with exact revision, lock, read-back, audit, rollback and replay prevention. Admin-password, historical/future edits and broader role equivalence remain blocked."
     },
     {
       "key": "bonus_pay",

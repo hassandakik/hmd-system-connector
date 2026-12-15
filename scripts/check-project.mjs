@@ -108,8 +108,13 @@ assert.equal(factoryAudit.enabledOperations,0);
 assert.equal(factoryAudit.productionEnabled,false);
 assert.equal(factoryAudit.operations.length,17);
 assert.equal(factoryAudit.conditionalToolDefinitions,31);
-assert.ok(factoryAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
-console.log('Phase 9 isolated Factory foundation validated; no real operations bound.');
+assert.ok(factoryAudit.operations.every(x=>x.enabled===false));
+assert.deepEqual(
+  factoryAudit.operations.filter(x=>x.status==='verified_canonical_binding_isolated_postgresql').map(x=>x.key).sort(),
+  ['attendance_read','attendance_set']
+);
+assert.ok(factoryAudit.operations.filter(x=>!['attendance_read','attendance_set'].includes(x.key)).every(x=>x.status==='canonical_binding_and_parity_pending'));
+console.log('Phase 9 package defaults closed; ERP feature branch qualifies two explicit canonical attendance bindings.');
 
 assert.equal(remainingFoundationStatus.productionEnabled,false);
 assert.equal(remainingFoundationStatus.operationalToolCount,0);
