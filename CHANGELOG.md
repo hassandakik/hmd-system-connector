@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.0 - Canonical POS draft lifecycle
+
+- Bind bounded own-company, own-location USD POS draft create, read, exact-revision update and approval-controlled delete operations to canonical ERP caller-transaction services.
+- Recheck active company membership, legacy and Permissions V2 Retail/POS authorization, individual overrides, location assignment, item ownership and draft ownership on every execution.
+- Keep drafts off-ledger: no sale posting, inventory, voucher or voucher-entry mutation; pricing remains advisory and cannot authorize a later sale.
+- Qualify tenant and location isolation, permission and approver-role revocation, altered approval denial, natural-source replay, concurrent one-winner update, transactional ERP audit and forced rollback through the public connector registry on migrated disposable PostgreSQL.
+- Keep delegated and non-USD drafts, sales, returns, physical counts and the other remaining Phase 10 workflows blocked; production and external publication remain disabled.
+
 ## 0.23.0 - Canonical ordinary purchase import
 
 - Bind the Phase 6 XLSX purchase-import contract to a bounded ERP service for one ordinary single-company USD purchase order per workbook.

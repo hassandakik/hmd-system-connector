@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.24.0",
+  "connectorParent": "3327a33bd1185e9bb6112aa18beb452c1c6d86fc",
+  "erpLocalCommit": "d0144d2ae1925bf71539c98c1f74b77e9c6f6f74",
+  "erpPublishedCommit": "c7ba9c8f012c9beba84171ff8f8af1b34d46e1fa",
+  "erpTree": "b6fbc73dbd8f1fcd874fd18d15c689c6a6a079f5",
+  "environment": "Disposable loopback PostgreSQL 18 with all 84 ERP migrations and the isolated connector security schema; synthetic fixtures only",
+  "bindings": [
+    "pos_draft",
+    "draft_create",
+    "draft_update",
+    "draft_delete"
+  ],
+  "focusedRuns": [
+    {
+      "command": "vitest tests/hmd-connector-pos-draft.database.test.ts",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "vitest tests/pos-draft-currency.test.ts tests/hmd-connector-pos-draft.database.test.ts",
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "verified": [
+    "public MCP registry and security operation service entry point",
+    "active membership plus legacy module/page, individual override and enforced Permissions V2 decisions",
+    "company, location, item and exact owner isolation",
+    "own ordinary USD draft create, read and exact-revision update",
+    "durable create source identity and idempotent replay without duplicate work",
+    "concurrent same-revision update with one winner and one stale refusal",
+    "actor-bound immutable delete preview plus separate current ERP-side approver",
+    "requester permission revocation, approver role revocation and altered-plan refusal",
+    "canonical caller-owned ERP transaction and persisted before/after/audit readback",
+    "unchanged inventory, vouchers and voucher entries",
+    "forced post-write audit failure rolls back business row and connector receipt, then retry succeeds"
+  ],
+  "gates": {
+    "erpApplicationTypeScript": "passed",
+    "erpTestTypeRatchet": "722 errors in 251 files, exactly baseline",
+    "sourceSize": "0 violations",
+    "rawSql": "0 outstanding",
+    "directStockLedgerWriterAudit": "passed",
+    "migrationStatus": "84 applied, 0 pending"
+  },
+  "productionEnabled": false,
+  "productionToolCount": 0,
+  "pending": [
+    "delegated drafts and non-USD drafts",
+    "canonical Retail/ERP sale posting, return and physical stock count bindings",
+    "remaining Properties, employee, party and permission operations",
+    "broader Phase 10 permission and workflow parity",
+    "full comprehensive CI and production approval"
+  ]
+}

@@ -60,7 +60,7 @@
       "resource": "retail.pos",
       "action": "view",
       "risk": "read",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_bounded_canonical_binding",
       "enabled": false,
       "candidates": [
         {
@@ -72,7 +72,7 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Own or explicitly delegated draft only, exact location; no posted-sale access."
+      "notes": "Verified own active USD draft only with exact company/location/current permission scope on isolated migrated PostgreSQL. Delegated and non-USD drafts remain blocked; no posted-sale access."
     },
     {
       "key": "stock_count",
@@ -235,7 +235,7 @@
       "resource": "retail.pos",
       "action": "create",
       "risk": "write",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_bounded_canonical_binding",
       "enabled": false,
       "candidates": [
         {
@@ -247,14 +247,14 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Own nonfinancial draft only. Reprice and validate again before any separate approved sale. Existing wrapper needs caller transaction."
+      "notes": "Verified own nonfinancial USD draft create through the canonical caller transaction, durable source identity, read-back, audit and stock/ledger invariance. Reprice and validate again before any separate approved sale."
     },
     {
       "key": "draft_update",
       "resource": "retail.pos",
       "action": "edit",
       "risk": "write",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_bounded_canonical_binding",
       "enabled": false,
       "candidates": [
         {
@@ -266,7 +266,7 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Lock exact own draft and revision, scoped location and items; no stock or ledger change."
+      "notes": "Verified exact own draft revision lock, current authorization, company-local location/items, concurrent one-winner execution and no stock or ledger change."
     },
     {
       "key": "rental_note",
@@ -368,7 +368,7 @@
       "resource": "retail.pos",
       "action": "delete",
       "risk": "sensitive",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_bounded_canonical_binding",
       "enabled": false,
       "candidates": [
         {
@@ -380,7 +380,7 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Route-only candidate; page catalog does not list retail.pos delete. Require exact actual delete policy, own unposted draft, no ledger or stock effect."
+      "notes": "Verified exact own unposted draft deletion with actor-bound preview, separate current ERP-side approver, role revocation, rollback and no ledger or stock effect. Production remains disabled."
     },
     {
       "key": "count_finalize",

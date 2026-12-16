@@ -27,8 +27,9 @@ Repository-wide static route-audit revision: `e82a2aa88b69db311f8878f76053e9295c
 | 9 / Factory | attendance_set | write | `verified-mutation`; same-day Beirut only, exact revision, current actor/company recheck, worker lock, canonical caller transaction, persisted read-back, audit, rollback and replay prevention verified on migrated PostgreSQL |
 | 9 / Factory | pressing_confirm | write | `adapter-required`; independently verified physical scan evidence remains unbound |
 | 9 / Factory | production_end; bale_batch_create; pressing_finalize; dispatch_ride; invoice_generate; sacks_move; bonus_pay | sensitive | `adapter-required` |
-| 10 / Retail and POS | retail_item; retail_sale; pos_draft; stock_count; draft_create; draft_update | read, write | `adapter-required`; the currency-aware `posDraftRoutes.ts` source record now matches the immutable review/static/runtime blob, but no canonical binding or parity test exists |
-| 10 / Retail and POS | retail_sale_post; erp_pos_post; retail_return; draft_delete; count_finalize | sensitive | `adapter-required` |
+| 10 / Retail and POS | pos_draft; draft_create; draft_update; draft_delete | read, write, sensitive | `verified bounded canonical binding`; own ordinary USD unposted drafts only, with current legacy/individual/V2 permission and company/location/item scope, exact revision, durable create identity, caller-owned ERP transaction, independent read-back, stock/ledger invariance, audit, replay/concurrency/rollback and separate exact delete approval proven on migrated PostgreSQL. Delegation, non-USD and sale posting remain blocked. |
+| 10 / Retail and POS | retail_item; retail_sale; stock_count | read | `adapter-required` |
+| 10 / Retail and POS | retail_sale_post; erp_pos_post; retail_return; count_finalize | sensitive | `adapter-required` |
 | 10 / Properties | rental_unit; rental_payment; rental_note | read, write | `adapter-required`; contract export is not rental ledger parity |
 | 10 / Properties | rental_receive; rental_reverse | sensitive | `adapter-required` |
 | 10 / masters | employee; customer; supplier; company; employee_department | read, write | `adapter-required` |

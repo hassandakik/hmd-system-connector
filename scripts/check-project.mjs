@@ -153,14 +153,19 @@ assert.equal(remainingAudit.erpCommit,contractReviewErpCommit);
 assert.equal(remainingAudit.enabledOperations,0);
 assert.equal(remainingAudit.operations.length,25);
 assert.equal(remainingAudit.conditionalToolDefinitions,45);
-assert.ok(remainingAudit.operations.every(x=>x.enabled===false&&x.status==='canonical_binding_and_parity_pending'));
+assert.ok(remainingAudit.operations.every(x=>x.enabled===false));
+assert.deepEqual(
+  remainingAudit.operations.filter(x=>x.status==='verified_bounded_canonical_binding').map(x=>x.key).sort(),
+  ['draft_create','draft_delete','draft_update','pos_draft']
+);
+assert.equal(remainingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,21);
 assert.equal(remainingPages.erpCommit,contractReviewErpCommit);
 assert.equal(remainingPages.pageCount,94);
 assert.equal(remainingPages.records.length,340);
 assert.equal(new Set(remainingPages.records.map(x=>x.id)).size,340);
 assert.ok(remainingPages.records.every(x=>x.enabled===false&&x.verified===false));
 assert.equal(Object.values(remainingPages.summary).reduce((s,n)=>s+n,0),340);
-console.log('Phase 10 isolated remaining-module foundation and page dispositions validated; no real operations bound.');
+console.log('Phase 10 package defaults closed; four bounded canonical POS draft bindings recorded and 21 operations remain pending.');
 
 assert.equal(reportingFoundationStatus.productionEnabled,false);
 assert.equal(reportingFoundationStatus.operationalToolCount,0);
