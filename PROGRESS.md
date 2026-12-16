@@ -25,6 +25,7 @@ Progress counts delivered development milestones out of 15, not production readi
 Development milestones delivered: 4/15 (26.7%). Final acceptance is not implied.
 
 Phase 2 evidence: 2,622/2,622 registered routes traced, 1,007 source registration files, zero guard-chain mismatches, 46 isolated tests passed. Frontend standalone audit failed with 30 findings across 26 pages and 94 files; semantic operation contracts remain incomplete. ERP compatibility gate is PR #3929. v0.4.3 refreshed the static ERP evidence to `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (2,632 access records; the 7 Global Ledger routes from v0.4.1 and 3 new routes from v0.4.2 are recorded as unclassified, disabled and awaiting review); the runtime trace and isolated test evidence above still refer to `f97c2af3fff76080f9b1eaefb549faa21662d926`.
+ERP PR #3995 refreshes static evidence to `62ea7eaa47872e478ae2bbae47695e285e109a8a` and tracks the extracted POS redirect. No operations enabled.
 
 Phase 3: 45 focused synthetic cases passed; native crypto algorithm checks passed. Actual ERP identity and permission adapters, DB migration and real DB verification are not complete.
 
