@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.0 - Canonical accounting mutations
+
+- Bind all six Phase 8 mutation contracts at ERP runtime candidate `fd9c4e302f1ec0ef20432ae887dbeee7904d4162`: ordinary USD journal, receipt and payment posting, append-only exact voucher reversal, and cash/bank reconciliation match and void.
+- Route business writes only through canonical ERP transaction services, binding approval to exact accounts, direction, cents, currency, dates, source identity, revision, period state and independently read-back effects.
+- Recheck active company membership, system-writer role and accounting/financial-field permissions at execution; reject foreign-company, customer-ledger alias, altered, stale, closed-period, dependent-workflow and unsupported shapes.
+- Qualify public-entry-point rollback, concurrent one-winner execution, replay prevention, role revocation, exact original preservation, reconciliation ledger invariance and canonical business/security audits on migrated disposable PostgreSQL.
+- Reconcile the Phase 10 POS draft source record to the byte-identical contract-review/static/runtime blob; this removes the stale audit mismatch but does not create a POS binding.
+- Keep specialized and multi-currency accounting, production, deployment, external delivery and client publication disabled.
+
 ## 0.21.0 - Canonical accounting reads and current ERP audit
 
 - Reconcile owner main's deterministic v0.4.2 ERP audit refresh at immutable ERP `e82a2aa88b69db311f8878f76053e9295c320be7`; all 15 Phase 8 reviewed candidate source blobs are unchanged from the older contract-review pin.

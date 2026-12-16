@@ -25,14 +25,16 @@
     "missing": 0
   },
   "recordedBlobVerification": {
-    "matched": 104,
-    "mismatched": 1,
-    "mismatch": {
+    "matched": 105,
+    "mismatched": 0,
+    "renewedReview": {
       "phase": 10,
       "path": "server/routes/pos/posDraftRoutes.ts",
-      "recordedBlob": "d4f62e7a2a13e781cdf30525fec2f2bd988c82ff",
+      "recordedBlob": "8940bcd2fb829ef46d3acf2a38de5dc401f9c93d",
       "contractReviewCommitBlob": "8940bcd2fb829ef46d3acf2a38de5dc401f9c93d",
-      "reason": "The recorded source predates the contract-review pin and lacks later draft currency metadata. Phase 10 POS draft parity remains unverified and blocked pending a renewed semantic review."
+      "staticAuditCommitBlob": "8940bcd2fb829ef46d3acf2a38de5dc401f9c93d",
+      "runtimeFeatureBlob": "8940bcd2fb829ef46d3acf2a38de5dc401f9c93d",
+      "conclusion": "The currency-aware draft source is byte-identical across the declared immutable review, static-audit and runtime feature revisions. Source provenance is current; canonical binding and parity remain unverified."
     }
   },
   "deterministicStaticAuditReproduced": true,

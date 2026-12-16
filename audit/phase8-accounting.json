@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "staticAuditCompatibilityCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
-  "runtimeEvidenceCommit": "229354155e1ce233cef20d84f2ee1d3ecfed51d5",
+  "runtimeEvidenceCommit": "fd9c4e302f1ec0ef20432ae887dbeee7904d4162",
   "reviewedSourceCompatibility": {
     "unchanged": 15,
     "changed": 0,
@@ -10,7 +10,7 @@
   },
   "productionEnabled": false,
   "enabledOperations": 0,
-  "verifiedIsolatedBindings": 5,
+  "verifiedIsolatedBindings": 11,
   "operationContracts": 11,
   "conditionalToolDefinitions": 23,
   "operations": [
@@ -236,8 +236,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Use canonical builder and central posting engine in caller transaction; preserve route-specific business rules and audit; no optional/linked/stock or specialized template posting.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding uses buildManualJournalPostingRequest, canonical ownership validation and postBalancedVoucherTx in the caller transaction. Exact accounts, cents, dates, source identity and balanced effect are approval-bound and read back; optional/linked/stock and specialized template posting remain blocked.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -271,8 +271,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "postPaymentReceiptVoucherTx candidate; ordinary local USD active single-counterparty receipt only, no factory or linked effects.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding uses buildPaymentReceiptPostingRequest and postBalancedVoucherTx for one ordinary local USD active single-counterparty receipt. Exact cash/counterpart direction, ownership, date and source identity are approval-bound and read back; fees, splits, factory and linked effects remain blocked.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -306,8 +306,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Same canonical service; verify cash/bank/party direction and target ownership, posting restrictions and source identity.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding uses the same canonical builder and posting engine with payment direction, exact cash/bank/counterparty ownership, open date, durable source identity, audit and independent voucher read-back.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -325,8 +325,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Admin/Owner role and all exact-reversal guards required. Append-only reverseVoucherExactlyTx, assertExactReversalAllowedTx; not delete or edit original, no stock/correction/linked/dependent or reversal-chain operations.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding applies current system-writer role and all canonical exact-reversal guards, then uses reverseVoucherExactlyTx append-only. It reads back the reversal and unchanged original; stock/correction/linked/dependent and reversal-chain operations remain blocked.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -342,8 +342,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "matchCashBankLineTx checks line lock, account serialization, live entry, exact signed amount/currency and open business date. Actual specialized permission mapping pending; no ledger posting.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding uses matchCashBankLineTx with current accounting/financial permissions, exact live entry, signed amount/currency, expected revision and open business date. Independent reconciliation read-back and ledger digest prove metadata-only effect.",
+      "status": "verified_isolated_binding",
       "enabled": false
     },
     {
@@ -359,8 +359,8 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "voidCashBankMatchTx candidate; exact active match, date and role, preserve ledger and audit. Initially only matches with reconcilable exact currency and amount evidence.",
-      "status": "canonical_binding_and_parity_pending",
+      "notes": "Verified isolated binding uses voidCashBankMatchTx for the exact active approved match with current role, open date, read-back of the voided row and unchanged ledger digest. Split, tolerance and adjusting-journal cases remain blocked.",
+      "status": "verified_isolated_binding",
       "enabled": false
     }
   ],

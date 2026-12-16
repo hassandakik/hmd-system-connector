@@ -38,10 +38,10 @@ assert.equal(auditCompatibility.operationContractReviewCommit,contractReviewErpC
 assert.equal(auditCompatibility.reviewedPathCompatibility.total,105);
 assert.equal(auditCompatibility.reviewedPathCompatibility.changed,0);
 assert.equal(auditCompatibility.reviewedPathCompatibility.missing,0);
-assert.equal(auditCompatibility.recordedBlobVerification.matched,104);
-assert.equal(auditCompatibility.recordedBlobVerification.mismatched,1);
+assert.equal(auditCompatibility.recordedBlobVerification.matched,105);
+assert.equal(auditCompatibility.recordedBlobVerification.mismatched,0);
 assert.equal(auditCompatibility.phase5Coverage.enabledOperations,0);
-console.log('Static audit compatibility recorded; one Phase 10 source review remains explicitly stale and blocked.');
+console.log('Static audit compatibility recorded; all 105 reviewed source blobs match their declared review pin.');
 
 const reconciliation=JSON.parse(read('audit/reconciliation.json'));
 assert.equal(reconciliation.erpCommit,auditLock.erpCommit);
@@ -118,10 +118,10 @@ assert.equal(accountingAudit.conditionalToolDefinitions,23);
 assert.ok(accountingAudit.operations.every(x=>x.enabled===false));
 assert.deepEqual(
   accountingAudit.operations.filter(x=>x.status==='verified_isolated_binding').map(x=>x.key).sort(),
-  ['fx_rate_read','reconciliation_read','statement','trial_balance','voucher_read']
+  ['fx_rate_read','journal_post','payment_post','receipt_post','reconciliation_match','reconciliation_read','reconciliation_void','statement','trial_balance','voucher_read','voucher_reverse']
 );
-assert.equal(accountingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,6);
-console.log('Phase 8 package defaults closed; ERP feature branch qualifies all five canonical reads.');
+assert.equal(accountingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,0);
+console.log('Phase 8 package defaults closed; ERP feature branch qualifies all eleven canonical bindings.');
 
 assert.equal(factoryFoundationStatus.productionEnabled,false);
 assert.equal(factoryFoundationStatus.operationalToolCount,0);
