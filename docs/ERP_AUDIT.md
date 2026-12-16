@@ -62,3 +62,15 @@ All 13 existing AI registry entries have now been inspected against their execut
 ## Verified runtime registration trace
 
 Isolated run [49276139851](https://github.com/hassandakik/hmd-system-connector/actions/runs/49276139851) passed all 46 route/access/catalog/trace tests. The downloaded `erp-runtime-route-trace` artifact was independently inspected: 2,622 unique runtime route IDs, all 2,622 associated with pinned registration source frames across 1,007 files, no guard-chain mismatches, and no enabled operations. This closes the route registration source discovery item, including the 313 initially unresolved literal paths. The independent frontend audit repeated 30 findings across 26 catalog pages and 94 files, so the overall isolated job remains failed. [Machine-readable provenance](verification/PHASE2_RUNTIME_TRACE.json) records the artifact ID, content digest, counts and limitations. Full business-service mapping, per-operation permissions, standalone frontend findings and ERP-side PR acceptance are not certified by this trace.
+
+## Online Retail staff order management exclusion
+
+The guest catalog now requires phone verification before checkout. The new
+`GET /api/retail/online-orders` and `POST /api/retail/online-orders/:id/decision`
+registrations are human-only staff flows: the read contains customer contact
+and address details, and the write changes a reservation approval state.
+Both enforce the current Retail company and canonical company-wide Owner/Admin
+role. Staff decision confirmation is handled in the ERP UI. These are reviewed
+non-tool exclusions: no customer PII read or decision operation is registered
+or enabled in the connector. No production authorization is implied by static
+evidence.

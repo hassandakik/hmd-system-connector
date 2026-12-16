@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "846336b12a51102c6fea84f048323f665d1a3147",
+  "erpCommit": "2db257fada49167d01f938679b8f75ec62a03e2b",
   "sources": [
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "d1031e6aaf2de320de5555d120a9e3a5aa50fd6d"
+      "blobSha": "61ccf0185d70ddcdd44c639881359e21e0e70eef"
     },
     {
       "path": "config/route-manifest.json",
@@ -30,13 +30,13 @@
   ],
   "summary": {
     "registeredRoutes": 2621,
-    "accessRules": 2633,
-    "unionRouteRecords": 2633,
+    "accessRules": 2635,
+    "unionRouteRecords": 2635,
     "uniqueRegisteredMethodPaths": 2554,
     "duplicateRegisteredMethodPaths": 52,
     "middlewareMounts": 89,
     "registrationOnly": 0,
-    "accessOnly": 12,
+    "accessOnly": 14,
     "guardDifferences": 70,
     "matchedOrder": true,
     "registeredMethods": {
