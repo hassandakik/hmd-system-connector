@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
+  "erpCommit": "62ea7eaa47872e478ae2bbae47695e285e109a8a",
   "sources": [
     {
       "path": "client/src/App.tsx",
@@ -36,7 +36,7 @@
     },
     {
       "path": "client/src/routes/ErpRoutes.tsx",
-      "blobSha": "4414a56826b0d8ba83101face1f8c6827538df63"
+      "blobSha": "3ebbb628f02ad031f8fce9dcc32275387d8ae9f9"
     },
     {
       "path": "client/src/routes/PosRoutes.tsx",
@@ -44,7 +44,11 @@
     },
     {
       "path": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
-      "blobSha": "ff198ffa1aa7cf3bf6579d83e56c758ebdee17b9"
+      "blobSha": "e5619e46fd5d056ea37ba5259dfdad6680108656"
+    },
+    {
+      "path": "client/src/routes/posTrackingRedirect.tsx",
+      "blobSha": "eda80da83baaee3c2887e64f93916276a19caf94"
     },
     {
       "path": "shared/accessControlV2.ts",
@@ -339,7 +343,7 @@
     },
     {
       "source": "client/src/routes/ErpRoutes.tsx",
-      "literalOccurrences": 42,
+      "literalOccurrences": 41,
       "dynamicOccurrences": 0,
       "paths": [
         "/",
@@ -428,6 +432,14 @@
         "/retail/pos",
         "/retail/stock-count",
         "/vouchers"
+      ]
+    },
+    {
+      "source": "client/src/routes/posTrackingRedirect.tsx",
+      "literalOccurrences": 1,
+      "dynamicOccurrences": 0,
+      "paths": [
+        "/pos"
       ]
     }
   ],
