@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "0af0007e3f998473e6f6ce5eda2809b6d3fe4e59",
+  "erpCommit": "bbdd21c44dadf777f243a5bca2b6c1c734dc5d57",
   "sources": [
     {
       "path": "client/src/App.tsx",
-      "blobSha": "dd9d51b1a418345caaf712b4bc60fe2a95c1ba42"
+      "blobSha": "ed7ebd6cb59f38f074dd0b039318d8ed97003fa4"
     },
     {
       "path": "client/src/AppHelpers.tsx",
@@ -36,7 +36,7 @@
     },
     {
       "path": "client/src/routes/ErpRoutes.tsx",
-      "blobSha": "4414a56826b0d8ba83101face1f8c6827538df63"
+      "blobSha": "3ebbb628f02ad031f8fce9dcc32275387d8ae9f9"
     },
     {
       "path": "client/src/routes/PosRoutes.tsx",
@@ -44,7 +44,7 @@
     },
     {
       "path": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
-      "blobSha": "ff198ffa1aa7cf3bf6579d83e56c758ebdee17b9"
+      "blobSha": "30c475e73a594423f121e8261dc8a3d73d05784b"
     },
     {
       "path": "shared/accessControlV2.ts",
@@ -76,7 +76,7 @@
     }
   ],
   "summary": {
-    "frontendLiteralOccurrences": 309,
+    "frontendLiteralOccurrences": 308,
     "frontendUniqueLiteralPaths": 271,
     "frontendDynamicOccurrences": 1,
     "factoryPageKeys": 62,
@@ -339,7 +339,7 @@
     },
     {
       "source": "client/src/routes/ErpRoutes.tsx",
-      "literalOccurrences": 42,
+      "literalOccurrences": 41,
       "dynamicOccurrences": 0,
       "paths": [
         "/",

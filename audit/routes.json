@@ -5124,7 +5124,8 @@
     "auth": "session",
     "companyScope": "active-company",
     "permissions": [
-      "mod_analytics"
+      "mod_analytics",
+      "page_sales_report"
     ],
     "candidate": null,
     "status": "review_required",
@@ -13632,6 +13633,228 @@
     "enabled": false
   },
   {
+    "id": "GET /api/offline-reports/account-balances#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_accounting",
+      "page_accounts"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/combined-inventory#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "page_stock_otw"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/customer-balances#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_erp",
+      "page_customers"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/inventory-pages#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_inventory"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/ledger-monthly-summary/:accountId#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_accounting",
+      "page_accounts"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/ledger-period-summary/:accountId/:year/:month#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_accounting",
+      "page_accounts"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/location-stock-movements/:locationId/stock-items/:stockItemId/vouchers/:year/:month#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_inventory",
+      "page_location_inventory"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/net-position-summary#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_analytics",
+      "page_dashboard"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/offload-search#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_inventory",
+      "page_stock_items"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/opening-stock#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_inventory",
+      "page_stock_items"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/pos-daybook#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_pos"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/sales-summary#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_analytics",
+      "page_sales_report"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/stock-query-page#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_inventory",
+      "page_stock_query"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/supplier-balances#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_erp",
+      "page_suppliers"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
+    "id": "GET /api/offline-reports/voucher-history#1",
+    "registered": true,
+    "accessRule": true,
+    "guardComparison": "match",
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_accounting",
+      "page_vouchers"
+    ],
+    "candidate": null,
+    "status": "review_required",
+    "enabled": false
+  },
+  {
     "id": "GET /api/offline/pc-sync/changes#1",
     "registered": true,
     "accessRule": true,
@@ -17725,7 +17948,8 @@
     "auth": "session",
     "companyScope": "active-company",
     "permissions": [
-      "mod_analytics"
+      "mod_analytics",
+      "page_sales_report"
     ],
     "candidate": null,
     "status": "review_required",
@@ -17739,7 +17963,8 @@
     "auth": "session",
     "companyScope": "active-company",
     "permissions": [
-      "mod_analytics"
+      "mod_analytics",
+      "page_sales_report"
     ],
     "candidate": null,
     "status": "review_required",

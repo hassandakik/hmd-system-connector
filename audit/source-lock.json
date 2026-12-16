@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "0af0007e3f998473e6f6ce5eda2809b6d3fe4e59",
+  "erpCommit": "bbdd21c44dadf777f243a5bca2b6c1c734dc5d57",
   "sources": [
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "61ccf0185d70ddcdd44c639881359e21e0e70eef"
+      "blobSha": "536d272db2fabf350fcb8d3bd2ef7b8985279a85"
     },
     {
       "path": "config/route-manifest.json",
-      "blobSha": "136c0acaf73f2a25809655f720b03e791fade154"
+      "blobSha": "8fc9f66f97434a8f77bbc74dc73edd195937f6a0"
     },
     {
       "path": "server/aiAgentTools.ts",
@@ -29,10 +29,10 @@
     }
   ],
   "summary": {
-    "registeredRoutes": 2621,
-    "accessRules": 2635,
-    "unionRouteRecords": 2635,
-    "uniqueRegisteredMethodPaths": 2554,
+    "registeredRoutes": 2636,
+    "accessRules": 2650,
+    "unionRouteRecords": 2650,
+    "uniqueRegisteredMethodPaths": 2569,
     "duplicateRegisteredMethodPaths": 52,
     "middlewareMounts": 89,
     "registrationOnly": 0,
@@ -46,7 +46,7 @@
       "CONNECT": 1,
       "COPY": 1,
       "DELETE": 176,
-      "GET": 1196,
+      "GET": 1211,
       "HEAD": 2,
       "LINK": 1,
       "LOCK": 1,
