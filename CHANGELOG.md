@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3 - ERP navigation audit refresh
+
+- Reproduce the static ERP inventory at `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` for ERP PR #3992. Refresh the source tree, route manifests, navigation and permission evidence. The operation inventory remains disabled and unchanged in scope.
+
 ## 0.4.2 - ERP audit evidence refresh
 
 - Refresh the pinned ERP static evidence to `e82a2aa88b69db311f8878f76053e9295c320be7` (ERP 3.7.0) so the ERP-side compatibility gate (ERP PR #3929) reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.

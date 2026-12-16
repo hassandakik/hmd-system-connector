@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision: `e82a2aa88b69db311f8878f76053e9295c320be7` (static evidence refreshed in v0.4.2 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; v0.4.1 added 7 Global Ledger routes and 2 frontend paths, and v0.4.2 adds the 2 Ignore Proforma routes and `GET /shared-stock/data`, all unclassified and disabled). The full tracked tree has 14,268 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
+ERP revision `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` contains 14,459 tracked blobs. The v0.4.3 audit refresh covers the browser navigation changes in ERP PR #3992. The shortcuts still point to the same screens, and the generated route records, page catalog and operation classifications match v0.4.2. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
 
 ## Inventory and confirmed static reconciliation
 
@@ -14,13 +14,13 @@ ERP revision: `e82a2aa88b69db311f8878f76053e9295c320be7` (static evidence refres
 | Cataloged pages | 94 |
 | Cataloged page actions | 340 |
 | Existing AI registry entries | 13 |
-| Distinct literal UI paths in selected files | 270 |
+| Distinct literal UI paths in selected files | 271 |
 | Factory page keys | 62 |
-| Properties navigation paths | 38 |
-| Route records with existing resource/action candidates | 137 |
-| Route records without a declared candidate action | 2,485 |
-| Page actions with resource/action candidate links | 105 |
-| Page actions without such links | 235 |
+| Properties navigation paths | 39 |
+| Route records with existing resource/action candidates | 139 |
+| Route records without a declared candidate action | 2,493 |
+| Page actions with resource/action candidate links | 111 |
+| Page actions without such links | 229 |
 | Enabled operations | 0 |
 
 The prior 81 apparent discrepancies are not unexplained drift: the ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
