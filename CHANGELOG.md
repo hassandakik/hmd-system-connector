@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.4 - Online Retail guest checkout audit evidence
+
+- Refresh static ERP evidence to `846336b12a51102c6fea84f048323f665d1a3147` (draft ERP PR #4017). Inventory the signed guest checkout POST /shared-stock/data, with 2,633 access rules, 12 reviewed additions, 70 reviewed guard changes and zero unexplained differences. The guest order route is an explicit non-tool exclusion because it uses a public catalog token and must not be invoked by an employee connector. All operations remain disabled.
+- Reproduced deterministic evidence using a local Git tree whose object hash was confirmed against GitHub. Existing runtime trace evidence retains its earlier revision. No production activation.
+
 ## 0.4.3 - ERP audit evidence refresh
 
 - Refresh the pinned ERP static evidence to `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (ERP main 3.10.1, which merged ERP PR #3957) so the ERP-side compatibility gate reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.
