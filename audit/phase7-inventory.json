@@ -3,8 +3,8 @@
   "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "productionEnabled": false,
   "enabledOperations": 0,
-  "operationContracts": 10,
-  "conditionalToolDefinitions": 22,
+  "operationContracts": 12,
+  "conditionalToolDefinitions": 28,
   "operations": [
     {
       "key": "tracking_read",
@@ -292,6 +292,45 @@
       "notes": "Verified conservative same-day exact-value reversal of nonoptional/unmigrated ordinary stock-adjustment vouchers through deleteStockAdjustmentVoucher with exact persisted value, current stock/dependency checks, original Inventory ledger evidence, retirement and residual-journal planning, current role recheck, rollback, audit, read-back and replay prevention. Legacy estimated, duplicate-item, supplier-partner and dependent shapes remain blocked. Not quick-adjust reversal.",
       "status": "verified_canonical_binding_isolated_postgresql",
       "enabled": false
+    },
+    {
+      "key": "linked_receipt",
+      "resource": "erp.linked_receipts",
+      "action": "finalize",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/intercompany-container-trading/lifecycle/:tradeId/receive#receipt",
+          "permissions": [
+            "current privileged membership in both companies"
+          ],
+          "companyScope": "verified Properties/ERP pair",
+          "guardComparison": "bounded dedicated contract"
+        }
+      ],
+      "notes": "Verified first pristine Excel-linked USD/GIT destination receipt with exact purchase identities, stock allocation, Inventory/GIT journal and optional approved local-charge Payment vouchers. Shortage and broader lifecycle variants remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "linked_receipt_reversal",
+      "resource": "erp.linked_receipts",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/intercompany-container-trading/lifecycle/:tradeId/receive#reverse",
+          "permissions": [
+            "current privileged membership in both companies",
+            "committed historical lifecycle authority"
+          ],
+          "companyScope": "verified Properties/ERP pair; correction executes as receiving ERP",
+          "guardComparison": "bounded dedicated contract"
+        }
+      ],
+      "notes": "Verified permanent reversal of one pristine uncharged committed historical direct-GIT receipt through planLinkedReceiptInverse and correctLinkedReceiptTx. Approval binds original stock images and preserved/opposite voucher evidence; charged, Excel-linked, downstream-used and lifecycle-corrected receipts fail closed.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
     }
   ],
   "sourceReview": [
@@ -399,11 +438,11 @@
   "excluded": [
     "live provider ETA refresh and bulk tracking import",
     "fee/agent/status/offload-date patch",
-    "linked company writes other than the bounded first Excel-linked destination receipt and its optional exact local charges",
+    "linked company writes other than the bounded first Excel-linked destination receipt, its optional exact local charges and pristine uncharged historical direct-GIT reversal",
     "Factory, Supplier Partner, Properties and retail special workflows",
     "negative stock and nonconserved transfer residuals",
     "multi-source transfer, POS recipient, delegated approval and offline replay",
-    "offload replacement/recalculation, costing correction and foreign currency",
+    "Excel-linked or charged permanent reversal, offload replacement/recalculation, broader costing correction and foreign currency",
     "quick-adjust reversal, repair and direct voucher deletion",
     "durable approval preview and expired receipt reconciliation"
   ]

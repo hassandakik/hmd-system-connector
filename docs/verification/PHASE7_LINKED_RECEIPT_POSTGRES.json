@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.27.0",
-  "connectorCommitUnderTest": "development working tree based on cace503266800c9e1211968c43092d23d0cc3d82",
-  "erpCommitUnderTest": "development working tree based on cf6e9daeae86669f8f6fcaa5da93278abd4e55ab",
+  "connectorVersion": "0.28.0",
+  "connectorCommitUnderTest": "development working tree based on 1ca0f7fa3800344082763fd88214e442af4ca885",
+  "erpCommitUnderTest": "development working tree based on b61f5c4d07a50a87f3a2e1db92c668e1a84d1524",
   "staticAuditCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
   "operationReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "binding": "first canonical linked Properties-to-ERP destination receipt with optional approval-bound destination local charges",
@@ -68,7 +68,7 @@
     "local charges only on the first confirmed Excel-linked USD/GIT receipt and only through pre-existing eligible destination accounts",
     "no stock-shortage variance",
     "no historical receipt path",
-    "charged suspend, linked reversal, replacement and correction are not exposed or claimed",
+    "charged suspend, Excel-linked or charged permanent reversal, replacement and broader correction are not exposed or claimed by this first-receipt contract",
     "no production endpoint, credential, migration, deployment, installation or external delivery was accessed or enabled"
   ]
 }

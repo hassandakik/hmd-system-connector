@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "connectorBase": "cace503266800c9e1211968c43092d23d0cc3d82",
-  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
-  "environment": "Native Node synthetic execution of the connector operation service with a transactional memory store; real ERP evidence is recorded separately in PHASE7_POSTGRES.json and PHASE7_LINKED_RECEIPT_POSTGRES.json",
+  "connectorBase": "1ca0f7fa3800344082763fd88214e442af4ca885",
+  "erpCommit": "b61f5c4d07a50a87f3a2e1db92c668e1a84d1524",
+  "environment": "Native Node synthetic execution of the connector operation service with a transactional memory store; real ERP evidence is recorded separately in PHASE7_POSTGRES.json, PHASE7_LINKED_RECEIPT_POSTGRES.json and PHASE7_LINKED_REVERSAL_POSTGRES.json",
   "focusedCases": [
     {
       "name": "empty configuration has no tools; full isolated catalog has 22 conditional tools",
@@ -95,19 +95,34 @@
     {
       "name": "linked receipt binds exact local offload charges, paid-from accounts and capitalized allocation",
       "status": "passed"
+    },
+    {
+      "name": "linked receipt reversal binds exact stock images plus preserved and compensating voucher evidence",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt reversal refuses altered effects, actor substitution and mismatched request key",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt reversal fails closed for local charges and unbalanced voucher evidence",
+      "status": "passed"
+    },
+    {
+      "name": "phase 7 registers reversal only with its dedicated reviewed services",
+      "status": "passed"
     }
   ],
-  "passed": 23,
+  "passed": 27,
   "failed": 0,
   "productionEnabled": false,
   "operationalToolCount": 0,
   "pending": [
     "broader ERP repository CI and deferred Phase 13 qualification",
     "canonical HMD identity, permissions, record/field projections, per-binding source review",
-    "actual tracking revision/lock and caller-owned transaction adapters",
-    "canonical transfer, quick-adjust, offload and voucher reversal adapters, exact ERP valuation/ledger parity",
-    "live provider refresh, linked charged suspend/reversal/replacement/correction, shortage/historical variants and factory/SP/retail workflows, negative inventory and multi-source transfers",
-    "actual DB concurrency, rollback, durable receipt reconciliation, outbox and natural-key idempotency",
+    "broader role/Permissions V2 equivalence and specialized workflow parity",
+    "live provider refresh, Excel-linked or charged permanent reversal, suspend/replacement/shortage and factory/SP/retail workflows, negative inventory and multi-source transfers",
+    "durable uncertain-commit reconciliation, external outbox delivery and broader natural-key recovery",
     "all previous phase blockers"
   ]
 }

@@ -105,21 +105,27 @@ const inventoryAudit=JSON.parse(read('audit/phase7-inventory.json'));
 assert.equal(inventoryAudit.erpCommit,contractReviewErpCommit);
 assert.equal(inventoryAudit.enabledOperations,0);
 assert.equal(inventoryAudit.productionEnabled,false);
-assert.equal(inventoryAudit.operations.length,10);
-assert.equal(inventoryAudit.conditionalToolDefinitions,22);
+assert.equal(inventoryAudit.operations.length,12);
+assert.equal(inventoryAudit.conditionalToolDefinitions,28);
 assert.ok(inventoryAudit.operations.every(x=>x.enabled===false));
 assert.deepEqual(
   inventoryAudit.operations.filter(x=>x.status==='verified_canonical_binding_isolated_postgresql').map(x=>x.key).sort(),
-  ['adjustment_reverse','container_offload','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
+  ['adjustment_reverse','container_offload','linked_receipt','linked_receipt_reversal','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
 const linkedReceiptEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_RECEIPT_POSTGRES.json'));
 assert.equal(linkedReceiptEvidence.connectorVersion,pkg.version);
 assert.equal(linkedReceiptEvidence.database.migrationsApplied.count,84);
 assert.equal(linkedReceiptEvidence.commands.reduce((sum,command)=>sum+command.failed,0),0);
-assert.ok(linkedReceiptEvidence.limits.includes('charged suspend, linked reversal, replacement and correction are not exposed or claimed'));
+assert.ok(linkedReceiptEvidence.limits.includes('charged suspend, Excel-linked or charged permanent reversal, replacement and broader correction are not exposed or claimed by this first-receipt contract'));
 assert.equal(linkedReceiptEvidence.fixture.localCharges.total,'17.75');
 assert.equal(linkedReceiptEvidence.fixture.inventoryValue,'532.75');
-console.log('Phase 7 package defaults closed; ERP feature branch qualifies ten ordinary bindings plus one dedicated linked first-receipt binding.');
+const linkedReversalEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_REVERSAL_POSTGRES.json'));
+assert.equal(linkedReversalEvidence.connectorVersion,pkg.version);
+assert.equal(linkedReversalEvidence.database.migrationsApplied.count,84);
+assert.equal(linkedReversalEvidence.commands.reduce((sum,command)=>sum+command.failed,0),0);
+assert.equal(linkedReversalEvidence.fixture.receiptValue,'100.00');
+assert.ok(linkedReversalEvidence.limits.includes('zero local charges and no posted local-charge payments'));
+console.log('Phase 7 package defaults closed; ERP feature branch qualifies ten ordinary bindings plus dedicated linked first-receipt and uncharged historical-reversal bindings.');
 
 assert.equal(accountingFoundationStatus.productionEnabled,false);
 assert.equal(accountingFoundationStatus.operationalToolCount,0);

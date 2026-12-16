@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.28.0",
+  "connectorCommitUnderTest": "development working tree based on 1ca0f7fa3800344082763fd88214e442af4ca885",
+  "erpCommitUnderTest": "development working tree based on b61f5c4d07a50a87f3a2e1db92c668e1a84d1524",
+  "staticAuditCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "operationReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "binding": "permanent reversal of one pristine uncharged committed historical direct-GIT linked receipt",
+  "database": {
+    "engine": "PostgreSQL 16",
+    "scope": "fresh disposable loopback container with synthetic fixtures",
+    "migrationsApplied": {
+      "first": "0001_baseline_schema",
+      "last": "0084_transport_history",
+      "count": 84
+    },
+    "productionAccessed": false
+  },
+  "commands": [
+    {
+      "command": "node --test tests/linked-receipt-reversal.test.mjs tests/linked-receipt.test.mjs",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "command": "vitest run tests/hmd-connector-linked-receipt-reversal.database.test.ts",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "command": "vitest run tests/hmd-connector-linked-purchase.database.test.ts",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "vitest run tests/properties-linked-receipt-inverse.test.ts tests/correct-linked-receipt-guards.test.ts",
+      "passed": 28,
+      "failed": 0
+    }
+  ],
+  "fixture": {
+    "source": "synthetic Properties trading company",
+    "destination": "synthetic ERP company",
+    "origin": "committed isolated historical OTW conversion",
+    "accountingBasis": "git",
+    "receiptValue": "100.00",
+    "localChargeTotal": "0.00",
+    "itemQuantity": "1.000",
+    "inventoryBeforeReversal": "100.00",
+    "inventoryAfterReversal": "0.00"
+  },
+  "verified": [
+    "public connector registry preview, prepare, independent human approval and execute path",
+    "current privileged requester and approver membership in both source Properties and destination ERP companies",
+    "source-company connector scope and receiving-company correction authority remain distinct and fail closed",
+    "exact trade, relationship, container, receipt, location and immutable committed-cutover evidence",
+    "exact original canonical movement, quantity/value before and after images and zero local charges",
+    "exact preserved original Inventory/GIT voucher and opposite compensating voucher bound to approval",
+    "altered approved stock effect, requester destination-role revocation and approver source-role revocation denied",
+    "forced reversal-audit failure rolls back compensating voucher, stock movement, inventory and connector execution together",
+    "two separately approved request keys race with exactly one canonical winner and one refusal",
+    "identical connector replay returns the original reversal receipt without duplicate business work",
+    "one immutable ERP reversal audit, one canonical reversal movement per item and pre-receipt inventory restored",
+    "original voucher remains active; original plus compensating entries net to zero independently by Inventory and GIT account"
+  ],
+  "limits": [
+    "committed historical direct-GIT receipt only",
+    "zero local charges and no posted local-charge payments",
+    "no lifecycle suspend/restore/date correction, downstream movement, sale or changed stock image",
+    "Excel-linked receipt reversal, replacement and charged correction are not exposed or claimed",
+    "no production endpoint, credential, migration, deployment, installation or external delivery was accessed or enabled"
+  ]
+}

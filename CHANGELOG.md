@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.28.0 - Canonical uncharged linked receipt reversal
+
+- Add a separate Phase 7 preview and approval-controlled permanent reversal contract for one pristine uncharged committed historical linked receipt; do not reuse the first-receipt or ordinary offload schema.
+- Bind the trade, relationship, receipt and location identities, exact original stock movement/value evidence, preserved Inventory/GIT voucher, compensating voucher and zero-charge restriction to the requester and exact human approval.
+- Recheck current privileged membership in both Properties and destination ERP companies, execute only through the canonical `correctLinkedReceiptTx` historical lifecycle, and independently read back the immutable audit, reversal movements, balanced voucher pair and final inventory.
+- Qualify altered approval, source/destination scope, requester and approver role revocation, forced atomic rollback, two-request one-winner concurrency, exact replay, original-voucher preservation and account-level Inventory/GIT net-zero parity through the public connector entry point after all 84 migrations on disposable PostgreSQL 16.
+- Keep Excel-linked reversal, any receipt with posted local-charge payments, shortage/downstream-use, suspend/restore/date-corrected receipts, replacement, production activation, deployment, installation and external delivery unavailable and unclaimed.
+
 ## 0.27.0 - Approval-bound linked local offload charges
 
 - Extend the dedicated linked-receipt contract with an optional exact local-charge list for the first confirmed Excel-linked destination receipt; keep the existing no-charge receipt shape supported.
