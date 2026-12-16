@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 - ERP audit evidence refresh
+
+- Refresh the pinned ERP static evidence to `e6d5d0ee1bae67bf9713a1dab9219ce4fca704da` (ERP PR #3957, on top of ERP main 3.10.0) so the ERP-side compatibility gate reconciles with that PR. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.
+- Only source hashes change: `server/aiTools.ts` (a non-null assertion replaced by an explicit null check), `server/routes.ts` (the three request-entry registrations moved into one helper, same order), and both route manifests (`GET /api/containers/:id` now records its named handler `getContainerDetail`; same guards). The route inventory, page and tool catalog, navigation, operation backlog and reconciled deltas (11 additions, 70 guard replacements, zero unexplained differences) are unchanged. The tracked tree grows to 14,456 blobs.
+- No operation, permission mapping or tool is enabled. Production is disabled.
+
 ## 0.4.2 - ERP audit evidence refresh
 
 - Refresh the pinned ERP static evidence to `e82a2aa88b69db311f8878f76053e9295c320be7` (ERP 3.7.0) so the ERP-side compatibility gate (ERP PR #3929) reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.

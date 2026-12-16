@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "erpCommit": "e6d5d0ee1bae67bf9713a1dab9219ce4fca704da",
   "sources": [
     {
       "path": "config/route-manifest.json",
-      "blobSha": "d0ab0d4dcaacc8356aa43a1f850990416954a0fc"
+      "blobSha": "136c0acaf73f2a25809655f720b03e791fade154"
     },
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "65c8768da0c2e9bdd16210de353a3344f233b3c7"
+      "blobSha": "b5b244e9941528d838287eadc9a2ef4adff30a34"
     },
     {
       "path": "config/ratchets.json",
-      "blobSha": "90ab3bdce3660abda63a3d098e253d288db64c71"
+      "blobSha": "74d78c78e02ac3f0e863e7374c238beef56aee32"
     }
   ],
   "baselineRegistrations": 2621,
