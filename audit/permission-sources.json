@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
   "status": "source_identified_review_required",
   "files": [
     {
@@ -77,14 +77,14 @@
     },
     {
       "path": "server/routes.ts",
-      "blobSha": "66f0478bafdd3a2327d58de5785c6f3d82b25d8b",
+      "blobSha": "8e94148f4b573968538d765dec00969555427f1a",
       "identifiedSymbols": [
         "registerRoutes"
       ]
     },
     {
       "path": "server/aiTools.ts",
-      "blobSha": "abef088d55876ee283ce30fe0d88656ed533ede3",
+      "blobSha": "4eeac391b8fa0fec0421319db3e8e11c886a9182",
       "identifiedSymbols": [
         "getStockByLocation",
         "searchSuppliers"

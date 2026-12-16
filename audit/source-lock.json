@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
   "sources": [
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "65c8768da0c2e9bdd16210de353a3344f233b3c7"
+      "blobSha": "b5b244e9941528d838287eadc9a2ef4adff30a34"
     },
     {
       "path": "config/route-manifest.json",
-      "blobSha": "d0ab0d4dcaacc8356aa43a1f850990416954a0fc"
+      "blobSha": "136c0acaf73f2a25809655f720b03e791fade154"
     },
     {
       "path": "server/aiAgentTools.ts",
