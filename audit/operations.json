@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12",
+  "erpCommit": "1e4ca1b858165ad184bbf316371d6adbddbbc3c0",
   "status": "static_review_backlog",
   "summary": {
-    "routeRecords": 2632,
+    "routeRecords": 2647,
     "routeActionCandidates": 139,
-    "routeActionUnclassified": 2493,
+    "routeActionUnclassified": 2508,
     "pageActionRecords": 340,
     "pageActionsWithResourceActionCandidates": 111,
     "pageActionsWithoutCandidateRoute": 229,
@@ -9029,6 +9029,141 @@
     },
     {
       "routeId": "GET /api/notifications/unread-count#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/account-balances#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/combined-inventory#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/customer-balances#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/inventory-pages#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/ledger-monthly-summary/:accountId#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/ledger-period-summary/:accountId/:year/:month#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/location-stock-movements/:locationId/stock-items/:stockItemId/vouchers/:year/:month#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/net-position-summary#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/offload-search#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/opening-stock#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/pos-daybook#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/sales-summary#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/stock-query-page#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/supplier-balances#1",
+      "resource": null,
+      "action": null,
+      "classification": "unclassified",
+      "disposition": "requires_business_action_or_exclusion_review",
+      "approval": "not_decided",
+      "enabled": false
+    },
+    {
+      "routeId": "GET /api/offline-reports/voucher-history#1",
       "resource": null,
       "action": null,
       "classification": "unclassified",

@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.4.4.
+Target: v1.0.0. Current development version: v0.4.5.
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -35,3 +35,7 @@ Production endpoint: not installed. Actual ERP tools registered: 0. Actual emplo
 ## v0.4.4 static audit update
 
 Reproduced the static inventory with `npm run audit:erp` against ERP `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` for ERP PR #3992. The 2,632 route records and 271 distinct literal UI paths in the selected sources are unchanged from v0.4.3. Esc and Back change browser history only. No new connector action or permission is needed. No tool is enabled. Earlier runtime and frontend findings remain open, and this update adds no completed development phase.
+
+## v0.4.5 static audit update
+
+ERP `1e4ca1b858165ad184bbf316371d6adbddbbc3c0` has 2,647 route records after integrating 15 offline report routes. Static reconciliation found zero unexplained differences. The selected frontend files still contain 271 distinct literal paths. All operations remain disabled pending review and rollout approval.

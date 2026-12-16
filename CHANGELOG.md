@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5 - Navigation and offline report audit
+
+- Refresh static evidence against ERP `1e4ca1b858165ad184bbf316371d6adbddbbc3c0` for PR #3992 after integrating offline mode. The 15 added GET routes remain unclassified and disabled pending review. No runtime permissions or tools changed.
+
 ## 0.4.4 - ERP navigation audit refresh
 
 - Reproduce the static ERP inventory at `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` for ERP PR #3992. Refresh navigation source hashes and update the static evidence references. The operation inventory remains disabled and unchanged in scope.
