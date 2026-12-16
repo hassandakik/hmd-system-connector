@@ -19,7 +19,7 @@ Progress counts delivered development milestones out of 15, not production readi
 | 11. Reporting and business intelligence | Canonical history metadata and fourteen current-state source bindings remain distinct from generated reports; one fixed USD ledger-account period report now runs through the canonical source, snapshot, renderer, quality gate, encrypted store and private XLSX download on migrated PostgreSQL; broader financial/period BI remains pending |
 | 12. Automation and advanced workflows | Canonical authorization plus fenced durable interval/cron claims, completion, retry, DST-safe next-run calculation and revocation disablement verified; external delivery remains pending |
 | 13. Security and comprehensive testing | Repeatable native matrix passes 15/15 applicable canonical PostgreSQL suites after all 84 migrations on disposable PostgreSQL 18; one PostgreSQL 16 compatibility case is explicitly skipped; broader ERP/client/load/security certification remains pending |
-| 14. Plugin packaging and installation | v0.31.0 private tarball qualification pending refresh; v0.30.0 passed isolated installation and all 24 entry-point imports with production disabled; eligible ChatGPT workspace/identity matrix verification pending |
+| 14. Plugin packaging and installation | v0.31.0 private tarball passed isolated installation and all 24 entry-point imports with production disabled; eligible ChatGPT workspace/identity matrix verification pending |
 | 15. Production rollout | Observe-only pilot, controlled expansion and rollback runbook prepared; execution not authorized |
 
 Development milestones delivered: 4/15 (26.7%). Final acceptance is not implied.
