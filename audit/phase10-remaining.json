@@ -16,7 +16,7 @@
       "resource": "retail.stock_items",
       "action": "view",
       "risk": "read",
-      "status": "verified_bounded_canonical_binding",
+      "status": "canonical_binding_and_parity_pending",
       "enabled": false,
       "candidates": [
         {
@@ -79,7 +79,7 @@
       "resource": "retail.stock_items",
       "action": "view",
       "risk": "read",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_bounded_canonical_binding",
       "enabled": false,
       "candidates": [
         {

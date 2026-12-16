@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.31.0",
+  "status": "verified bounded canonical Retail stock-count read on isolated PostgreSQL",
+  "testedRevisions": {
+    "connector": {
+      "commit": "eaad5b6eec8d0b2c965e5e9bb8ff1e025dbc756e",
+      "tree": "78dd6c8693471d7b4511d4243de1528805b2b92f"
+    },
+    "erp": {
+      "commit": "cda1b675092b8a21554296a95466e57b7a44b6f4",
+      "tree": "8f14a14290f2910666c167acd5df7da6f6778975"
+    }
+  },
+  "database": {
+    "engine": "PostgreSQL 18.7",
+    "loopback": true,
+    "disposable": true,
+    "migrationsApplied": 84,
+    "productionAccess": false
+  },
+  "publicEntryPoint": "hmd_remaining_stock_count",
+  "canonicalService": "loadRetailStockCountSession",
+  "focused": {
+    "command": "vitest tests/hmd-connector-retail-stock-count.database.test.ts",
+    "passed": 2,
+    "failed": 0
+  },
+  "phase13Matrix": {
+    "scenario": "retail-stock-count-read",
+    "status": "passed",
+    "outputSha256": "44acd917686fa3a88ef48e54ef1f7bab9df92ccf9baf19b04374a0441ffd9779"
+  },
+  "verified": [
+    "one complete review/finalized session with 1-100 non-null counted lines",
+    "exact canonical line identity and expected/count quantities with stable state revision",
+    "active membership and Retail company scope",
+    "active assigned location and request/session location identity",
+    "legacy POS module/page and exact Permissions V2 retail.stock_items:view decision",
+    "company/location isolation, membership revocation, named V2 denial and legacy revocation",
+    "no session, line or event business-table writes across repeat reads"
+  ],
+  "notCovered": [
+    "draft, counting, canceled, empty, incomplete or sessions above 100 lines",
+    "stock-count creation, scan/edit, review transition, finalization or cancellation",
+    "variance report, history, export, cost/value or product metadata",
+    "production access, installation, deployment or external delivery"
+  ]
+}

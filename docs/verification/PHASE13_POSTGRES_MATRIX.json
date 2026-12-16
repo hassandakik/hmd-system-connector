@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "connectorRelease": "0.30.0",
+  "connectorRelease": "0.31.0",
   "status": "bounded native canonical integration matrix verified",
   "scope": "HMD connector canonical PostgreSQL integration matrix; not whole-repository certification",
   "testedRevisions": {
     "connector": {
-      "commit": "157a7c3bae87df558d4858c443e50950e95ee3b4",
-      "tree": "6119ef2d06e7ff41cecc557759a0a4fece87a1f2"
+      "commit": "eaad5b6eec8d0b2c965e5e9bb8ff1e025dbc756e",
+      "tree": "78dd6c8693471d7b4511d4243de1528805b2b92f"
     },
     "erp": {
-      "commit": "579afbd2acec0a47ce4e3a447f9ba816e4b39d1d",
-      "tree": "6e70f9979dcbdf87bfd236f1945df9c52edde237"
+      "commit": "cda1b675092b8a21554296a95466e57b7a44b6f4",
+      "tree": "8f14a14290f2910666c167acd5df7da6f6778975"
     }
   },
   "database": {
@@ -18,33 +18,34 @@
     "loopback": true,
     "disposable": true,
     "migrationsApplied": 84,
-    "migrationOutputSha256": "32185bf4bda7752bb90169b74b75fe0b3a563ee45278f303e1a54599db267cc4",
+    "migrationOutputSha256": "fc2f33c9ef4be0afaba18e6ea63bdae9e58baa33c1013eb7d9d6c4e9f951634a",
     "connectorSecuritySchemaSha256": "505272bf4bc2494c1171c363a2b9d0ad37ae15b2de612df0908f9b4dd6e6f3cf",
     "productionAccess": false
   },
   "execution": {
     "serial": true,
     "syntheticFixturesOnly": true,
-    "applicableSuitesPassed": 15,
+    "applicableSuitesPassed": 16,
     "applicableSuitesFailed": 0,
     "explicitlySkipped": 1
   },
   "scenarios": [
-    { "id": "purchase-import", "status": "passed", "outputSha256": "bae5d41874ca21d1f57864b3d421ea73181cba20dc3db7fff9274252fe6ddf6c" },
-    { "id": "linked-purchase-landed-cost", "status": "passed", "outputSha256": "6d0ff5dd14668835f87080f901422eaf102f59cf592ec998222ebc8ce80a0457" },
-    { "id": "tracking", "status": "passed", "outputSha256": "00c0e8d5fa7f551512ffcd5284a910bac4e9683ad93122d64a787a87f897eef0" },
-    { "id": "inventory-reads", "status": "passed", "outputSha256": "01f90c6b6f93bee5cad0835320560557ce7082aa47fb0107844d6603161aa8c3" },
-    { "id": "stock-transfer", "status": "passed", "outputSha256": "42c6be5d451ca480da45e3fc291921b221b526d23e9b1fbe6012cf707a1b508c" },
-    { "id": "stock-adjust", "status": "passed", "outputSha256": "1e856f36a112408fb2ccbf08ed7344fa6752e7fcd0270608e5470bcfbc2216db" },
-    { "id": "adjustment-reverse", "status": "passed", "outputSha256": "8ee4e60040a192f648315a84a9d1ddcf7551d55b3e2960128c2404509d91a517" },
-    { "id": "container-offload", "status": "passed", "outputSha256": "2eb2dc152644fd9291e0120bd545283a8d146fef049ae17a2a292ef128beba7b" },
-    { "id": "linked-receipt-reversal", "status": "passed", "outputSha256": "bea9a5a524a43ebd277e77ea7ec74da16fcf9c5f6c7810e0aea75cf3d0a1fc8e" },
-    { "id": "accounting-reads", "status": "passed", "outputSha256": "b32f749d77da04706df88c11a89bdfe99494610aca3d89c8e539e12eb503e330" },
-    { "id": "accounting-mutations", "status": "passed", "outputSha256": "3e6d142c97afe3fa03e6c9745b2f05edd9f7d5a775d29a769367281725fa1f92" },
-    { "id": "attendance", "status": "passed", "outputSha256": "00481ffc1239c684c20da4d22318b44c0a70e1f8702c26b9ba805be5e5aeaeaf" },
-    { "id": "pos-draft", "status": "passed", "outputSha256": "48b241e8a86cd75faa51889b4b124f70414dca100a8657afd66d6909107b1f63" },
-    { "id": "financial-report", "status": "passed", "outputSha256": "26588e02d04c352963609cbc55848abc7741501065ab0b2120b6838080d3f765" },
-    { "id": "automation-store", "status": "passed", "outputSha256": "1c0ef288d430f78e5ee112f61a303ba9f7c91b28c80488ae13197601febea5da" },
+    { "id": "purchase-import", "status": "passed", "outputSha256": "f62bbe6b0d87d4308e5de9d523b89cfd22beeefd667de80681cae7841114562f" },
+    { "id": "linked-purchase-landed-cost", "status": "passed", "outputSha256": "a429f50c317566db822986891739c6dcebf0b12931179998c38a353e464af9b9" },
+    { "id": "tracking", "status": "passed", "outputSha256": "caa68888df2ac23ffbeea34774e1dec9274f30ddbd982cc83cf86913622e8364" },
+    { "id": "inventory-reads", "status": "passed", "outputSha256": "c90574a0fafbc9efbc5a790cd2f17fb2f462f1960ac69e18a476300a6c295963" },
+    { "id": "stock-transfer", "status": "passed", "outputSha256": "7bc302a6a3240a21d011ec21e6fe5c09d314ddebed14d3295f2a500b210b6a7d" },
+    { "id": "stock-adjust", "status": "passed", "outputSha256": "491efaedcda50591a18764c8f04176ca7096f41210945ec187b63283a3d73fe6" },
+    { "id": "adjustment-reverse", "status": "passed", "outputSha256": "92e3057b0cead730f7981fd9fc2bb9abda2c27a709b2ca94450c62b7f763cb34" },
+    { "id": "container-offload", "status": "passed", "outputSha256": "17ccec9217d5b900ec0bc383e631622a823a8d429c2c337e7952183a7ddad42c" },
+    { "id": "linked-receipt-reversal", "status": "passed", "outputSha256": "91ebd787f90468339221c6c824358c5d046959840cdc6e81632c959157c0866b" },
+    { "id": "accounting-reads", "status": "passed", "outputSha256": "95043338a0dae60aabeca2d190fb4c0570ed1215e2f20a043b7a55ccba8cc7c5" },
+    { "id": "accounting-mutations", "status": "passed", "outputSha256": "2f2458d16739baeb87d7380b3ac26482eecd013d5de7dc7c10b94c9f23fba931" },
+    { "id": "attendance", "status": "passed", "outputSha256": "77d4f52bae1955353ae428ce3d3438ca4bbf758f4a7bb2d2f0d0ec74fbc0623d" },
+    { "id": "pos-draft", "status": "passed", "outputSha256": "b6a95797cec3f029c7698a10de0af680f95dc435e0af4225e8cc4e0912366837" },
+    { "id": "retail-stock-count-read", "status": "passed", "outputSha256": "44acd917686fa3a88ef48e54ef1f7bab9df92ccf9baf19b04374a0441ffd9779" },
+    { "id": "financial-report", "status": "passed", "outputSha256": "cfbcb6e969c4da53131ecc8ad9c8fb5055896118853fa73589d9a063d816dd40" },
+    { "id": "automation-store", "status": "passed", "outputSha256": "07eecce5f650d88c34028d363b23cb73a50ad3f327ce231fe60bdbb4d65b2fec" },
     {
       "id": "report-builder-postgresql-16",
       "status": "skipped",
@@ -67,11 +68,12 @@
     "replay and concurrent one-winner behavior",
     "forced transactional rollback and retry",
     "inventory, GIT, voucher and report/XLSX totals",
-    "POS draft non-posting and durable automation revocation"
+    "POS draft non-posting and durable automation revocation",
+    "complete bounded Retail stock-count parity, named permission/membership revocation and read-only state"
   ],
   "notCovered": [
     "whole ERP backend/frontend, browser, mobile, performance, load or specialist security certification",
-    "unbound Phase 2-10 operations and broader currency/workflow parity",
+    "unbound Phase 2-10 operations, stock-count mutation/history/export and broader currency/workflow parity",
     "compatible MCP-client installation or ChatGPT workspace identity qualification",
     "production installation, migration, deployment, data or external delivery"
   ]

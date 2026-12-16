@@ -1,6 +1,6 @@
 {
   "phase": 11,
-  "connectorVersion": "0.30.0",
+  "connectorVersion": "0.31.0",
   "status": "bounded canonical financial report verified",
   "environment": {
     "database": "disposable localhost PostgreSQL 18",

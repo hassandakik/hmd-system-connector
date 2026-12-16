@@ -177,6 +177,14 @@ assert.deepEqual(
   ['draft_create','draft_delete','draft_update','pos_draft','stock_count']
 );
 assert.equal(remainingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,20);
+const stockCountEvidence=JSON.parse(read('docs/verification/PHASE10_RETAIL_STOCK_COUNT_POSTGRES.json'));
+assert.equal(stockCountEvidence.connectorVersion,pkg.version);
+assert.equal(stockCountEvidence.database.engine,'PostgreSQL 18.7');
+assert.equal(stockCountEvidence.database.migrationsApplied,84);
+assert.equal(stockCountEvidence.database.productionAccess,false);
+assert.equal(stockCountEvidence.focused.passed,2);
+assert.equal(stockCountEvidence.focused.failed,0);
+assert.equal(stockCountEvidence.phase13Matrix.status,'passed');
 assert.equal(remainingPages.erpCommit,contractReviewErpCommit);
 assert.equal(remainingPages.pageCount,94);
 assert.equal(remainingPages.records.length,340);
@@ -215,6 +223,7 @@ assert.equal(phase13Evidence.execution.applicableSuitesFailed,0);
 assert.equal(phase13Evidence.execution.explicitlySkipped,1);
 assert.equal(phase13Evidence.scenarios.filter(x=>x.status==='passed').length,16);
 assert.equal(phase13Evidence.scenarios.filter(x=>x.status==='skipped').length,1);
+assert.equal(phase13Evidence.scenarios.find(x=>x.id==='retail-stock-count-read')?.status,'passed');
 assert.match(phase13Evidence.testedRevisions.connector.commit,/^[a-f0-9]{40}$/);
 assert.match(phase13Evidence.testedRevisions.connector.tree,/^[a-f0-9]{40}$/);
 assert.match(phase13Evidence.testedRevisions.erp.commit,/^[a-f0-9]{40}$/);
