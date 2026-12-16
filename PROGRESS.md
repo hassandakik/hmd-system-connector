@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.4.5.
+Target: v1.0.0. Current development version: v0.4.6.
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -39,3 +39,7 @@ Reproduced the static inventory with `npm run audit:erp` against ERP `371213a8b2
 ## v0.4.5 static audit update
 
 ERP `1e4ca1b858165ad184bbf316371d6adbddbbc3c0` has 2,647 route records after integrating 15 offline report routes. Static reconciliation found zero unexplained differences. The selected frontend files still contain 271 distinct literal paths. All operations remain disabled pending review and rollout approval.
+
+## 0.4.6
+
+Reproduced the static inventory at ERP `9e9e4c2db4cfd8269784acd88616e7d7e2665f4a` after the Factory Bale Ledger shortcut and offline validation updates in ERP #3992. All 2,647 operations remain disabled. The 15 new report routes still await review.

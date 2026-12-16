@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision `1e4ca1b858165ad184bbf316371d6adbddbbc3c0` contains 14,985 tracked blobs. The v0.4.5 audit covers navigation changes in ERP PR #3992 and 15 additional offline report routes from main. All 15 remain unclassified and disabled. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
+ERP revision `9e9e4c2db4cfd8269784acd88616e7d7e2665f4a` contains 15,002 tracked blobs. The v0.4.6 audit covers navigation changes in ERP PR #3992 and 15 additional offline report routes from main. All 15 remain unclassified and disabled. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
 
 ## Inventory and confirmed static reconciliation
 

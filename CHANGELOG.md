@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6 - Factory Bale Ledger navigation evidence
+
+- Reproduced the static inventory at ERP `9e9e4c2db4cfd8269784acd88616e7d7e2665f4a` after the Factory Bale Ledger shortcut and offline validation updates in ERP #3992. All 2,647 operations remain disabled. The 15 new report routes still await review.
+
 ## 0.4.5 - Navigation and offline report audit
 
 - Refresh static evidence against ERP `1e4ca1b858165ad184bbf316371d6adbddbbc3c0` for PR #3992 after integrating offline mode. The 15 added GET routes remain unclassified and disabled pending review. No runtime permissions or tools changed.

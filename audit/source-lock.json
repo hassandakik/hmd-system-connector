@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "1e4ca1b858165ad184bbf316371d6adbddbbc3c0",
+  "erpCommit": "9e9e4c2db4cfd8269784acd88616e7d7e2665f4a",
   "sources": [
     {
       "path": "config/route-access-manifest.json",

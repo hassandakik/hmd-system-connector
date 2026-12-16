@@ -1,6 +1,6 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "private": true,
   "type": "module",
   "description": "HMD AI connector isolated security and MCP transport foundation",
