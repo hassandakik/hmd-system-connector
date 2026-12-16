@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.26.0",
+  "connectorCommitUnderTest": "development working tree after 5b04c4265d39819dcbc9d6dd0b63703778d0e93c",
+  "erpCommitUnderTest": "development working tree after 2c126c64f65e9765f8bd6b437026c700c0374488",
+  "staticAuditCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "operationReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "binding": "first canonical linked Properties-to-ERP destination receipt",
+  "database": {
+    "engine": "PostgreSQL 18",
+    "scope": "fresh disposable loopback container with synthetic fixtures",
+    "migrationsApplied": {
+      "first": "0001_baseline_schema",
+      "last": "0084_transport_history",
+      "count": 84
+    },
+    "productionAccessed": false
+  },
+  "commands": [
+    {
+      "command": "node --test tests/linked-receipt.test.mjs tests/inventory.test.mjs",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "command": "vitest run tests/hmd-connector-linked-purchase.database.test.ts",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "fixture": {
+    "source": "synthetic Properties trading company",
+    "destination": "synthetic ERP company",
+    "sourcePurchaseOrders": 2,
+    "destinationOtwPurchaseOrders": 1,
+    "goods": "500.00",
+    "freight": "10.00",
+    "documentation": "5.00",
+    "landedCost": "515.00",
+    "itemAllocations": [
+      { "quantity": "3.000", "landedValue": "309.00" },
+      { "quantity": "2.000", "landedValue": "206.00" }
+    ]
+  },
+  "verified": [
+    "public connector registry preview, prepare, independent human approval and execute path",
+    "current privileged requester and approver membership in both source Properties and destination ERP companies",
+    "foreign source-company warehouse refused by the canonical destination scope guard",
+    "exact trade and relationship versions plus original source and destination purchase identities",
+    "exact destination warehouse, Inventory account, item quantities and landed-value allocation",
+    "balanced 515.00 destination Inventory debit and GIT credit with independent voucher read-back",
+    "immutable destination receipt/items, canonical stock movement, inventory balances and ERP audit",
+    "altered approved plan denied and requester/approver role revocation denied before execution",
+    "identical security replay returns the original receipt without duplicate business work",
+    "two approved first-receipt requests race with exactly one winner and one canonical refusal",
+    "forced final ERP audit failure rolls back receipt, inventory, accounting and connector execution before retry"
+  ],
+  "limits": [
+    "pristine Excel-linked USD trade and GIT accounting only",
+    "no local receipt charges or stock-shortage variance",
+    "no historical receipt path",
+    "linked reversal, replacement and correction are not exposed or claimed",
+    "no production endpoint, credential, migration, deployment, installation or external delivery was accessed or enabled"
+  ]
+}

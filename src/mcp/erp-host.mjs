@@ -34,7 +34,7 @@ function createIsolatedErpMcpIntegration(config) {
   const reads=config.reads===undefined?null:createPhase5ReadLayer({environment:"isolated",productionEnabled:false,erpCommit:config.reads.erpCommit,bindings:config.reads.bindings,canonicalServices:services});
   const attachmentVault=config.authorizeAttachment?createIsolatedFileVault({clock,crypto,digestBytes:digestFileBytes,authorize:config.authorizeAttachment}):null;
   const purchasing=config.purchasing===undefined?null:createPhase6Purchasing({environment:"isolated",productionEnabled:false,erpCommit:config.purchasing.erpCommit,reviewId:config.purchasing.reviewId,vault:attachmentVault,clock,crypto,services:config.purchasing.services});
-  const inventory=config.inventory===undefined?null:createPhase7Inventory({environment:"isolated",productionEnabled:false,erpCommit:config.inventory.erpCommit,bindings:config.inventory.bindings,clock,crypto});
+  const inventory=config.inventory===undefined?null:createPhase7Inventory({environment:"isolated",productionEnabled:false,erpCommit:config.inventory.erpCommit,bindings:config.inventory.bindings,clock,crypto,...(config.inventory.linkedReceiptServices?{reviewId:config.inventory.reviewId,linkedReceiptServices:config.inventory.linkedReceiptServices}:{})});
   const accounting=config.accounting===undefined?null:createPhase8Accounting({environment:"isolated",productionEnabled:false,erpCommit:config.accounting.erpCommit,bindings:config.accounting.bindings,clock,crypto});
   const factory=config.factory===undefined?null:createPhase9Factory({environment:"isolated",productionEnabled:false,erpCommit:config.factory.erpCommit,bindings:config.factory.bindings,clock,crypto});
   const remaining=config.remaining===undefined?null:createPhase10Remaining({environment:"isolated",productionEnabled:false,erpCommit:config.remaining.erpCommit,bindings:config.remaining.bindings,clock,crypto});
@@ -43,7 +43,7 @@ function createIsolatedErpMcpIntegration(config) {
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase10.remaining.")||t.name?.startsWith("hmd_remaining_")))throw Error("Reserved remaining tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase9.factory.")||t.name?.startsWith("hmd_factory_")))throw Error("Reserved factory tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase8.accounting.")||t.name?.startsWith("hmd_accounting_")))throw Error("Reserved accounting tool namespace");
-  if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase7.inventory.")||t.name?.startsWith("hmd_inventory_")))throw Error("Reserved inventory tool namespace");
+  if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase7.inventory.")||t.name?.startsWith("hmd_inventory_")||t.name?.startsWith("hmd_linked_receipt_")))throw Error("Reserved inventory tool namespace");
   if([...(config.tools??[]),...(reads?.tools??[])].some(t=>t.operation?.id?.startsWith("phase6.purchase.")||t.name?.startsWith("hmd_purchase_import_")))throw Error("Reserved purchase tool namespace");
   const ports=createErpSecurityPorts({...services,...(reads?{projectAuthorizedRead:reads.projectAuthorizedRead}:{}),verifyBrowserProof:(tx,proof,purpose,binding)=>proofs.consume(tx,proof,purpose,binding)});
   const layers=[purchasing,inventory,accounting,factory,remaining].filter(Boolean);

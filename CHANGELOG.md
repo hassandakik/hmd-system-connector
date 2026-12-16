@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.0 - Canonical linked destination receipt
+
+- Add a dedicated Phase 7 linked-receipt preview and approval-controlled posting contract; do not reuse the ordinary container-offload schema.
+- Bind the exact trade/version, original source and destination purchase identities, destination warehouse and Inventory account, item allocations, 515.00 landed value, and balanced Inventory debit / GIT credit to the requester and idempotency key.
+- Execute through the canonical ERP linked-receipt caller transaction with current privileged membership in both Properties and destination ERP companies, exact plan recomputation, immutable receipt items, canonical stock movement, audit, and independent accounting/inventory/provenance read-back.
+- Qualify foreign-location refusal, requester and approver role revocation, altered-plan denial, replay, concurrent one-winner first receipt, and forced post-write rollback/retry through the public connector entry point after all 84 migrations on disposable PostgreSQL.
+- Leave linked receipt reversal, replacement, correction, local-charge/shortage variants, historical receiving and all production activation unclaimed and disabled.
+- Resolve the semver ReDoS dependency notice with the compatible 7.8.6 patch override; retain the separate glob notice because its available remediation requires incompatible major transitive changes.
+
 ## 0.25.0 - Canonical linked Properties purchase
 
 - Add distinct preview and approval-controlled posting contracts for one Properties-to-ERP linked USD import with multiple source purchase orders and exactly one destination OTW purchase order.

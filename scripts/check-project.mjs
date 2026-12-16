@@ -112,7 +112,12 @@ assert.deepEqual(
   inventoryAudit.operations.filter(x=>x.status==='verified_canonical_binding_isolated_postgresql').map(x=>x.key).sort(),
   ['adjustment_reverse','container_offload','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
-console.log('Phase 7 package defaults closed; ERP feature branch qualifies all ten explicit canonical bindings.');
+const linkedReceiptEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_RECEIPT_POSTGRES.json'));
+assert.equal(linkedReceiptEvidence.connectorVersion,pkg.version);
+assert.equal(linkedReceiptEvidence.database.migrationsApplied.count,84);
+assert.equal(linkedReceiptEvidence.commands.reduce((sum,command)=>sum+command.failed,0),0);
+assert.ok(linkedReceiptEvidence.limits.includes('linked reversal, replacement and correction are not exposed or claimed'));
+console.log('Phase 7 package defaults closed; ERP feature branch qualifies ten ordinary bindings plus one dedicated linked first-receipt binding.');
 
 assert.equal(accountingFoundationStatus.productionEnabled,false);
 assert.equal(accountingFoundationStatus.operationalToolCount,0);

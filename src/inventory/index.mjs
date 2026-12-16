@@ -1,14 +1,16 @@
 import { canonical } from "../security/index.mjs";
 import { mcpFields, mcpId, mcpOpaque, mcpText, mcpFreeze } from "../mcp/common.mjs";
 import { specs, require, requestFor, readResult, verifyEffect, planParserFor, blockedParser } from "./contracts.mjs";
+import { createLinkedReceiptIntegration, LINKED_RECEIPT_PREVIEW, LINKED_RECEIPT_POST } from "./linked-receipt.mjs";
 const ERP_COMMIT="b22b2d1ce2e434656546a8f80a3966c745b8d647";
 const prefix="phase7.inventory.";
 function createPhase7Inventory(config){
- mcpFields(config,["environment","productionEnabled","erpCommit","bindings","clock","crypto"]);
+ mcpFields(config,["environment","productionEnabled","erpCommit","bindings","clock","crypto",...(config?.linkedReceiptServices===undefined?[]:["linkedReceiptServices","reviewId"])]);
  require(config.environment==="isolated"&&config.productionEnabled===false&&config.erpCommit===ERP_COMMIT,"access_denied");
  const {clock,crypto}=config;
  require(typeof clock?.now==="function"&&["randomToken","sha256","equal"].every(k=>typeof crypto?.[k]==="function")&&Array.isArray(config.bindings)&&config.bindings.length<=Object.keys(specs).length);
  const definitions=[],previews=new Map(),byId=new Map(),keys=new Set();
+ const linkedReceipt=config.linkedReceiptServices?createLinkedReceiptIntegration({reviewId:config.reviewId,clock,crypto,services:config.linkedReceiptServices}):null;
  const now=()=>{const n=clock.now();require(Number.isSafeInteger(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER-900000);return n};
  const sweep=t=>{for(const [id,p] of previews)if(p.expiresAt<=t)previews.delete(id)};
  const subject=a=>{const keys=["employeeId","authEpoch","enrollmentEpoch","clientId","familyId","resource"];require(keys.every(k=>mcpText(a[k],2048)),"access_denied");return Object.fromEntries(keys.map(k=>[k,a[k]]))};
@@ -83,6 +85,7 @@ function createPhase7Inventory(config){
   }
  }
  function checkApprovalIntent(actor,intent){
+  if(intent.operationId===LINKED_RECEIPT_PREVIEW||intent.operationId===LINKED_RECEIPT_POST)return linkedReceipt?.checkApprovalIntent(actor,intent)===true;
   if(!intent.operationId.startsWith(prefix))return true;
   const b=byId.get(intent.operationId);
   if(!b)return false;
@@ -95,6 +98,7 @@ function createPhase7Inventory(config){
   }catch{return false}
  }
  function checkProjection(intent,raw,projected){
+  if(intent.operationId===LINKED_RECEIPT_PREVIEW)return linkedReceipt.checkProjection(intent,raw,projected);
   const b=byId.get(intent.operationId);
   if(!b)return projected;
   if(b.s.kind==="read"){
@@ -107,6 +111,6 @@ function createPhase7Inventory(config){
   if(intent.operationId.endsWith(".preview"))require(canonical(raw)===canonical(projected),"access_denied");
   return projected;
  }
- return Object.freeze({environment:"isolated",productionEnabled:false,tools:Object.freeze(definitions),checkApprovalIntent,checkProjection});
+ return Object.freeze({environment:"isolated",productionEnabled:false,tools:Object.freeze([...definitions,...(linkedReceipt?.tools??[])]),checkApprovalIntent,checkProjection});
 }
 export { createPhase7Inventory, ERP_COMMIT };

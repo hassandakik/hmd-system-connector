@@ -83,9 +83,17 @@
     {
       "name": "approver permission revocation and missing action permission deny posting",
       "status": "passed"
+    },
+    {
+      "name": "linked receipt binds one exact canonical plan to actor approval and idempotency",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt refuses altered plan, actor substitution and mismatched request key",
+      "status": "passed"
     }
   ],
-  "passed": 20,
+  "passed": 22,
   "failed": 0,
   "productionEnabled": false,
   "operationalToolCount": 0,
@@ -94,7 +102,7 @@
     "canonical HMD identity, permissions, record/field projections, per-binding source review",
     "actual tracking revision/lock and caller-owned transaction adapters",
     "canonical transfer, quick-adjust, offload and voucher reversal adapters, exact ERP valuation/ledger parity",
-    "live provider refresh, linked-company and factory/SP/Properties/retail workflows, replacement/offload correction, negative inventory and multi-source transfers",
+    "live provider refresh, linked receipt reversal/replacement/correction/local-charge/shortage variants and factory/SP/retail workflows, negative inventory and multi-source transfers",
     "actual DB concurrency, rollback, durable receipt reconciliation, outbox and natural-key idempotency",
     "all previous phase blockers"
   ]
