@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "connectorBase": "95f5d3d2abb6a102223550d0a3fff52102032655",
   "erpContractReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
-  "erpRuntimeCommit": "5a9b7df1d1b4a16b997b0ff01b6650a56fb1575a",
+  "erpRuntimeCommit": "9b6c7bd3dc29361c93e786cbb6445ac254616906",
   "environment": "native Node package cases plus public MCP registry execution on a dedicated disposable localhost PostgreSQL database after 84 ERP migrations and the connector security schema; synthetic fixtures only; serial database execution",
   "focusedCases": [
     {

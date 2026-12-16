@@ -71,7 +71,7 @@
     }
   ],
   "runtimeEvidence": {
-    "erpCommit": "5a9b7df1d1b4a16b997b0ff01b6650a56fb1575a",
+    "erpCommit": "9b6c7bd3dc29361c93e786cbb6445ac254616906",
     "branch": "feature/hmd-connector-phase11-12-owner",
     "status": "verified_bounded_canonical_binding_isolated_postgresql",
     "conditionalToolDefinitions": 3,
