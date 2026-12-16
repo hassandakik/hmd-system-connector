@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.29.0",
+  "connectorVersion": "0.30.0",
   "connectorCommitUnderTest": "development working tree based on 1ca0f7fa3800344082763fd88214e442af4ca885",
   "erpCommitUnderTest": "development working tree based on b61f5c4d07a50a87f3a2e1db92c668e1a84d1524",
   "staticAuditCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",

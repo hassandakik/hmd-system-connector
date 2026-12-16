@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.30.0 - Native PostgreSQL integration matrix
+
+- Add a repeatable ERP-side Phase 13 harness that refuses non-loopback or non-PostgreSQL-18 targets, creates and drops one uniquely named database, applies all 84 ERP migrations plus the isolated connector security schema, and records exact repository revisions.
+- Run all 15 existing canonical PostgreSQL integration suites serially with synthetic fixtures, preserving per-scenario pass/fail/skip outcomes instead of claiming whole-repository green.
+- Requalify authorization, company/location isolation, approval-bound writes, revocation, replay, concurrency, rollback, inventory/GIT/voucher totals, POS non-posting, private XLSX parity and durable automation claims at the public connector entry points.
+- Make the linked landed-cost fixture discriminating: 3 bales at 80.00 and 2 at 130.00 retain 500.00 goods, 15.00 GIT charges and 17.75 local charges, producing exact quantity-weighted allocations of 259.65 and 273.10.
+- Record PostgreSQL 18 as the reviewed deployment target from repository source and keep PostgreSQL 16 Report Builder incompatibility explicit; no timeout was weakened and no production system was accessed.
+- Refresh the private v0.30.0 tarball and import all 24 declared entry points from a fresh temporary project; no ChatGPT workspace installation or publication was performed.
+
 ## 0.29.0 - Canonical account-period report and private XLSX
 
 - Distinguish existing Report Builder history metadata and fourteen current-state source bindings from a custom financial report run.
