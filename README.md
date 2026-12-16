@@ -51,7 +51,7 @@ The package exports `hmd-system-connector/reads` for explicit source-reviewed re
 
 ## Phase 6 — purchasing and Excel import (bounded canonical binding)
 
-The package exports `hmd-system-connector/purchasing` for an isolated ordinary USD purchase import pipeline with strict CSV or literal XLSX rows, preview reconciliation, exact approval, revalidation and atomic posting. The ERP development branch now supplies and qualifies a bounded canonical adapter for one ordinary PO/container per workbook on migrated disposable PostgreSQL. Package defaults remain empty and production-disabled; multi-PO, linked-company, non-USD, Factory/Properties and repair workflows remain blocked. See [scope and blockers](docs/PHASE6_PURCHASING.md), [source evidence](audit/phase6-purchasing.json) and [verification](docs/verification/PHASE6_PURCHASING.json).
+The package exports `hmd-system-connector/purchasing` for isolated ordinary and linked USD purchase pipelines with literal XLSX rows, preview reconciliation, exact approval, revalidation and atomic posting. The ERP development branch qualifies one ordinary single-company PO/container path and a separate Properties-to-ERP linked path with multiple source POs, existing supplier stock mappings and exactly one destination OTW PO. Package defaults remain empty and production-disabled; non-USD, implicit catalog creation, Factory dispatch, offload/correction and repair workflows remain blocked. See [scope and blockers](docs/PHASE6_PURCHASING.md), [source evidence](audit/phase6-purchasing.json), [ordinary verification](docs/verification/PHASE6_PURCHASING.json) and [linked PostgreSQL evidence](docs/verification/PHASE6_LINKED_POSTGRES.json).
 
 ## Phase 7 — tracking and inventory foundation (v0.7.0 development)
 

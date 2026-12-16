@@ -2,6 +2,7 @@ import { canonical, SecurityFault } from "../security/index.mjs";
 import { mcpFreeze, mcpId, mcpOpaque, mcpFields, mcpText } from "../mcp/common.mjs";
 import { compileClosedSchema, closedObject } from "../mcp/schema.mjs";
 import { limits, names, cents, fixed, money, decodeCsvText, normalizePurchaseSheet } from "./rows.mjs";
+import { createLinkedPurchaseIntegration, LINKED_PREVIEW, LINKED_POST } from "./linked.mjs";
 
 const ERP_COMMIT="b22b2d1ce2e434656546a8f80a3966c745b8d647";
 const PREVIEW="phase6.purchase.preview",POST="phase6.purchase.post";
@@ -62,11 +63,12 @@ function checkPlan(doc,p){
  return p;
 }
 function createPhase6Purchasing(config){
- mcpFields(config,["environment","productionEnabled","erpCommit","reviewId","vault","clock","crypto","services"]);
+ mcpFields(config,["environment","productionEnabled","erpCommit","reviewId","vault","clock","crypto","services",...(config?.linkedServices===undefined?[]:["linkedServices"])]);
  require(config.environment==="isolated"&&config.productionEnabled===false&&config.erpCommit===ERP_COMMIT&&mcpId(config.reviewId),"access_denied");
  const {vault,clock,crypto,services}=config;
  require(vault?.environment==="isolated"&&typeof vault.get==="function"&&typeof clock?.now==="function"&&["randomToken","sha256","equal"].every(k=>typeof crypto?.[k]==="function")&&["decodeXlsx","authorizeImport","planPurchase","postAtomically"].every(k=>typeof services?.[k]==="function"),"access_denied");
  const reviewId=config.reviewId,previews=new Map(),maxPreviews=128;
+ const linked=config.linkedServices?createLinkedPurchaseIntegration({reviewId,vault,clock,crypto,decodeXlsx:services.decodeXlsx.bind(services),services:config.linkedServices}):null;
  const get=vault.get.bind(vault),decode=services.decodeXlsx.bind(services),authorize=services.authorizeImport.bind(services),planPurchase=services.planPurchase.bind(services),post=services.postAtomically.bind(services);
  const hash=v=>crypto.sha256(canonical(v));
  const now=()=>{const n=clock.now();require(Number.isSafeInteger(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER-900000);return n};
@@ -90,6 +92,7 @@ function createPhase6Purchasing(config){
   return {plan:planParser.parse({request:r,companyId,fileSha256:file.ref.sha256,document:doc,canonicalPlan}),expiresAt:file.ref.expiresAt};
  }
  function checkApprovalIntent(actor,intent){
+  if(intent.operationId===LINKED_PREVIEW||intent.operationId===LINKED_POST)return linked?.checkApprovalIntent(actor,intent)===true;
   if(intent.operationId!==POST)return true;
   try{
    if(intent.version!==reviewId||intent.resource!=="erp.purchase_orders"||intent.action!=="import"||intent.risk!=="sensitive")return false;
@@ -125,9 +128,11 @@ function createPhase6Purchasing(config){
  });
  const tools=Object.freeze([
   Object.freeze({name:"hmd_purchase_import_preview",description:"Preview a scoped ordinary USD purchase import from a trusted spreadsheet reference. No business posting.",inputSchema:requestSchema,operation:preview}),
-  Object.freeze({name:"hmd_purchase_import_post",description:"Post the exact validated ordinary USD purchase plan after independent human approval and revalidation. No linked-company or special workflows.",inputSchema:postSchema,operation:posting})
+  Object.freeze({name:"hmd_purchase_import_post",description:"Post the exact validated ordinary USD purchase plan after independent human approval and revalidation. No linked-company or special workflows.",inputSchema:postSchema,operation:posting}),
+  ...(linked?.tools??[])
  ]);
  function checkProjection(intent,raw,projected){
+  if(intent.operationId===LINKED_PREVIEW)return linked.checkProjection(intent,raw,projected);
   if(intent.operationId!==PREVIEW)return projected;
   // Canonical field projection must authorize the entire plan. No partial,
   // redacted or altered plan may be offered for approval.

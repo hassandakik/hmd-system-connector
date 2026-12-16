@@ -91,7 +91,12 @@ assert.equal(purchaseAudit.runtimeEvidence.status,'verified_bounded_canonical_bi
 assert.match(purchaseAudit.runtimeEvidence.erpCommit,/^[a-f0-9]{40}$/);
 assert.equal(purchaseAudit.runtimeEvidence.publicEntryDatabaseCases,2);
 assert.equal(purchaseAudit.runtimeEvidence.databaseMigrations,84);
-console.log('Phase 6 package defaults closed; bounded canonical ERP purchase import evidence validated.');
+assert.equal(purchaseAudit.linkedRuntimeEvidence.status,'verified_bounded_linked_properties_purchase_isolated_postgresql');
+assert.match(purchaseAudit.linkedRuntimeEvidence.erpCommit,/^[a-f0-9]{40}$/);
+assert.match(purchaseAudit.linkedRuntimeEvidence.erpTree,/^[a-f0-9]{40}$/);
+assert.equal(purchaseAudit.linkedRuntimeEvidence.publicEntryDatabaseCases,2);
+assert.equal(purchaseAudit.linkedRuntimeEvidence.databaseMigrations,84);
+console.log('Phase 6 package defaults closed; ordinary and linked bounded canonical ERP purchase evidence validated.');
 
 assert.equal(inventoryFoundationStatus.productionEnabled,false);
 assert.equal(inventoryFoundationStatus.operationalToolCount,0);

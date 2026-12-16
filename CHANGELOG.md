@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.25.0 - Canonical linked Properties purchase
+
+- Add distinct preview and approval-controlled posting contracts for one Properties-to-ERP linked USD import with multiple source purchase orders and exactly one destination OTW purchase order.
+- Bind current membership in both companies, the versioned `container_trade` policy, exact external/partner suppliers and existing source/destination stock mappings; reject catalog creation and unsupported shapes.
+- Bind approval to the workbook digest, relationship version, mappings, exact charge allocation, source supplier-liability split and balanced destination GIT/supplier voucher.
+- Execute through the canonical ERP linked-import caller transaction, with no offload, receipt, inventory quantity or unintended stock/alias write.
+- Qualify altered/stale approval, role and same-company denial, exact 500.00 goods plus 10.00 freight and 5.00 documentation charges, replay, concurrent one-winner execution, forced rollback and retry through the public connector entry point on migrated disposable PostgreSQL.
+- Reconcile current ERP main into the ERP development branch with all 84 shipped migrations unchanged; keep production, deployment, publication and external delivery disabled.
+
 ## 0.24.0 - Canonical POS draft lifecycle
 
 - Bind bounded own-company, own-location USD POS draft create, read, exact-revision update and approval-controlled delete operations to canonical ERP caller-transaction services.

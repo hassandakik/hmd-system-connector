@@ -79,11 +79,22 @@
     "databaseMigrations": 84,
     "databaseExecution": "dedicated disposable localhost PostgreSQL; serial --no-file-parallelism --maxWorkers=1"
   },
-  "scope": "verified bounded ordinary single-company USD one-PO import; package defaults closed and no production host mounted",
+  "linkedRuntimeEvidence": {
+    "erpCommit": "2191147c9697c8aaec15569688e6685a8406793c",
+    "erpTree": "265d7698e9eed04b2b2eb5d19a4b5c6dd768b285",
+    "branch": "feature/hmd-connector-phase11-12-owner",
+    "status": "verified_bounded_linked_properties_purchase_isolated_postgresql",
+    "conditionalToolDefinitions": 3,
+    "publicEntryDatabaseCases": 2,
+    "databaseMigrations": 84,
+    "databaseExecution": "dedicated disposable localhost PostgreSQL; serial --no-file-parallelism --maxWorkers=1; synthetic fixtures only"
+  },
+  "scope": "verified bounded ordinary single-company USD one-PO import plus separate Properties-to-ERP linked USD multi-source-PO import; package defaults closed and no production host mounted",
   "blockedSpecialWorkflows": [
     "ZMW / historical FX",
     "parent-company freight or credit postings",
-    "Properties enrollment / linked trade",
+    "linked trade with missing stock mappings or implicit catalog creation",
+    "linked offload / correction / replacement",
     "Factory dispatch origin receipts",
     "negative quantities / returns",
     "multi-container workbooks",

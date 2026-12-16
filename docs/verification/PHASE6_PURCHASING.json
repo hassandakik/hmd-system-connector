@@ -76,9 +76,13 @@
     {
       "name": "preview cannot transfer to a different OAuth family, actor or enrollment epoch",
       "status": "passed"
+    },
+    {
+      "name": "linked Properties purchase is a distinct approval-bound operation with one destination order",
+      "status": "passed"
     }
   ],
-  "passed": 18,
+  "passed": 19,
   "failed": 0,
   "databaseCases": [
     {
@@ -99,8 +103,8 @@
   "pending": [
     "comprehensive repository CI beyond the focused connector, application typecheck and test-type ratchet",
     "additional malformed XLSX/XML variants beyond bounded archive, formula, hyperlink, active/external content and sheet-count controls",
-    "multi-PO allocation and broader purchasing calculation parity",
-    "ZMW and other currencies, linked companies, Factory dispatch and Properties enrollment workflows",
+    "multi-PO allocation and broader purchasing calculation parity for ordinary single-company imports",
+    "ZMW and other currencies, linked corrections/offload/replacement, Factory dispatch and implicit catalog mapping",
     "Phase 5 actual read bindings and other prior deferred verification"
   ]
 }

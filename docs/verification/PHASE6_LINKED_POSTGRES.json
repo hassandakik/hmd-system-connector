@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.25.0",
+  "connectorParent": "74e9ef3dd24f0c22f02b68cb58a0be8ee7638234",
+  "connectorPublishedParent": "622ee8d4f86c552167e15ea5c5c04916ee593a4b",
+  "erpLocalCommit": "7633961c0e0f9683f48c6bf5433f35e8cd8c8177",
+  "erpPublishedCommit": "2191147c9697c8aaec15569688e6685a8406793c",
+  "erpTree": "265d7698e9eed04b2b2eb5d19a4b5c6dd768b285",
+  "erpMergedMain": "b761bfda813f8f2f551a479ec413ba6d1119c207",
+  "environment": "Disposable loopback PostgreSQL 18 with all 84 ERP migrations and the isolated connector security schema; synthetic fixtures only",
+  "binding": "linked Properties-to-ERP USD purchase import",
+  "focusedRuns": [
+    {
+      "command": "node --test tests/purchasing.test.mjs",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "command": "vitest tests/hmd-connector-linked-purchase.database.test.ts --no-file-parallelism --maxWorkers=1",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "fixture": {
+    "description": "Synthetic Eurogulf-style workbook; no real invoice or production data",
+    "sourcePurchaseOrders": 2,
+    "destinationOtwPurchaseOrders": 1,
+    "goods": "500.00",
+    "freight": "10.00",
+    "documentationCharges": "5.00",
+    "landed": "515.00"
+  },
+  "verified": [
+    "public MCP registry and connector security operation service entry point",
+    "current active role in both Properties source and ERP destination plus same-company denial",
+    "exact active versioned container-trade relationship and scoped external/partner suppliers",
+    "existing supplier-specific source and destination stock mappings with no implicit catalog write",
+    "immutable workbook, relationship, mapping, source-PO, charge-allocation and journal approval image",
+    "canonical source external-supplier liability split totaling 515.00",
+    "one destination OTW purchase order with balanced 515.00 GIT debit and supplier credit",
+    "no offload date, destination receipt, inventory quantity or stock catalog mutation",
+    "altered plan, stale relationship version and current requester/approver role revocation denial",
+    "identical replay without duplicate work and concurrent same-container one-winner execution",
+    "forced post-write business-audit failure rolls back business and connector records; retry succeeds"
+  ],
+  "gates": {
+    "erpApplicationTypeScript": "passed",
+    "erpTestTypeRatchet": "722 errors in 251 files, exactly baseline",
+    "sourceSize": "0 violations",
+    "rawSql": "1534 sites; 0 outstanding; 0 errors",
+    "directStockLedgerWriterAudit": "passed",
+    "migrationRegistry": "84 migrations numbered 0001-0084; none edited",
+    "releaseHistory": "3 passed"
+  },
+  "productionEnabled": false,
+  "productionToolCount": 0,
+  "pending": [
+    "non-USD and historical-FX linked imports",
+    "new stock or alias mapping workflows",
+    "linked offload, correction and replacement",
+    "Factory dispatch, returns, backfill and repair",
+    "full Phase 6 parity and production approval"
+  ]
+}

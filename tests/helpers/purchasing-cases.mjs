@@ -46,7 +46,7 @@ function purchasingCases(){
    const prepare=(v,key="key-1")=>call("hmd_purchase_import_post_prepare",{companyId:7,input:{previewId:v.previewId,plan:v.plan},idempotencyKey:key});
    const execute=(v,a,key="key-1")=>call("hmd_purchase_import_post_execute",{companyId:7,input:{previewId:v.previewId,plan:v.plan},idempotencyKey:key,approvalId:a.approvalId});
    const approve=async a=>{const view=await op.reviewApproval(a.approvalId,"proof");yes(view.fingerprint===a.fingerprint);await op.decideApproval({approvalId:a.approvalId,fingerprint:a.fingerprint,decision:"approve"},"proof")};
-   return {layer,registry,preview,prepare,execute,approve,store};
+   return {layer,registry,preview,prepare,execute,approve,store,call,operationService:op};
   }
   return {state,config,mount};
  }
@@ -69,6 +69,39 @@ function purchasingCases(){
  ["changed source digest, canonical revision and permissions deny posting",async()=>{const f=fixture(),m=f.mount(),v=(await m.preview()).data,a=await m.prepare(v);await m.approve(a);f.state.wrongSource=true;await reject(()=>m.execute(v,a));f.state.wrongSource=false;f.state.revision="rev-2";await reject(()=>m.execute(v,a));f.state.revision="rev-1";f.state.allowed=false;await reject(()=>m.execute(v,a));yes(f.state.postCalls===0)}],
  ["preview expiry and changed canonical field permissions deny approval",async()=>{const f=fixture(),m=f.mount(),v=(await m.preview()).data;f.state.field=false;await reject(()=>m.prepare(v));f.state.field=true;f.state.now=v.expiresAt;await reject(()=>m.prepare(v));yes(f.state.postCalls===0)}],
  ["preview cannot transfer to a different OAuth family, actor or enrollment epoch",async()=>{const f=fixture(),m=f.mount(),v=(await m.preview()).data;for(const change of [{familyId:"other"},{employeeId:"other"},{enrollmentEpoch:"e2"},{authEpoch:"a2"},{clientId:"other-client"}]){f.state.subject={...actor,...change};await reject(()=>m.prepare(v));}yes(f.state.postCalls===0)}]
+ ,["linked Properties purchase is a distinct approval-bound operation with one destination order",async()=>{
+  const f=fixture();
+  f.state.rows=data();
+  f.state.rows[0].push("Document_Charges");
+  f.state.rows[1].push("2.50");
+  f.state.rows[2].push("");
+  let linkedPosts=0;
+  f.config.linkedServices={
+   async authorizeLinkedImport(_ctx,a,c,r){return a.employeeId==="staff"&&c===7&&r.externalSupplierId===3&&r.destinationCompanyId===8},
+   async planLinkedPurchase(_ctx,_a,c,r,d){
+    return {status:"ready",externalSupplierCode:d.supplierCode,relationshipId:30,relationshipVersion:2,destinationCompanyId:r.destinationCompanyId,destinationSupplierId:31,
+     mappings:d.items.map((x,i)=>({row:x.row,sourceStockItemId:i+10,destinationStockItemId:i+20,match:"supplier_mapping"})),sourceOrderNumbers:["PO1","PO2"],
+     destinationOrder:{itemsTotal:d.itemsTotal,charges:d.charges,grandTotal:d.grandTotal},
+     journal:[
+      {companyId:c,voucherKey:"source-purchase",targetType:"account",targetId:40,side:"debit",amount:d.grandTotal},
+      {companyId:c,voucherKey:"source-purchase",targetType:"supplier",targetId:3,side:"credit",amount:d.grandTotal},
+      {companyId:r.destinationCompanyId,voucherKey:"destination-otw",targetType:"account",targetId:41,side:"debit",amount:d.grandTotal},
+      {companyId:r.destinationCompanyId,voucherKey:"destination-otw",targetType:"supplier",targetId:31,side:"credit",amount:d.grandTotal}
+     ],effectRevision:"linked-rev-1"};
+   },
+   async postLinkedAtomically(ctx,a,c,p){linkedPosts++;yes(a.employeeId==="staff"&&c===7&&p.companyId===7&&p.canonicalPlan.destinationCompanyId===8);ctx.writes++;return {receiptId:"linked-purchase-1"}}
+  };
+  const m=f.mount();yes(m.registry.toolCount===6);
+  const linked={fileId,containerNumber:"CONT-1",externalSupplierId:3,destinationCompanyId:8,importDate:"2026-12-14",currency:"USD"};
+  const view=(await m.call("hmd_linked_purchase_import_preview",{companyId:7,input:linked})).data;
+  yes(view.plan.document.grandTotal==="8.49"&&view.plan.document.charges.documentCharges==="2.50");
+  yes(view.plan.canonicalPlan.sourceOrderNumbers.length===2&&view.plan.canonicalPlan.destinationOrder.grandTotal==="8.49");
+  const pending=await m.call("hmd_linked_purchase_import_post_prepare",{companyId:7,input:{previewId:view.previewId,plan:view.plan},idempotencyKey:"linked-key"});
+  const approval=await m.operationService.reviewApproval(pending.approvalId,"proof");
+  await m.operationService.decideApproval({approvalId:pending.approvalId,fingerprint:approval.fingerprint,decision:"approve"},"proof");
+  const result=await m.call("hmd_linked_purchase_import_post_execute",{companyId:7,input:{previewId:view.previewId,plan:view.plan},idempotencyKey:"linked-key",approvalId:pending.approvalId});
+  yes(result.status==="committed"&&result.receiptId==="linked-purchase-1"&&linkedPosts===1);
+ }]
  ];
 }
 export { purchasingCases };
