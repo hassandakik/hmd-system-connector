@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.0 - Canonical account-period report and private XLSX
+
+- Distinguish existing Report Builder history metadata and fourteen current-state source bindings from a custom financial report run.
+- Add one bounded `ledger_account_period` binding for a fixed reviewed company, ledger account, USD period, published template and definition digest.
+- Invoke the real ERP Report Builder source, snapshot, worksheet renderer, quality gate, encrypted private artifact store and authorized download path.
+- Copy only the verified immutable XLSX bytes into the connector's short-lived actor/company-scoped private vault; JSON-only bindings can no longer claim unrendered XLSX support.
+- Verify independent accounting reconciliation, workbook parity, company isolation and immediate report-permission/file revocation on migrated disposable PostgreSQL 18.
+
 ## 0.28.0 - Canonical uncharged linked receipt reversal
 
 - Add a separate Phase 7 preview and approval-controlled permanent reversal contract for one pristine uncharged committed historical linked receipt; do not reuse the first-receipt or ordinary offload schema.

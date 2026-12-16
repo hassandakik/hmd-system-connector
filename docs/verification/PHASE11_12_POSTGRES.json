@@ -24,8 +24,8 @@
     "Scheduled worker concurrency, leases, rollback and retry behavior passed the ERP database suite."
   ],
   "limits": [
-    "The verified slice returns canonical report-history rows; generated XLSX artifact download through the connector remains unverified.",
-    "Phase 5-10 canonical ERP bindings remain incomplete.",
+    "This v0.12.1 historical slice returned report-history rows only; v0.29.0 separately verifies one generated financial XLSX in PHASE11_FINANCIAL_REPORT_POSTGRES.json.",
+    "At this evidence point Phase 5-10 canonical ERP bindings remained incomplete; later evidence files record bounded additions without rewriting this historical result.",
     "One preliminary ERP test invocation omitted DATABASE_URL and failed with ECONNREFUSED; it was rerun against the disposable database and passed."
   ]
 }

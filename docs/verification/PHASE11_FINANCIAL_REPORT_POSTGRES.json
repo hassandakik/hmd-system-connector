@@ -1,0 +1,56 @@
+{
+  "phase": 11,
+  "connectorVersion": "0.29.0",
+  "status": "bounded canonical financial report verified",
+  "environment": {
+    "database": "disposable localhost PostgreSQL 18",
+    "fixtures": "synthetic only",
+    "productionAccess": false,
+    "migrationsApplied": {
+      "first": "0001_baseline_schema",
+      "last": "0084_transport_history",
+      "count": 84
+    }
+  },
+  "operation": "phase11.report.hmd_report_account_period",
+  "scope": {
+    "name": "ledger_account_period",
+    "currency": "USD",
+    "period": "2026-02-01 through 2026-02-28",
+    "opening": "100.25",
+    "periodDebit": "40.10",
+    "periodCredit": "15.05",
+    "closing": "125.30"
+  },
+  "canonicalPath": [
+    "current Report Builder API grant",
+    "account-balances source",
+    "published fixed-scope template and definition digest",
+    "repeatable-read report snapshot",
+    "worksheet renderer and mandatory quality gate",
+    "encrypted private Report Builder artifact store",
+    "authorized immutable download",
+    "connector actor/company-scoped private vault"
+  ],
+  "verified": [
+    "public Phase 11 connector operation returns the canonical reconciled row",
+    "independent voucher-entry arithmetic matches the canonical result",
+    "downloaded XLSX digest and visible cells match the result",
+    "foreign company is denied",
+    "current reports.builder.use revocation denies a new run",
+    "the same revocation denies the already-issued connector file reference",
+    "JSON-only history and source bindings cannot claim unrendered XLSX"
+  ],
+  "tests": {
+    "connectorFocused": { "passed": 6, "failed": 0, "skipped": 0 },
+    "erpPostgreSQL": { "passed": 1, "failed": 0, "skipped": 0 }
+  },
+  "notCovered": [
+    "other account kinds or currencies",
+    "arbitrary periods, companies or template selection",
+    "consolidated company reports",
+    "CSV or PDF parity",
+    "scheduled or external delivery",
+    "production installation or production data"
+  ]
+}
