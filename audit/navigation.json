@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "62ea7eaa47872e478ae2bbae47695e285e109a8a",
+  "erpCommit": "975c44b949055633eafccf0822dd731ce623a55a",
   "sources": [
     {
       "path": "client/src/App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "path": "client/src/components/FactoryRoutes.tsx",
-      "blobSha": "959938cf4eb1b1720fbdd2d51f0fbe02368218b6"
+      "blobSha": "f367063e8b2e876ff184c18aa6218fdaaacc237e"
     },
     {
       "path": "client/src/properties/config/propertiesNavigation.ts",

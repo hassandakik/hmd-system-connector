@@ -32,3 +32,5 @@ Phase 3: 45 focused synthetic cases passed; native crypto algorithm checks passe
 Phase 4: 34 synthetic OAuth/MCP integration cases and one mutable-identity file-scope case passed against exact staged sources in V8. Four native Node wire/HTTP boundary tests passed over a real loopback connection using a mock host. Total focused checks: 39 passed, zero failures. Native Node full end-to-end suite, final TypeScript build, real canonical HMD integration and client interoperability are not verified. See docs/MCP_ENGINE.md and docs/verification/PHASE4_MCP.json.
 
 Production endpoint: not installed. Actual ERP tools registered: 0. Actual employees enrolled: 0 by this work. Production or ERP database changes: none. No migration applied. Continue the next development phase without waiting for comprehensive CI; never bypass or represent a failed or unrun check as passed.
+
+ERP PR #4021 updates the static review of Factory routing and existing assistant handlers at `975c44b949055633eafccf0822dd731ce623a55a`. No connector operation or production access enabled.

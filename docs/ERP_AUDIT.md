@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP PR #3995 static evidence covers `62ea7eaa47872e478ae2bbae47695e285e109a8a` with 14,729 tracked blobs. Two route files changed and the extracted POS redirect is now tracked separately. The 309 literal route occurrences and 271 unique paths are unchanged. Runtime trace and isolated test results below were recorded at `f97c2af3`.
+ERP PR #4021 static evidence covers `975c44b949055633eafccf0822dd731ce623a55a` with 14,850 tracked blobs. The Factory route component extracts the administrator, owner and developer check. Assistant tool handlers separate existing reads and drafts. Route registrations, permission conditions, cost redaction and the tool registry remain unchanged. Runtime trace and isolated test results below were recorded at `f97c2af3`.
 
 ## Inventory and confirmed static reconciliation
 
