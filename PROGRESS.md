@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.4.3.
+Target: v1.0.0. Current development version: v0.4.4.
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -24,7 +24,7 @@ Progress counts delivered development milestones out of 15, not production readi
 
 Development milestones delivered: 4/15 (26.7%). Final acceptance is not implied.
 
-Phase 2 evidence: 2,622/2,622 registered routes traced, 1,007 source registration files, zero guard-chain mismatches, 46 isolated tests passed. Frontend standalone audit failed with 30 findings across 26 pages and 94 files; semantic operation contracts remain incomplete. ERP compatibility gate is PR #3929. v0.4.2 refreshed the static ERP evidence to `e82a2aa88b69db311f8878f76053e9295c320be7` (2,632 access records; the 7 Global Ledger routes from v0.4.1 and 3 new routes from v0.4.2 are recorded as unclassified, disabled and awaiting review); the runtime trace and isolated test evidence above still refer to `f97c2af3fff76080f9b1eaefb549faa21662d926`.
+Phase 2 evidence: 2,622/2,622 registered routes traced, 1,007 source registration files, zero guard-chain mismatches, 46 isolated tests passed. Frontend standalone audit failed with 30 findings across 26 pages and 94 files; semantic operation contracts remain incomplete. ERP compatibility gate is PR #3929. v0.4.3 refreshed the static ERP evidence to `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (2,632 access records; the 7 Global Ledger routes from v0.4.1 and 3 new routes from v0.4.2 are recorded as unclassified, disabled and awaiting review); the runtime trace and isolated test evidence above still refer to `f97c2af3fff76080f9b1eaefb549faa21662d926`.
 
 Phase 3: 45 focused synthetic cases passed; native crypto algorithm checks passed. Actual ERP identity and permission adapters, DB migration and real DB verification are not complete.
 
@@ -32,6 +32,6 @@ Phase 4: 34 synthetic OAuth/MCP integration cases and one mutable-identity file-
 
 Production endpoint: not installed. Actual ERP tools registered: 0. Actual employees enrolled: 0 by this work. Production or ERP database changes: none. No migration applied. Continue the next development phase without waiting for comprehensive CI; never bypass or represent a failed or unrun check as passed.
 
-## v0.4.3 static audit update
+## v0.4.4 static audit update
 
-Reproduced the static inventory with `npm run audit:erp` against ERP `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` for ERP PR #3992. The 2,632 route records and 271 distinct literal UI paths in the selected sources are unchanged from v0.4.2. Esc and Back change browser history only. No new connector action or permission is needed. No tool is enabled. Earlier runtime and frontend findings remain open, and this update adds no completed development phase.
+Reproduced the static inventory with `npm run audit:erp` against ERP `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` for ERP PR #3992. The 2,632 route records and 271 distinct literal UI paths in the selected sources are unchanged from v0.4.3. Esc and Back change browser history only. No new connector action or permission is needed. No tool is enabled. Earlier runtime and frontend findings remain open, and this update adds no completed development phase.

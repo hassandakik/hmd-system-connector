@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` contains 14,459 tracked blobs. The v0.4.3 audit refresh covers the browser navigation changes in ERP PR #3992. The shortcuts still point to the same screens, and the generated route records, page catalog and operation classifications match v0.4.2. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
+ERP revision `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` contains 14,459 tracked blobs. The v0.4.4 audit refresh covers the browser navigation changes in ERP PR #3992. The shortcuts still point to the same screens, and the generated route records, page catalog and operation classifications match v0.4.3. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
 
 ## Inventory and confirmed static reconciliation
 
