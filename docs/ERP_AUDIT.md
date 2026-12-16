@@ -74,3 +74,9 @@ role. Staff decision confirmation is handled in the ERP UI. These are reviewed
 non-tool exclusions: no customer PII read or decision operation is registered
 or enabled in the connector. No production authorization is implied by static
 evidence.
+
+Phase 6 adds a human-confirmed online reservation fulfillment mode to the
+existing Retail POS sale endpoint. The optional onlineOrderId field is not
+part of any enabled connector operation. The mode is restricted to company-wide
+Owner/Admin, uses exact held location quantities and normal sale settlement,
+and links the sale to customer/order evidence. No connector tool is enabled.
