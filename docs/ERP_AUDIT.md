@@ -1,33 +1,37 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision: `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (static evidence refreshed in v0.4.3 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; v0.4.1 added 7 Global Ledger routes and 2 frontend paths, and v0.4.2 adds the 2 Ignore Proforma routes and `GET /shared-stock/data`, all unclassified and disabled; v0.4.3 changes only source hashes). The full tracked tree has 14,456 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
+ERP revision: `846336b12a51102c6fea84f048323f665d1a3147` (draft ERP PR #4017, static evidence refreshed in v0.4.4). The full tracked tree has 14,496 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
 
 ## Inventory and confirmed static reconciliation
 
 | Measure | Count |
 | --- | ---: |
 | Baseline route registrations | 2,621 |
-| Access manifest / union route records | 2,632 |
-| Explicitly reviewed route additions | 11 |
+| Access manifest / union route records | 2,633 |
+| Explicitly reviewed route additions | 12 |
 | Explicitly reviewed guard replacements | 70 |
 | Unexplained route differences after reviewed deltas | 0 |
 | Cataloged pages | 94 |
 | Cataloged page actions | 340 |
 | Existing AI registry entries | 13 |
-| Distinct literal UI paths in selected files | 270 |
+| Distinct literal UI paths in selected files | 271 |
 | Factory page keys | 62 |
-| Properties navigation paths | 38 |
-| Route records with existing resource/action candidates | 137 |
-| Route records without a declared candidate action | 2,485 |
-| Page actions with resource/action candidate links | 105 |
-| Page actions without such links | 235 |
+| Properties navigation paths | 39 |
+| Route records with existing resource/action candidates | 139 |
+| Route records without a declared candidate action | 2,494 |
+| Page actions with resource/action candidate links | 111 |
+| Page actions without such links | 229 |
 | Enabled operations | 0 |
 
-The prior 81 apparent discrepancies are not unexplained drift: the ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
+The 82 apparent discrepancies are not unexplained drift: the ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
 
 `audit/operations.json` contains every numbered route, every cataloged page/action, and the existing AI registry entries. Resource/action links are exact upstream candidate matches; they are not proof that a page actually invokes a given handler. Action categories are conservative planning labels, not permission or approval decisions. All rows remain disabled. Unclassified routes are not implicitly reads, writes, or exclusions.
 
 `scripts/audit-erp.mjs` reproduces the inventories, source pin, and reconciliation using immutable Git objects. `scripts/audit-source-map.mjs` scans a clean pinned checkout for literal route callsites, named handlers, inline call candidates, local imports, and page API references. Computed paths and dynamic registrations require additional review. Source candidates remain distinct from verified service contracts.
+
+## Online Retail guest checkout exclusion
+
+The signed-token POST /shared-stock/data route accepts guest order details and invokes the ERP reservation transaction. It does not represent an employee action or grant connector authorization. It is deliberately excluded from connector tool registration. Phase 2 ordering remains disabled in production until separate phone verification and rollout. The generated operations inventory retains its conservative unclassified and disabled state.
 
 ## Verification status
 

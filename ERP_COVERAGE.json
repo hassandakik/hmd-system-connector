@@ -1,17 +1,17 @@
 {
   "schemaVersion": 2,
   "inventoryStatus": "static_baseline_review_required",
-  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
+  "erpCommit": "846336b12a51102c6fea84f048323f665d1a3147",
   "enabledOperations": 0,
   "summary": {
     "registeredRoutes": 2621,
-    "accessRules": 2632,
-    "unionRouteRecords": 2632,
+    "accessRules": 2633,
+    "unionRouteRecords": 2633,
     "uniqueRegisteredMethodPaths": 2554,
     "duplicateRegisteredMethodPaths": 52,
     "middlewareMounts": 89,
     "registrationOnly": 0,
-    "accessOnly": 11,
+    "accessOnly": 12,
     "guardDifferences": 70,
     "matchedOrder": true,
     "registeredMethods": {
