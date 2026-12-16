@@ -86,8 +86,12 @@ assert.equal(purchaseAudit.erpCommit,contractReviewErpCommit);
 assert.equal(purchaseAudit.enabledOperations,0);
 assert.equal(purchaseAudit.productionEnabled,false);
 assert.equal(purchaseAudit.routes.length,5);
-assert.ok(purchaseAudit.routes.some(x=>x.status==='blocked_legacy_multiple_transactions'));
-console.log('Phase 6 isolated purchasing foundation validated; no real operations bound.');
+assert.ok(purchaseAudit.routes.some(x=>x.status==='blocked_legacy_multiple_transactions_replaced_by_bounded_canonical_service'));
+assert.equal(purchaseAudit.runtimeEvidence.status,'verified_bounded_canonical_binding_isolated_postgresql');
+assert.match(purchaseAudit.runtimeEvidence.erpCommit,/^[a-f0-9]{40}$/);
+assert.equal(purchaseAudit.runtimeEvidence.publicEntryDatabaseCases,2);
+assert.equal(purchaseAudit.runtimeEvidence.databaseMigrations,84);
+console.log('Phase 6 package defaults closed; bounded canonical ERP purchase import evidence validated.');
 
 assert.equal(inventoryFoundationStatus.productionEnabled,false);
 assert.equal(inventoryFoundationStatus.operationalToolCount,0);

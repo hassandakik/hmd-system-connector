@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "connectorBase": "a792a2c72ba5e2d3a466d6e821ccb88b8376d91e",
-  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
-  "environment": "V8 synthetic execution of staged pure modules, real connector operation service and synthetic transactional store; no native Node or ERP database",
+  "connectorBase": "95f5d3d2abb6a102223550d0a3fff52102032655",
+  "erpContractReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "erpRuntimeCommit": "5a9b7df1d1b4a16b997b0ff01b6650a56fb1575a",
+  "environment": "native Node package cases plus public MCP registry execution on a dedicated disposable localhost PostgreSQL database after 84 ERP migrations and the connector security schema; synthetic fixtures only; serial database execution",
   "focusedCases": [
     {
       "name": "exact decimal totals, discount and leading-zero barcode",
@@ -79,14 +80,26 @@
   ],
   "passed": 18,
   "failed": 0,
+  "databaseCases": [
+    {
+      "name": "formula and extra/hidden sheet rejection before planning",
+      "status": "passed"
+    },
+    {
+      "name": "approved canonical ordinary USD purchase with permission/company scope, supplier liability, GIT, audit, replay, concurrency and forced rollback",
+      "status": "passed"
+    }
+  ],
+  "databasePassed": 2,
+  "databaseFailed": 0,
+  "databaseSkipped": 0,
+  "databaseCommand": "npx vitest run tests/hmd-connector-purchase-import.database.test.ts --no-file-parallelism --maxWorkers=1",
   "productionEnabled": false,
   "operationalToolCount": 0,
   "pending": [
-    "native Node test:purchasing, TypeScript and comprehensive CI",
-    "real XLSX decoder integration and archive/formula/malformed file security tests",
-    "canonical ERP supplier/alias/account/period validation, exact calculation and journal parity",
-    "transaction-bound purchase posting adapter and natural import uniqueness across users/keys",
-    "real database rollback/concurrency and notification-after-commit",
+    "comprehensive repository CI beyond the focused connector, application typecheck and test-type ratchet",
+    "additional malformed XLSX/XML variants beyond bounded archive, formula, hyperlink, active/external content and sheet-count controls",
+    "multi-PO allocation and broader purchasing calculation parity",
     "ZMW and other currencies, linked companies, Factory dispatch and Properties enrollment workflows",
     "Phase 5 actual read bindings and other prior deferred verification"
   ]

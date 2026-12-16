@@ -49,9 +49,9 @@ Read [MCP engine](docs/MCP_ENGINE.md), [isolated HMD mount contract](docs/mcp/IS
 
 The package exports `hmd-system-connector/reads` for explicit source-reviewed read bindings with bounded paging, canonical row authorization and closed output validation. See [read implementation and blockers](docs/PHASE5_READS.md), [candidate coverage](audit/phase5-read-coverage.json) and [focused evidence](docs/verification/PHASE5_READS.json). No real operation has been bound or enabled; comprehensive CI remains deferred to Phase 13.
 
-## Phase 6 — purchasing and Excel import foundation (v0.6.0 development)
+## Phase 6 — purchasing and Excel import (bounded canonical binding)
 
-The package exports `hmd-system-connector/purchasing` for an isolated ordinary USD purchase import pipeline with strict CSV or host-decoded literal workbook rows, preview reconciliation, exact approval, revalidation and atomic-posting contract. See [scope and blockers](docs/PHASE6_PURCHASING.md), [source evidence](audit/phase6-purchasing.json) and [focused tests](docs/verification/PHASE6_PURCHASING.json). The real workbook decoder, canonical planner and atomic ERP posting service are not bound; no real operation or production access is enabled. Phase 5 remains incomplete.
+The package exports `hmd-system-connector/purchasing` for an isolated ordinary USD purchase import pipeline with strict CSV or literal XLSX rows, preview reconciliation, exact approval, revalidation and atomic posting. The ERP development branch now supplies and qualifies a bounded canonical adapter for one ordinary PO/container per workbook on migrated disposable PostgreSQL. Package defaults remain empty and production-disabled; multi-PO, linked-company, non-USD, Factory/Properties and repair workflows remain blocked. See [scope and blockers](docs/PHASE6_PURCHASING.md), [source evidence](audit/phase6-purchasing.json) and [verification](docs/verification/PHASE6_PURCHASING.json).
 
 ## Phase 7 — tracking and inventory foundation (v0.7.0 development)
 

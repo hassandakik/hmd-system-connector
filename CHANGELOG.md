@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.23.0 - Canonical ordinary purchase import
+
+- Bind the Phase 6 XLSX purchase-import contract to a bounded ERP service for one ordinary single-company USD purchase order per workbook.
+- Decode one literal worksheet with archive expansion limits and reject formulas, hyperlinks, active content, external links, hidden/extra sheets and unsupported cell types.
+- Recheck current `mod_inventory` and `act_import_data` access, company/supplier/item ownership, exact code/alias mappings, open period, account policy and natural import identities.
+- Post the approved purchase, supplier liability, container, lines, charges, import log, ERP audit and perpetual-inventory GIT reclassification in the connector-owned transaction, with exact readback.
+- Qualify altered approval, permission revocation, foreign-company supplier denial, replay, concurrent one-winner execution and forced post-write rollback through the public MCP registry on a freshly migrated disposable PostgreSQL database.
+- Keep multi-PO, non-USD, linked-company, Factory-dispatch, Properties, return/backfill and production workflows blocked.
+
 ## 0.22.0 - Canonical accounting mutations
 
 - Bind all six Phase 8 mutation contracts at ERP runtime candidate `fd9c4e302f1ec0ef20432ae887dbeee7904d4162`: ordinary USD journal, receipt and payment posting, append-only exact voucher reversal, and cash/bank reconciliation match and void.

@@ -8,17 +8,17 @@
   "routes": [
     {
       "id": "POST /api/po-import/parse#1",
-      "status": "adapter_required",
+      "status": "legacy_route_not_mounted_literal_xlsx_adapter_verified",
       "permission": "act_import_data"
     },
     {
       "id": "POST /api/po-import/validate#1",
-      "status": "adapter_required",
+      "status": "legacy_route_not_mounted_canonical_planner_verified",
       "permission": "act_import_data"
     },
     {
       "id": "POST /api/po-import/import#1",
-      "status": "blocked_legacy_multiple_transactions",
+      "status": "blocked_legacy_multiple_transactions_replaced_by_bounded_canonical_service",
       "permission": "act_import_data"
     },
     {
@@ -70,7 +70,16 @@
       "blobSha": "0450a98e2e950d9ff95ea7a100df3fcec43e7d31"
     }
   ],
-  "scope": "initial isolated ordinary single-company USD import; no real canonical services bound",
+  "runtimeEvidence": {
+    "erpCommit": "5a9b7df1d1b4a16b997b0ff01b6650a56fb1575a",
+    "branch": "feature/hmd-connector-phase11-12-owner",
+    "status": "verified_bounded_canonical_binding_isolated_postgresql",
+    "conditionalToolDefinitions": 3,
+    "publicEntryDatabaseCases": 2,
+    "databaseMigrations": 84,
+    "databaseExecution": "dedicated disposable localhost PostgreSQL; serial --no-file-parallelism --maxWorkers=1"
+  },
+  "scope": "verified bounded ordinary single-company USD one-PO import; package defaults closed and no production host mounted",
   "blockedSpecialWorkflows": [
     "ZMW / historical FX",
     "parent-company freight or credit postings",
