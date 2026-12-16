@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.31.0 - Canonical Retail stock-count read
+
+- Bind one complete, bounded Retail stock-count session to the canonical ERP detail service through the public MCP registry.
+- Recheck current active membership, Retail company type, active assigned location, legacy POS module/page access and the exact Permissions V2 `retail.stock_items:view` decision on every read.
+- Expose only review/finalized sessions with 1–100 fully counted lines; incomplete, empty, oversized, canceled, foreign-company and foreign-location sessions fail closed without truncation.
+- Qualify canonical service parity, stable revision/quantities, membership and named-permission revocation, company/location isolation and unchanged business state on freshly migrated disposable PostgreSQL 18.
+- Extend the serial Phase 13 matrix to 16 applicable database suites while keeping stock-count creation, counting, finalization, history/variance exports and production disabled.
+
 ## 0.30.0 - Native PostgreSQL integration matrix
 
 - Add a repeatable ERP-side Phase 13 harness that refuses non-loopback or non-PostgreSQL-18 targets, creates and drops one uniquely named database, applies all 84 ERP migrations plus the isolated connector security schema, and records exact repository revisions.

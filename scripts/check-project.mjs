@@ -174,16 +174,16 @@ assert.equal(remainingAudit.conditionalToolDefinitions,45);
 assert.ok(remainingAudit.operations.every(x=>x.enabled===false));
 assert.deepEqual(
   remainingAudit.operations.filter(x=>x.status==='verified_bounded_canonical_binding').map(x=>x.key).sort(),
-  ['draft_create','draft_delete','draft_update','pos_draft']
+  ['draft_create','draft_delete','draft_update','pos_draft','stock_count']
 );
-assert.equal(remainingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,21);
+assert.equal(remainingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,20);
 assert.equal(remainingPages.erpCommit,contractReviewErpCommit);
 assert.equal(remainingPages.pageCount,94);
 assert.equal(remainingPages.records.length,340);
 assert.equal(new Set(remainingPages.records.map(x=>x.id)).size,340);
 assert.ok(remainingPages.records.every(x=>x.enabled===false&&x.verified===false));
 assert.equal(Object.values(remainingPages.summary).reduce((s,n)=>s+n,0),340);
-console.log('Phase 10 package defaults closed; four bounded canonical POS draft bindings recorded and 21 operations remain pending.');
+console.log('Phase 10 package defaults closed; four bounded POS draft bindings and one bounded Retail stock-count read recorded; 20 operations remain pending.');
 
 assert.equal(reportingFoundationStatus.productionEnabled,false);
 assert.equal(reportingFoundationStatus.operationalToolCount,0);
@@ -210,10 +210,10 @@ assert.equal(phase13Evidence.database.migrationsApplied,84);
 assert.equal(phase13Evidence.database.productionAccess,false);
 assert.equal(phase13Evidence.execution.serial,true);
 assert.equal(phase13Evidence.execution.syntheticFixturesOnly,true);
-assert.equal(phase13Evidence.execution.applicableSuitesPassed,15);
+assert.equal(phase13Evidence.execution.applicableSuitesPassed,16);
 assert.equal(phase13Evidence.execution.applicableSuitesFailed,0);
 assert.equal(phase13Evidence.execution.explicitlySkipped,1);
-assert.equal(phase13Evidence.scenarios.filter(x=>x.status==='passed').length,15);
+assert.equal(phase13Evidence.scenarios.filter(x=>x.status==='passed').length,16);
 assert.equal(phase13Evidence.scenarios.filter(x=>x.status==='skipped').length,1);
 assert.match(phase13Evidence.testedRevisions.connector.commit,/^[a-f0-9]{40}$/);
 assert.match(phase13Evidence.testedRevisions.connector.tree,/^[a-f0-9]{40}$/);
@@ -222,7 +222,7 @@ assert.match(phase13Evidence.testedRevisions.erp.tree,/^[a-f0-9]{40}$/);
 assert.deepEqual(phase13Evidence.landedCostRegression.rates,['80.00','130.00']);
 assert.deepEqual(phase13Evidence.landedCostRegression.postedAllocations,['259.65','273.10']);
 assert.equal(phase13Evidence.landedCostRegression.inventoryAndVoucherTotal,'532.75');
-console.log('Phase 13 bounded native PostgreSQL matrix validated: 15 applicable suites passed and one compatibility skip is explicit.');
+console.log('Phase 13 bounded native PostgreSQL matrix validated: 16 applicable suites passed and one compatibility skip is explicit.');
 for(const path of ['docs/PHASE14_PACKAGING.md','docs/verification/PHASE14_PACKAGE.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 assert.ok(Array.isArray(pkg.files)&&pkg.files.includes('dist')&&pkg.files.includes('src/**/*.mjs'));
 const phase14Evidence=JSON.parse(read('docs/verification/PHASE14_PACKAGE.json'));

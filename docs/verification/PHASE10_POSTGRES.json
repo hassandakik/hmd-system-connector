@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.24.0",
+  "connectorVersion": "0.31.0",
   "connectorParent": "3327a33bd1185e9bb6112aa18beb452c1c6d86fc",
   "erpLocalCommit": "d0144d2ae1925bf71539c98c1f74b77e9c6f6f74",
   "erpPublishedCommit": "c7ba9c8f012c9beba84171ff8f8af1b34d46e1fa",
@@ -10,7 +10,8 @@
     "pos_draft",
     "draft_create",
     "draft_update",
-    "draft_delete"
+    "draft_delete",
+    "stock_count"
   ],
   "focusedRuns": [
     {
@@ -21,6 +22,16 @@
     {
       "command": "vitest tests/pos-draft-currency.test.ts tests/hmd-connector-pos-draft.database.test.ts",
       "passed": 5,
+      "failed": 0
+    },
+    {
+      "command": "vitest tests/hmd-connector-retail-stock-count.database.test.ts",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "vitest tests/hmd-connector-financial-report.database.test.ts tests/hmd-connector-retail-stock-count.database.test.ts",
+      "passed": 3,
       "failed": 0
     }
   ],
@@ -35,7 +46,10 @@
     "requester permission revocation, approver role revocation and altered-plan refusal",
     "canonical caller-owned ERP transaction and persisted before/after/audit readback",
     "unchanged inventory, vouchers and voucher entries",
-    "forced post-write audit failure rolls back business row and connector receipt, then retry succeeds"
+    "forced post-write audit failure rolls back business row and connector receipt, then retry succeeds",
+    "canonical Retail stock-count detail parity for one complete review/finalized session",
+    "exact retail.stock_items:view plus active membership, Retail company and assigned location scope",
+    "incomplete/foreign session denial, immediate named-permission revocation and unchanged Retail business state"
   ],
   "gates": {
     "erpApplicationTypeScript": "passed",
@@ -49,7 +63,8 @@
   "productionToolCount": 0,
   "pending": [
     "delegated drafts and non-USD drafts",
-    "canonical Retail/ERP sale posting, return and physical stock count bindings",
+    "canonical Retail/ERP sale posting and return bindings",
+    "stock-count creation, counting, review transitions, finalization, variance/history and export bindings",
     "remaining Properties, employee, party and permission operations",
     "broader Phase 10 permission and workflow parity",
     "full comprehensive CI and production approval"

@@ -16,7 +16,7 @@
       "resource": "retail.stock_items",
       "action": "view",
       "risk": "read",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_bounded_canonical_binding",
       "enabled": false,
       "candidates": [
         {
@@ -99,7 +99,7 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Complete bounded session and all scoped lines; no incomplete count advertised as final."
+      "notes": "Verified canonical detail service for one complete review/finalized session with 1-100 lines, exact current retail.stock_items:view plus POS page/module access, active membership and assigned location. Draft/counting/canceled, incomplete, oversized, foreign-company/location, history, variance export and all mutations remain blocked."
     },
     {
       "key": "rental_unit",
