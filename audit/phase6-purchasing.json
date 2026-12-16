@@ -80,8 +80,8 @@
     "databaseExecution": "dedicated disposable localhost PostgreSQL; serial --no-file-parallelism --maxWorkers=1"
   },
   "linkedRuntimeEvidence": {
-    "erpCommit": "2191147c9697c8aaec15569688e6685a8406793c",
-    "erpTree": "265d7698e9eed04b2b2eb5d19a4b5c6dd768b285",
+    "erpCommit": "516d0c9649b3fe31dc0745d9059f18a4e15c4a7b",
+    "erpTree": "48400fb888385b0cc2485a71c123ba918c04ecde",
     "branch": "feature/hmd-connector-phase11-12-owner",
     "status": "verified_bounded_linked_properties_purchase_isolated_postgresql",
     "conditionalToolDefinitions": 3,

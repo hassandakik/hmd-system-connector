@@ -3,9 +3,9 @@
   "connectorVersion": "0.25.0",
   "connectorParent": "74e9ef3dd24f0c22f02b68cb58a0be8ee7638234",
   "connectorPublishedParent": "622ee8d4f86c552167e15ea5c5c04916ee593a4b",
-  "erpLocalCommit": "7633961c0e0f9683f48c6bf5433f35e8cd8c8177",
-  "erpPublishedCommit": "2191147c9697c8aaec15569688e6685a8406793c",
-  "erpTree": "265d7698e9eed04b2b2eb5d19a4b5c6dd768b285",
+  "erpLocalCommit": "2c126c64f65e9765f8bd6b437026c700c0374488",
+  "erpPublishedCommit": "516d0c9649b3fe31dc0745d9059f18a4e15c4a7b",
+  "erpTree": "48400fb888385b0cc2485a71c123ba918c04ecde",
   "erpMergedMain": "b761bfda813f8f2f551a479ec413ba6d1119c207",
   "environment": "Disposable loopback PostgreSQL 18 with all 84 ERP migrations and the isolated connector security schema; synthetic fixtures only",
   "binding": "linked Properties-to-ERP USD purchase import",
@@ -41,7 +41,8 @@
     "no offload date, destination receipt, inventory quantity or stock catalog mutation",
     "altered plan, stale relationship version and current requester/approver role revocation denial",
     "identical replay without duplicate work and concurrent same-container one-winner execution",
-    "forced post-write business-audit failure rolls back business and connector records; retry succeeds"
+    "forced post-write business-audit failure rolls back business and connector records; retry succeeds",
+    "transaction-client reads are serialized; trace-deprecation qualification emits no pg overlapping-query warning"
   ],
   "gates": {
     "erpApplicationTypeScript": "passed",

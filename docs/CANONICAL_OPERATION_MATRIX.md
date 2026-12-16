@@ -2,7 +2,7 @@
 
 This matrix separates connector contracts from callable ERP bindings. `verified-read` and `verified-mutation` mean the connector entry point exercised the real canonical ERP service on isolated migrated PostgreSQL with current authorization and revocation. `adapter-required` means only the closed connector contract exists. It is not enabled or complete. No write below is registered in production.
 
-Repository-wide static route-audit revision: `e82a2aa88b69db311f8878f76053e9295c320be7`. Phase 6–10 operation-contract source review remains separately pinned to its ancestor `b22b2d1ce2e434656546a8f80a3966c745b8d647`; all 105 recorded candidate blobs match their declared review pin and the 15 Phase 8 candidates are byte-identical at the newer static pin. Current linked Phase 6 runtime revision: `2191147c9697c8aaec15569688e6685a8406793c`; current Phase 8 runtime evidence revision: `fd9c4e302f1ec0ef20432ae887dbeee7904d4162`. None is production truth.
+Repository-wide static route-audit revision: `e82a2aa88b69db311f8878f76053e9295c320be7`. Phase 6–10 operation-contract source review remains separately pinned to its ancestor `b22b2d1ce2e434656546a8f80a3966c745b8d647`; all 105 recorded candidate blobs match their declared review pin and the 15 Phase 8 candidates are byte-identical at the newer static pin. Current linked Phase 6 runtime revision: `516d0c9649b3fe31dc0745d9059f18a4e15c4a7b`; current Phase 8 runtime evidence revision: `fd9c4e302f1ec0ef20432ae887dbeee7904d4162`. None is production truth.
 
 | Phase/domain | Operation | Kind | Canonical disposition |
 | --- | --- | --- | --- |
