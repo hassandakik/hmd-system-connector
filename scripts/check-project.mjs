@@ -116,7 +116,9 @@ const linkedReceiptEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_REC
 assert.equal(linkedReceiptEvidence.connectorVersion,pkg.version);
 assert.equal(linkedReceiptEvidence.database.migrationsApplied.count,84);
 assert.equal(linkedReceiptEvidence.commands.reduce((sum,command)=>sum+command.failed,0),0);
-assert.ok(linkedReceiptEvidence.limits.includes('linked reversal, replacement and correction are not exposed or claimed'));
+assert.ok(linkedReceiptEvidence.limits.includes('charged suspend, linked reversal, replacement and correction are not exposed or claimed'));
+assert.equal(linkedReceiptEvidence.fixture.localCharges.total,'17.75');
+assert.equal(linkedReceiptEvidence.fixture.inventoryValue,'532.75');
 console.log('Phase 7 package defaults closed; ERP feature branch qualifies ten ordinary bindings plus one dedicated linked first-receipt binding.');
 
 assert.equal(accountingFoundationStatus.productionEnabled,false);

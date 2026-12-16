@@ -399,7 +399,7 @@
   "excluded": [
     "live provider ETA refresh and bulk tracking import",
     "fee/agent/status/offload-date patch",
-    "linked companies and shared physical container writes",
+    "linked company writes other than the bounded first Excel-linked destination receipt and its optional exact local charges",
     "Factory, Supplier Partner, Properties and retail special workflows",
     "negative stock and nonconserved transfer residuals",
     "multi-source transfer, POS recipient, delegated approval and offline replay",

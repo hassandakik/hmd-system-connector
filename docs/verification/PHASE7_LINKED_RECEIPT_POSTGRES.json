@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.26.0",
-  "connectorCommitUnderTest": "development working tree after 5b04c4265d39819dcbc9d6dd0b63703778d0e93c",
-  "erpCommitUnderTest": "development working tree after 2c126c64f65e9765f8bd6b437026c700c0374488",
+  "connectorVersion": "0.27.0",
+  "connectorCommitUnderTest": "development working tree based on cace503266800c9e1211968c43092d23d0cc3d82",
+  "erpCommitUnderTest": "development working tree based on cf6e9daeae86669f8f6fcaa5da93278abd4e55ab",
   "staticAuditCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
   "operationReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
-  "binding": "first canonical linked Properties-to-ERP destination receipt",
+  "binding": "first canonical linked Properties-to-ERP destination receipt with optional approval-bound destination local charges",
   "database": {
-    "engine": "PostgreSQL 18",
+    "engine": "PostgreSQL 16",
     "scope": "fresh disposable loopback container with synthetic fixtures",
     "migrationsApplied": {
       "first": "0001_baseline_schema",
@@ -19,7 +19,7 @@
   "commands": [
     {
       "command": "node --test tests/linked-receipt.test.mjs tests/inventory.test.mjs",
-      "passed": 22,
+      "passed": 23,
       "failed": 0
     },
     {
@@ -37,9 +37,16 @@
     "freight": "10.00",
     "documentation": "5.00",
     "landedCost": "515.00",
+    "localCharges": {
+      "duties": "10.00",
+      "transport": "5.00",
+      "additional": "2.75",
+      "total": "17.75"
+    },
+    "inventoryValue": "532.75",
     "itemAllocations": [
-      { "quantity": "3.000", "landedValue": "309.00" },
-      { "quantity": "2.000", "landedValue": "206.00" }
+      { "quantity": "3.000", "landedValue": "319.65" },
+      { "quantity": "2.000", "landedValue": "213.10" }
     ]
   },
   "verified": [
@@ -47,19 +54,21 @@
     "current privileged requester and approver membership in both source Properties and destination ERP companies",
     "foreign source-company warehouse refused by the canonical destination scope guard",
     "exact trade and relationship versions plus original source and destination purchase identities",
-    "exact destination warehouse, Inventory account, item quantities and landed-value allocation",
+    "exact destination warehouse, Inventory account, item quantities, 17.75 local-charge list and 532.75 capitalized allocation",
     "balanced 515.00 destination Inventory debit and GIT credit with independent voucher read-back",
-    "immutable destination receipt/items, canonical stock movement, inventory balances and ERP audit",
-    "altered approved plan denied and requester/approver role revocation denied before execution",
+    "three separate destination Payment vouchers debit Inventory and credit the exact approved agent/cash accounts for 10.00, 5.00 and 2.75",
+    "immutable destination receipt/items, canonical stock movement, inventory balances and ERP audit with exact local-charge evidence",
+    "altered charge/approved plan denied; paid-from account and requester/approver dual-company role revocation denied before execution",
     "identical security replay returns the original receipt without duplicate business work",
     "two approved first-receipt requests race with exactly one winner and one canonical refusal",
-    "forced final ERP audit failure rolls back receipt, inventory, accounting and connector execution before retry"
+    "forced final ERP audit failure rolls back receipt, all local-charge vouchers, inventory, GIT accounting and connector execution before retry"
   ],
   "limits": [
     "pristine Excel-linked USD trade and GIT accounting only",
-    "no local receipt charges or stock-shortage variance",
+    "local charges only on the first confirmed Excel-linked USD/GIT receipt and only through pre-existing eligible destination accounts",
+    "no stock-shortage variance",
     "no historical receipt path",
-    "linked reversal, replacement and correction are not exposed or claimed",
+    "charged suspend, linked reversal, replacement and correction are not exposed or claimed",
     "no production endpoint, credential, migration, deployment, installation or external delivery was accessed or enabled"
   ]
 }

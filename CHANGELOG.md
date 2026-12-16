@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.0 - Approval-bound linked local offload charges
+
+- Extend the dedicated linked-receipt contract with an optional exact local-charge list for the first confirmed Excel-linked destination receipt; keep the existing no-charge receipt shape supported.
+- Bind every duties, transport and additional charge description, amount and destination paid-from account, the capitalized item allocation, separate Payment voucher effect and unchanged Inventory/GIT settlement to actor-specific human approval.
+- Recheck current privileged membership in both companies and current destination charge accounts at execution, then delegate all business writes to the canonical `applyLinkedTradeReceiptTx` transaction service.
+- Qualify exact 515.00 GIT settlement plus 17.75 local charges and 532.75 inventory, altered-plan/account/role denial, replay, concurrent one-winner execution, audit, and forced rollback/retry after all 84 migrations on disposable PostgreSQL.
+- Keep shortage settlement, historical receiving, charged suspend/reversal/replacement/correction, production activation, deployment, installation and external delivery unavailable and unclaimed.
+
 ## 0.26.0 - Canonical linked destination receipt
 
 - Add a dedicated Phase 7 linked-receipt preview and approval-controlled posting contract; do not reuse the ordinary container-offload schema.

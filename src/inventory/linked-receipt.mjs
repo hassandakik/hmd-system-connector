@@ -8,10 +8,13 @@ const integer=(minimum,maximum)=>({type:"integer",minimum,maximum});
 const id=integer(1,Number.MAX_SAFE_INTEGER),token=text(43,43),amount=text(24),quantity=text(24);
 const list=(items,maxItems,minItems=0)=>({type:"array",items,maxItems,minItems});
 const choice=(...values)=>({type:"string",maxLength:Math.max(...values.map(value=>value.length)),enum:values});
-const requestSchema=closedObject({tradeId:id,expectedVersion:id,requestKey:text(128),postingDate:text(10,10),locationId:id,inventoryAccountId:id,arrivalEvidence:text(2000,8),reason:text(1000,3),confirmPhysicalArrival:{type:"boolean"},confirmNoAdditionalUnpostedCharges:{type:"boolean"}});
+const localCharge=closedObject({kind:choice("duties","transport","additional"),description:text(180),amount,creditAccountId:id});
+const requestFields={tradeId:id,expectedVersion:id,requestKey:text(128),postingDate:text(10,10),locationId:id,inventoryAccountId:id,arrivalEvidence:text(2000,8),reason:text(1000,3),confirmPhysicalArrival:{type:"boolean"},confirmNoAdditionalUnpostedCharges:{type:"boolean"},localCharges:list(localCharge,100)};
+const requestSchema=closedObject(requestFields,Object.keys(requestFields).filter(key=>key!=="localCharges"));
 const row=closedObject({stockItemId:id,quantity,landedValue:amount});
 const journal=closedObject({voucherKey:text(128),accountId:id,side:choice("debit","credit"),amount});
-const readySchema=closedObject({status:choice("ready"),tradeId:id,tradeVersion:id,sourceCompanyId:id,destinationCompanyId:id,relationshipId:id,relationshipVersion:id,containerId:id,containerNumber:text(120),sourceOrderIds:list(id,200,1),sourceOrderNumbers:list(text(120),200,1),destinationOrderId:id,destinationOrderNumber:text(120),locationId:id,inventoryAccountId:id,landedCost:amount,inventoryValue:amount,rows:list(row,3000,1),journal:list(journal,2,2),effectRevision:text(128)});
+const chargeJournal=closedObject({position:integer(0,99),kind:choice("duties","transport","additional"),description:text(180),voucherKey:text(128),debitAccountId:id,creditAccountId:id,amount});
+const readySchema=closedObject({status:choice("ready"),tradeId:id,tradeVersion:id,sourceCompanyId:id,destinationCompanyId:id,relationshipId:id,relationshipVersion:id,containerId:id,containerNumber:text(120),sourceOrderIds:list(id,200,1),sourceOrderNumbers:list(text(120),200,1),destinationOrderId:id,destinationOrderNumber:text(120),locationId:id,inventoryAccountId:id,landedCost:amount,localCharges:list(localCharge,100),localChargeTotal:amount,inventoryValue:amount,rows:list(row,3000,1),journal:list(journal,2,2),chargeJournals:list(chargeJournal,100),effectRevision:text(128)});
 const blockedSchema=closedObject({status:choice("blocked"),code:choice("already_received","invalid_location","invalid_account","invalid_period","stale_revision","unsupported_workflow")});
 const planSchema=closedObject({request:requestSchema,companyId:id,canonicalPlan:readySchema});
 const postSchema=closedObject({previewId:token,plan:planSchema});
@@ -29,6 +32,8 @@ function request(value){
  require(mcpId(r.requestKey)&&r.arrivalEvidence===r.arrivalEvidence.trim()&&r.reason===r.reason.trim());
  require(r.confirmPhysicalArrival===true&&r.confirmNoAdditionalUnpostedCharges===true);
  require(/^\d{4}-\d{2}-\d{2}$/.test(r.postingDate));
+ const charges=r.localCharges??[],kinds=new Map();
+ for(const charge of charges){require(charge.description===charge.description.trim()&&money(charge.amount)>0n);if(charge.kind!=="additional"){require(!kinds.has(charge.kind));kinds.set(charge.kind,true)}}
  const date=new Date(r.postingDate+"T00:00:00Z");
  require(Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===r.postingDate&&r.postingDate>="2000-01-01"&&r.postingDate<="2100-12-31");
  return r;
@@ -38,13 +43,21 @@ function checkPlan(raw,r,companyId){
  require(p.tradeId===r.tradeId&&p.tradeVersion===r.expectedVersion&&p.sourceCompanyId===companyId&&p.destinationCompanyId!==companyId,"approval_conflict");
  require(p.locationId===r.locationId&&p.inventoryAccountId===r.inventoryAccountId&&mcpId(p.effectRevision),"approval_conflict");
  require(p.sourceOrderIds.length===p.sourceOrderNumbers.length&&new Set(p.sourceOrderIds).size===p.sourceOrderIds.length&&new Set(p.sourceOrderNumbers).size===p.sourceOrderNumbers.length,"approval_conflict");
+ const charges=r.localCharges??[];require(canonical(p.localCharges)===canonical(charges)&&p.chargeJournals.length===charges.length,"approval_conflict");
+ const localTotal=money(p.localChargeTotal),calculatedLocal=charges.reduce((sum,charge)=>sum+money(charge.amount),0n);
  const seen=new Set(),inventoryValue=money(p.inventoryValue),landed=money(p.landedCost);
- require(inventoryValue>0n&&inventoryValue===landed,"approval_conflict");
+ require(landed>0n&&localTotal===calculatedLocal&&inventoryValue===landed+localTotal,"approval_conflict");
  let allocated=0n;
  for(const item of p.rows){require(!seen.has(item.stockItemId)&&qty(item.quantity)>0n&&money(item.landedValue)>0n,"approval_conflict");seen.add(item.stockItemId);allocated+=money(item.landedValue)}
  require(allocated===inventoryValue,"approval_conflict");
  const debit=p.journal.find(line=>line.side==="debit"),credit=p.journal.find(line=>line.side==="credit");
  require(debit&&credit&&debit.voucherKey===credit.voucherKey&&debit.accountId===p.inventoryAccountId&&debit.accountId!==credit.accountId&&money(debit.amount)===landed&&money(credit.amount)===landed,"approval_conflict");
+ const voucherKeys=new Set();
+ for(const [position,charge] of charges.entries()){
+  const effect=p.chargeJournals[position];
+  require(effect.position===position&&effect.kind===charge.kind&&effect.description===charge.description&&effect.debitAccountId===p.inventoryAccountId&&effect.creditAccountId===charge.creditAccountId&&effect.debitAccountId!==effect.creditAccountId&&money(effect.amount)===money(charge.amount)&&mcpId(effect.voucherKey)&&!voucherKeys.has(effect.voucherKey),"approval_conflict");
+  voucherKeys.add(effect.voucherKey);
+ }
  return p;
 }
 function parsePost(value){const p=postParser.parse(value);require(mcpOpaque(p.previewId));request(p.plan.request);return p}
