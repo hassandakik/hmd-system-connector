@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.32.0",
+  "status": "verified bounded canonical Retail sale history read on isolated PostgreSQL",
+  "testedRevisions": {
+    "connector": {
+      "commit": "a6912899ebdd88b6d02d566c8932c851b1fae7e7",
+      "tree": "fc1a1bb2ab378fe4f05cdd4f92fb55bef76740fe"
+    },
+    "erp": {
+      "commit": "f45abb45cccbb0e780b363c01f34dde99d04513f",
+      "tree": "0328fc699fe539d525c1e70a479f731af404db2a"
+    }
+  },
+  "database": {
+    "engine": "PostgreSQL 18.7",
+    "loopback": true,
+    "disposable": true,
+    "migrationsApplied": 84,
+    "productionAccess": false
+  },
+  "publicEntryPoint": "hmd_remaining_retail_sale",
+  "canonicalServices": ["loadSaleResponse", "loadRetailSaleHistory"],
+  "focused": {
+    "command": "vitest tests/hmd-connector-retail-sale.database.test.ts",
+    "passed": 2,
+    "failed": 0
+  },
+  "phase13Matrix": {
+    "scenario": "retail-sale-read",
+    "status": "passed",
+    "outputSha256": "f8431aa85221c3e786fa52fd293442b1b2aa0d314d941c5698093e4058a16c93"
+  },
+  "verified": [
+    "one completed USD sale with a real shift and 1-100 exact persisted lines",
+    "exact sale item and variant identity, sold/returned quantities, paid/refunded amount and original/restocked cost",
+    "canonical sale-detail parity plus return-header, return-line and cumulative returned-quantity consistency",
+    "active membership, Retail company, active assigned location and request/sale location identity",
+    "legacy POS module/page, exact Permissions V2 retail.pos:view and current inventory.cost.view named permission",
+    "company/location isolation and immediate V2, named-cost, legacy and membership revocation",
+    "closed projection excludes customer, operator, notes, tender, media, product metadata and sack-source identities",
+    "no sale, sale-line, return or return-line business-table writes across repeat reads"
+  ],
+  "notCovered": [
+    "canceled, shiftless, empty, non-USD, oversized or internally inconsistent sale histories",
+    "sale/return creation, cancellation, damaged-return valuation, list/search, receipt rendering or export",
+    "Retail stock-item read and broader Phase 10 mutation/workflow parity",
+    "production access, ChatGPT/workspace installation, deployment or external delivery"
+  ]
+}

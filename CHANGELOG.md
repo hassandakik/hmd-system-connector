@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.32.0 - Canonical Retail sale history read
+
+- Bind one completed USD Retail sale to the ERP's canonical sale-detail and exact return-history services through the public MCP registry.
+- Require current Retail membership, assigned location, POS module/page, exact `retail.pos:view`, and separate `inventory.cost.view` named permission before exposing cost facts.
+- Return only sale, shift, line, refund and restocked-cost totals; exclude customer, operator, notes, tender, media and source identities.
+- Add the bounded PostgreSQL 18 sale-history scenario to the repeatable Phase 13 matrix; canceled, shiftless, empty, non-USD, oversized and inconsistent histories remain unavailable.
+
 ## 0.31.0 - Canonical Retail stock-count read
 
 - Bind one complete, bounded Retail stock-count session to the canonical ERP detail service through the public MCP registry.

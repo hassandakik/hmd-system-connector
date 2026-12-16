@@ -41,7 +41,7 @@
       "resource": "retail.pos",
       "action": "view",
       "risk": "read",
-      "status": "canonical_binding_and_parity_pending",
+      "status": "verified_bounded_canonical_binding",
       "enabled": false,
       "candidates": [
         {
@@ -53,7 +53,7 @@
           "guardComparison": "match"
         }
       ],
-      "notes": "Bounded authorized sale and original line/payment/return evidence. Canonical location/shift and history access."
+      "notes": "Verified one completed USD sale with 1-100 lines through canonical sale detail plus exact persisted return history. Requires current Retail membership, assigned active location, POS module/page, retail.pos:view and inventory.cost.view; customer, operator, notes, tenders, media and sack sources are excluded. Canceled, shiftless, empty, non-USD, oversized and inconsistent histories remain blocked."
     },
     {
       "key": "pos_draft",

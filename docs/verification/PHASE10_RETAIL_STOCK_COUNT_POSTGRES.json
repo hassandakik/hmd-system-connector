@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.31.0",
+  "connectorVersion": "0.32.0",
   "status": "verified bounded canonical Retail stock-count read on isolated PostgreSQL",
   "testedRevisions": {
     "connector": {

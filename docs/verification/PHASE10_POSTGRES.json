@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "connectorVersion": "0.31.0",
+  "connectorVersion": "0.32.0",
   "connectorParent": "3327a33bd1185e9bb6112aa18beb452c1c6d86fc",
   "erpLocalCommit": "d0144d2ae1925bf71539c98c1f74b77e9c6f6f74",
   "erpPublishedCommit": "c7ba9c8f012c9beba84171ff8f8af1b34d46e1fa",
