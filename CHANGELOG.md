@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.7 - Shared stock and retail route evidence
+
+- Reproduced the ERP #3992 static inventory at `6ed6d61af30f66edfd226453a2dffbd27171a7dd` after integrating main. The shared stock POST and two retail online order routes are unclassified pending review. All 2,650 operations remain disabled. No runtime permissions changed.
+
 ## 0.4.6 - Factory Bale Ledger navigation evidence
 
 - Reproduced the static inventory at ERP `9e9e4c2db4cfd8269784acd88616e7d7e2665f4a` after the Factory Bale Ledger shortcut and offline validation updates in ERP #3992. All 2,647 operations remain disabled. The 15 new report routes still await review.
