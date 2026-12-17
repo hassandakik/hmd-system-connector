@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.4.3.
+Target: v1.0.0. Current development version: v0.4.8.
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -31,3 +31,23 @@ Phase 3: 45 focused synthetic cases passed; native crypto algorithm checks passe
 Phase 4: 34 synthetic OAuth/MCP integration cases and one mutable-identity file-scope case passed against exact staged sources in V8. Four native Node wire/HTTP boundary tests passed over a real loopback connection using a mock host. Total focused checks: 39 passed, zero failures. Native Node full end-to-end suite, final TypeScript build, real canonical HMD integration and client interoperability are not verified. See docs/MCP_ENGINE.md and docs/verification/PHASE4_MCP.json.
 
 Production endpoint: not installed. Actual ERP tools registered: 0. Actual employees enrolled: 0 by this work. Production or ERP database changes: none. No migration applied. Continue the next development phase without waiting for comprehensive CI; never bypass or represent a failed or unrun check as passed.
+
+## v0.4.4 static audit update
+
+Reproduced the static inventory with `npm run audit:erp` against ERP `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` for ERP PR #3992. The 2,632 route records and 271 distinct literal UI paths in the selected sources are unchanged from v0.4.3. Esc and Back change browser history only. No new connector action or permission is needed. No tool is enabled. Earlier runtime and frontend findings remain open, and this update adds no completed development phase.
+
+## v0.4.5 static audit update
+
+ERP `1e4ca1b858165ad184bbf316371d6adbddbbc3c0` has 2,647 route records after integrating 15 offline report routes. Static reconciliation found zero unexplained differences. The selected frontend files still contain 271 distinct literal paths. All operations remain disabled pending review and rollout approval.
+
+## 0.4.6
+
+Reproduced the static inventory at ERP `9e9e4c2db4cfd8269784acd88616e7d7e2665f4a` after the Factory Bale Ledger shortcut and offline validation updates in ERP #3992. All 2,647 operations remain disabled. The 15 new report routes still await review.
+
+## 0.4.8
+
+Reproduced the static inventory at ERP `2f8c3f082e3175656060af091492ee77fba01884` after integrating the EUR wallet funding route from main. The new route remains unclassified pending review. All 2,651 operations remain disabled.
+
+## 0.4.7
+
+Reproduced the ERP #3992 static inventory at `6ed6d61af30f66edfd226453a2dffbd27171a7dd` after integrating main. The shared stock POST and two retail online order routes are unclassified pending review. All 2,650 operations remain disabled. No runtime permissions changed.

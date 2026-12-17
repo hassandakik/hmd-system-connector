@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
+  "erpCommit": "2f8c3f082e3175656060af091492ee77fba01884",
   "sources": [
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "b5b244e9941528d838287eadc9a2ef4adff30a34"
+      "blobSha": "7113a190c194863b9104d961dc6b31c704f59b4e"
     },
     {
       "path": "config/route-manifest.json",
-      "blobSha": "136c0acaf73f2a25809655f720b03e791fade154"
+      "blobSha": "04eb75bf67437b1121ba6d592698a75a83ba6792"
     },
     {
       "path": "server/aiAgentTools.ts",
@@ -29,14 +29,14 @@
     }
   ],
   "summary": {
-    "registeredRoutes": 2621,
-    "accessRules": 2632,
-    "unionRouteRecords": 2632,
-    "uniqueRegisteredMethodPaths": 2554,
+    "registeredRoutes": 2637,
+    "accessRules": 2651,
+    "unionRouteRecords": 2651,
+    "uniqueRegisteredMethodPaths": 2570,
     "duplicateRegisteredMethodPaths": 52,
     "middlewareMounts": 89,
     "registrationOnly": 0,
-    "accessOnly": 11,
+    "accessOnly": 14,
     "guardDifferences": 70,
     "matchedOrder": true,
     "registeredMethods": {
@@ -46,7 +46,7 @@
       "CONNECT": 1,
       "COPY": 1,
       "DELETE": 176,
-      "GET": 1196,
+      "GET": 1211,
       "HEAD": 2,
       "LINK": 1,
       "LOCK": 1,
@@ -59,7 +59,7 @@
       "NOTIFY": 1,
       "OPTIONS": 1,
       "PATCH": 182,
-      "POST": 942,
+      "POST": 943,
       "PROPFIND": 1,
       "PROPPATCH": 1,
       "PURGE": 1,

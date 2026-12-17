@@ -1,29 +1,29 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision: `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (static evidence refreshed in v0.4.3 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; v0.4.1 added 7 Global Ledger routes and 2 frontend paths, and v0.4.2 adds the 2 Ignore Proforma routes and `GET /shared-stock/data`, all unclassified and disabled; v0.4.3 changes only source hashes). The full tracked tree has 14,456 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
+ERP revision `2f8c3f082e3175656060af091492ee77fba01884` contains 15,059 tracked blobs. The v0.4.8 audit covers navigation changes in ERP PR #3992 and additions from main including 15 offline reports, one shared stock POST, two retail online order routes and one EUR wallet funding route. All 19 remain unclassified and disabled. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
 
 ## Inventory and confirmed static reconciliation
 
 | Measure | Count |
 | --- | ---: |
-| Baseline route registrations | 2,621 |
-| Access manifest / union route records | 2,632 |
-| Explicitly reviewed route additions | 11 |
+| Baseline route registrations | 2,637 |
+| Access manifest / union route records | 2,651 |
+| Explicitly reviewed route additions | 14 |
 | Explicitly reviewed guard replacements | 70 |
 | Unexplained route differences after reviewed deltas | 0 |
 | Cataloged pages | 94 |
 | Cataloged page actions | 340 |
 | Existing AI registry entries | 13 |
-| Distinct literal UI paths in selected files | 270 |
+| Distinct literal UI paths in selected files | 271 |
 | Factory page keys | 62 |
-| Properties navigation paths | 38 |
-| Route records with existing resource/action candidates | 137 |
-| Route records without a declared candidate action | 2,485 |
-| Page actions with resource/action candidate links | 105 |
-| Page actions without such links | 235 |
+| Properties navigation paths | 39 |
+| Route records with existing resource/action candidates | 139 |
+| Route records without a declared candidate action | 2,512 |
+| Page actions with resource/action candidate links | 111 |
+| Page actions without such links | 229 |
 | Enabled operations | 0 |
 
-The prior 81 apparent discrepancies are not unexplained drift: the ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
+The ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
 
 `audit/operations.json` contains every numbered route, every cataloged page/action, and the existing AI registry entries. Resource/action links are exact upstream candidate matches; they are not proof that a page actually invokes a given handler. Action categories are conservative planning labels, not permission or approval decisions. All rows remain disabled. Unclassified routes are not implicitly reads, writes, or exclusions.
 
