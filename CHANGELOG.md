@@ -226,6 +226,12 @@
 - Preserve a fail-closed candidate matrix for 94 view and 48 export actions across 30 resources; do not auto-register ERP routes or old AI helpers.
 - 15 focused synthetic V8 cases passed. Native tests, actual ERP service binding, per-operation semantic review and authoritative data parity remain pending. Production remains disabled.
 
+## 0.4.3 - ERP audit evidence refresh
+
+- Refresh the pinned ERP static evidence to `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (ERP main 3.10.1, which merged ERP PR #3957) so the ERP-side compatibility gate reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.
+- Only source hashes change: `server/aiTools.ts` (a non-null assertion replaced by an explicit null check), `server/routes.ts` (the three request-entry registrations moved into one helper, same order), and both route manifests (`GET /api/containers/:id` now records its named handler `getContainerDetail`; same guards). The route inventory, page and tool catalog, navigation, operation backlog and reconciled deltas (11 additions, 70 guard replacements, zero unexplained differences) are unchanged. The tracked tree grows to 14,456 blobs.
+- No operation, permission mapping or tool is enabled. Production is disabled.
+
 ## 0.4.2 - ERP audit evidence refresh
 
 - Refresh the pinned ERP static evidence to `e82a2aa88b69db311f8878f76053e9295c320be7` (ERP 3.7.0) so the ERP-side compatibility gate (ERP PR #3929) reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.

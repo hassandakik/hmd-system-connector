@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
   "sources": [
     {
       "path": "client/src/App.tsx",

@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision: `e82a2aa88b69db311f8878f76053e9295c320be7` (static evidence refreshed in v0.4.2 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; v0.4.1 added 7 Global Ledger routes and 2 frontend paths, and v0.4.2 adds the 2 Ignore Proforma routes and `GET /shared-stock/data`, all unclassified and disabled). The full tracked tree has 14,268 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
+ERP revision: `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (static evidence refreshed in v0.4.3 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; v0.4.1 added 7 Global Ledger routes and 2 frontend paths, and v0.4.2 adds the 2 Ignore Proforma routes and `GET /shared-stock/data`, all unclassified and disabled; v0.4.3 changes only source hashes). The full tracked tree has 14,456 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
 
 ## Inventory and confirmed static reconciliation
 
