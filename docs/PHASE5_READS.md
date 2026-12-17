@@ -1,8 +1,8 @@
 # Phase 5 — universal scoped read access (implementation in progress)
 
-ERP audit pin: `f97c2af3fff76080f9b1eaefb549faa21662d926`. Connector development version 0.5.0. Production remains disabled.
+ERP audit pin: `418d18266cb5589e0a7fa67e9ab5d6961a37847f`. Connector development version 0.5.0. Production remains disabled.
 
-The audit-derived candidate matrix includes 142 page/action rows (94 view and 48 export) across 30 resources, 2,485 unclassified route records, and one route record classified as a read candidate. None is verified. The authenticated route-ID list is an evidence check, not a permission grant. No tool is emitted from a route or page alone.
+The audit-derived candidate matrix includes 142 page/action rows (94 view and 48 export) across 30 resources, 2,512 unclassified route records, and one route record classified as a read candidate. None is verified. The authenticated route-ID list is an evidence check, not a permission grant. No tool is emitted from a route or page alone.
 
 The private package exports `hmd-system-connector/reads` and optional `reads` on `createIsolatedErpMcpIntegration`. Trusted host code supplies an explicitly reviewed operation binding with a fixed page/action, review ID, exact ERP revision, route IDs, source blob references, bounded closed filter and projected-row schemas, canonical transaction-bound query and row authorization function. Independent human review must verify the supplied source hashes, actual service, route/guard semantics, projection and acceptance tests; the connector checks evidence shape and audit membership, not whether a review assertion is true. Do not bind an unreviewed operation.
 
