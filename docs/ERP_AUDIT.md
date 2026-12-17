@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision: `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (static evidence refreshed in v0.4.3 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; v0.4.1 added 7 Global Ledger routes and 2 frontend paths, and v0.4.2 adds the 2 Ignore Proforma routes and `GET /shared-stock/data`, all unclassified and disabled; v0.4.3 changes only source hashes). The full tracked tree has 14,456 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
+ERP PR #4021 static evidence covers `42b423a84ab2b9256fc9a03a9a6eb7b16e10d768` with 14,850 tracked blobs. The Factory route component extracts the administrator, owner and developer check. Assistant tool handlers separate existing reads and drafts. Route registrations, permission conditions, cost redaction and the tool registry remain unchanged. Runtime trace and isolated test results below were recorded at `f97c2af3`.
 
 ## Inventory and confirmed static reconciliation
 
