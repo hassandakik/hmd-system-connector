@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
+  "erpCommit": "418d18266cb5589e0a7fa67e9ab5d6961a37847f",
   "sources": [
     {
       "path": "client/src/App.tsx",
-      "blobSha": "dd9d51b1a418345caaf712b4bc60fe2a95c1ba42"
+      "blobSha": "74fd86c1746d838dcff7f9533bbae7eb25d119a1"
     },
     {
       "path": "client/src/AppHelpers.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "path": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
-      "blobSha": "5fb04c0f22cc4c6b6a52f03adca3a0adb847cc2f"
+      "blobSha": "cd731aee28d2eb9a3351ddd60248795f6da8ca7f"
     },
     {
       "path": "client/src/components/FactoryRoutes.tsx",
@@ -32,19 +32,19 @@
     },
     {
       "path": "client/src/routes/AppRoutes.tsx",
-      "blobSha": "0b8c4d84ac2675e980f22f7ccc8593ed31d2ecf8"
+      "blobSha": "fb8e80c41b2080219c53ea2b3b734defdb3cff4b"
     },
     {
       "path": "client/src/routes/ErpRoutes.tsx",
-      "blobSha": "4414a56826b0d8ba83101face1f8c6827538df63"
+      "blobSha": "14a79ccb4a2c8d85bd355b8556d188e463c7adc9"
     },
     {
       "path": "client/src/routes/PosRoutes.tsx",
-      "blobSha": "525d3770dff2f26742ed552e52c85ca0c816186c"
+      "blobSha": "d1f64a7b170f9d21d0e922439e96df7b48732fce"
     },
     {
       "path": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
-      "blobSha": "ff198ffa1aa7cf3bf6579d83e56c758ebdee17b9"
+      "blobSha": "ff4fee2515bf9e83a1c98f8426dc6fa1aa810e0b"
     },
     {
       "path": "shared/accessControlV2.ts",
@@ -76,7 +76,7 @@
     }
   ],
   "summary": {
-    "frontendLiteralOccurrences": 309,
+    "frontendLiteralOccurrences": 308,
     "frontendUniqueLiteralPaths": 271,
     "frontendDynamicOccurrences": 1,
     "factoryPageKeys": 62,
@@ -339,7 +339,7 @@
     },
     {
       "source": "client/src/routes/ErpRoutes.tsx",
-      "literalOccurrences": 42,
+      "literalOccurrences": 41,
       "dynamicOccurrences": 0,
       "paths": [
         "/",

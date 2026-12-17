@@ -2,6 +2,8 @@
 
 ## 0.32.0 - Canonical Retail sale history read
 
+- Reconcile the ERP source audit, route inventory, navigation and permission evidence to merged ERP revision `418d18266cb5589e0a7fa67e9ab5d6961a37847f`; keep all connector operations disabled.
+
 - Bind one completed USD Retail sale to the ERP's canonical sale-detail and exact return-history services through the public MCP registry.
 - Require current Retail membership, assigned location, POS module/page, exact `retail.pos:view`, and separate `inventory.cost.view` named permission before exposing cost facts.
 - Return only sale, shift, line, refund and restocked-cost totals; exclude customer, operator, notes, tender, media and source identities.
