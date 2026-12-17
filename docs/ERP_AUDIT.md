@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP PR #4021 static evidence covers `975c44b949055633eafccf0822dd731ce623a55a` with 14,850 tracked blobs. The Factory route component extracts the administrator, owner and developer check. Assistant tool handlers separate existing reads and drafts. Route registrations, permission conditions, cost redaction and the tool registry remain unchanged. Runtime trace and isolated test results below were recorded at `f97c2af3`.
+ERP PR #4021 static evidence covers `42b423a84ab2b9256fc9a03a9a6eb7b16e10d768` with 14,850 tracked blobs. The Factory route component extracts the administrator, owner and developer check. Assistant tool handlers separate existing reads and drafts. Route registrations, permission conditions, cost redaction and the tool registry remain unchanged. Runtime trace and isolated test results below were recorded at `f97c2af3`.
 
 ## Inventory and confirmed static reconciliation
 

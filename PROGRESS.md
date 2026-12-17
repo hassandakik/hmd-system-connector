@@ -34,3 +34,5 @@ Phase 4: 34 synthetic OAuth/MCP integration cases and one mutable-identity file-
 Production endpoint: not installed. Actual ERP tools registered: 0. Actual employees enrolled: 0 by this work. Production or ERP database changes: none. No migration applied. Continue the next development phase without waiting for comprehensive CI; never bypass or represent a failed or unrun check as passed.
 
 ERP PR #4021 updates the static review of Factory routing and existing assistant handlers at `975c44b949055633eafccf0822dd731ce623a55a`. No connector operation or production access enabled.
+
+ERP PR #4021 at `42b423a84ab2b9256fc9a03a9a6eb7b16e10d768` extracts the existing permission override decisions. User, role, create-only and legacy precedence are unchanged. No connector operation or production access enabled.
