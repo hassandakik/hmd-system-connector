@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8 - EUR wallet route evidence
+
+- Reproduced the static inventory at ERP `2f8c3f082e3175656060af091492ee77fba01884` after integrating the EUR wallet funding route from main. The new route remains unclassified pending review. All 2,651 operations remain disabled.
+
 ## 0.4.7 - Shared stock and retail route evidence
 
 - Reproduced the ERP #3992 static inventory at `6ed6d61af30f66edfd226453a2dffbd27171a7dd` after integrating main. The shared stock POST and two retail online order routes are unclassified pending review. All 2,650 operations remain disabled. No runtime permissions changed.

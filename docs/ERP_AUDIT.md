@@ -1,13 +1,13 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision `6ed6d61af30f66edfd226453a2dffbd27171a7dd` contains 15,052 tracked blobs. The v0.4.7 audit covers navigation changes in ERP PR #3992 and additions from main including 15 offline reports, one shared stock POST and two retail online order routes. All 18 remain unclassified and disabled. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
+ERP revision `2f8c3f082e3175656060af091492ee77fba01884` contains 15,059 tracked blobs. The v0.4.8 audit covers navigation changes in ERP PR #3992 and additions from main including 15 offline reports, one shared stock POST, two retail online order routes and one EUR wallet funding route. All 19 remain unclassified and disabled. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
 
 ## Inventory and confirmed static reconciliation
 
 | Measure | Count |
 | --- | ---: |
-| Baseline route registrations | 2,636 |
-| Access manifest / union route records | 2,650 |
+| Baseline route registrations | 2,637 |
+| Access manifest / union route records | 2,651 |
 | Explicitly reviewed route additions | 14 |
 | Explicitly reviewed guard replacements | 70 |
 | Unexplained route differences after reviewed deltas | 0 |
@@ -18,7 +18,7 @@ ERP revision `6ed6d61af30f66edfd226453a2dffbd27171a7dd` contains 15,052 tracked 
 | Factory page keys | 62 |
 | Properties navigation paths | 39 |
 | Route records with existing resource/action candidates | 139 |
-| Route records without a declared candidate action | 2,511 |
+| Route records without a declared candidate action | 2,512 |
 | Page actions with resource/action candidate links | 111 |
 | Page actions without such links | 229 |
 | Enabled operations | 0 |
