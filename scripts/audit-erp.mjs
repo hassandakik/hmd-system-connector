@@ -46,12 +46,26 @@ let checked = 0;
 for (const name of ['phase6-purchasing','phase7-inventory','phase8-accounting','phase9-factory','phase10-remaining']) {
   const contract = load('audit/' + name + '.json');
   const phase = name.split('-')[0];
+  assert.equal(contract.erpCommit, compatibility.operationContractReviewCommit);
+  const before = renewals.length;
+  const reviewedPaths = new Set();
   for (const {path, blobSha} of contract.sourceReview) {
+    assert.ok(!reviewedPaths.has(path), 'Duplicate source review in ' + name + ': ' + path);
+    reviewedPaths.add(path);
     const staticBlob = git('rev-parse', ref + ':' + path).trim();
     if (staticBlob !== blobSha) renewals.push({phase, path, contractBlob: blobSha, staticBlob});
     checked++;
   }
+  const changed = renewals.length - before;
+  assert.deepEqual(compatibility.reviewedPathCompatibility[phase], {
+    paths: reviewedPaths.size,
+    unchangedFromContractReviewToStaticAudit: reviewedPaths.size - changed,
+    renewedStaticReviews: changed
+  });
 }
+assert.equal(compatibility.reviewedPathCompatibility.changed, renewals.length);
+assert.equal(compatibility.reviewedPathCompatibility.missing, 0);
+assert.equal(compatibility.reviewedPathCompatibility.total, checked);
 assert.equal(checked, 105);
 assert.deepEqual(renewals, compatibility.renewedStaticReviews);
 console.log('Verified all 105 source records including ' + renewals.length + ' explicitly pinned changes.');
