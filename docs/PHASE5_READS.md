@@ -1,6 +1,6 @@
 # Phase 5 — universal scoped read access (implementation in progress)
 
-ERP audit pin: `418d18266cb5589e0a7fa67e9ab5d6961a37847f`. Connector development version 0.5.0. Production remains disabled.
+ERP audit pin: `2e63b1275e4b4c48cfbe9d805d231a32b54f21c2`. Connector development version 0.5.0. Production remains disabled.
 
 The audit-derived candidate matrix includes 142 page/action rows (94 view and 48 export) across 30 resources, 2,512 unclassified route records, and one route record classified as a read candidate. None is verified. The authenticated route-ID list is an evidence check, not a permission grant. No tool is emitted from a route or page alone.
 

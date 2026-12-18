@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
-  "staticAuditCompatibilityCommit": "418d18266cb5589e0a7fa67e9ab5d6961a37847f",
+  "staticAuditCompatibilityCommit": "2e63b1275e4b4c48cfbe9d805d231a32b54f21c2",
   "runtimeEvidenceCommit": "fd9c4e302f1ec0ef20432ae887dbeee7904d4162",
   "reviewedSourceCompatibility": {
     "unchanged": 13,

@@ -1,35 +1,41 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision: `418d18266cb5589e0a7fa67e9ab5d6961a37847f` (static evidence refreshed in v0.4.3 from `f97c2af3fff76080f9b1eaefb549faa21662d926`; v0.4.1 added 7 Global Ledger routes and 2 frontend paths, and v0.4.2 adds the 2 Ignore Proforma routes and `GET /shared-stock/data`, all unclassified and disabled; v0.4.3 changes only source hashes). The full tracked tree has 14,456 blobs. Runtime trace and isolated test results below were recorded at `f97c2af3`. No production database, secret, ERP user, or transaction was accessed.
+ERP revision `2e63b1275e4b4c48cfbe9d805d231a32b54f21c2` contains 15,178 tracked blobs. The standalone frontend audit passes for all 94 catalog pages and 216 paths on ERP draft PR #4053. Earlier run IDs and trace counts below describe historical revisions.
 
 ## Inventory and confirmed static reconciliation
 
 | Measure | Count |
 | --- | ---: |
-| Baseline route registrations | 2,621 |
-| Access manifest / union route records | 2,632 |
-| Explicitly reviewed route additions | 11 |
+| Baseline route registrations | 2,637 |
+| Access manifest / union route records | 2,651 |
+| Explicitly reviewed route additions | 14 |
 | Explicitly reviewed guard replacements | 70 |
 | Unexplained route differences after reviewed deltas | 0 |
 | Cataloged pages | 94 |
 | Cataloged page actions | 340 |
 | Existing AI registry entries | 13 |
-| Distinct literal UI paths in selected files | 270 |
+| Distinct literal UI paths in selected files | 271 |
 | Factory page keys | 62 |
-| Properties navigation paths | 38 |
-| Route records with existing resource/action candidates | 137 |
-| Route records without a declared candidate action | 2,485 |
-| Page actions with resource/action candidate links | 105 |
-| Page actions without such links | 235 |
+| Properties navigation paths | 39 |
+| Route records with existing resource/action candidates | 139 |
+| Route records without a declared candidate action | 2,512 |
+| Page actions with resource/action candidate links | 111 |
+| Page actions without such links | 229 |
 | Enabled operations | 0 |
 
-The prior 81 apparent discrepancies are not unexplained drift: the ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
+The prior 84 apparent discrepancies are not unexplained drift: the ERP's `config/ratchets.json` contains the exact reviewed additions and replacements. Comparing occurrence counts and full registration order after those deltas passed against the pinned source. This proves static manifest reconciliation, not live handler behavior.
 
 `audit/operations.json` contains every numbered route, every cataloged page/action, and the existing AI registry entries. Resource/action links are exact upstream candidate matches; they are not proof that a page actually invokes a given handler. Action categories are conservative planning labels, not permission or approval decisions. All rows remain disabled. Unclassified routes are not implicitly reads, writes, or exclusions.
 
 `scripts/audit-erp.mjs` reproduces the inventories, source pin, and reconciliation using immutable Git objects. `scripts/audit-source-map.mjs` scans a clean pinned checkout for literal route callsites, named handlers, inline call candidates, local imports, and page API references. Computed paths and dynamic registrations require additional review. Source candidates remain distinct from verified service contracts.
 
-## Verification status
+## Current local evidence
+
+The source scan found literal matches for 2,338 of 2,651 route records and API references for 87 of 94 pages. All catalog source roots exist. An isolated Express trace associated every registration with a tracked source frame across 1,021 files. All guard chains matched. The trace ran with schedulers disabled and without database credentials. It did not execute business handlers.
+
+The 31 route access and permission declaration tests passed. The frontend audit found no outstanding findings. Service-level mapping and authorization for individual operations remain separate work.
+
+## Historical verification
 
 - Phase 1 CI succeeded: https://github.com/hassandakik/hmd-system-connector/actions/runs/49269723205
 - Initial Phase 2 CI succeeded: https://github.com/hassandakik/hmd-system-connector/actions/runs/49271447161
@@ -39,10 +45,10 @@ The prior 81 apparent discrepancies are not unexplained drift: the ERP's `config
 
 ## Remaining acceptance criteria
 
-1. The isolated runtime registration, access declaration and catalog tests passed. Review and resolve the standalone frontend permission audit findings; run the new registration tracer and inspect source evidence.
+1. Recheck the isolated audit on the final branch commits. The standalone frontend audit now passes locally.
 2. The single dynamic Route occurrence in the previously selected frontend sources expands three legacy Properties rental aliases; their definitions are recorded in audit/resolved-navigation-aliases.json. Other missing catalog entries and ambiguous/nonliteral route source candidates still require review.
 3. Complete the handler/business-service, schema, company/record/field permission, risk, approval, and idempotency mapping for applicable actions; explicitly document and review non-tool exclusions. A candidate link is not a verified contract.
-4. ERP draft PR #3929 proposes the compatibility gate within the existing aggregate PR context. It passed the initial source-hash and reviewed-delta check, but remains unmerged; verify PR CI and follow ERP release governance.
+4. Verify aggregate checks on ERP draft PR #4053 and follow ERP release governance.
 5. Do not enable MCP or production access until the appropriate authentication, operation implementation, security and rollout gates have passed.
 
 Phase 2 is still open for final acceptance. The reconciled static inventory and operation backlog are implemented. ERP CI changes exist only on an unmerged draft PR; no production changes or deployment have been made.
@@ -55,6 +61,6 @@ The first AST scan found candidate callsites for 2,309/2,622 registrations and A
 
 All 13 existing AI registry entries have now been inspected against their executor and task/approval flow. See [EXISTING_AI_TOOL_REVIEW.md](EXISTING_AI_TOOL_REVIEW.md). This closes the registry source-review item, not the complete business-service mapping or runtime authorization certification.
 
-## Verified runtime registration trace
+## Historical runtime registration trace
 
 Isolated run [49276139851](https://github.com/hassandakik/hmd-system-connector/actions/runs/49276139851) passed all 46 route/access/catalog/trace tests. The downloaded `erp-runtime-route-trace` artifact was independently inspected: 2,622 unique runtime route IDs, all 2,622 associated with pinned registration source frames across 1,007 files, no guard-chain mismatches, and no enabled operations. This closes the route registration source discovery item, including the 313 initially unresolved literal paths. The independent frontend audit repeated 30 findings across 26 catalog pages and 94 files, so the overall isolated job remains failed. [Machine-readable provenance](verification/PHASE2_RUNTIME_TRACE.json) records the artifact ID, content digest, counts and limitations. Full business-service mapping, per-operation permissions, standalone frontend findings and ERP-side PR acceptance are not certified by this trace.

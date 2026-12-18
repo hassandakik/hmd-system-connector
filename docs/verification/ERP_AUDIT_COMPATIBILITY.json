@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "staticAuditCommit": "418d18266cb5589e0a7fa67e9ab5d6961a37847f",
+  "staticAuditCommit": "2e63b1275e4b4c48cfbe9d805d231a32b54f21c2",
   "operationContractReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "phase5Coverage": {
     "pageReadActions": 142,
@@ -35,7 +35,7 @@
   },
   "reviewedPathCompatibility": {
     "total": 105,
-    "changed": 38,
+    "changed": 39,
     "missing": 0,
     "phase6": {
       "paths": 9,
@@ -59,8 +59,8 @@
     },
     "phase10": {
       "paths": 35,
-      "unchangedFromContractReviewToStaticAudit": 20,
-      "renewedStaticReviews": 15
+      "unchangedFromContractReviewToStaticAudit": 19,
+      "renewedStaticReviews": 16
     }
   },
   "recordedBlobVerification": {
@@ -289,6 +289,12 @@
     },
     {
       "phase": "phase10",
+      "path": "server/services/rental/rentalPaymentDeletionService.ts",
+      "contractBlob": "b07d6ccff61081e6bc63502f67cc1f82086b8425",
+      "staticBlob": "8402032d4fdd187b8d72baa9936d440af9f48ae5"
+    },
+    {
+      "phase": "phase10",
       "path": "server/routes/employee/employeeRoutes.ts",
       "contractBlob": "2ea47036a6f0994de458e87019c02a5ae6070273",
       "staticBlob": "e197bd1274efb786e7e2b130bfdde19af546bd96"
@@ -300,5 +306,5 @@
       "staticBlob": "8ae1222a32d69452d19b4277cfe7b0fd4429f0ad"
     }
   ],
-  "reviewScope": "Static provenance only. The 38 changed candidates remain disabled pending operation-specific qualification. Original contract and runtime pins are retained."
+  "reviewScope": "Static provenance only. The 39 changed candidates remain disabled pending operation-specific qualification. Original contract and runtime pins are retained."
 }

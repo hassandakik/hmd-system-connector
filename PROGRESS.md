@@ -7,7 +7,7 @@ Progress counts delivered development milestones out of 15, not production readi
 | Phase | Development status |
 | --- | --- |
 | 1. Project foundation | Implemented; initial CI passed |
-| 2. Complete ERP audit | Runtime inventory delivered; remaining semantic mapping, frontend audit and compatibility PR deferred |
+| 2. Complete ERP audit | Runtime inventory delivered; frontend audit repaired on ERP PR #4053, semantic mapping still open |
 | 3. Authentication and security | Isolated security foundation implemented; 45 focused cases passed; canonical HMD binding and real database verification pending |
 | 4. Core MCP engine | Protocol/HTTP/OAuth/registry/isolated assembly implemented; 39 focused cases passed; full native suite, canonical HMD binding and client conformance pending |
 | 5. Universal read access | Scoped read layer implemented; 142 page/action candidates blocked; canonical ERP read implementations and parity evidence pending |
@@ -24,7 +24,7 @@ Progress counts delivered development milestones out of 15, not production readi
 
 Development milestones delivered: 4/15 (26.7%). Final acceptance is not implied.
 
-Phase 2 evidence: 2,622/2,622 registered routes traced, 1,007 source registration files, zero guard-chain mismatches, 46 isolated tests passed. Frontend standalone audit failed with 30 findings across 26 pages and 94 files; semantic operation contracts remain incomplete. ERP compatibility gate is PR #3929. v0.4.3 refreshed the static ERP evidence to `418d18266cb5589e0a7fa67e9ab5d6961a37847f` (2,632 access records; the 7 Global Ledger routes from v0.4.1 and 3 new routes from v0.4.2 are recorded as unclassified, disabled and awaiting review); the runtime trace and isolated test evidence above still refer to `f97c2af3fff76080f9b1eaefb549faa21662d926`.
+Historical Phase 2 evidence: 2,622/2,622 registered routes traced, 1,007 source registration files, zero guard-chain mismatches, 46 isolated tests passed. Frontend standalone audit failed with 30 findings across 26 pages and 94 files; semantic operation contracts remain incomplete. ERP compatibility gate is PR #3929. v0.4.3 refreshed the static ERP evidence to `418d18266cb5589e0a7fa67e9ab5d6961a37847f` (2,632 access records; the 7 Global Ledger routes from v0.4.1 and 3 new routes from v0.4.2 are recorded as unclassified, disabled and awaiting review); the runtime trace and isolated test evidence above still refer to `f97c2af3fff76080f9b1eaefb549faa21662d926`.
 
 Phase 3: 45 focused synthetic cases passed; native crypto algorithm checks passed. Actual ERP identity and permission adapters, DB migration and real DB verification are not complete.
 
@@ -46,6 +46,8 @@ Phase 13: the ERP-side runner created one unique loopback PostgreSQL 18.7 databa
 
 Production endpoint: not installed. Production tools registered and employees enrolled by this work: 0. Non-production canonical coverage now includes two bounded Phase 6 purchasing paths, all ten ordinary Phase 7 bindings plus dedicated linked first-receipt and uncharged historical-reversal contracts, all eleven Phase 8 bindings, two Phase 9 attendance bindings, four bounded Phase 10 draft bindings, report history metadata, fourteen current-state report sources and one fixed USD ledger-account period report with private XLSX output. Production or shared ERP database changes: none; all 84 migrations and synthetic fixtures were confined to disposable loopback PostgreSQL containers. Continue the next development phase without waiting for comprehensive CI; never bypass or represent a failed or unrun check as passed.
 
-Current static evidence uses ERP `418d18266cb5589e0a7fa67e9ab5d6961a37847f`. The 105 original contract records remain pinned to `b22b2d1ce2e434656546a8f80a3966c745b8d647`. Of these, 67 still match and 38 changed, including two accounting candidates. The isolated source audit now compares every new blob against a separate explicit list. No change grants operational access or updates prior runtime certification.
+The frontend permission audit now passes for 94 pages and 216 paths. The additional changed source prevents deletion of inherited Mali USD payments.
+
+Current static evidence uses ERP `2e63b1275e4b4c48cfbe9d805d231a32b54f21c2`. The 105 original contract records remain pinned to `b22b2d1ce2e434656546a8f80a3966c745b8d647`. Of these, 66 still match and 39 changed, including two accounting candidates. The isolated source audit now compares every new blob against a separate explicit list. No change grants operational access or updates prior runtime certification.
 
 The v0.32.1 package passed fresh installation, 26 imports, empty defaults and production refusal. ERP_INTEGRATION_0_32_1.json records a repeat disposable PostgreSQL 18.7 run after 92 migrations, with 17 passes and the PostgreSQL 16 compatibility skip. Published equivalent commits have identical Git trees to the local test revisions. Full repository and workspace qualification remain open.

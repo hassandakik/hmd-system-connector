@@ -2,7 +2,7 @@
 
 ## 0.32.1 - Isolated ERP dependencies and source verification
 
-- Export the operation service and MCP registry for isolated ERP tests. Verify all 105 static source candidates, retaining the 38 changed hashes separately from the historical operation contracts.
+- Export the operation service and MCP registry for isolated ERP tests. Verify all 105 static source candidates, retaining the 39 changed hashes separately from the historical operation contracts.
 
 ## 0.32.0 - Canonical Retail sale history read
 
