@@ -119,15 +119,32 @@ assert.deepEqual(
   inventoryAudit.operations.filter(x=>x.status==='verified_canonical_binding_isolated_postgresql').map(x=>x.key).sort(),
   ['adjustment_reverse','container_offload','linked_receipt','linked_receipt_reversal','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
+// Preserve the original detailed v0.32.0 proofs. Require a separate run for the installed package.
+const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_32_1.json'));
+assert.equal(currentMatrix.connectorRelease, pkg.version);
+assert.equal(currentMatrix.database.major,18);
+assert.equal(currentMatrix.database.migrationsApplied,92);
+assert.equal(currentMatrix.database.loopback,true);
+assert.equal(currentMatrix.database.disposable,true);
+assert.deepEqual(currentMatrix.execution,{serial:true,syntheticFixturesOnly:true,productionAccess:false});
+assert.deepEqual(currentMatrix.summary,{passed:17,failed:0,skipped:1,qualified:true});
+assert.deepEqual(currentMatrix.results.filter(x=>x.status==='passed').map(x=>x.id),[
+  'purchase-import','linked-purchase-landed-cost','tracking','inventory-reads','stock-transfer',
+  'stock-adjust','adjustment-reverse','container-offload','linked-receipt-reversal','accounting-reads',
+  'accounting-mutations','attendance','pos-draft','retail-stock-count-read','retail-sale-read',
+  'financial-report','automation-store'
+]);
+assert.equal(currentMatrix.results.length,18);
+assert.equal(currentMatrix.results.find(x=>x.status==='skipped')?.id,'report-builder-postgresql-16');
 const linkedReceiptEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_RECEIPT_POSTGRES.json'));
-assert.equal(linkedReceiptEvidence.connectorVersion,pkg.version);
+assert.equal(linkedReceiptEvidence.connectorVersion,'0.32.0');
 assert.equal(linkedReceiptEvidence.database.migrationsApplied.count,84);
 assert.equal(linkedReceiptEvidence.commands.reduce((sum,command)=>sum+command.failed,0),0);
 assert.ok(linkedReceiptEvidence.limits.includes('charged suspend, Excel-linked or charged permanent reversal, replacement and broader correction are not exposed or claimed by this first-receipt contract'));
 assert.equal(linkedReceiptEvidence.fixture.localCharges.total,'17.75');
 assert.equal(linkedReceiptEvidence.fixture.inventoryValue,'532.75');
 const linkedReversalEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_REVERSAL_POSTGRES.json'));
-assert.equal(linkedReversalEvidence.connectorVersion,pkg.version);
+assert.equal(linkedReversalEvidence.connectorVersion,'0.32.0');
 assert.equal(linkedReversalEvidence.database.migrationsApplied.count,84);
 assert.equal(linkedReversalEvidence.commands.reduce((sum,command)=>sum+command.failed,0),0);
 assert.equal(linkedReversalEvidence.fixture.receiptValue,'100.00');
@@ -185,7 +202,7 @@ assert.deepEqual(
 );
 assert.equal(remainingAudit.operations.filter(x=>x.status==='canonical_binding_and_parity_pending').length,19);
 const stockCountEvidence=JSON.parse(read('docs/verification/PHASE10_RETAIL_STOCK_COUNT_POSTGRES.json'));
-assert.equal(stockCountEvidence.connectorVersion,pkg.version);
+assert.equal(stockCountEvidence.connectorVersion,'0.32.0');
 assert.equal(stockCountEvidence.database.engine,'PostgreSQL 18.7');
 assert.equal(stockCountEvidence.database.migrationsApplied,84);
 assert.equal(stockCountEvidence.database.productionAccess,false);
@@ -193,7 +210,7 @@ assert.equal(stockCountEvidence.focused.passed,2);
 assert.equal(stockCountEvidence.focused.failed,0);
 assert.equal(stockCountEvidence.phase13Matrix.status,'passed');
 const retailSaleEvidence=JSON.parse(read('docs/verification/PHASE10_RETAIL_SALE_POSTGRES.json'));
-assert.equal(retailSaleEvidence.connectorVersion,pkg.version);
+assert.equal(retailSaleEvidence.connectorVersion,'0.32.0');
 assert.equal(retailSaleEvidence.database.engine,'PostgreSQL 18.7');
 assert.equal(retailSaleEvidence.database.migrationsApplied,84);
 assert.equal(retailSaleEvidence.database.productionAccess,false);
@@ -213,7 +230,7 @@ assert.equal(reportingFoundationStatus.operationalToolCount,0);
 assert.equal(reportingFoundationStatus.hostIntegrationReady,false);
 for(const path of ['src/reports/index.mjs','src/reports/index.d.mts','tests/reports.test.mjs','docs/PHASE11_REPORTING.md'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 const financialReportEvidence=JSON.parse(read('docs/verification/PHASE11_FINANCIAL_REPORT_POSTGRES.json'));
-assert.equal(financialReportEvidence.connectorVersion,pkg.version);
+assert.equal(financialReportEvidence.connectorVersion,'0.32.0');
 assert.equal(financialReportEvidence.environment.migrationsApplied.count,84);
 assert.equal(financialReportEvidence.scope.currency,'USD');
 assert.equal(financialReportEvidence.scope.opening,'100.25');
@@ -227,7 +244,7 @@ assert.equal(automationFoundationStatus.productionEnabled,false);assert.equal(au
 for(const path of ['src/automation/index.mjs','src/automation/index.d.mts','tests/automation.test.mjs','docs/PHASE12_AUTOMATION.md'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 console.log('Phase 12 isolated automation foundation validated; no scheduled writes enabled.');
 const phase13Evidence=JSON.parse(read('docs/verification/PHASE13_POSTGRES_MATRIX.json'));
-assert.equal(phase13Evidence.connectorRelease,pkg.version);
+assert.equal(phase13Evidence.connectorRelease,'0.32.0');
 assert.equal(phase13Evidence.database.engine,'PostgreSQL 18.7');
 assert.equal(phase13Evidence.database.migrationsApplied,84);
 assert.equal(phase13Evidence.database.productionAccess,false);
