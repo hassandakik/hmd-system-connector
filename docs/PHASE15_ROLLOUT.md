@@ -6,17 +6,17 @@ Execution is not authorized. Production endpoint, credentials, database, deploym
 
 1. Pin immutable connector and ERP commits and reproduce the complete Phase 13 qualification on isolated PostgreSQL from numbered migrations.
 2. Resolve every Phase 2–10 canonical-binding gap or record an owner-reviewed exclusion; no candidate, interface or synthetic adapter counts as coverage.
-3. Pass governed PR checks and exact-SHA certification in both repositories. Draft ERP PR #3929's compatibility job alone is insufficient.
+3. Pass governed PR checks and exact-SHA certification in both repositories. ERP PR #4053's compatibility job alone is insufficient.
 4. Verify eligible private ChatGPT workspace tier, administrator authorization, enrolled employee, non-enrolled employee and revoked employee. Confirm ERP-side approval and revocation independently of client prompts.
 5. Record backup, restore rehearsal, database compatibility, connector package digest, kill switch owner and on-call owner. No migration or workspace upgrade may be bundled into activation.
 
 ## Controlled rollout
 
 - Stage 0: endpoint absent; package and configuration reviewed only.
-- Stage 1: isolated observe-only pilot, one company and named employees, read/report tools only, no external delivery.
+- Stage 1: isolated observe-only pilot, one company and named employees, read tools only, no external delivery.
 - Stage 2: expand read coverage by reviewed module while monitoring authorization denials, latency, audit completeness and data parity.
 - Stage 3: separately approve narrowly scoped ordinary writes after transaction, idempotency, concurrency and rollback evidence.
-- Stage 4: separately approve each sensitive/financial operation. Exact action, company, record, fields and idempotency key require independent human approval. Automation may prepare but never self-approve.
+- Stage 4: separately approve each sensitive/financial operation including all bulk reports. Exact action, company, record, fields and idempotency key require independent human approval. Automation may prepare but never self-approve.
 
 Stop expansion on any unexplained permission result, cross-company observation, stale identity acceptance, report mismatch, duplicate effect, unbalanced financial result, missing audit receipt, elevated error rate or compatibility drift.
 

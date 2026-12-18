@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { validateCoverageSeed, securityFoundationStatus, mcpFoundationStatus, readFoundationStatus, purchasingFoundationStatus, inventoryFoundationStatus, accountingFoundationStatus, factoryFoundationStatus, remainingFoundationStatus, reportingFoundationStatus, automationFoundationStatus } from '../dist/index.js';
@@ -120,22 +121,40 @@ assert.deepEqual(
   ['adjustment_reverse','container_offload','linked_receipt','linked_receipt_reversal','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
 // Preserve the original detailed v0.32.0 proofs. Require a separate run for the installed package.
-const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_32_1.json'));
+const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_33_0.json'));
 assert.equal(currentMatrix.connectorRelease, pkg.version);
 assert.equal(currentMatrix.database.major,18);
 assert.equal(currentMatrix.database.migrationsApplied,92);
 assert.equal(currentMatrix.database.loopback,true);
 assert.equal(currentMatrix.database.disposable,true);
 assert.deepEqual(currentMatrix.execution,{serial:true,syntheticFixturesOnly:true,productionAccess:false});
-assert.deepEqual(currentMatrix.summary,{passed:17,failed:0,skipped:1,qualified:true});
+assert.deepEqual(currentMatrix.summary,{passed:19,failed:0,skipped:1,qualified:true});
 assert.deepEqual(currentMatrix.results.filter(x=>x.status==='passed').map(x=>x.id),[
   'purchase-import','linked-purchase-landed-cost','tracking','inventory-reads','stock-transfer',
   'stock-adjust','adjustment-reverse','container-offload','linked-receipt-reversal','accounting-reads',
   'accounting-mutations','attendance','pos-draft','retail-stock-count-read','retail-sale-read',
-  'financial-report','automation-store'
+  'financial-report','automation-store','isolated-host','isolated-modules'
 ]);
-assert.equal(currentMatrix.results.length,18);
+assert.equal(currentMatrix.results.length,20);
 assert.equal(currentMatrix.results.find(x=>x.status==='skipped')?.id,'report-builder-postgresql-16');
+assert.equal(currentMatrix.database.connectorSecuritySchemaSha256,
+  createHash('sha256').update(read('schema/security-store.sql')).digest('hex'));
+for (const repo of ['connector','erp']) {
+  assert.match(currentMatrix.revisions[repo].tree,/^[a-f0-9]{40}$/);
+  assert.match(currentMatrix.publishedEquivalent[repo],/^[a-f0-9]{40}$/);
+}
+for (const result of currentMatrix.results) {
+  if (result.status === 'skipped') {
+    assert.equal(result.applicable,false);
+    assert.match(result.skipReason,/PostgreSQL 16/);
+    continue;
+  }
+  assert.equal(result.status,'passed');
+  assert.equal(result.applicable,true);
+  assert.equal(result.failureTail,null);
+  assert.match(result.outputSha256,/^[a-f0-9]{64}$/);
+}
+console.log('Current ERP matrix validated for '+pkg.version+' with 19 passing suites and one PostgreSQL 16 exclusion.');
 const linkedReceiptEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_RECEIPT_POSTGRES.json'));
 assert.equal(linkedReceiptEvidence.connectorVersion,'0.32.0');
 assert.equal(linkedReceiptEvidence.database.migrationsApplied.count,84);
@@ -184,7 +203,7 @@ assert.deepEqual(
   ['attendance_read','attendance_set']
 );
 assert.ok(factoryAudit.operations.filter(x=>!['attendance_read','attendance_set'].includes(x.key)).every(x=>x.status==='canonical_binding_and_parity_pending'));
-console.log('Phase 9 package defaults closed; ERP feature branch qualifies two explicit canonical attendance bindings.');
+console.log('Historical Factory attendance proofs validated. Current module coverage is recorded in the 0.33.0 matrix.');
 
 assert.equal(remainingFoundationStatus.productionEnabled,false);
 assert.equal(remainingFoundationStatus.operationalToolCount,0);
@@ -223,7 +242,7 @@ assert.equal(remainingPages.records.length,340);
 assert.equal(new Set(remainingPages.records.map(x=>x.id)).size,340);
 assert.ok(remainingPages.records.every(x=>x.enabled===false&&x.verified===false));
 assert.equal(Object.values(remainingPages.summary).reduce((s,n)=>s+n,0),340);
-console.log('Phase 10 package defaults closed; four bounded POS draft bindings plus Retail stock-count and sale reads recorded; 19 operations remain pending.');
+console.log('Historical POS draft and Retail read proofs validated. Current module coverage is recorded in the 0.33.0 matrix.');
 
 assert.equal(reportingFoundationStatus.productionEnabled,false);
 assert.equal(reportingFoundationStatus.operationalToolCount,0);
@@ -264,7 +283,7 @@ assert.match(phase13Evidence.testedRevisions.erp.tree,/^[a-f0-9]{40}$/);
 assert.deepEqual(phase13Evidence.landedCostRegression.rates,['80.00','130.00']);
 assert.deepEqual(phase13Evidence.landedCostRegression.postedAllocations,['259.65','273.10']);
 assert.equal(phase13Evidence.landedCostRegression.inventoryAndVoucherTotal,'532.75');
-console.log('Phase 13 bounded native PostgreSQL matrix validated: 17 applicable suites passed and one compatibility skip is explicit.');
+console.log('Historical v0.32.0 PostgreSQL matrix validated: 17 applicable suites passed and one compatibility skip is explicit.');
 for(const path of ['docs/PHASE14_PACKAGING.md','docs/verification/PHASE14_PACKAGE.json'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 assert.ok(Array.isArray(pkg.files)&&pkg.files.includes('dist')&&pkg.files.includes('src/**/*.mjs'));
 const phase14Evidence=JSON.parse(read('docs/verification/PHASE14_PACKAGE.json'));

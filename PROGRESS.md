@@ -8,7 +8,7 @@
 | 2 | ERP business operations | Implemented the [isolated ERP contracts](docs/ERP_OPERATIONS.md). Broad parity and specialized workflows remain unqualified. |
 | 3 | Factory, Retail, POS and Properties | Implemented [42 bounded module workflows](docs/MODULES.md) in isolation. Physical evidence uses a test provider. Full qualification remains in Phase 5. |
 | 4 | Reports, automation and ChatGPT | Implemented [approved report delivery, scheduled jobs and client discovery](docs/OWNER_REPORTS.md) in isolation. Live installation remains unverified. |
-| 5 | Verification and CI | Reconcile both branches with main, run full checks, and prepare rollout evidence for separate owner approval. |
+| 5 | Verification and CI | The [0.33.0 matrix](docs/verification/ERP_INTEGRATION_0_33_0.json) passed all 19 applicable suites on PostgreSQL 18.7 after 92 migrations. One PostgreSQL 16 case is excluded. [Package checks](docs/PHASE14_PACKAGING.md) passed. Final hosted checks and workspace qualification remain separate gates. |
 
 The original technical stage numbers below identify historical milestones, package namespaces and evidence. The five phases above govern sequencing. No production tools are enabled.
 
