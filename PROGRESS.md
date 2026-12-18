@@ -5,7 +5,7 @@
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Security and core engine | Implemented in isolation. See the [host and permission evidence](docs/SECURITY.md#isolated-erp-host). |
-| 2 | ERP business operations | Extend canonical handlers and establish business parity. |
+| 2 | ERP business operations | Implemented the [isolated ERP contracts](docs/ERP_OPERATIONS.md). Broad parity and specialized workflows remain unqualified. |
 | 3 | Factory, Retail, POS and Properties | Complete module workflows and scope checks. |
 | 4 | Reports, automation and ChatGPT | Resolve bulk export approval and delivery, then complete client integration. |
 | 5 | Verification and CI | Reconcile both branches with main, run full checks, and prepare rollout evidence for separate owner approval. |
@@ -24,8 +24,8 @@ Progress counts delivered development milestones out of 15, not production readi
 | 2. Complete ERP audit | Runtime inventory delivered; frontend audit repaired on ERP PR #4053, semantic mapping still open |
 | 3. Authentication and security | Isolated security foundation implemented; 45 focused cases passed; canonical HMD binding and real database verification pending |
 | 4. Core MCP engine | Protocol/HTTP/OAuth/registry/isolated assembly implemented; 39 focused cases passed; full native suite, canonical HMD binding and client conformance pending |
-| 5. Universal read access | Scoped read layer implemented; 142 page/action candidates blocked; canonical ERP read implementations and parity evidence pending |
-| 6. Purchasing and Excel imports | Ordinary one-PO import and separate linked Properties-to-ERP multi-source-PO import have bounded canonical PostgreSQL bindings; broader currencies and workflows pending |
+| 5. Universal read access | 22 scoped ERP lookups and 17 paginated export tools exercised in isolation. The original 142 page/action candidates remain unavailable for direct dispatch. |
+| 6. Purchasing and Excel imports | Ordinary multi-PO import and separate linked Properties-to-ERP multi-source-PO import have bounded canonical PostgreSQL bindings; broader currencies and workflows pending |
 | 7. Tracking and inventory | Ten ordinary contracts plus dedicated linked first-receipt and uncharged historical-reversal contracts have canonical isolated PostgreSQL bindings; broader permissions and lifecycle parity remain open |
 | 8. Accounting and financial operations | All eleven contracts have canonical isolated PostgreSQL bindings; ordinary USD mutations have exact approval, rollback, concurrency, replay and read-back evidence; broader accounting scope remains pending |
 | 9. Factory operations | Canonical attendance read and same-day write verified through the public connector registry on migrated PostgreSQL; remaining Factory services and parity pending |

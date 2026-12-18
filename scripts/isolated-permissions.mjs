@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const read = name => readFileSync(new URL("../audit/" + name + ".json", import.meta.url));
+const reads = read("isolated-erp-reads");
 const policy = read("isolated-operation-policy");
 const { pages } = JSON.parse(read("catalog"));
 const { pageActions } = JSON.parse(read("operations"));
@@ -27,16 +28,54 @@ export function permissionMap() {
   }
   return {
     schemaVersion: 1, productionEnabled: false, defaultDecision: "deny",
+    erpReadsSha256: createHash("sha256").update(reads).digest("hex"),
     operationPolicySha256: createHash("sha256").update(policy).digest("hex"),
     // Each entry is [page action, ERP permission, direct invocation decision].
     entries: rows.map(({ id, resource, action }) => [id, resource + ":" + action, "deny"])
   };
 }
 
+export function validateReads(contracts, operations) {
+  const coverage = JSON.parse(read("phase5-read-coverage"));
+  const routes = new Map(JSON.parse(read("routes")).map(r => [r.id, r]));
+  assert.equal(contracts.erpCommit, coverage.erpCommit);
+  assert.equal(contracts.productionEnabled, false);
+  assert(contracts.pairedSources.length > 0);
+  for (const f of contracts.pairedSources) {
+    assert(/^(server|tests)\/[A-Za-z0-9/-]+(?:\.database\.test)?\.ts$/.test(f.path));
+    assert(/^[a-f0-9]{40}$/.test(f.blobSha));
+  }
+  const registered = new Map(operations.filter(r => r.id.startsWith("phase5.")).map(r => [r.id, r]));
+  for (const b of contracts.bindings) {
+    const id = "phase5." + b.name;
+    const r = registered.get(id);
+    assert(r && registered.delete(id), id);
+    const page = coverage.pageReads.find(p => p.pageId === b.pageId && p.action === b.action);
+    assert(page && page.resource === r.resource && r.action === b.action && r.risk === "read", id);
+    assert.equal(b.name, "hmd_erp_" + b.key + (b.action === "export" ? "_export" : ""));
+    const route = routes.get(b.routeId);
+    assert(route && route.guardComparison === "match" && coverage.authenticatedRouteIds.includes(route.id));
+    assert(b.sourceFiles.length && b.sourceFiles.every(f =>
+      /^shared\/schema\/[A-Za-z0-9/-]+\.ts$/.test(f.path) && /^[a-f0-9]{40}$/.test(f.blobSha)));
+    assert(b.features.some(k => k.startsWith("page_")));
+    assert(b.additionalResources.every(resource => pages.some(p => p.resource === resource)));
+    assert(b.fields.length && new Set(b.fields).size === b.fields.length);
+    if (b.action === "export") {
+      const view = contracts.bindings.find(v => v.action === "view" && v.key === b.key);
+      assert(view && b.features.includes("exp_excel") && view.features.every(k => b.features.includes(k)));
+      for (const field of ["fields","pageId","additionalResources","parent","routeId","sourceFiles"]) {
+        assert.deepEqual(b[field], view[field]);
+      }
+    }
+  }
+  assert.equal(registered.size, 0);
+}
+
 export function validatePolicy({schemaVersion, productionEnabled, defaultDecision, operations}) {
   assert.equal(schemaVersion, 1);
   assert.equal(productionEnabled, false);
   assert.equal(defaultDecision, "deny");
+  validateReads(JSON.parse(reads), operations);
   const rules = new Map(operations.map(r => [r.id, r]));
   assert.equal(rules.size, operations.length);
   const aliases = new Map([["erp.linked_receipts", "erp.containers"], ["erp.linked_purchase_orders", "erp.purchase_orders"]]);
@@ -49,6 +88,14 @@ export function validatePolicy({schemaVersion, productionEnabled, defaultDecisio
     }
     assert.equal(r.registration, "isolated");
     assert.equal(r.permission, aliases.get(r.resource) ?? r.resource);
+    if (/^phase[678]\./.test(r.id)) {
+      assert(r.features?.some(key => key.startsWith("page_")), r.id);
+      assert(r.features.some(key => key.startsWith("mod_")), r.id);
+      if (r.requires === "import") {
+        assert(r.features.includes("act_import_data") && r.features.includes("act_bulk_operations"));
+      }
+      if (r.id.endsWith(".preview")) assert.deepEqual(r.features, rules.get(r.id.slice(0, -8) + ".post")?.features);
+    }
     if (r.id.endsWith(".preview")) {
       const post = rules.get(r.id.slice(0, -8) + ".post");
       assert.equal(r.action, "view");
@@ -60,7 +107,7 @@ export function validatePolicy({schemaVersion, productionEnabled, defaultDecisio
       assert.equal(r.requires, r.action);
       if (r.risk === "sensitive") {
         assert(r.id.endsWith(".post") && rules.has(r.id.slice(0, -5) + ".preview"));
-      } else if (r.risk === "read") assert.equal(r.action, "view");
+      } else if (r.risk === "read") assert(r.action === "view" || (r.id.startsWith("phase5.") && r.action === "export"));
       else {
         assert.equal(r.risk, "write");
         assert(["edit", "create"].includes(r.action));
@@ -72,6 +119,13 @@ export function validatePolicy({schemaVersion, productionEnabled, defaultDecisio
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   validatePolicy(JSON.parse(policy));
   if (process.argv[2]) {
+    assert(readFileSync(resolve(process.argv[2], "config/hmd-isolated-erp-reads.json")).equals(reads), "ERP read contracts differ");
+    const {bindings, pairedSources} = JSON.parse(reads);
+    for (const {path, blobSha} of [...pairedSources, ...bindings.flatMap(b => b.sourceFiles)]) {
+      const bytes = readFileSync(resolve(process.argv[2], path));
+      const actual = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
+      assert.equal(actual, blobSha, "ERP source drift in " + path);
+    }
     const copy = readFileSync(resolve(process.argv[2], "config/hmd-isolated-operation-policy.json"));
     assert(copy.equals(policy), "ERP operation policy differs from the reviewed connector copy");
     assert.deepEqual(permissionMap(), JSON.parse(read("isolated-page-permissions")));

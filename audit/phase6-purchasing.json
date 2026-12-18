@@ -89,7 +89,16 @@
     "databaseMigrations": 84,
     "databaseExecution": "dedicated disposable localhost PostgreSQL; serial --no-file-parallelism --maxWorkers=1; synthetic fixtures only"
   },
-  "scope": "verified bounded ordinary single-company USD one-PO import plus separate Properties-to-ERP linked USD multi-source-PO import; package defaults closed and no production host mounted",
+  "scope": "verified bounded ordinary single-company USD multi-PO import plus separate Properties-to-ERP linked USD multi-source-PO import; package defaults closed and no production host mounted",
+  "pairedOrdinaryImport": {
+    "reviewId": "hmd-purchase-multi-v2",
+    "sourceEvidence": "audit/isolated-erp-reads.json#pairedSources",
+    "containerLimit": 1,
+    "supplierLimit": 1,
+    "currency": "USD",
+    "allocation": "ERP allocatePoCharges with exact residual cents",
+    "fixture": "tests/hmd-connector-purchase-import.database.test.ts"
+  },
   "blockedSpecialWorkflows": [
     "ZMW / historical FX",
     "parent-company freight or credit postings",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { permissionMap, validatePolicy } from "../scripts/isolated-permissions.mjs";
+import { permissionMap, validatePolicy, validateReads } from "../scripts/isolated-permissions.mjs";
 
 const read = name => JSON.parse(readFileSync(new URL("../audit/" + name + ".json", import.meta.url)));
 const policy = read("isolated-operation-policy");
@@ -16,7 +16,7 @@ test("every page action has an ERP permission and denies direct dispatch", () =>
 
 test("isolated registration requires a distinct operation review and exact preview rights", () => {
   validatePolicy(policy);
-  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 50);
+  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 89);
   assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 17);
   assert.equal(policy.operations.filter(r => r.registration === "blocked_bulk_export").length, 16);
 });
@@ -27,11 +27,32 @@ test("duplicate operations, weaker previews, misrouted grants and bulk reads fai
     p => p.operations.find(r => r.id.endsWith(".preview")).requires = "view",
     p => p.operations.find(r => r.resource === "erp.linked_receipts").permission = "erp.sales",
     p => p.operations.find(r => r.registration === "blocked_bulk_export").registration = "isolated",
+    p => p.operations.find(r => r.requires === "import").features = ["page_suppliers", "mod_inventory"],
+    p => p.operations.find(r => r.id === "phase7.inventory.stock_transfer.post").features.pop(),
     p => p.productionEnabled = true,
     p => p.defaultDecision = "allow"
   ]) {
     const copy = structuredClone(policy);
     mutate(copy);
     assert.throws(() => validatePolicy(copy));
+  }
+});
+
+test("all isolated ERP reads require source evidence, page guards and separately authorized exports", () => {
+  const review = read("isolated-erp-reads");
+  validateReads(review, policy.operations);
+  assert.equal(review.bindings.filter(b => b.action === "view").length, 22);
+  assert.equal(review.bindings.filter(b => b.action === "export").length, 17);
+  for (const mutate of [
+    b => b.features = b.features.filter(key => key !== "exp_excel"),
+    b => b.additionalResources.push("unknown"),
+    b => b.fields.push("phone"),
+    b => b.sourceFiles = [],
+    b => b.routeId = "GET /unknown#1",
+    b => b.pageId = "erp.settings",
+  ]) {
+    const copy = structuredClone(review);
+    mutate(copy.bindings.find(b => b.action === "export"));
+    assert.throws(() => validateReads(copy, policy.operations));
   }
 });
