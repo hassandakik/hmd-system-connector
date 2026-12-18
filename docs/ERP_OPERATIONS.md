@@ -9,7 +9,7 @@ The paired ERP branch implements the isolated ERP contracts below. A trusted tes
 | Inventory | 20 | 28 | Tracking, stock and charge reads, tracking edits, transfers, adjustments, offloads, linked receipts and bounded reversals |
 | Accounting | 17 | 23 | Statements, trial balance, vouchers, FX, reconciliation, journals, payments, receipts and approved reversals |
 
-These 96 ERP tools and 10 existing Factory and Retail tools make 106 configurable tools across the isolated host. The 16 separate bulk reporting descriptors stay blocked until owner Phase 4. Historical stage numbers in operation IDs are stable API identifiers.
+These 96 ERP tools and 10 existing Factory and Retail tools make 106 configurable tools across the isolated host. The 16 separate bulk reporting descriptors are covered by [owner Phase 4](OWNER_REPORTS.md). Historical stage numbers in operation IDs are stable API identifiers.
 
 ## Lookup and export contract
 

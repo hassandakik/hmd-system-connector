@@ -1,6 +1,6 @@
 # Owner Phase 3 — isolated module integration
 
-Version 0.33.0 pairs the 17 Factory contracts and 25 remaining contracts with the isolated ERP host. The 42 operations consist of 19 reads, 6 ordinary writes and 17 sensitive workflows. Each sensitive workflow has a read-only preview and separate preparation and execution steps. The 59 module descriptors contribute 76 tools when all reviewed grants are selected. The complete isolated catalog has 139 descriptors and 172 tools. Empty grants still expose zero tools. Production remains disabled.
+Version 0.33.0 pairs the 17 Factory contracts and 25 remaining contracts with the isolated ERP host. The 42 operations consist of 19 reads, 6 ordinary writes and 17 sensitive workflows. Each sensitive workflow has a read-only preview and separate preparation and execution steps. The 59 module descriptors contribute 76 tools when all reviewed grants are selected. The Phase 3 catalog had 139 descriptors and 172 tools. Empty grants still expose zero tools. Production remains disabled.
 
 ## Boundaries
 
@@ -29,6 +29,6 @@ The isolated host accepts a trusted PhysicalEvidence provider. It must look up a
 
 Run the Factory, remaining and isolated policy cases with the Node test runner. The paired check in scripts/isolated-permissions.mjs compares both policy copies and the ERP source hashes. The ERP module database suite exercises the real adapters using synthetic PostgreSQL data. The separate isolated host suite exercises browser authorization, MCP, consent, scope and replay. Direct adapter scenarios do not by themselves prove a browser approval journey for each operation.
 
-The existing full integration and packaging evidence still refers to 0.32.1. Phase 5 must regenerate and review those reports for 0.33.0, update the release evidence references, run the full serial database matrix and CI, and reconcile with main. Phase 4 owns the 16 blocked bulk reports and the remaining automation and ChatGPT integration. No deployment, production enrollment or merge is authorized by these tests.
+The existing full integration and packaging evidence still refers to 0.32.1. Phase 5 must regenerate and review those reports for 0.33.0, update the release evidence references, run the full serial database matrix and CI, and reconcile with main. See [Phase 4](OWNER_REPORTS.md) for the subsequent report integration.
 
 On 2026-12-18 the 54 focused connector cases, 13 ERP PostgreSQL cases (11 module and 2 isolated host), and 4 matrix-planning cases passed locally. The host cases include a company read and immediate loss of sacks access after revoking the named cost permission. The paired source check matched 32 ERP files plus the existing read evidence. These are development results only.

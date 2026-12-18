@@ -114,6 +114,25 @@ function validateModules(rules) {
   for (const id of rules.keys()) if (/^phase(9|10)\./.test(id)) assert(ids.has(id), id);
 }
 
+const reportScopes = {
+  "phase11.report.hmd_report_history": ["reports.builder", "erp.analytics"],
+  "phase11.report.hmd_report_account_period": ["accounting.period_report", "erp.accounts"],
+  "phase11.report.hmd_report_erp_logistics": ["logistics.erp", "erp.containers"],
+  "phase11.report.hmd_report_sp_logistics": ["logistics.supplier_partner", "erp.containers"],
+  "phase11.report.hmd_report_factory_tracker": ["factory.tracking", "factory.containers"],
+  "phase11.report.hmd_report_agent_adjustments": ["inventory.agent_adjustments", "erp.containers"],
+  "phase11.report.hmd_report_erp_containers": ["inventory.containers", "erp.containers"],
+  "phase11.report.hmd_report_factory_containers": ["factory.containers", "factory.containers"],
+  "phase11.report.hmd_report_sp_containers": ["purchasing.supplier_partner", "erp.containers"],
+  "phase11.report.hmd_report_sp_prepayments": ["purchasing.supplier_partner", "erp.accounts"],
+  "phase11.report.hmd_report_transporter_due": ["logistics.transporters", "erp.accounts"],
+  "phase11.report.hmd_report_transporter_alloc": ["logistics.transporters", "erp.accounts"],
+  "phase11.report.hmd_report_retail_sales": ["retail.sales", "retail.pos"],
+  "phase11.report.hmd_report_property_contracts": ["properties.contracts", "properties.contracts"],
+  "phase11.report.hmd_report_stock_items": ["inventory.items", "erp.stock_items"],
+  "phase11.report.hmd_report_factory_bales": ["factory.bales", "factory.bales"]
+};
+
 export function validatePolicy({schemaVersion, productionEnabled, defaultDecision, operations}) {
   assert.equal(schemaVersion, 1);
   assert.equal(productionEnabled, false);
@@ -122,11 +141,16 @@ export function validatePolicy({schemaVersion, productionEnabled, defaultDecisio
   const rules = new Map(operations.map(r => [r.id, r]));
   assert.equal(rules.size, operations.length);
   validateModules(rules);
+  for (const id of Object.keys(reportScopes)) assert(rules.has(id), id);
   const aliases = new Map([["erp.linked_receipts", "erp.containers"], ["erp.linked_purchase_orders", "erp.purchase_orders"]]);
   for (const r of operations) {
     assert(pages.some(p => p.resource === r.permission), r.id);
     if (r.id.startsWith("phase11.report.")) {
-      assert.equal(r.registration, "blocked_bulk_export");
+      assert.deepEqual([r.resource, r.permission], reportScopes[r.id], r.id);
+      assert.equal(r.registration, "isolated");
+      assert.equal(r.risk, "sensitive");
+      assert.equal(r.requires, "export");
+      assert.deepEqual(r.features, ["act_bulk_operations", "fld_cost_price", "exp_excel"]);
       assert.equal(r.action, "export");
       continue;
     }

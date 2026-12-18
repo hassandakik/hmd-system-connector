@@ -94,7 +94,7 @@ The paired ERP branch supplies `createIsolatedHmdHost` under `server/services/hm
 - Use a fresh ERP password or passkey session. Master logins, elevated factory overrides, expired sessions and missing session markers cannot consent or confirm. The stored session is read again for each proof. OAuth tokens have their own revocable lifetime. Changes to the user row or configured grants invalidate existing token identity epochs.
 - Enrollment requires a different administrator with authority in every target company. The browser adapter requires same-origin POST, an exact body and CSRF protection. Approval decisions also require review of the exact fingerprint in the same session within five minutes. Restarting the process discards reviews and previews.
 - Operation checks use the pinned database transaction, active membership, ERP legacy and effective permissions, current overrides, explicit grants and canonical service restrictions. Restricted cost visibility blocks whole results. Linked operations require grants on both sides. The in-memory vault accepts scoped purchase attachments only.
-- The isolated policy permits 89 descriptors to be configured. They produce 106 tools because 17 sensitive operations have separate preparation and execution. The other 16 descriptors remain blocked. The reporting layer declares bulk exports as reads, while the kernel requires sensitive approvals for bulk work. Phase 4 must provide an approved delivery contract before registration.
+- See [owner Phase 4](OWNER_REPORTS.md) for the current catalog and approval-gated report adapter. Direct bulk reads remain forbidden.
 
 ### Permission evidence
 

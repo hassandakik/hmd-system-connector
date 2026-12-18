@@ -16,9 +16,9 @@ test("every page action has an ERP permission and denies direct dispatch", () =>
 
 test("isolated registration requires a distinct operation review and exact preview rights", () => {
   validatePolicy(policy);
-  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 139);
-  assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 33);
-  assert.equal(policy.operations.filter(r => r.registration === "blocked_bulk_export").length, 16);
+  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 155);
+  assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 49);
+  assert.equal(policy.operations.filter(r => r.id.startsWith("phase11.")).length, 16);
 });
 
 test("duplicate operations, weaker previews, misrouted grants and bulk reads fail closed", () => {
@@ -26,7 +26,8 @@ test("duplicate operations, weaker previews, misrouted grants and bulk reads fai
     p => p.operations.push(p.operations[0]),
     p => p.operations.find(r => r.id.endsWith(".preview")).requires = "view",
     p => p.operations.find(r => r.resource === "erp.linked_receipts").permission = "erp.sales",
-    p => p.operations.find(r => r.registration === "blocked_bulk_export").registration = "isolated",
+    p => p.operations.find(r => r.id.startsWith("phase11.")).risk = "read",
+    p => p.operations.find(r => r.id.startsWith("phase11.")).permission = "erp.accounts",
     p => p.operations.find(r => r.requires === "import").features = ["page_suppliers", "mod_inventory"],
     p => p.operations.find(r => r.id === "phase7.inventory.stock_transfer.post").features.pop(),
     p => p.productionEnabled = true,
