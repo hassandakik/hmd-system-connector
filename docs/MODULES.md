@@ -29,6 +29,8 @@ The isolated host accepts a trusted PhysicalEvidence provider. It must look up a
 
 Run the Factory, remaining and isolated policy cases with the Node test runner. The paired check in scripts/isolated-permissions.mjs compares both policy copies and the ERP source hashes. The ERP module database suite exercises the real adapters using synthetic PostgreSQL data. The separate isolated host suite exercises browser authorization, MCP, consent, scope and replay. Direct adapter scenarios do not by themselves prove a browser approval journey for each operation.
 
-The existing full integration and packaging evidence still refers to 0.32.1. Phase 5 must regenerate and review those reports for 0.33.0, update the release evidence references, run the full serial database matrix and CI, and reconcile with main. See [Phase 4](OWNER_REPORTS.md) for the subsequent report integration.
+The [0.33.0 integration matrix](verification/ERP_INTEGRATION_0_33_0.json) records 19 passing suites on disposable PostgreSQL 18 after reconciliation with ERP main through `f06a38ec5`. The PostgreSQL 16 compatibility suite is excluded on this target. The [package report](verification/PHASE14_PACKAGE.json) identifies the archive used by ERP. See [Phase 4](OWNER_REPORTS.md) for report integration.
+
+These results cover isolated execution. Release still requires CI at the final revisions, independent review and workspace qualification under the [rollout gates](PHASE15_ROLLOUT.md).
 
 On 2026-12-18 the 54 focused connector cases, 13 ERP PostgreSQL cases (11 module and 2 isolated host), and 4 matrix-planning cases passed locally. The host cases include a company read and immediate loss of sacks access after revoking the named cost permission. The paired source check matched 32 ERP files plus the existing read evidence. These are development results only.

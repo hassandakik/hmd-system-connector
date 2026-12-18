@@ -1,6 +1,6 @@
 # Owner Phase 2 — ERP business operations
 
-The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The private connector package stays at 0.32.1. No public route or production grant was added.
+The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired private connector package is 0.33.0. See the [integration matrix](verification/ERP_INTEGRATION_0_33_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
 
 | Domain | Descriptors | MCP tools | Supported operations |
 | --- | ---: | ---: | --- |

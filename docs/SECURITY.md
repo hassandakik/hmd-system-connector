@@ -88,7 +88,7 @@ See [ERP host integration contract](security/ERP_HOST_INTEGRATION.md) and [verif
 
 ## Isolated ERP host
 
-The paired ERP branch supplies `createIsolatedHmdHost` under `server/services/hmdConnector`. It accepts test processes and disposable loopback database names only. It opens no listener and mounts no application routes. Provision the ERP migrations and security schema first. The existing 0.32.1 package API is unchanged.
+The paired ERP branch supplies `createIsolatedHmdHost` under `server/services/hmdConnector`. It accepts test processes and disposable loopback database names only. It opens no listener and mounts no application routes. Provision the ERP migrations and security schema first. The 0.33.0 package keeps this host isolated. Package verification does not authorize workspace access.
 
 - Supply registered OAuth clients, a trusted issuer, a live enable switch and explicit employee/company operation lists. Empty grants register zero tools. The registry lists the union of configured tools. Each invocation independently checks the caller, company and live rights.
 - Use a fresh ERP password or passkey session. Master logins, elevated factory overrides, expired sessions and missing session markers cannot consent or confirm. The stored session is read again for each proof. OAuth tokens have their own revocable lifetime. Changes to the user row or configured grants invalidate existing token identity epochs.

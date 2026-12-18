@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "scope": "HMD connector canonical PostgreSQL integration matrix; not whole-repository certification",
-  "startedAt": "2026-12-18T11:58:13.463Z",
-  "finishedAt": "2026-12-18T11:59:41.945Z",
+  "startedAt": "2026-12-18T12:04:12.389Z",
+  "finishedAt": "2026-12-18T12:06:33.367Z",
   "revisions": {
     "erp": {
-      "commit": "8a98cd526ccbdda76b8a1bbe372a5f03b5c033cd",
-      "tree": "28a9010937c0189f1753ee2f470fffa586e07d19"
+      "commit": "c0b0cceb2cc8e8a932ce6080cf9417b4760a7a2f",
+      "tree": "1d27789a8c6595625c61b641297c0e1b45957434"
     },
     "connector": {
-      "commit": "36339b4f765f8707535df8b6ee4ce189713451d0",
-      "tree": "dfa7c28b3701dad5711f00c3f72365b61158fb11"
+      "commit": "d958cd14408bf547b6394e9238e7e7ca671b58c0",
+      "tree": "d61dc680a9fd0cb66a8135d4c9b378bac88e1361"
     }
   },
   "database": {
@@ -20,7 +20,7 @@
     "disposable": true,
     "loopback": true,
     "migrationsApplied": 92,
-    "migrationOutputSha256": "0e615b38695011e13e97332fb39179d4762095d1411bf79816288b33a83bfa49",
+    "migrationOutputSha256": "be53449c4a0008d952a2a0477480a1445e7ee5d25253a5bcb967b01e2f550510",
     "connectorSecuritySchemaSha256": "505272bf4bc2494c1171c363a2b9d0ad37ae15b2de612df0908f9b4dd6e6f3cf"
   },
   "execution": {
@@ -43,9 +43,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 5268,
+      "durationMs": 14592,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-purchase-import.database.test.ts",
-      "outputSha256": "76c1635b1c1e2653f5b6428f772ccdcf7e43f418c5ddd29afd5a2871be943409",
+      "outputSha256": "09732cb084e065f056109677070933142498861506e19936d60dc32d7140a67c",
       "failureTail": null
     },
     {
@@ -63,9 +63,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 8675,
+      "durationMs": 13805,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-linked-purchase.database.test.ts",
-      "outputSha256": "d0aa669eb3f63d66e874f67b8be00437922c85030b2acc38664a87aea9240303",
+      "outputSha256": "5bc0c79d80f8e0f11e9817cbf855d76ccc160ee09e258b0f1a719cbccd85c476",
       "failureTail": null
     },
     {
@@ -80,9 +80,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3069,
+      "durationMs": 4861,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-tracking.database.test.ts",
-      "outputSha256": "816aadc7dd74a58daf3e2373ec9ecf0102ea9839855db91d584ea26ba7c388a6",
+      "outputSha256": "c2c73d8d3c7d6e973ec13c0608b81dbdac9d186ae757ab8b00ce1bfc0abf5289",
       "failureTail": null
     },
     {
@@ -96,9 +96,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3104,
+      "durationMs": 5862,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-inventory-reads.database.test.ts",
-      "outputSha256": "71fd54d671551ada9d2e6e1469572b54c5fe03441c0e82500a5271fbb7fb6850",
+      "outputSha256": "239e776ba6aa0a90cb477e12de03ff02695e1c549cc6b4b8ff51ca6ad636275a",
       "failureTail": null
     },
     {
@@ -115,9 +115,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3012,
+      "durationMs": 5947,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-stock-transfer.database.test.ts",
-      "outputSha256": "85edc6304a5e977a2d39b1926a461df82f67bf24be5d25b367bb59d603e792db",
+      "outputSha256": "7d5360bcf48369998b0dd735d62d36217174d2ab786ade7ca947136902d18301",
       "failureTail": null
     },
     {
@@ -134,9 +134,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3246,
+      "durationMs": 4604,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-stock-adjust.database.test.ts",
-      "outputSha256": "bd8c360962d7b1663e0ed82f0e4c1dfe49ebe2e218245e8c1a6aabbd64ead63f",
+      "outputSha256": "66c0568490aac82367e3bf4e289267108c922e7a7efe148f5b32926fc3e90096",
       "failureTail": null
     },
     {
@@ -153,9 +153,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3734,
+      "durationMs": 10591,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-adjustment-reverse.database.test.ts",
-      "outputSha256": "845567efab7feac12596a8a8c75fb43db5ee49439e27209369963e64797a348e",
+      "outputSha256": "90ce07c243fb4fa381f4df2f93928d346d7eae14bdf87816e93faa998bf175b7",
       "failureTail": null
     },
     {
@@ -172,9 +172,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 5000,
+      "durationMs": 7457,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-container-offload.database.test.ts",
-      "outputSha256": "a6b054ea042aada964dc8daa5668080dfee555082aaebc1772cea75079aba8ba",
+      "outputSha256": "089e5431c8f016fe81605790ca58a6143cb27fd4ced7c4fc59dec986f95b56dd",
       "failureTail": null
     },
     {
@@ -192,9 +192,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 5475,
+      "durationMs": 10297,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-linked-receipt-reversal.database.test.ts",
-      "outputSha256": "4aa302df55657d72e6691e088a84c88ead2e3876f9277aa6bb7eb35805880d39",
+      "outputSha256": "d0b25ae722ce7f395321ecdc94d4f739ef2c8337efcfc775e18f5cee7b82fcf7",
       "failureTail": null
     },
     {
@@ -209,9 +209,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3207,
+      "durationMs": 3934,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-accounting-reads.database.test.ts",
-      "outputSha256": "a785026c4d06f98fbc3f5cc004ce5769f0f43b6fb1b1785122ffd57c85bba2df",
+      "outputSha256": "29d68e21a95ac4e8b0d127ff600832e09bf73a8c14ff1d0471b12fa27b1f8780",
       "failureTail": null
     },
     {
@@ -229,9 +229,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 4040,
+      "durationMs": 5256,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-accounting-mutations.database.test.ts",
-      "outputSha256": "abe6128037c2c119f641eb1446216724fb476bd1d025e14183f8278b05c9e98a",
+      "outputSha256": "fe2101114d148c94336e5de470c34569ec0ae06ff1c2b3719c9b20c81957ce3f",
       "failureTail": null
     },
     {
@@ -248,9 +248,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3314,
+      "durationMs": 4782,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-attendance.database.test.ts",
-      "outputSha256": "447868cb3bcce21e5b89a750a5c54ea6c40bc16e94fa654c82ba6ddaa4106b98",
+      "outputSha256": "8da058844d876af8bd1b5e90acf4983bc774f997fb791e93f56af36330a04074",
       "failureTail": null
     },
     {
@@ -268,9 +268,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3726,
+      "durationMs": 4770,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-pos-draft.database.test.ts",
-      "outputSha256": "29369a1e09dd75d06a81bf14385b812a5ed14b6f29d574467b49f3770b48cd2d",
+      "outputSha256": "29fe5a33be8cf80cb1b4ced280fc3089695dd29b84b839aec2b154a0607b2a6c",
       "failureTail": null
     },
     {
@@ -287,9 +287,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3416,
+      "durationMs": 7533,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-retail-stock-count.database.test.ts",
-      "outputSha256": "f5dead26d607c0cf6878dc4b2f7ba6b33f6d9765c3fa0aed76f374cedee9bc01",
+      "outputSha256": "8f4c090a0b67e64f9252d8ad11d4ea10ee08fe7468f11620416da2f7bf9d8f76",
       "failureTail": null
     },
     {
@@ -307,9 +307,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3097,
+      "durationMs": 5132,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-retail-sale.database.test.ts",
-      "outputSha256": "7faf12f535a265e318a59057342b2408b7768650db0f332eaf05be7b506adc08",
+      "outputSha256": "529038241b7b081966828cdd66b7d1ec53c1c56541b24017a2dea7f75956c37c",
       "failureTail": null
     },
     {
@@ -325,9 +325,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 3400,
+      "durationMs": 4186,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-financial-report.database.test.ts",
-      "outputSha256": "caf5514a45261e88ce266d0d733f04658cf6f02cbcb14921c4dbeb4bf13f845a",
+      "outputSha256": "fdfa8fbc0330c52fb912eb97151d0c96ea8a3b573f216f25fcc6f4f6e46241e0",
       "failureTail": null
     },
     {
@@ -343,9 +343,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 2408,
+      "durationMs": 2467,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-automation-store.database.test.ts",
-      "outputSha256": "93d39b0d2074fc63aac1fa057f21d84db5b71dce57ff5a824e294b15c9639616",
+      "outputSha256": "ac529adcd668da357611521ac25faf532247dcca14f81a537f5d8d2904cb8d06",
       "failureTail": null
     },
     {
@@ -363,9 +363,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 9249,
+      "durationMs": 10948,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-isolated-host.database.test.ts",
-      "outputSha256": "d7e1432c5d08b1e0c6f88eb91bac269b42a0ff131370aa335987c4c07dfdbda0",
+      "outputSha256": "3d0f37d631a1f6582c5d61f3834d04786a5254b1d2e8c3293555f1a2d7b0446a",
       "failureTail": null
     },
     {
@@ -379,9 +379,9 @@
       "applicable": true,
       "skipReason": null,
       "status": "passed",
-      "durationMs": 8104,
+      "durationMs": 8967,
       "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-modules.database.test.ts",
-      "outputSha256": "9d5be8d10751c8243dca78842d5fd0d3cb0daec5fa6bd29811f962ddd486fe9d",
+      "outputSha256": "2d0c16c9c4e5ace999259ca519ddc449a944a73c93212d2d4b02dcd83b4fc42b",
       "failureTail": null
     },
     {
@@ -402,7 +402,7 @@
   },
   "connectorRelease": "0.33.0",
   "publishedEquivalent": {
-    "erp": "c3f7136946eafbb91bc1fc168a276f4948e87d83",
-    "connector": "c035311cc47c27034ef9eea4ce05d2c6613e36b4"
+    "erp": "1a2903edab2d5fdfd672917595307ec9003086cc",
+    "connector": "d958cd14408bf547b6394e9238e7e7ca671b58c0"
   }
 }
