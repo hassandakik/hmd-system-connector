@@ -187,14 +187,14 @@ export function validatePolicy({schemaVersion, productionEnabled, defaultDecisio
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   validatePolicy(JSON.parse(policy));
   if (process.argv[2]) {
-    assert(readFileSync(resolve(process.argv[2], "config/hmd-isolated-erp-reads.json")).equals(reads), "ERP read contracts differ");
+    assert(readFileSync(resolve(process.argv[2], "server/services/hmdConnector/hmd-isolated-erp-reads.json")).equals(reads), "ERP read contracts differ");
     const {bindings, pairedSources} = JSON.parse(reads);
     for (const {path, blobSha} of [...pairedSources, ...bindings.flatMap(b => b.sourceFiles)]) {
       const bytes = readFileSync(resolve(process.argv[2], path));
       const actual = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
       assert.equal(actual, blobSha, "ERP source drift in " + path);
     }
-    const copy = readFileSync(resolve(process.argv[2], "config/hmd-isolated-operation-policy.json"));
+    const copy = readFileSync(resolve(process.argv[2], "server/services/hmdConnector/hmd-isolated-operation-policy.json"));
     assert(copy.equals(policy), "ERP operation policy differs from the reviewed connector copy");
     assert.deepEqual(permissionMap(), JSON.parse(read("isolated-page-permissions")));
   } else {
