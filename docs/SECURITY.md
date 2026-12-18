@@ -1,6 +1,6 @@
 # Phase 3 — Authentication and security foundation
 
-Status: implemented as an isolated, host-agnostic security library. No public MCP/HTTP endpoint, production database connection, actual employee enrollment, or business operation has been enabled. The package refuses a production environment setting. The canonical HMD host binding and production qualification remain required.
+Status: implemented as an isolated, host-agnostic security library. No public MCP/HTTP endpoint, production database connection, actual employee enrollment, or business operation has been enabled. The package refuses a production environment setting. The ERP branch supplies the isolated host below. Production qualification remains outstanding.
 
 ## Security boundary
 
@@ -85,3 +85,19 @@ Focused source-level tests: 45/45 passed (29 kernel cases, 9 adapter cases, 7 br
 Phase 4 mounts the transport and host integration in an isolated ERP environment. Phase 13 must resolve the carried-forward Phase 2 findings and validate actual HMD identity, permission, approval, persistence, concurrency, threat model, and release compatibility. Phase 14 verifies client installation; Phase 15 requires explicit approval and production rollout gates.
 
 See [ERP host integration contract](security/ERP_HOST_INTEGRATION.md) and [verification evidence](verification/PHASE3_SECURITY.json).
+
+## Isolated ERP host
+
+The paired ERP branch supplies `createIsolatedHmdHost` under `server/services/hmdConnector`. It accepts test processes and disposable loopback database names only. It opens no listener and mounts no application routes. Provision the ERP migrations and security schema first. The existing 0.32.1 package API is unchanged.
+
+- Supply registered OAuth clients, a trusted issuer, a live enable switch and explicit employee/company operation lists. Empty grants register zero tools. The registry lists the union of configured tools. Each invocation independently checks the caller, company and live rights.
+- Use a fresh ERP password or passkey session. Master logins, elevated factory overrides, expired sessions and missing session markers cannot consent or confirm. The stored session is read again for each proof. OAuth tokens have their own revocable lifetime. Changes to the user row or configured grants invalidate existing token identity epochs.
+- Enrollment requires a different administrator with authority in every target company. The browser adapter requires same-origin POST, an exact body and CSRF protection. Approval decisions also require review of the exact fingerprint in the same session within five minutes. Restarting the process discards reviews and previews.
+- Operation checks use the pinned database transaction, active membership, ERP legacy and effective permissions, current overrides, explicit grants and canonical service restrictions. Restricted cost visibility blocks whole results. Linked operations require grants on both sides. The in-memory vault accepts scoped purchase attachments only.
+- The isolated policy permits 50 descriptors to be configured. They produce 67 tools because 17 sensitive operations have separate preparation and execution. The other 16 descriptors remain blocked. The reporting layer declares bulk exports as reads, while the kernel requires sensitive approvals for bulk work. Phase 4 must provide an approved delivery contract before registration.
+
+### Permission evidence
+
+`audit/isolated-page-permissions.json` maps all 340 actions across 94 audited pages to their ERP resource and action. Direct page dispatch is denied throughout. The independent `audit/isolated-operation-policy.json` lists the required action for each descriptor, including the write permission required to preview it. Neither inventory authorizes a route or establishes business parity. The static baseline and production enabled count in ERP_COVERAGE.json remain unchanged.
+
+Run `node scripts/isolated-permissions.mjs ../ERP-FACTORY-SYSTEM` to compare the ERP policy copy and page inventory. Without a path it prints the page map for review. Three focused connector tests passed in `tests/isolated-policy.test.mjs`. Two ERP tests passed in `tests/hmd-connector-isolated-host.database.test.ts` using disposable PostgreSQL 18 and synthetic browser sessions. They exercise registry assembly, authorization code exchange with PKCE, attendance access, revocation and independent approval of draft deletion. They do not certify all business operations, actual login screens, client interoperability or production rollout.

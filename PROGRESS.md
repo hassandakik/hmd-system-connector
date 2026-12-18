@@ -1,5 +1,19 @@
 # Development progress
 
+## Owner plan for the remaining work
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 1 | Security and core engine | Implemented in isolation. See the [host and permission evidence](docs/SECURITY.md#isolated-erp-host). |
+| 2 | ERP business operations | Extend canonical handlers and establish business parity. |
+| 3 | Factory, Retail, POS and Properties | Complete module workflows and scope checks. |
+| 4 | Reports, automation and ChatGPT | Resolve bulk export approval and delivery, then complete client integration. |
+| 5 | Verification and CI | Reconcile both branches with main, run full checks, and prepare rollout evidence for separate owner approval. |
+
+The original technical stage numbers below identify historical milestones, package namespaces and evidence. The five phases above govern sequencing. No production tools are enabled.
+
+## Technical milestone history
+
 Target: v1.0.0. Current development version: v0.32.1 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
