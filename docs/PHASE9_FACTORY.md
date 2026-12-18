@@ -1,5 +1,7 @@
 # Phase 9 — Factory operations (implementation in progress)
 
+For the updated isolated implementation and restrictions see [Owner Phase 3](MODULES.md). The audit below records the earlier technical milestone.
+
 ERP audit pin: `f97c2af3fff76080f9b1eaefb549faa21662d926`. Production remains disabled. The trusted ERP feature branch now supplies isolated bindings for `attendance_read` and same-day `attendance_set`; they are not registered in production. No employee enrollment, production migration or listener is enabled. Phases 5–8 remain incomplete.
 
 ## Delivered isolated contracts

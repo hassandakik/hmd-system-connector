@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.33.0 - Isolated module integration
+
+- Align the Properties approval contract with the ERP landlord receipt. The original and reversing plans identify the rental income account. Old receipt previews cannot be reused. Production remains disabled.
+
 ## 0.32.1 - Isolated ERP dependencies and source verification
 
 - Export the operation service and MCP registry for isolated ERP tests. Verify all 105 static source candidates, retaining the 39 changed hashes separately from the historical operation contracts.

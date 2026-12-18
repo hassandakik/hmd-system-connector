@@ -1,3 +1,5 @@
+import { specs as factory } from "../src/factory/contracts.mjs";
+import { specs as remaining } from "../src/remaining/contracts.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -71,6 +73,47 @@ export function validateReads(contracts, operations) {
   assert.equal(registered.size, 0);
 }
 
+// The original attendance, Retail and draft adapters enforce page/assignment
+// checks internally. Every new company-wide binding also has host feature gates.
+const moduleGates = [
+  [[], "attendance_read attendance_set retail_item retail_sale pos_draft stock_count draft_create draft_update draft_delete"],
+  [["mod_factory","page_factory_production"], "production_read bale_read pressing_read dispatch_read production_end dispatch_ride pressing_confirm"],
+  [["mod_factory","page_factory_production","act_bulk_operations"], "bale_batch_create"],
+  [["mod_factory","page_factory_production","fld_cost_price"], "invoice_preview_read sacks_read sacks_move invoice_generate pressing_finalize"],
+  [["mod_factory","page_payroll","tab_workers_payroll"], "bonus_read bonus_pay"],
+  [["mod_properties"], "rental_unit rental_payment rental_note rental_receive rental_reverse"],
+  [["mod_erp","page_payroll"], "employee employee_department"],
+  [["mod_erp","page_customers"], "customer customer_retire"],
+  [["mod_erp","page_suppliers"], "supplier supplier_retire"],
+  [["mod_settings","page_settings"], "user_permissions permission_revoke company"],
+  [["mod_pos","page_pos","fld_cost_price"], "retail_sale_post retail_return"],
+  [["mod_pos","page_pos","fld_cost_price","act_bulk_operations"], "count_finalize"],
+  [["mod_erp","mod_pos","page_pos","fld_cost_price"], "erp_pos_post"]
+];
+
+function validateModules(rules) {
+  const gates = new Map(moduleGates.flatMap(([features, keys]) => keys.split(" ").map(k => [k, features])));
+  const ids = new Set();
+  for (const [prefix, specs] of [["phase9.factory.", factory], ["phase10.remaining.", remaining]]) {
+    for (const [key, {kind, action, resource}] of Object.entries(specs)) {
+      assert(gates.has(key), key);
+      for (const suffix of kind === "sensitive" ? [".preview", ".post"] : [""]) {
+        const id = prefix + key + suffix;
+        ids.add(id);
+        const rule = rules.get(id);
+        assert(rule, id);
+        assert.equal(rule.resource, resource, id);
+        assert.equal(rule.action, suffix === ".preview" ? "view" : action, id);
+        assert.equal(rule.risk, suffix === ".preview" ? "read" : kind, id);
+        assert.equal(rule.requires, action, id);
+        assert.deepEqual(rule.features ?? [], gates.get(key), id);
+      }
+    }
+  }
+  assert.equal(ids.size, 59);
+  for (const id of rules.keys()) if (/^phase(9|10)\./.test(id)) assert(ids.has(id), id);
+}
+
 export function validatePolicy({schemaVersion, productionEnabled, defaultDecision, operations}) {
   assert.equal(schemaVersion, 1);
   assert.equal(productionEnabled, false);
@@ -78,6 +121,7 @@ export function validatePolicy({schemaVersion, productionEnabled, defaultDecisio
   validateReads(JSON.parse(reads), operations);
   const rules = new Map(operations.map(r => [r.id, r]));
   assert.equal(rules.size, operations.length);
+  validateModules(rules);
   const aliases = new Map([["erp.linked_receipts", "erp.containers"], ["erp.linked_purchase_orders", "erp.purchase_orders"]]);
   for (const r of operations) {
     assert(pages.some(p => p.resource === r.permission), r.id);

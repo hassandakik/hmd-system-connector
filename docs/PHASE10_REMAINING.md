@@ -1,5 +1,7 @@
 # Phase 10 — Retail, POS and remaining modules (implementation in progress)
 
+For the updated isolated implementation and restrictions see [Owner Phase 3](MODULES.md). The audit below records the earlier technical milestone.
+
 ERP audit pin: `f97c2af3fff76080f9b1eaefb549faa21662d926`. Development v0.32.0. Production remains disabled. Bounded POS-draft, complete stock-count and completed USD sale-history reads are wired and qualified only on disposable migrated PostgreSQL; no production endpoint, employee enrollment, production migration or deployment has been made. Phase 10 full acceptance is not complete; earlier broad phases remain open.
 
 ## Delivered isolated contracts
@@ -46,7 +48,7 @@ Draft arithmetic is exact but off-ledger: 1–100 positive lines, amounts/total 
 
 ## Properties, HR, parties and administration
 
-Properties contracts are local to the Properties module only. Reads distinguish posted, scheduled and historical amounts. Outstanding equals expected less posted paid; scheduled values never reduce it. Receipt is one positive USD amount against one due ledger row, no overpayment, scheduled/future posting, prepayment, guarantee, auto-transfer, shared or linked workflow. Exact paid delta, canonical company business date/open period, receivable/cash accounting and source identity required. Reverse only one verified local posted payment group, match the original revision, exact amount, original voucher and balanced original accounts, paid-total delta and canonical retirement; no generic voucher deletion. The authoritative service retires a group and recomputes ledger totals, so full source/dependency verification and any additional effects must be checked before binding. Note-only changes must preserve the ledger digest.
+Properties contracts are local to the Properties module only. Reads distinguish posted, scheduled and historical amounts. Outstanding equals expected less posted paid; scheduled values never reduce it. Receipt is one positive USD amount against one due ledger row, no overpayment, scheduled/future posting, prepayment, guarantee, auto-transfer, shared or linked workflow. Exact paid delta, canonical company business date/open period, cash debit and rental income credit and source identity required. Reverse only one verified local posted payment group, match the original revision, exact amount, original voucher and balanced original accounts, paid-total delta and canonical retirement; no generic voucher deletion. The authoritative service retires a group and recomputes ledger totals, so full source/dependency verification and any additional effects must be checked before binding. Note-only changes must preserve the ledger digest.
 
 Employee reads expose only employee ID, code, department, active flag and type; no salary, contact, document or credential data. Department changes require canonical HR permission, exact revision and unchanged payroll/access digest. Employee department is a route-only candidate because the audited payroll page does not provide an explicit edit action; keep unbound until V2/legacy equivalence is established. Customer/supplier master reads must honor the canonical local/inherited supplier policy. Retirement is limited to owned, active, zero-balance, dependency-free records via canonical retirement; no hard deletion or history destruction.
 

@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | Security and core engine | Implemented in isolation. See the [host and permission evidence](docs/SECURITY.md#isolated-erp-host). |
 | 2 | ERP business operations | Implemented the [isolated ERP contracts](docs/ERP_OPERATIONS.md). Broad parity and specialized workflows remain unqualified. |
-| 3 | Factory, Retail, POS and Properties | Complete module workflows and scope checks. |
+| 3 | Factory, Retail, POS and Properties | Implemented [42 bounded module workflows](docs/MODULES.md) in isolation. Physical evidence uses a test provider. Full qualification remains in Phase 5. |
 | 4 | Reports, automation and ChatGPT | Resolve bulk export approval and delivery, then complete client integration. |
 | 5 | Verification and CI | Reconcile both branches with main, run full checks, and prepare rollout evidence for separate owner approval. |
 
@@ -14,7 +14,7 @@ The original technical stage numbers below identify historical milestones, packa
 
 ## Technical milestone history
 
-Target: v1.0.0. Current development version: v0.32.1 (Phases 5–14 in progress).
+Target: v1.0.0. Current development version: v0.33.0 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -28,8 +28,8 @@ Progress counts delivered development milestones out of 15, not production readi
 | 6. Purchasing and Excel imports | Ordinary multi-PO import and separate linked Properties-to-ERP multi-source-PO import have bounded canonical PostgreSQL bindings; broader currencies and workflows pending |
 | 7. Tracking and inventory | Ten ordinary contracts plus dedicated linked first-receipt and uncharged historical-reversal contracts have canonical isolated PostgreSQL bindings; broader permissions and lifecycle parity remain open |
 | 8. Accounting and financial operations | All eleven contracts have canonical isolated PostgreSQL bindings; ordinary USD mutations have exact approval, rollback, concurrency, replay and read-back evidence; broader accounting scope remains pending |
-| 9. Factory operations | Canonical attendance read and same-day write verified through the public connector registry on migrated PostgreSQL; remaining Factory services and parity pending |
-| 10. Retail, POS and remaining modules | Four bounded POS-draft contracts plus complete stock-count and completed USD sale-history reads have canonical PostgreSQL bindings; remaining posting, return, count mutation, rental, party, employee and administration adapters/parity pending |
+| 9. Factory operations | 17 isolated bindings including pressing, dispatch and bonus posting. Device certification and broader workflows remain open. |
+| 10. Retail, POS and remaining modules | 25 isolated bindings including cash sale, return, count finalization, local landlord rent, parties, employees and permission revocation. See [scope](docs/MODULES.md). |
 | 11. Reporting and business intelligence | Canonical history metadata and fourteen current-state source bindings remain distinct from generated reports; one fixed USD ledger-account period report now runs through the canonical source, snapshot, renderer, quality gate, encrypted store and private XLSX download on migrated PostgreSQL; broader financial/period BI remains pending |
 | 12. Automation and advanced workflows | Canonical authorization plus fenced durable interval/cron claims, completion, retry, DST-safe next-run calculation and revocation disablement verified; external delivery remains pending |
 | 13. Security and comprehensive testing | Repeatable native matrix passes 17/17 applicable canonical PostgreSQL suites after all 84 migrations on disposable PostgreSQL 18; one PostgreSQL 16 compatibility case is explicitly skipped; broader ERP/client/load/security certification remains pending |

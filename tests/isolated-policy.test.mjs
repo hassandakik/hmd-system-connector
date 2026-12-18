@@ -16,8 +16,8 @@ test("every page action has an ERP permission and denies direct dispatch", () =>
 
 test("isolated registration requires a distinct operation review and exact preview rights", () => {
   validatePolicy(policy);
-  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 89);
-  assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 17);
+  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 139);
+  assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 33);
   assert.equal(policy.operations.filter(r => r.registration === "blocked_bulk_export").length, 16);
 });
 
@@ -54,5 +54,18 @@ test("all isolated ERP reads require source evidence, page guards and separately
     const copy = structuredClone(review);
     mutate(copy.bindings.find(b => b.action === "export"));
     assert.throws(() => validateReads(copy, policy.operations));
+  }
+});
+
+test("all 42 module contracts require exact gates, scopes and approval pairs", () => {
+  const modules = policy.operations.filter(r => /^phase(9|10)\./.test(r.id));
+  assert.equal(modules.filter(r => !r.id.endsWith(".preview")).length, 42);
+  assert.equal(modules.filter(r => r.risk === "sensitive").length, 17);
+  for (const rule of modules) {
+    assert.throws(() => validatePolicy({...policy, operations: policy.operations.filter(r => r !== rule)}));
+    if (rule.features) {
+      const weakened = policy.operations.map(r => r === rule ? {...r, features: r.features.slice(1)} : r);
+      assert.throws(() => validatePolicy({...policy, operations: weakened}));
+    }
   }
 });
