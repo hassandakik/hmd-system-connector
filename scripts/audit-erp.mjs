@@ -38,3 +38,20 @@ const operations=load('audit/operations.json');
 validateOperations(operations,generated.routes,generated.catalog,ref);
 assert.deepEqual(buildOperations(generated.routes,generated.catalog,ref),operations);
 console.log('Reviewed route deltas and operation inventory reproduced; no operations enabled.');
+
+// Static source renewal never changes the historical contract or its runtime evidence.
+const compatibility = load('docs/verification/ERP_AUDIT_COMPATIBILITY.json');
+const renewals = [];
+let checked = 0;
+for (const name of ['phase6-purchasing','phase7-inventory','phase8-accounting','phase9-factory','phase10-remaining']) {
+  const contract = load('audit/' + name + '.json');
+  const phase = name.split('-')[0];
+  for (const {path, blobSha} of contract.sourceReview) {
+    const staticBlob = git('rev-parse', ref + ':' + path).trim();
+    if (staticBlob !== blobSha) renewals.push({phase, path, contractBlob: blobSha, staticBlob});
+    checked++;
+  }
+}
+assert.equal(checked, 105);
+assert.deepEqual(renewals, compatibility.renewedStaticReviews);
+console.log('Verified all 105 source records including ' + renewals.length + ' explicitly pinned changes.');

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
-  "staticAuditCompatibilityCommit": "e82a2aa88b69db311f8878f76053e9295c320be7",
+  "staticAuditCompatibilityCommit": "418d18266cb5589e0a7fa67e9ab5d6961a37847f",
   "runtimeEvidenceCommit": "fd9c4e302f1ec0ef20432ae887dbeee7904d4162",
   "reviewedSourceCompatibility": {
-    "unchanged": 15,
-    "changed": 0,
+    "unchanged": 13,
+    "changed": 2,
     "missing": 0
   },
   "productionEnabled": false,

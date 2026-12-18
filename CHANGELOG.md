@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.32.1 - Isolated ERP dependencies and source verification
+
+- Export the operation service and MCP registry for isolated ERP tests. Verify all 105 static source candidates, retaining the 38 changed hashes separately from the historical operation contracts.
+
 ## 0.32.0 - Canonical Retail sale history read
 
 - Reconcile the ERP source audit, route inventory, navigation and permission evidence to merged ERP revision `418d18266cb5589e0a7fa67e9ab5d6961a37847f`; keep all connector operations disabled.

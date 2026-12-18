@@ -1,6 +1,6 @@
 # Development progress
 
-Target: v1.0.0. Current development version: v0.32.0 (Phases 5–14 in progress).
+Target: v1.0.0. Current development version: v0.32.1 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -46,4 +46,4 @@ Phase 13: the ERP-side runner created one unique loopback PostgreSQL 18.7 databa
 
 Production endpoint: not installed. Production tools registered and employees enrolled by this work: 0. Non-production canonical coverage now includes two bounded Phase 6 purchasing paths, all ten ordinary Phase 7 bindings plus dedicated linked first-receipt and uncharged historical-reversal contracts, all eleven Phase 8 bindings, two Phase 9 attendance bindings, four bounded Phase 10 draft bindings, report history metadata, fourteen current-state report sources and one fixed USD ledger-account period report with private XLSX output. Production or shared ERP database changes: none; all 84 migrations and synthetic fixtures were confined to disposable loopback PostgreSQL containers. Continue the next development phase without waiting for comprehensive CI; never bypass or represent a failed or unrun check as passed.
 
-Latest canonical evidence: the deterministic repository-wide static audit is pinned to immutable ERP `e82a2aa88b69db311f8878f76053e9295c320be7`. Older Phase 6–10 operation-contract source reviews remain separately pinned to ancestor `b22b2d1ce2e434656546a8f80a3966c745b8d647`; all 105 recorded candidate blobs match their declared review pin, and all 15 Phase 8 candidates are byte-identical at the newer static pin. Phase 6 ordinary runtime evidence remains pinned to published ERP feature commit `9b6c7bd3dc29361c93e786cbb6445ac254616906`; the separate linked runtime is pinned to published ERP feature commit `516d0c9649b3fe31dc0745d9059f18a4e15c4a7b`, whose ancestry includes current main `b761bfda813f8f2f551a479ec413ba6d1119c207`. Phase 8 evidence remains pinned to its recorded feature candidate. These pins describe different evidence and are not production truth. See `docs/CANONICAL_OPERATION_MATRIX.md`.
+Current static evidence uses ERP `418d18266cb5589e0a7fa67e9ab5d6961a37847f`. The 105 original contract records remain pinned to `b22b2d1ce2e434656546a8f80a3966c745b8d647`. Of these, 67 still match and 38 changed, including two accounting candidates. The isolated source audit now compares every new blob against a separate explicit list. No change grants operational access or updates prior runtime certification.

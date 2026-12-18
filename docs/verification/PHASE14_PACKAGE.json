@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "version": "0.32.0",
+  "version": "0.32.1",
   "pack": {
     "files": 72,
-    "compressedBytes": 102544,
-    "unpackedBytes": 519465,
-    "sha1": "3f64673b18b4b142d0375b8162d31047a049fad1",
-    "sha256": "a291575d255bec553ad845c41778014f6e8b1148158980df1c59856f2325de45",
-    "sha512": "iav+SqEB/W+sPTym8z6tLYfiCyECfU/28AJbQUVccUV44NYAJqCYsy2S0afsnVo3KWN0KTKLpyEW2OjH1r3xag=="
+    "compressedBytes": 102696,
+    "unpackedBytes": 520595,
+    "sha1": "10507a1c445b94ce2107c42a29ee7e92a86270d8",
+    "sha256": "ad620cd62c55f78786dacf688fd2dcf521ad0d1053e6feff0d2b2c41a5843673",
+    "sha512": "3tbBBQ6fB6zmPnyCFuz1uJmS79A5fpn+rtez3DKhmH7X/d3V1SMJfI/rPoBdyAbCsJaI49TwWQ3tx0Sd6e6amA=="
   },
   "isolatedInstall": {
     "freshProject": true,
-    "declaredExports": 24,
+    "declaredExports": 26,
     "allExportImports": "passed",
     "defaultEmpty": "passed",
     "productionRefusal": "passed"
@@ -20,6 +20,10 @@
     "v0.12.1: dist directory omitted before package files allowlist",
     "v0.20.0: audit/phase5-read-coverage.json omitted while required by the reads export"
   ],
-  "chatgpt": { "installed": false, "published": false, "workspaceTierVerified": false },
+  "chatgpt": {
+    "installed": false,
+    "published": false,
+    "workspaceTierVerified": false
+  },
   "productionAccessed": false
 }

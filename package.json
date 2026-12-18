@@ -1,6 +1,6 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.32.0",
+  "version": "0.32.1",
   "private": true,
   "files": [
     "dist",
@@ -21,6 +21,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./security/operations": "./src/security/operations.mjs",
+    "./mcp/registry": "./src/mcp/registry.mjs",
     "./security": {
       "types": "./src/security/index.d.mts",
       "import": "./src/security/index.mjs"
