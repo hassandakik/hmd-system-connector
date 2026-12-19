@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "2e63b1275e4b4c48cfbe9d805d231a32b54f21c2",
+  "erpCommit": "e8fb0b1a739343fb3d53cd8e842e8872c8ca6dd9",
   "sources": [
     {
       "path": "client/src/App.tsx",
@@ -12,7 +12,7 @@
     },
     {
       "path": "client/src/app/PropertiesRoutes.tsx",
-      "blobSha": "14bace80190b75b8e25aac9355c4d0a3c80e115b"
+      "blobSha": "d9cadd4ed66b7aab2c5ddbfb23bcc854042f58db"
     },
     {
       "path": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
@@ -24,11 +24,11 @@
     },
     {
       "path": "client/src/properties/config/propertiesNavigation.ts",
-      "blobSha": "32d7219335d890459a5f9c6621bcf080ce2e657f"
+      "blobSha": "cc0156317291196a4b526000efc0bf99776caf65"
     },
     {
       "path": "client/src/properties/config/propertiesNavigationHelpers.ts",
-      "blobSha": "51fe8f8bb3c4d1e31440bb202b6efbecdcd65995"
+      "blobSha": "f703d5e702166a936175fd56af299036b8586593"
     },
     {
       "path": "client/src/routes/AppRoutes.tsx",
@@ -76,11 +76,11 @@
     }
   ],
   "summary": {
-    "frontendLiteralOccurrences": 308,
-    "frontendUniqueLiteralPaths": 271,
+    "frontendLiteralOccurrences": 309,
+    "frontendUniqueLiteralPaths": 272,
     "frontendDynamicOccurrences": 1,
     "factoryPageKeys": 62,
-    "propertiesNavigationPaths": 39,
+    "propertiesNavigationPaths": 40,
     "factoryPermissionKeys": 84,
     "erpFeatureKeys": 21,
     "policyActions": 13,
@@ -98,7 +98,7 @@
     },
     {
       "source": "client/src/app/PropertiesRoutes.tsx",
-      "literalOccurrences": 56,
+      "literalOccurrences": 57,
       "dynamicOccurrences": 1,
       "paths": [
         "/properties/account-groups",
@@ -153,6 +153,7 @@
         "/properties/suppliers/:id/edit",
         "/properties/suppliers/:supplierId/proformas",
         "/properties/tracking",
+        "/properties/transaction-journal",
         "/properties/transfer",
         "/properties/voucher-detail/:voucherId",
         "/properties/vouchers",
@@ -779,6 +780,7 @@
     "/properties/suppliers/:id/edit",
     "/properties/suppliers/:supplierId/proformas",
     "/properties/tracking",
+    "/properties/transaction-journal",
     "/properties/transfer",
     "/properties/voucher-detail/:voucherId",
     "/properties/vouchers",

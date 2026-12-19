@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "2e63b1275e4b4c48cfbe9d805d231a32b54f21c2",
+  "erpCommit": "e8fb0b1a739343fb3d53cd8e842e8872c8ca6dd9",
   "productionEnabled": false,
   "enabledOperations": 0,
   "summary": {
@@ -2608,6 +2608,7 @@
     "GET /api/worker-groups#1",
     "GET /api/worker-groups/:id/members#1",
     "GET /api/worker-groups/with-members#1",
+    "GET /labels/hmd-:slug.jpg#1",
     "HEAD /api/sp/migration/cutover#1",
     "LINK /api/sp/migration/cutover#1",
     "LOCK /api/sp/migration/cutover#1",

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "2e63b1275e4b4c48cfbe9d805d231a32b54f21c2",
+  "erpCommit": "e8fb0b1a739343fb3d53cd8e842e8872c8ca6dd9",
   "sources": [
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "7113a190c194863b9104d961dc6b31c704f59b4e"
+      "blobSha": "5feacb51c5190be892a4daf688d8fc1299d3d01e"
     },
     {
       "path": "config/route-manifest.json",
-      "blobSha": "04eb75bf67437b1121ba6d592698a75a83ba6792"
+      "blobSha": "5618aec05c02bd8a36eb30a337b2664ec03720c6"
     },
     {
       "path": "server/aiAgentTools.ts",
@@ -25,7 +25,7 @@
     },
     {
       "path": "shared/permissions-v2-page-catalog.json",
-      "blobSha": "cd645acbf419b6779392c0eb04b9993a582a6160"
+      "blobSha": "ee109a3a75e9164340c664c7dbe07815432dc6d2"
     }
   ],
   "summary": {
@@ -77,7 +77,7 @@
       "UNSUBSCRIBE": 1
     },
     "pages": 94,
-    "pagePaths": 216,
+    "pagePaths": 217,
     "pageActions": 340,
     "pagesByArea": {
       "erp": 43,

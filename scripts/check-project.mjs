@@ -37,9 +37,9 @@ const auditCompatibility=JSON.parse(read('docs/verification/ERP_AUDIT_COMPATIBIL
 assert.equal(auditCompatibility.staticAuditCommit,auditLock.erpCommit);
 assert.equal(auditCompatibility.operationContractReviewCommit,contractReviewErpCommit);
 assert.equal(auditCompatibility.reviewedPathCompatibility.total,105);
-assert.equal(auditCompatibility.reviewedPathCompatibility.changed,39);
-assert.equal(auditCompatibility.renewedStaticReviews.length,39);
-assert.equal(new Set(auditCompatibility.renewedStaticReviews.map(r => r.path)).size,39);
+assert.equal(auditCompatibility.reviewedPathCompatibility.changed,42);
+assert.equal(auditCompatibility.renewedStaticReviews.length,42);
+assert.equal(new Set(auditCompatibility.renewedStaticReviews.map(r => r.path)).size,42);
 for (const record of auditCompatibility.renewedStaticReviews) {
   assert.match(record.staticBlob,/^[a-f0-9]{40}$/);
   assert.notEqual(record.contractBlob,record.staticBlob);

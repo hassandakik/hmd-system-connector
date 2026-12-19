@@ -573,7 +573,8 @@
       "label": "Transaction journal",
       "resource": "erp.vouchers",
       "paths": [
-        "/transaction-journal"
+        "/transaction-journal",
+        "/properties/transaction-journal"
       ],
       "actions": [
         "view",
