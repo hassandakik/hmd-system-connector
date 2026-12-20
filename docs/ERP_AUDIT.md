@@ -1,6 +1,6 @@
 # Phase 2 — ERP audit and reconciliation
 
-ERP revision `2f8c3f082e3175656060af091492ee77fba01884` contains 15,059 tracked blobs. The v0.4.8 audit covers navigation changes in ERP PR #3992 and additions from main including 15 offline reports, one shared stock POST, two retail online order routes and one EUR wallet funding route. All 19 remain unclassified and disabled. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
+ERP revision `c3075cd073182cd25f30f5bada7c5667e4dc8aad` (ERP main 3.22.8) contains 15,196 tracked blobs. The v0.4.9 audit records the removal of the Account Transfer and Bale Ledger pages and four duplicate Containers OTW aliases, the Properties Transaction Journal path and the authenticated Factory label banner route. Earlier audits covered navigation changes in ERP PR #3992 and additions from main including 15 offline reports, one shared stock POST, two retail online order routes and one EUR wallet funding route. All 19 remain unclassified and disabled. The runtime trace and isolated test results below remain specific to `f97c2af3`. No production data was accessed.
 
 ## Inventory and confirmed static reconciliation
 

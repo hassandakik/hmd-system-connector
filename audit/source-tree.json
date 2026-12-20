@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "2f8c3f082e3175656060af091492ee77fba01884",
-  "treeSha": "75bf2b0b210e59047e6b2a85ef25fa73f46f79d3",
+  "erpCommit": "c3075cd073182cd25f30f5bada7c5667e4dc8aad",
+  "treeSha": "41ad3320fc7c29ae719d6e7c5cb8b76cbc7b1f59",
   "truncated": false,
-  "totalTrackedBlobs": 15059,
+  "totalTrackedBlobs": 15196,
   "selectedFolderBlobCounts": {
-    "client/src": 4803,
-    "server/routes": 2203,
-    "server/services": 1905,
+    "client/src": 4866,
+    "server/routes": 2205,
+    "server/services": 1921,
     "server/chat": 81,
     "server/middleware": 53,
     "server/security": 24,
     "server/storage": 83,
     "server/offline": 40,
     "server/edge": 139,
-    "shared/schema": 119
+    "shared/schema": 120
   },
   "notes": [
     "These counts are from the complete Git tree, include tests and non-runtime files, and are not counts of verified handlers."
