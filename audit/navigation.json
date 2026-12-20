@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3",
+  "erpCommit": "c3075cd073182cd25f30f5bada7c5667e4dc8aad",
   "sources": [
     {
       "path": "client/src/App.tsx",
-      "blobSha": "dd9d51b1a418345caaf712b4bc60fe2a95c1ba42"
+      "blobSha": "74fd86c1746d838dcff7f9533bbae7eb25d119a1"
     },
     {
       "path": "client/src/AppHelpers.tsx",
@@ -12,11 +12,11 @@
     },
     {
       "path": "client/src/app/PropertiesRoutes.tsx",
-      "blobSha": "14bace80190b75b8e25aac9355c4d0a3c80e115b"
+      "blobSha": "d9cadd4ed66b7aab2c5ddbfb23bcc854042f58db"
     },
     {
       "path": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
-      "blobSha": "5fb04c0f22cc4c6b6a52f03adca3a0adb847cc2f"
+      "blobSha": "cd731aee28d2eb9a3351ddd60248795f6da8ca7f"
     },
     {
       "path": "client/src/components/FactoryRoutes.tsx",
@@ -24,27 +24,27 @@
     },
     {
       "path": "client/src/properties/config/propertiesNavigation.ts",
-      "blobSha": "32d7219335d890459a5f9c6621bcf080ce2e657f"
+      "blobSha": "cc0156317291196a4b526000efc0bf99776caf65"
     },
     {
       "path": "client/src/properties/config/propertiesNavigationHelpers.ts",
-      "blobSha": "51fe8f8bb3c4d1e31440bb202b6efbecdcd65995"
+      "blobSha": "f703d5e702166a936175fd56af299036b8586593"
     },
     {
       "path": "client/src/routes/AppRoutes.tsx",
-      "blobSha": "0b8c4d84ac2675e980f22f7ccc8593ed31d2ecf8"
+      "blobSha": "fb8e80c41b2080219c53ea2b3b734defdb3cff4b"
     },
     {
       "path": "client/src/routes/ErpRoutes.tsx",
-      "blobSha": "4414a56826b0d8ba83101face1f8c6827538df63"
+      "blobSha": "6a93452d400f279187c85e88bbc4d31ea6c68435"
     },
     {
       "path": "client/src/routes/PosRoutes.tsx",
-      "blobSha": "525d3770dff2f26742ed552e52c85ca0c816186c"
+      "blobSha": "d1f64a7b170f9d21d0e922439e96df7b48732fce"
     },
     {
       "path": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
-      "blobSha": "ff198ffa1aa7cf3bf6579d83e56c758ebdee17b9"
+      "blobSha": "864d245feb4ff27d51912fb199d0e864aa091940"
     },
     {
       "path": "shared/accessControlV2.ts",
@@ -77,10 +77,10 @@
   ],
   "summary": {
     "frontendLiteralOccurrences": 309,
-    "frontendUniqueLiteralPaths": 271,
+    "frontendUniqueLiteralPaths": 272,
     "frontendDynamicOccurrences": 1,
     "factoryPageKeys": 62,
-    "propertiesNavigationPaths": 39,
+    "propertiesNavigationPaths": 40,
     "factoryPermissionKeys": 84,
     "erpFeatureKeys": 21,
     "policyActions": 13,
@@ -98,7 +98,7 @@
     },
     {
       "source": "client/src/app/PropertiesRoutes.tsx",
-      "literalOccurrences": 56,
+      "literalOccurrences": 57,
       "dynamicOccurrences": 1,
       "paths": [
         "/properties/account-groups",
@@ -153,6 +153,7 @@
         "/properties/suppliers/:id/edit",
         "/properties/suppliers/:supplierId/proformas",
         "/properties/tracking",
+        "/properties/transaction-journal",
         "/properties/transfer",
         "/properties/voucher-detail/:voucherId",
         "/properties/vouchers",
@@ -339,7 +340,7 @@
     },
     {
       "source": "client/src/routes/ErpRoutes.tsx",
-      "literalOccurrences": 42,
+      "literalOccurrences": 41,
       "dynamicOccurrences": 0,
       "paths": [
         "/",
@@ -779,6 +780,7 @@
     "/properties/suppliers/:id/edit",
     "/properties/suppliers/:supplierId/proformas",
     "/properties/tracking",
+    "/properties/transaction-journal",
     "/properties/transfer",
     "/properties/voucher-detail/:voucherId",
     "/properties/vouchers",

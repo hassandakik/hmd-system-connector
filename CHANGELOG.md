@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.9 - ERP page removal evidence
+
+- Reproduced the static inventory at ERP main `c3075cd073182cd25f30f5bada7c5667e4dc8aad` (ERP 3.22.8, PR #4109). The ERP removed the unused Account Transfer and Bale Ledger pages and the `/git`, `/mock-git`, `/containers-otw` and `/mock-containers-otw` aliases; the Containers OTW page catalog entry now lists `/`. Main also added the `/properties/transaction-journal` navigation path and moved `GET /labels/hmd-:slug.jpg` behind a session, active-company scope and `mod_factory`. All 2,651 operations remain disabled; no runtime permissions changed.
+
+## 0.4.8 - EUR wallet route evidence
+
+- Reproduced the static inventory at ERP `2f8c3f082e3175656060af091492ee77fba01884` after integrating the EUR wallet funding route from main. The new route remains unclassified pending review. All 2,651 operations remain disabled.
+
+## 0.4.7 - Shared stock and retail route evidence
+
+- Reproduced the ERP #3992 static inventory at `6ed6d61af30f66edfd226453a2dffbd27171a7dd` after integrating main. The shared stock POST and two retail online order routes are unclassified pending review. All 2,650 operations remain disabled. No runtime permissions changed.
+
+## 0.4.6 - Factory Bale Ledger navigation evidence
+
+- Reproduced the static inventory at ERP `9e9e4c2db4cfd8269784acd88616e7d7e2665f4a` after the Factory Bale Ledger shortcut and offline validation updates in ERP #3992. All 2,647 operations remain disabled. The 15 new report routes still await review.
+
+## 0.4.5 - Navigation and offline report audit
+
+- Refresh static evidence against ERP `1e4ca1b858165ad184bbf316371d6adbddbbc3c0` for PR #3992 after integrating offline mode. The 15 added GET routes remain unclassified and disabled pending review. No runtime permissions or tools changed.
+
+## 0.4.4 - ERP navigation audit refresh
+
+- Reproduce the static ERP inventory at `371213a8b22ecd969d1cfc2b0f3a9edcc4b04f12` for ERP PR #3992. Refresh navigation source hashes and update the static evidence references. The operation inventory remains disabled and unchanged in scope.
+
 ## 0.4.3 - ERP audit evidence refresh
 
 - Refresh the pinned ERP static evidence to `019a3d7d16b4183f8d6c3ca66a47a2d6510fb7f3` (ERP main 3.10.1, which merged ERP PR #3957) so the ERP-side compatibility gate reconciles with current ERP main. Regenerated with the existing deterministic builders; `npm run audit:erp` reproduces it.
