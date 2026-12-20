@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.9 - ERP page removal evidence
+
+- Reproduced the static inventory at ERP main `c3075cd073182cd25f30f5bada7c5667e4dc8aad` (ERP 3.22.8, PR #4109). The ERP removed the unused Account Transfer and Bale Ledger pages and the `/git`, `/mock-git`, `/containers-otw` and `/mock-containers-otw` aliases; the Containers OTW page catalog entry now lists `/`. Main also added the `/properties/transaction-journal` navigation path and moved `GET /labels/hmd-:slug.jpg` behind a session, active-company scope and `mod_factory`. All 2,651 operations remain disabled; no runtime permissions changed.
+
 ## 0.4.8 - EUR wallet route evidence
 
 - Reproduced the static inventory at ERP `2f8c3f082e3175656060af091492ee77fba01884` after integrating the EUR wallet funding route from main. The new route remains unclassified pending review. All 2,651 operations remain disabled.
