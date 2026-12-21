@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "productionEnabled": false,
   "defaultDecision": "deny",
-  "erpReadsSha256": "461ccf834b3845966ba0645c971d7576a393bea9204b2cf6bbaffa02a6a9021b",
+  "erpReadsSha256": "00c80ceb9d22766a5693d9f6d605931618220b606ae077b8e72d27211e08cc0a",
   "operationPolicySha256": "f8d7543d2191138c04d109510e04f3a401f649aa9f6b1a8821154d218c474970",
   "entries": [
     ["erp.accounts:view","erp.accounts:view","deny"],

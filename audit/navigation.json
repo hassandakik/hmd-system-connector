@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "e8fb0b1a739343fb3d53cd8e842e8872c8ca6dd9",
+  "erpCommit": "0b63068eadfc984fd88bf81cd3d2dd1c3cae4731",
   "sources": [
     {
       "path": "client/src/App.tsx",
@@ -36,7 +36,7 @@
     },
     {
       "path": "client/src/routes/ErpRoutes.tsx",
-      "blobSha": "14a79ccb4a2c8d85bd355b8556d188e463c7adc9"
+      "blobSha": "6a93452d400f279187c85e88bbc4d31ea6c68435"
     },
     {
       "path": "client/src/routes/PosRoutes.tsx",
@@ -44,7 +44,7 @@
     },
     {
       "path": "client/src/routes/erpStockReportAndAdminRoutes.tsx",
-      "blobSha": "ff4fee2515bf9e83a1c98f8426dc6fa1aa810e0b"
+      "blobSha": "864d245feb4ff27d51912fb199d0e864aa091940"
     },
     {
       "path": "shared/accessControlV2.ts",

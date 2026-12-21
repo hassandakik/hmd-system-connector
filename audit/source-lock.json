@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "erpRepository": "hassandakik/ERP-FACTORY-SYSTEM",
-  "erpCommit": "e8fb0b1a739343fb3d53cd8e842e8872c8ca6dd9",
+  "erpCommit": "0b63068eadfc984fd88bf81cd3d2dd1c3cae4731",
   "sources": [
     {
       "path": "config/route-access-manifest.json",
@@ -25,7 +25,7 @@
     },
     {
       "path": "shared/permissions-v2-page-catalog.json",
-      "blobSha": "ee109a3a75e9164340c664c7dbe07815432dc6d2"
+      "blobSha": "6c14187ff2d82f983ace6c105e0712cb3f94701f"
     }
   ],
   "summary": {
@@ -77,7 +77,7 @@
       "UNSUBSCRIBE": 1
     },
     "pages": 94,
-    "pagePaths": 217,
+    "pagePaths": 212,
     "pageActions": 340,
     "pagesByArea": {
       "erp": 43,

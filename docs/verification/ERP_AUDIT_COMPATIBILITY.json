@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "staticAuditCommit": "e8fb0b1a739343fb3d53cd8e842e8872c8ca6dd9",
+  "staticAuditCommit": "0b63068eadfc984fd88bf81cd3d2dd1c3cae4731",
   "operationContractReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "phase5Coverage": {
     "pageReadActions": 142,
@@ -148,13 +148,13 @@
       "phase": "phase7",
       "path": "server/routes/fiscal-transfers/executeStockTransferCreate.ts",
       "contractBlob": "0b417cbed50a37672a1ef06f60ca00cae0363cf8",
-      "staticBlob": "ff681a433b63dbf909287b164fc5f2d4338271c4"
+      "staticBlob": "66eaa93e556e982fb55e9196e0d467fe06baa862"
     },
     {
       "phase": "phase7",
       "path": "server/services/inventory/createStockTransfer.ts",
       "contractBlob": "3477a107b67e582baebb37db0f1937569b0626e9",
-      "staticBlob": "cd0dad901c6303b09024bacdbe251abf746319e0"
+      "staticBlob": "a79600fbda7ad86599eaaa7409badfcdfc794732"
     },
     {
       "phase": "phase7",
@@ -178,7 +178,7 @@
       "phase": "phase8",
       "path": "server/services/accounting/voucherReversal.ts",
       "contractBlob": "03e9d8d73a875158992a37bc714d2d27d0bddbb2",
-      "staticBlob": "149de93b800cf2abf49109df78127b2a858c6443"
+      "staticBlob": "dbe58129fc087e429905258f6af3e5f2fadbd25d"
     },
     {
       "phase": "phase8",
