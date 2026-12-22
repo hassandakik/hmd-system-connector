@@ -1,9 +1,9 @@
 import type { Actor, Intent, Json, MaybePromise, SecurityCrypto } from "../security/index.mjs";
 import type { McpToolDefinition } from "../mcp/index.mjs";
 export const ERP_COMMIT:string;
-export type FactoryReadKey="production_read"|"bale_read"|"pressing_read"|"dispatch_read"|"invoice_preview_read"|"sacks_read"|"attendance_read"|"bonus_read";
+export type FactoryReadKey="proforma_read"|"production_read"|"bale_read"|"pressing_read"|"dispatch_read"|"invoice_preview_read"|"sacks_read"|"attendance_read"|"bonus_read";
 export type FactoryWriteKey="pressing_confirm"|"attendance_set";
-export type FactorySensitiveKey="production_end"|"bale_batch_create"|"pressing_finalize"|"dispatch_ride"|"invoice_generate"|"sacks_move"|"bonus_pay";
+export type FactorySensitiveKey="trip_invoice"|"proforma_create"|"production_end"|"bale_batch_create"|"pressing_finalize"|"dispatch_ride"|"invoice_generate"|"sacks_move"|"bonus_pay";
 export type FactoryKey=FactoryReadKey|FactoryWriteKey|FactorySensitiveKey;
 export type FactoryPlan={readonly companyId:number;readonly operation:FactoryWriteKey|FactorySensitiveKey;readonly request:Json;readonly effect:Json};
 export type FactoryBlockedCode="invalid_state"|"invalid_worker"|"invalid_product"|"invalid_account"|"insufficient_stock"|"insufficient_mix"|"stale_revision"|"duplicate_source"|"missing_scan_evidence"|"closed_period"|"unsupported_workflow"|"dependent_records"|"unverified_cost"|"payroll_conflict"|"already_paid"|"ambiguous_reference"|"historical_attendance"|"too_many_rows";

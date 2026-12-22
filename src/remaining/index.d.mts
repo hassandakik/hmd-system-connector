@@ -1,9 +1,9 @@
 import type { Actor, Intent, Json, MaybePromise, SecurityCrypto } from "../security/index.mjs";
 import type { McpToolDefinition } from "../mcp/index.mjs";
 export const ERP_COMMIT:string;
-export type RemainingReadKey="retail_item"|"retail_sale"|"pos_draft"|"stock_count"|"rental_unit"|"rental_payment"|"employee"|"customer"|"supplier"|"user_permissions"|"company";
+export type RemainingReadKey="page_permissions"|"payroll_run"|"rental_position"|"retail_item"|"retail_sale"|"pos_draft"|"stock_count"|"rental_unit"|"rental_payment"|"employee"|"customer"|"supplier"|"user_permissions"|"company";
 export type RemainingWriteKey="draft_create"|"draft_update"|"rental_note"|"employee_department";
-export type RemainingSensitiveKey="retail_sale_post"|"erp_pos_post"|"retail_return"|"draft_delete"|"count_finalize"|"rental_receive"|"rental_reverse"|"customer_retire"|"supplier_retire"|"permission_revoke";
+export type RemainingSensitiveKey="payroll_draft"|"guarantee_receive"|"retail_sale_post"|"erp_pos_post"|"retail_return"|"draft_delete"|"count_finalize"|"rental_receive"|"rental_reverse"|"customer_retire"|"supplier_retire"|"permission_revoke";
 export type RemainingKey=RemainingReadKey|RemainingWriteKey|RemainingSensitiveKey;
 export type RemainingPlan={readonly companyId:number;readonly operation:RemainingWriteKey|RemainingSensitiveKey;readonly request:Json;readonly effect:Json};
 export type RemainingBlockedCode="invalid_state"|"invalid_account"|"invalid_location"|"invalid_item"|"insufficient_stock"|"stale_revision"|"duplicate_source"|"closed_period"|"unsupported_currency"|"unsupported_workflow"|"dependent_records"|"unverified_evidence"|"shift_closed"|"discount_approval_required"|"refund_exceeds_original"|"protected_member"|"access_denied"|"too_many_rows";

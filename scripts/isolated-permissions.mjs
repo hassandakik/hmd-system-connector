@@ -100,6 +100,15 @@ export function validateReads(contracts, operations) {
 // The original attendance, Retail and draft adapters enforce page/assignment
 // checks internally. Every new company-wide binding also has host feature gates.
 const moduleGates = [
+  [["mod_factory", "page_factory_production", "fld_cost_price", "tab_invoicing_proformas", "fld_proforma_price"], "proforma_read"],
+  [["mod_factory", "page_factory_production", "fld_cost_price", "tab_invoicing_proformas", "fld_proforma_price"], "proforma_create"],
+  [["mod_factory", "page_factory_production", "fld_cost_price"], "trip_invoice"],
+  [["mod_properties"], "rental_position"],
+  [["mod_properties"], "guarantee_receive"],
+  [["mod_erp", "page_payroll"], "payroll_run"],
+  [["mod_erp", "page_payroll"], "payroll_draft"],
+  [["mod_settings", "page_settings"], "page_permissions"],
+
   [[], "attendance_read attendance_set retail_item retail_sale pos_draft stock_count draft_create draft_update draft_delete"],
   [["mod_factory","page_factory_production"], "production_read bale_read pressing_read dispatch_read production_end dispatch_ride pressing_confirm"],
   [["mod_factory","page_factory_production","act_bulk_operations"], "bale_batch_create"],
@@ -134,7 +143,7 @@ function validateModules(rules) {
       }
     }
   }
-  assert.equal(ids.size, 59);
+  assert.equal(ids.size, 71);
   for (const id of rules.keys()) if (/^phase(9|10)\./.test(id)) assert(ids.has(id), id);
 }
 

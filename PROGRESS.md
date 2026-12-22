@@ -1,5 +1,9 @@
 # Development progress
 
+## 0.36.0 - Isolated ERP module coverage
+
+Add eight operations for customer proformas, consolidated invoices, rental positions, deposit receipts, payroll and page permissions. Extend existing operations with device evidence, multi-period landlord receipts, Retail pricing and split refunds, paired cash journals and LAN sale capture. See [module coverage](docs/MODULES.md) for supported cases and limits. All production grants remain disabled.
+
 ## 2026-12-22 isolated ERP extensions
 
 Add historical-rate payments and receipts, ZMW purchase valuation, signed USD workbooks, explicit catalog additions, parent supplier payments and charged historical corrections. See [ERP operations](docs/ERP_OPERATIONS.md) for limits and required permissions. Production remains disabled.
@@ -14,7 +18,7 @@ ERP base 5a48dff5, connector evidence base 060f63c4. This earlier verification u
 | --- | --- | --- |
 | 1 | Security and core engine | Implemented in isolation. See the [host and permission evidence](docs/SECURITY.md#isolated-erp-host). |
 | 2 | ERP business operations | Implemented the [isolated ERP contracts](docs/ERP_OPERATIONS.md). Broad parity and specialized workflows remain unqualified. |
-| 3 | Factory, Retail, POS and Properties | Implemented [42 bounded module workflows](docs/MODULES.md) in isolation. Physical evidence uses a test provider. Full qualification remains in Phase 5. |
+| 3 | Factory, Retail, POS and Properties | Implemented [50 bounded module workflows](docs/MODULES.md) in isolation. Physical evidence uses synthetic events on PostgreSQL. Full qualification remains in Phase 5. |
 | 4 | Reports, automation and ChatGPT | Implemented [approved report delivery, scheduled jobs and client discovery](docs/OWNER_REPORTS.md) in isolation. Live installation remains unverified. |
 | 5 | Verification and CI | The [0.35.0 matrix](docs/verification/ERP_INTEGRATION_0_35_0.json) passed all 20 applicable suites on PostgreSQL 18.7 after 99 migrations. The unsupported PostgreSQL 16 target is excluded. All 277 connector tests passed. [Package checks](docs/PHASE14_PACKAGING.md) passed. Final hosted checks and workspace qualification remain separate gates. |
 
@@ -22,7 +26,7 @@ The original technical stage numbers below identify historical milestones, packa
 
 ## Technical milestone history
 
-Target: v1.0.0. Current development version: v0.35.0 (Phases 5–14 in progress).
+Target: v1.0.0. Current development version: v0.36.0 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -36,8 +40,8 @@ Progress counts delivered development milestones out of 15, not production readi
 | 6. Purchasing and Excel imports | Ordinary multi-PO import and separate linked Properties-to-ERP multi-source-PO import have bounded canonical PostgreSQL bindings; broader currencies and workflows pending |
 | 7. Tracking and inventory | Ten ordinary contracts plus dedicated linked first-receipt and uncharged historical-reversal contracts have canonical isolated PostgreSQL bindings; broader permissions and lifecycle parity remain open |
 | 8. Accounting and financial operations | All eleven contracts have canonical isolated PostgreSQL bindings; ordinary USD mutations have exact approval, rollback, concurrency, replay and read-back evidence; broader accounting scope remains pending |
-| 9. Factory operations | 17 isolated bindings including pressing, dispatch and bonus posting. Device certification and broader workflows remain open. |
-| 10. Retail, POS and remaining modules | 25 isolated bindings including cash sale, return, count finalization, local landlord rent, parties, employees and permission revocation. See [scope](docs/MODULES.md). |
+| 9. Factory operations | 20 isolated bindings including pressing, dispatch and bonus posting. Device certification and broader workflows remain open. |
+| 10. Retail, POS and remaining modules | 30 isolated bindings including cash sale, return, count finalization, local landlord rent, parties, employees and permission revocation. See [scope](docs/MODULES.md). |
 | 11. Reporting and business intelligence | Canonical history metadata and fourteen current-state source bindings remain distinct from generated reports; one fixed USD ledger-account period report now runs through the canonical source, snapshot, renderer, quality gate, encrypted store and private XLSX download on migrated PostgreSQL; broader financial/period BI remains pending |
 | 12. Automation and advanced workflows | Canonical authorization plus fenced durable interval/cron claims, completion, retry, DST-safe next-run calculation and revocation disablement verified; external delivery remains pending |
 | 13. Security and comprehensive testing | Repeatable native matrix passes 17/17 applicable canonical PostgreSQL suites after all 84 migrations on disposable PostgreSQL 18; one PostgreSQL 16 compatibility case is explicitly skipped; broader ERP/client/load/security certification remains pending |

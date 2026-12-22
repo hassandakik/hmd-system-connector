@@ -2,6 +2,8 @@
 
 Private-access ERP connector foundation, developed in this repository and intended to run inside the existing HMD application service. The package is not published to npm. Phase 1 contains no live integration, credentials, financial records, MCP transport or executable ERP actions.
 
+See [module coverage](docs/MODULES.md) for the 0.36.0 isolated host, permissions and evidence requirements.
+
 ## Development
 
 Use Node.js 22 or 24 and npm. Run `npm ci`, then `npm run verify` (strict typecheck, build, tests and project consistency checks). `npm run build` emits the library to `dist/`. The CI workflow runs the same checks on both supported Node major versions.

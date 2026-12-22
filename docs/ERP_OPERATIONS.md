@@ -1,6 +1,6 @@
 # Owner Phase 2 — ERP business operations
 
-The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.35.0. See the [integration matrix](verification/ERP_INTEGRATION_0_35_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
+The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.36.0. See the [integration matrix](verification/ERP_INTEGRATION_0_36_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
 
 | Domain | Descriptors | MCP tools | Supported operations |
 | --- | ---: | ---: | --- |
@@ -9,7 +9,7 @@ The paired ERP branch implements the isolated ERP contracts below. A trusted tes
 | Inventory | 20 | 28 | Tracking, stock and charge reads, tracking edits, transfers, adjustments, offloads, linked receipts and bounded reversals |
 | Accounting | 17 | 23 | Statements, trial balance, vouchers, FX, reconciliation, journals, payments, receipts and approved reversals |
 
-These 111 ERP tools are joined by 76 Factory and remaining module tools. The 16 separate bulk reporting descriptors are covered by [owner Phase 4](OWNER_REPORTS.md). Historical stage numbers in operation IDs are stable API identifiers.
+These 111 ERP tools are joined by 92 Factory and remaining module tools. The 16 separate bulk reporting descriptors are covered by [owner Phase 4](OWNER_REPORTS.md). Historical stage numbers in operation IDs are stable API identifiers.
 
 ## Lookup and export contract
 
@@ -50,7 +50,7 @@ On a retry after restart, the security transaction locks the employee and compan
 
 The ERP host fixture uses synthetic browser sessions, a migrated loopback database and the real OAuth and MCP handlers. The purchase fixture uses the public registry with synthetic identity. These fixtures exercise different boundaries. The historical audit remains pinned. The new mapping records source blobs separately so a page or route alone cannot authorize a tool.
 
-## Approved extensions in 0.35.0
+## Approved extensions in version 0.35
 
 - Ordinary purchases accept USD and ZMW. ZMW requires a company quote effective on the import date, explicit currency on every line and USD base valuation. Signed USD rows require allowNegativeQuantities and positive order totals.
 - Request newItems by row and unit of measure or newAliases by row and target stock ID. Both people need stock page access and the corresponding create or edit permission. Only explicit, positive, named rows qualify. No catalog changes happen during preview.
