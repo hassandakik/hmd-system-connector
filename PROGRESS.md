@@ -1,5 +1,9 @@
 # Development progress
 
+## Coverage plan Phase 4 verification
+
+286 connector tests and 20 applicable synthetic ERP suites passed. One PostgreSQL version case was excluded. See [review](docs/verification/PHASE4_REVIEW.md), [matrix](docs/verification/PHASE4_MATRIX.json) and [page audit](audit/coverage-review.json). Full workflow parity and repository-wide CI remain open. No rollout or change to the original 15 milestone count.
+
 ## 0.37.0 - Financial reports, export files and scheduled approvals
 
 The isolated host supports all 22 canonical Report Builder sources, history and the published account-period workbook. Table exports support JSON, XLSX and PDF. Reviewers and requesters have separate private queues. The packaged worker prepares approval requests, sends count-only alerts and preserves occurrence keys across retries. No production jobs, public links or external notifications were enabled. See [report coverage](docs/OWNER_REPORTS.md).
