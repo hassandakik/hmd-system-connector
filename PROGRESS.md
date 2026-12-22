@@ -1,5 +1,9 @@
 # Development progress
 
+## Coverage plan Phase 6 launch preparation
+
+[Isolated rollout controls](docs/PHASE15_ROLLOUT.md) and the [pilot matrix](docs/verification/PHASE6_PILOT_MATRIX.json) cover read-only staging, fresh consent, revoked membership and latched shutdown. All 20 applicable suites passed. PostgreSQL 16 remains excluded. Full parity, private client acceptance, repository certification, backup and restore evidence and launch approval remain open. No production activation.
+
 ## Coverage plan Phase 5 private clients
 
 The locked 0.37.0 archive loaded all 27 exports offline. Discovery and tool-list checks are available. [Native client acceptance](docs/PRIVATE_CLIENT_ACCEPTANCE.md) remains pending for both ChatGPT and Claude. Production remains disabled.
