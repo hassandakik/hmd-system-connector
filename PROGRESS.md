@@ -1,5 +1,9 @@
 # Development progress
 
+## Linked property reads on the v0.38.0 host
+
+The [PostgreSQL matrix](docs/verification/LINKED_RENTAL_READS.json) passed all 20 applicable suites with PostgreSQL 16 excluded. The isolated modules suite checked the landlord’s own unit and transferred payment, rejection of linked writes and unsupported currencies. Published trees corresponding to the local revisions are ERP e81617fa0db55ccf651a78dfb2c1c2c8f734bd70 and connector c4b16755f2f4062910e291775d7cbb71f3cf36e7. No package schema or permission changes. Linked posting, full parity and production qualification remain open.
+
 ## v0.38.0 — Inventory queries and payroll deductions
 
 The [isolated matrix](docs/verification/ERP_INTEGRATION_0_38_0.json) passed all 20 applicable suites after 101 migrations. The isolated host has 196 operations, including 60 explicit ERP reads. The added tools use existing page grants. Full parity remains unverified. Production and native client activation remain off.
