@@ -44,7 +44,7 @@ export function validateReads(contracts, operations) {
   assert.equal(contracts.productionEnabled, false);
   assert(contracts.pairedSources.length > 0);
   for (const f of contracts.pairedSources) {
-    assert(/^(server|tests)\/[A-Za-z0-9/-]+(?:\.database\.test)?\.ts$/.test(f.path));
+    assert(/^(?:server\/[A-Za-z0-9/-]+|tests\/[A-Za-z0-9/-]+(?:\.(?:database\.)?test)?)\.ts$/.test(f.path));
     assert(/^[a-f0-9]{40}$/.test(f.blobSha));
   }
   // A narrower detail query must retain all of its parent page's gates.
@@ -148,6 +148,14 @@ function validateModules(rules) {
 }
 
 const reportScopes = {
+  "phase11.report.hmd_report_intercompany_links": ["accounting.intercompany", "erp.accounts"],
+  "phase11.report.hmd_report_manual_inputs": ["reports.builder", "erp.analytics"],
+  "phase11.report.hmd_report_property_payments": ["properties.payments", "properties.payments"],
+  "phase11.report.hmd_report_sp_offloads": ["purchasing.supplier_partner", "erp.containers"],
+  "phase11.report.hmd_report_voucher_lines": ["accounting.entries", "erp.vouchers"],
+  "phase11.report.hmd_report_fx_closing": ["accounting.fx", "erp.accounts"],
+  "phase11.report.hmd_report_statement": ["accounting.statement", "erp.accounts"],
+  "phase11.report.hmd_report_balances": ["accounting.balances", "erp.accounts"],
   "phase11.report.hmd_report_history": ["reports.builder", "erp.analytics"],
   "phase11.report.hmd_report_account_period": ["accounting.period_report", "erp.accounts"],
   "phase11.report.hmd_report_erp_logistics": ["logistics.erp", "erp.containers"],

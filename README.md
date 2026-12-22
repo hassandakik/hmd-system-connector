@@ -2,7 +2,7 @@
 
 Private-access ERP connector foundation, developed in this repository and intended to run inside the existing HMD application service. The package is not published to npm. Phase 1 contains no live integration, credentials, financial records, MCP transport or executable ERP actions.
 
-See [module coverage](docs/MODULES.md) for the 0.36.0 isolated host, permissions and evidence requirements.
+See [module coverage](docs/MODULES.md) and [reports and scheduled jobs](docs/OWNER_REPORTS.md) for the 0.37.0 isolated host, approvals and evidence requirements.
 
 ## Development
 
@@ -63,7 +63,7 @@ The package exports `hmd-system-connector/inventory` for isolated, explicit stor
 
 The package exports `hmd-system-connector/accounting` for isolated statement pages, trial balance, ordinary USD voucher detail, recorded FX and reconciliation reads; approval-controlled ordinary USD journals, receipts, payments, append-only exact voucher reversal and exact cash/bank reconciliation match/void. See [scope and blockers](docs/PHASE8_ACCOUNTING.md), [source evidence](audit/phase8-accounting.json) and [focused tests](docs/verification/PHASE8_ACCOUNTING.json). Eleven contracts produce up to 23 conditional tools. All eleven have fail-closed canonical ERP bindings verified through the public connector entry point on migrated disposable PostgreSQL. The mutation subset is ordinary local USD only; multi-currency, specialized/linked workflows, statement import/export and broader reporting parity remain open.
 
-Phase 11 keeps three different claims separate: report-history metadata, fourteen canonical current-state Report Builder source readers, and generated financial reports. The first bounded generated report is a fixed reviewed USD ledger-account period report. Its ERP adapter runs the canonical source and published template through the snapshot, renderer, quality gate, encrypted private store and authorized XLSX download path, then places the exact bytes in the connector's short-lived actor/company-scoped vault. See [scope and remaining blockers](docs/PHASE11_REPORTING.md) and [PostgreSQL evidence](docs/verification/PHASE11_FINANCIAL_REPORT_POSTGRES.json).
+The isolated host covers report history, 22 canonical sources and a separate published workbook. The private automation/worker export supports scheduled approval preparation and count-only alerts. The first bounded generated report is a fixed reviewed USD ledger-account period report. Its ERP adapter runs the canonical source and published template through the snapshot, renderer, quality gate, encrypted private store and authorized XLSX download path, then places the exact bytes in the connector's short-lived actor/company-scoped vault. See [scope and remaining blockers](docs/PHASE11_REPORTING.md) and [PostgreSQL evidence](docs/verification/PHASE11_FINANCIAL_REPORT_POSTGRES.json).
 
 ## Phase 9 — Factory operations foundation (v0.9.0 development)
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.37.0 - Financial reports, export files and scheduled approvals
+
+The isolated host supports all 22 canonical Report Builder sources, history and the published account-period workbook. Table exports support JSON, XLSX and PDF. Reviewers and requesters have separate private queues. The packaged worker prepares approval requests, sends count-only alerts and preserves occurrence keys across retries. No production jobs, public links or external notifications were enabled. See [report coverage](docs/OWNER_REPORTS.md).
+
 ## 0.36.0 - Isolated ERP module coverage
 
 Add eight operations for customer proformas, consolidated invoices, rental positions, deposit receipts, payroll and page permissions. Extend existing operations with device evidence, multi-period landlord receipts, Retail pricing and split refunds, paired cash journals and LAN sale capture. See [module coverage](docs/MODULES.md) for supported cases and limits. All production grants remain disabled.

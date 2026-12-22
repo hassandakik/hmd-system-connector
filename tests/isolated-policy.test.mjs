@@ -16,9 +16,9 @@ test("every page action has an ERP permission and denies direct dispatch", () =>
 
 test("isolated registration requires a distinct operation review and exact preview rights", () => {
   validatePolicy(policy);
-  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 182);
-  assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 53);
-  assert.equal(policy.operations.filter(r => r.id.startsWith("phase11.")).length, 16);
+  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 190);
+  assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 61);
+  assert.equal(policy.operations.filter(r => r.id.startsWith("phase11.")).length, 24);
 });
 
 test("duplicate operations, weaker previews, misrouted grants and bulk reads fail closed", () => {

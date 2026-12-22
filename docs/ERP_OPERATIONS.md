@@ -1,6 +1,6 @@
 # Owner Phase 2 — ERP business operations
 
-The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.36.0. See the [integration matrix](verification/ERP_INTEGRATION_0_36_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
+The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.37.0. See the [integration matrix](verification/ERP_INTEGRATION_0_37_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
 
 | Domain | Descriptors | MCP tools | Supported operations |
 | --- | ---: | ---: | --- |
@@ -9,7 +9,7 @@ The paired ERP branch implements the isolated ERP contracts below. A trusted tes
 | Inventory | 20 | 28 | Tracking, stock and charge reads, tracking edits, transfers, adjustments, offloads, linked receipts and bounded reversals |
 | Accounting | 17 | 23 | Statements, trial balance, vouchers, FX, reconciliation, journals, payments, receipts and approved reversals |
 
-These 111 ERP tools are joined by 92 Factory and remaining module tools. The 16 separate bulk reporting descriptors are covered by [owner Phase 4](OWNER_REPORTS.md). Historical stage numbers in operation IDs are stable API identifiers.
+These 111 ERP tools are joined by 92 Factory and remaining module tools. The 24 separate bulk reporting descriptors are covered by [owner Phase 4](OWNER_REPORTS.md). Historical stage numbers in operation IDs are stable API identifiers.
 
 ## Lookup and export contract
 

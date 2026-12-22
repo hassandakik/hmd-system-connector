@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "version": "0.36.0",
+  "version": "0.37.0",
   "pack": {
-    "files": 73,
-    "compressedBytes": 107983,
-    "unpackedBytes": 538884,
-    "sha1": "69ebc1279661d74e22c0e2dee350b57ff132c7c1",
-    "sha256": "1036ed95a33d0f73964ac47a9cc131dbbd4a7e3f746628dde2a50d6fb1e9aa08",
-    "sha512": "9aKUdFz00hqV3T77CORx+WTDdy1CG3h4hLfAaBhp8/9zAdar4dCKhbVYr4y2P8kJg2NTyQCKi/yA+48TvDSrlA=="
+    "files": 78,
+    "compressedBytes": 116759,
+    "unpackedBytes": 620814,
+    "sha1": "d32357f64bdb8e7b96473c618e6e18dbcaeabd91",
+    "sha256": "4b583ae7edf3e50e0d99fb8a505da1dcd696b3adb73c964885012b8ddf39a77a",
+    "sha512": "cdbd2XVuTxBVaQkyVtulHPRHIJp89Bxpcw+VjwD2U0JxKSgf7BRa0y5jFVtGG5Y2qCSsQSNMZQixwIQy30ArHw=="
   },
   "isolatedInstall": {
     "freshProject": true,
-    "declaredExports": 26,
+    "declaredExports": 27,
     "allExportImports": "passed",
     "defaultEmpty": "passed",
     "productionRefusal": "passed"

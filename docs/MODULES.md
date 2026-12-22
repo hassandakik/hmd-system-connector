@@ -1,6 +1,6 @@
 # Owner Phase 3 — isolated module integration
 
-Version 0.36.0 pairs 20 Factory and 30 other operations with the isolated ERP host. The 23 reads, 6 writes and 21 sensitive workflows produce 71 descriptors and 92 public tools with every grant selected. Sensitive actions require preview, preparation and separate execution. The full isolated registry has 182 descriptors. Empty grants expose zero tools. Production remains disabled.
+Version 0.36.0 pairs 20 Factory and 30 other operations with the isolated ERP host. The 23 reads, 6 writes and 21 sensitive workflows produce 71 descriptors and 92 public tools with every grant selected. Sensitive actions require preview, preparation and separate execution. The 0.37.0 registry includes 190 descriptors after the report expansion. Empty grants expose zero tools. Production remains disabled.
 
 ## Boundaries
 

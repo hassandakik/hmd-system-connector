@@ -1,5 +1,9 @@
 # Development progress
 
+## 0.37.0 - Financial reports, export files and scheduled approvals
+
+The isolated host supports all 22 canonical Report Builder sources, history and the published account-period workbook. Table exports support JSON, XLSX and PDF. Reviewers and requesters have separate private queues. The packaged worker prepares approval requests, sends count-only alerts and preserves occurrence keys across retries. No production jobs, public links or external notifications were enabled. See [report coverage](docs/OWNER_REPORTS.md).
+
 ## 0.36.0 - Isolated ERP module coverage
 
 Add eight operations for customer proformas, consolidated invoices, rental positions, deposit receipts, payroll and page permissions. Extend existing operations with device evidence, multi-period landlord receipts, Retail pricing and split refunds, paired cash journals and LAN sale capture. See [module coverage](docs/MODULES.md) for supported cases and limits. All production grants remain disabled.
@@ -26,7 +30,7 @@ The original technical stage numbers below identify historical milestones, packa
 
 ## Technical milestone history
 
-Target: v1.0.0. Current development version: v0.36.0 (Phases 5–14 in progress).
+Target: v1.0.0. Current development version: v0.37.0 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -42,8 +46,8 @@ Progress counts delivered development milestones out of 15, not production readi
 | 8. Accounting and financial operations | All eleven contracts have canonical isolated PostgreSQL bindings; ordinary USD mutations have exact approval, rollback, concurrency, replay and read-back evidence; broader accounting scope remains pending |
 | 9. Factory operations | 20 isolated bindings including pressing, dispatch and bonus posting. Device certification and broader workflows remain open. |
 | 10. Retail, POS and remaining modules | 30 isolated bindings including cash sale, return, count finalization, local landlord rent, parties, employees and permission revocation. See [scope](docs/MODULES.md). |
-| 11. Reporting and business intelligence | Canonical history metadata and fourteen current-state source bindings remain distinct from generated reports; one fixed USD ledger-account period report now runs through the canonical source, snapshot, renderer, quality gate, encrypted store and private XLSX download on migrated PostgreSQL; broader financial/period BI remains pending |
-| 12. Automation and advanced workflows | Canonical authorization plus fenced durable interval/cron claims, completion, retry, DST-safe next-run calculation and revocation disablement verified; external delivery remains pending |
+| 11. Reporting and business intelligence | All 22 canonical sources exercised on synthetic PostgreSQL fixtures. Table exports and history support Excel and PDF. The pinned template retains validated XLSX delivery. |
+| 12. Automation and advanced workflows | Durable isolated worker, local calendar windows, bounded retries, alert thresholds and private approval queues. Live scheduler and provider qualification remain deferred. |
 | 13. Security and comprehensive testing | Repeatable native matrix passes 17/17 applicable canonical PostgreSQL suites after all 84 migrations on disposable PostgreSQL 18; one PostgreSQL 16 compatibility case is explicitly skipped; broader ERP/client/load/security certification remains pending |
 | 14. Plugin packaging and installation | v0.32.0 private tarball passed disposable local installation and all 24 entry-point imports with production disabled; no ChatGPT/workspace installation occurred and eligible workspace/identity matrix verification remains pending |
 | 15. Production rollout | Observe-only pilot, controlled expansion and rollback runbook prepared; execution not authorized |
