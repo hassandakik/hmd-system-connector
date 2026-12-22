@@ -58,7 +58,7 @@ function normalizePurchaseSheet(rows,request){
   mcpAssert(Array.isArray(r)&&r.length===header.length&&r.every(rowText),"invalid_purchase_sheet");
   if(r.every(s=>!s.trim()))continue;
   const o=Object.fromEntries(fields.map((f,j)=>[f,r[j].trim()]));
-  mcpAssert(o.containerNumber===request.containerNumber&&(!o.currency||o.currency==="USD"),"unsupported_purchase_scope");
+  mcpAssert(o.containerNumber===request.containerNumber&&(o.currency===request.currency||(!o.currency&&request.currency==="USD")),"unsupported_purchase_scope");
   if(o.chargeType||o.chargeAmount){
    mcpAssert(!o.poNumber&&!o.barcode&&!o.itemName&&!o.quantity&&!o.rate&&(!o.supplierCode||supplierCode===null||o.supplierCode===supplierCode)&&names.every(n=>!o[n]),"invalid_purchase_charge");
    const n=aliases.get(key(o.chargeType??""));
@@ -72,7 +72,9 @@ function normalizePurchaseSheet(rows,request){
   mcpAssert(supplierCode===o.supplierCode,"supplier_mismatch");
   const code=o.barcode.toUpperCase();
   mcpAssert(!barcodes.has(code),"duplicate_purchase_barcode");barcodes.add(code);
-  const qty=decimal(o.quantity,3),rate=decimal(o.rate,4);
+  const negative=o.quantity.startsWith("-");
+  mcpAssert(!negative||(request.allowNegativeQuantities===true&&request.currency==="USD"&&Object.hasOwn(request,"supplierId")),"unsupported_purchase_quantity");
+  const qty=decimal(negative?o.quantity.slice(1):o.quantity,3),rate=decimal(o.rate,4);
   mcpAssert(qty>0n,"unsupported_purchase_quantity");
   // quantity (3 decimals) * rate (4 decimals) -> cents, round half up.
   const amount=(qty*rate+50000n)/100000n;
@@ -80,12 +82,12 @@ function normalizePurchaseSheet(rows,request){
    const value=cents(o[n]);
    if(value!==0n){mcpAssert(!chargeRow,"invalid_purchase_charge");itemCharge=true;charges[n]+=value}
   }
-  total+=amount;
-  items.push({row:i+1,poNumber:o.poNumber,barcode:o.barcode,itemName:o.itemName,quantity:fixed(qty,3),rate:fixed(rate,4),lineTotal:fixed(amount)});
+  total+=negative?-amount:amount;
+  items.push({row:i+1,poNumber:o.poNumber,barcode:o.barcode,itemName:o.itemName,quantity:(negative?"-":"")+fixed(qty,3),rate:fixed(rate,4),lineTotal:(negative&&amount?"-":"")+fixed(amount)});
  }
  mcpAssert(items.length>0&&supplierCode!==null,"invalid_purchase_sheet");
  const extra=charges.freight+charges.surcharge+charges.fumigation+charges.documentCharges+charges.otherCharges-charges.discount;
- mcpAssert(total+extra>0n,"invalid_purchase_money");
+ mcpAssert(total>0n&&total+extra>0n,"invalid_purchase_money");
  return mcpFreeze({supplierCode,items,charges:Object.fromEntries(names.map(n=>[n,fixed(charges[n])])),itemsTotal:fixed(total),chargesTotal:extra<0n?"-"+fixed(-extra):fixed(extra),grandTotal:fixed(total+extra)});
 }
 export { limits, names, cents, money, fixed, decodeCsvText, normalizePurchaseSheet };

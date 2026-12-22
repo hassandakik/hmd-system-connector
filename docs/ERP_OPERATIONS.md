@@ -1,6 +1,6 @@
 # Owner Phase 2 — ERP business operations
 
-The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.34.0. See the [integration matrix](verification/ERP_INTEGRATION_0_34_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
+The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.35.0. See the [integration matrix](verification/ERP_INTEGRATION_0_35_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
 
 | Domain | Descriptors | MCP tools | Supported operations |
 | --- | ---: | ---: | --- |
@@ -50,4 +50,12 @@ On a retry after restart, the security transaction locks the employee and compan
 
 The ERP host fixture uses synthetic browser sessions, a migrated loopback database and the real OAuth and MCP handlers. The purchase fixture uses the public registry with synthetic identity. These fixtures exercise different boundaries. The historical audit remains pinned. The new mapping records source blobs separately so a page or route alone cannot authorize a tool.
 
-The implemented scope excludes arbitrary page execution, unrestricted account access, guessed historical FX, multi-currency writes, parent-paid freight, implicit item creation, negative-quantity imports and special linked corrections or charged receipt reversals. Existing financial and stock guards continue to reject unsupported cases. These limits matter when evaluating full ERP parity. The Factory, Retail, POS and Properties workflows belong to owner Phase 3. Report generation, bulk delivery and automation belong to Phase 4. Full regression, client interoperability, independent sign-off and CI belong to Phase 5. Production rollout requires separate approval.
+## Approved extensions in 0.35.0
+
+- Ordinary purchases accept USD and ZMW. ZMW requires a company quote effective on the import date, explicit currency on every line and USD base valuation. Signed USD rows require allowNegativeQuantities and positive order totals.
+- Request newItems by row and unit of measure or newAliases by row and target stock ID. Both people need stock page access and the corresponding create or edit permission. Only explicit, positive, named rows qualify. No catalog changes happen during preview.
+- Linked USD imports can request parentPayment for freight, surcharge, fumigation and document charges. This posts a new supplier payment from the named parent cash ledger under additional voucher permissions. Never select charges already paid or prepaid. The child receives the full landed value once.
+- Payments and receipts accept a configured ZMW, CDF, CFA, XOF, EUR or AUD display currency against USD. The submitted exchangeRate must match the effective company quote during preview and execution.
+- Historical GIT reversals require verified original and inverse journals. A separate charge journal requires confirmedLocalChargeCorrection and localChargeEvidence. Historical periodic reversals also require periodicVersion and confirmedErroneousCharges. They retire verified liability vouchers, preserve subsequent movements and may create negative stock. Real payments, unsupported capitalized charges, unproven settlement variances and unresolved dependencies remain blocked. Ordinary charged container offloads use the existing reversal service.
+
+No live tool has been granted. Other currency pairs, automated prepaid reclassification and arbitrary changes to linked trades remain outside these contracts.

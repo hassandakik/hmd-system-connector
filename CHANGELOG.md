@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.35.0 - Approved ERP extensions
+
+Add historical-rate payments and receipts, ZMW purchase valuation, signed USD workbooks, explicit catalog additions, parent supplier payments and charged historical corrections. See [ERP operations](docs/ERP_OPERATIONS.md) for limits and required permissions. Production remains disabled.
+
 ## 0.34.0 - Scoped ERP details and Properties history
 
 - Add isolated host policy coverage for ten lookups and five exports. Permit ledger-linked historical rent evidence without a cash account only when it carries no voucher. Keep posted receipts and reversals subject to account and voucher checks.

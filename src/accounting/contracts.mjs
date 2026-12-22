@@ -18,8 +18,8 @@ const totals=closedObject({openingDebit:amount,openingCredit:amount,periodDebit:
 const voucher=closedObject({companyId:id,voucherId:id,revision,voucherType,businessDate:day,currency:choice("USD"),status:choice("posted","draft","retired"),isReversal:{type:"boolean"},sourceModule:choice("ERP"),effectiveDate:day,total:amount,lines:array(line,100,2)});
 const recon=closedObject({companyId:id,statementId:id,statementLineId:id,accountKind:choice("ledger","bank"),accountId:id,currency,statementAmount:amount,revision,status:choice("unmatched","matched"),matchId:id,voucherEntryId:id,voucherId:id,entryAmount:amount,entryCurrency:currency,entryLive:{type:"boolean"}},["companyId","statementId","statementLineId","accountKind","accountId","currency","statementAmount","revision","status"]);
 const journalReq=closedObject({businessDate:day,currency:choice("USD"),clientReference:text(64),reason,lines:array(line,100,2)});
-const cashReq=closedObject({businessDate:day,currency:choice("USD"),clientReference:text(64),reason,cashAccountKind:choice("ledger","bank"),cashAccountId:id,counterpartKind:targetKind,counterpartId:id,amount});
-const postingEffect=closedObject({companyId:id,revision,periodRevision:revision,businessDate:day,effectiveDate:day,currency:choice("USD"),voucherType,sourceModule:choice("ERP"),sourceKey:revision,total:amount,lines:array(line,100,2)});
+const cashReq=closedObject({businessDate:day,currency:choice("USD","ZMW","CDF","CFA","XOF","EUR","AUD"),clientReference:text(64),reason,cashAccountKind:choice("ledger","bank"),cashAccountId:id,counterpartKind:targetKind,counterpartId:id,amount,exchangeRate:text(21)},["businessDate", "currency", "clientReference", "reason", "cashAccountKind", "cashAccountId", "counterpartKind", "counterpartId", "amount"]);
+const postingEffect=closedObject({companyId:id,revision,periodRevision:revision,businessDate:day,effectiveDate:day,currency:choice("USD","ZMW","CDF","CFA","XOF","EUR","AUD"),voucherType,sourceModule:choice("ERP"),sourceKey:revision,total:amount,lines:array(line,100,2),exchangeRate:text(21),baseTotal:text(24)},["companyId", "revision", "periodRevision", "businessDate", "effectiveDate", "currency", "voucherType", "sourceModule", "sourceKey", "total", "lines"]);
 const reverseEffect=closedObject({companyId:id,revision,periodRevision:revision,businessDate:day,effectiveDate:day,currency:choice("USD"),voucherType,sourceModule:choice("ERP"),sourceKey:revision,total:amount,lines:array(line,100,2),original:voucher});
 const matchEffect=closedObject({companyId:id,revision,periodRevision:revision,statementId:id,statementLineId:id,accountKind:choice("ledger","bank"),accountId:id,currency,statementAmount:amount,voucherEntryId:id,voucherId:id,entryAmount:amount,entryCurrency:currency,entryLive:{type:"boolean"},before:choice("unmatched"),after:choice("matched"),ledgerDigest:revision});
 const voidEffect=closedObject({companyId:id,revision,periodRevision:revision,statementId:id,statementLineId:id,accountKind:choice("ledger","bank"),accountId:id,currency,statementAmount:amount,voucherEntryId:id,voucherId:id,entryAmount:amount,entryCurrency:currency,entryLive:{type:"boolean"},matchId:id,before:choice("matched"),after:choice("voided"),ledgerDigest:revision});
@@ -30,8 +30,8 @@ const specs=Object.freeze({
  fx_rate_read:{resource:"erp.accounts",action:"view",read:true,request:closedObject({fromCurrency:currency,toCurrency:currency,asOf:day}),output:closedObject({companyId:id,fromCurrency:currency,toCurrency:currency,asOf:day,effectiveDate:day,rate:text(24),revision}),description:"Read the canonical recorded exchange rate for the exact pair as of a specified date, not a market quote."},
  reconciliation_read:{resource:"erp.accounts",action:"view",read:true,request:closedObject({statementLineId:id}),output:recon,description:"Read the authorized reconciliation state of one imported bank or cash statement line."},
  journal_post:{resource:"erp.vouchers",action:"create",request:journalReq,effect:postingEffect,description:"Post an ordinary balanced USD journal after independent approval."},
- receipt_post:{resource:"erp.vouchers",action:"create",request:cashReq,effect:postingEffect,description:"Post an ordinary single-counterparty USD receipt after independent approval."},
- payment_post:{resource:"erp.vouchers",action:"create",request:cashReq,effect:postingEffect,description:"Post an ordinary single-counterparty USD payment after independent approval."},
+ receipt_post:{resource:"erp.vouchers",action:"create",request:cashReq,effect:postingEffect,description:"Post an ordinary single-counterparty USD or approved local currency receipt after independent approval."},
+ payment_post:{resource:"erp.vouchers",action:"create",request:cashReq,effect:postingEffect,description:"Post an ordinary single-counterparty USD or approved local currency payment after independent approval."},
  voucher_reverse:{resource:"erp.vouchers",action:"reverse",request:closedObject({voucherId:id,expectedRevision:revision,businessDate:day,reason}),effect:reverseEffect,description:"Append an exact reversal of a posted ordinary USD voucher; no deletion or account override."},
  reconciliation_match:{resource:"erp.accounts",action:"edit",request:closedObject({statementLineId:id,voucherEntryId:id,expectedRevision:revision,reason}),effect:matchEffect,description:"Approve an exact native-currency statement-line match to an eligible live book entry without ledger posting."},
  reconciliation_void:{resource:"erp.accounts",action:"edit",request:closedObject({statementLineId:id,matchId:id,expectedRevision:revision,reason}),effect:voidEffect,description:"Approve voiding one existing reconciliation match without changing ledger postings."}
@@ -64,7 +64,8 @@ function requestFor(k,v){
  if(r.reason)clean(r.reason);
  if(k==="fx_rate_read"){curr(r.fromCurrency);curr(r.toCurrency);require(r.fromCurrency!==r.toCurrency)}
  if(k==="journal_post")linesTotal(r.lines);
- if(k==="payment_post"||k==="receipt_post"){require(money(r.amount)>0n&&(r.cashAccountKind!==r.counterpartKind||r.cashAccountId!==r.counterpartId))}
+ if(k==="payment_post"||k==="receipt_post"){require(r.currency==="USD"?r.exchangeRate===undefined:scaled(r.exchangeRate,6)>0n);
+ require(money(r.amount)>0n&&(r.cashAccountKind!==r.counterpartKind||r.cashAccountId!==r.counterpartId))}
  return r;
 }
 function checkVoucher(v,companyId){require(v.companyId===companyId&&mcpId(v.revision),"access_denied");date(v.businessDate);date(v.effectiveDate);if(v.status==="posted")require(linesTotal(v.lines)===money(v.total),"invalid_request");else{money(v.total);for(const l of v.lines){require(money(l.amount)>0n);clean(l.narration,true)}}return v}
@@ -97,6 +98,14 @@ function verifyEffect(k,raw,companyId,r){
   return p;
  }
  require(p.businessDate===r.businessDate&&p.effectiveDate===r.businessDate&&mcpId(p.sourceKey)&&linesTotal(p.lines)===money(p.total),"approval_conflict");
+ if(k!=="voucher_reverse"){
+  require(r.currency===p.currency&&r.exchangeRate===p.exchangeRate,"approval_conflict");
+  if(r.currency==="USD")require(p.baseTotal===undefined,"approval_conflict");
+  else {
+   const rate=scaled(r.exchangeRate,6),base=scaled(p.baseTotal,6);
+   require(base>0n&&base===(money(r.amount)*10000000000n+rate/2n)/rate,"approval_conflict");
+  }
+ }
  if(k==="voucher_reverse"){
   const orig=checkVoucher(p.original,companyId);
   require(orig.status==="posted"&&orig.isReversal===false&&orig.voucherId===r.voucherId&&orig.revision===r.expectedRevision&&orig.businessDate<=r.businessDate&&orig.effectiveDate<=r.businessDate&&orig.voucherType===p.voucherType&&money(orig.total)===money(p.total),"approval_conflict");
