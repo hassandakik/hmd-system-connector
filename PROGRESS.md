@@ -22,7 +22,7 @@ The original technical stage numbers below identify historical milestones, packa
 
 ## Technical milestone history
 
-Target: v1.0.0. Current development version: v0.34.0 (Phases 5–14 in progress).
+Target: v1.0.0. Current development version: v0.35.0 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 

@@ -154,7 +154,7 @@ for (const result of currentMatrix.results) {
   assert.equal(result.failureTail,null);
   assert.match(result.outputSha256,/^[a-f0-9]{64}$/);
 }
-console.log('Current ERP matrix validated for '+pkg.version+' with 19 passing suites and one PostgreSQL 16 exclusion.');
+console.log('Current ERP matrix validated for '+pkg.version+' with 20 passing suites and one PostgreSQL 16 exclusion.');
 const linkedReceiptEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_RECEIPT_POSTGRES.json'));
 assert.equal(linkedReceiptEvidence.connectorVersion,'0.32.0');
 assert.equal(linkedReceiptEvidence.database.migrationsApplied.count,84);
