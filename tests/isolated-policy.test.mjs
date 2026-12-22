@@ -16,7 +16,7 @@ test("every page action has an ERP permission and denies direct dispatch", () =>
 
 test("isolated registration requires a distinct operation review and exact preview rights", () => {
   validatePolicy(policy);
-  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 190);
+  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 196);
   assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 61);
   assert.equal(policy.operations.filter(r => r.id.startsWith("phase11.")).length, 24);
 });
@@ -42,8 +42,8 @@ test("duplicate operations, weaker previews, misrouted grants and bulk reads fai
 test("all isolated ERP reads require source evidence, page guards and separately authorized exports", () => {
   const review = read("isolated-erp-reads");
   validateReads(review, policy.operations);
-  assert.equal(review.bindings.filter(b => b.action === "view").length, 32);
-  assert.equal(review.bindings.filter(b => b.action === "export").length, 22);
+  assert.equal(review.bindings.filter(b => b.action === "view").length, 35);
+  assert.equal(review.bindings.filter(b => b.action === "export").length, 25);
   for (const mutate of [
     b => b.features = b.features.filter(key => key !== "exp_excel"),
     b => b.additionalResources.push("unknown"),

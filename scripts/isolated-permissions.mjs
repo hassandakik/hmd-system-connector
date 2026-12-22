@@ -65,6 +65,13 @@ export function validateReads(contracts, operations) {
     const id = "phase5." + b.name;
     const r = registered.get(id);
     assert(r && registered.delete(id), id);
+    if (["stock_groups","group_articles","item_aliases"].includes(b.key)) {
+      const base = contracts.bindings.find(v => v.key === (b.key==="item_aliases"?"aliases":"stock") && v.action===b.action);
+      assert(base && base.pageId===b.pageId && base.features.every(k=>b.features.includes(k)) && b.features.includes("mod_inventory"),id);
+      assert.equal(b.parent, {stock_groups:null,group_articles:"stockGroupId",item_aliases:"stockItemId"}[b.key]);
+      assert.equal(b.routeId,b.key==="stock_groups"?"GET /api/stock-groups#1":base.routeId);
+      assert.deepEqual(b.fields,b.key==="stock_groups"?["code","name"]:base.fields);
+    }
     if (details.has(b.key)) {
       const [base, parent] = details.get(b.key);
       const header = contracts.bindings.find(v => v.key === base && v.action === b.action);

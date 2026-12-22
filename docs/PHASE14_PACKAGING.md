@@ -1,6 +1,6 @@
 # Phase 14 — isolated client packaging
 
-For the current 0.37.0 isolated integration, see [report and worker contracts](OWNER_REPORTS.md). The earlier evidence below retains its original scope.
+For the current 0.38.0 isolated integration, see [report and worker contracts](OWNER_REPORTS.md). The earlier evidence below retains its original scope.
 
 Version 0.33.0 was built and packed into a private tarball, installed into a fresh temporary Node project outside the repository, and imported through all 26 declared package entry points. The installed package preserved the default-empty foundation metadata and production-disabled boundaries. This was only a disposable local package test; nothing was installed into ChatGPT or a user workspace.
 

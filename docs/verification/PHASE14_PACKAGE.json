@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "0.37.0",
+  "version": "0.38.0",
   "pack": {
     "files": 78,
-    "compressedBytes": 116759,
-    "unpackedBytes": 620814,
-    "sha1": "d32357f64bdb8e7b96473c618e6e18dbcaeabd91",
-    "sha256": "4b583ae7edf3e50e0d99fb8a505da1dcd696b3adb73c964885012b8ddf39a77a",
-    "sha512": "cdbd2XVuTxBVaQkyVtulHPRHIJp89Bxpcw+VjwD2U0JxKSgf7BRa0y5jFVtGG5Y2qCSsQSNMZQixwIQy30ArHw=="
+    "compressedBytes": 116910,
+    "unpackedBytes": 622790,
+    "sha1": "7697e73dfcb121618a1bbdc68e99961ed6376b93",
+    "sha256": "2292e6d70736e64ca8821ff1b5e3fa996a5726189cb73fcb93a08a4c6b24ba2c",
+    "sha512": "AGmgT5fveGFyeepPmyBrRCCgc66aKBc7Ccp25JTO0GgXDJPtgJtGgM9U0qlVO2acJVkSDISGp6V1Rs+7/lhhrQ=="
   },
   "isolatedInstall": {
     "freshProject": true,

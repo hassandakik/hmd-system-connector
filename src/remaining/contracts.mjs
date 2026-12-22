@@ -52,7 +52,7 @@ const specs=Object.freeze({
  rental_position:{resource:"properties.payments",action:"view",kind:"read",request:closedObject({contractId:id}),output:closedObject({...scoped,contractId:id,unitId:id,currency:usd,guarantee:amount,postedGuarantee:amount,linked:bool,prepaid:amount,advance:amount,allocations:array(closedObject({paymentId:id,date:day,amount,status:text(16),guarantee:bool,transferred:bool}),100)}),description:"Inspect the local contract guarantee, prepaid and advance ledger amounts and linked payment status."},
  guarantee_receive:{resource:"properties.payments",action:"create",kind:"sensitive",request:closedObject({contractId:id,unitId:id,expectedRevision:revision,paymentDate:day,accountId:id,amount,currency:usd,clientReference:text(64),reason}),financial:true,effect:closedObject({...effectBase,contractId:id,unitId:id,paymentDate:day,accountId:id,depositAccountId:id,amount,currency:usd,periodRevision:revision,journals}),description:"Receive one unpaid local guarantee to cash and Tenant Deposits. Rent stays unchanged."},
  payroll_run:{resource:"erp.payroll",action:"view",kind:"read",request:closedObject({runId:id}),output:closedObject({...scoped,runId:id,date:day,status:choice("DRAFT","PAID"),items:array(payLine,100,1),total:amount}),description:"Inspect a scoped payroll run and reconcile deductions and net pay."},
- payroll_draft:{resource:"erp.payroll",action:"create",kind:"sensitive",request:closedObject({date:day,employeeIds:array(id,100,1),clientReference:text(64),reason}),financial:true,effect:closedObject({...effectBase,date:day,items:array(payLine,100,1),total:amount,status:choice("DRAFT")}),description:"Prepare a salary-only USD payroll draft for selected employees without issuing payments."},
+ payroll_draft:{resource:"erp.payroll",action:"create",kind:"sensitive",request:closedObject({date:day,employeeIds:array(id,100,1),deductions:array(closedObject({employeeId:id,deduction:amount,payrollDeduction:amount}),100,1),clientReference:text(64),reason},["date","employeeIds","clientReference","reason"]),financial:true,effect:closedObject({...effectBase,date:day,items:array(payLine,100,1),total:amount,status:choice("DRAFT")}),description:"Prepare a USD payroll draft with optional per-employee deductions for selected employees without issuing payments."},
  page_permissions:{resource:"system.settings",action:"view",kind:"read",request:closedObject({userId:source,pageId:text(120)}),output:closedObject({...scoped,userId:source,pageId:text(120),resource:text(120),actions:array(closedObject({action:text(60),allowed:bool}),60,1)}),description:"Inspect effective resource decisions for one reviewed page and member. Does not grant access."},
 
  retail_item:{resource:"retail.stock_items",action:"view",kind:"read",request:closedObject({variantId:id,locationId:id}),output:closedObject({...scoped,variantId:id,locationId:id,productId:id,sku:text(100),currency:usd,availableQuantity:quantity,unitPrice:amount,active:bool}),description:"Read an authorized retail variant at one location."},
@@ -165,7 +165,11 @@ function requestFor(k,v){
   for(const o of p.overrides??[])require(money(o.unitPrice)>0n&&p.items.some(x=>x.variantId===o.variantId));
   if(p.payments){validateParts(p.payments);require(p.payments[0].accountKind===p.paymentAccountKind&&p.payments[0].accountId===p.paymentAccountId)}
  }
- if(k==="payroll_draft")unique(p.employeeIds);
+ if(k==="payroll_draft"){
+  unique(p.employeeIds);
+  unique(p.deductions??[],x=>x.employeeId);
+  for(const d of p.deductions??[])require(p.employeeIds.includes(d.employeeId)&&money(d.deduction)+money(d.payrollDeduction)>0n);
+ }
  if(k==="guarantee_receive")require(money(p.amount)>0n);
  if(p.countEvidenceId)require(mcpOpaque(p.countEvidenceId));
  if(k==="rental_receive")require(money(p.amount)>0n);
@@ -204,7 +208,10 @@ function verifyEffect(k,v,companyId,r,actor){
  const p=effects.get(k).parse(v);require(p.companyId===companyId&&mcpId(p.revision)&&mcpId(p.sourceKey),"approval_conflict");
  if(r.expectedRevision)require(p.revision===r.expectedRevision,"approval_conflict");
  for(const key of ["locationId","shiftId","saleId","draftId","sessionId","countEvidenceId","unitId","contractId","ledgerRowId","accountId","paymentDate","employeeId","partyId","userId","notes","department"])if(Object.hasOwn(r,key))require(p[key]===r[key],"approval_conflict");
- if(k==="payroll_draft"){payroll(p);require(p.date===r.date&&sameSet(r.employeeIds,p.items.map(x=>x.employeeId))&&p.items.every(x=>money(x.net)===money(x.salary)&&money(x.net)>0n)&&p.sourceKey==="payroll-draft:"+companyId+":"+r.clientReference)}
+ if(k==="payroll_draft"){payroll(p);require(p.date===r.date&&sameSet(r.employeeIds,p.items.map(x=>x.employeeId))&&p.items.every(x=>{
+   const d=r.deductions?.find(row=>row.employeeId===x.employeeId);
+   return money(x.net)>0n&&money(x.deduction)===money(d?.deduction??"0.00")&&money(x.payrollDeduction)===money(d?.payrollDeduction??"0.00");
+ })&&p.sourceKey==="payroll-draft:"+companyId+":"+r.clientReference)}
  if(k==="guarantee_receive"){
  require(p.sourceKey==="guarantee:"+companyId+":"+r.clientReference&&money(p.amount)===money(r.amount)&&checkJournals(p.journals)===money(r.amount));
  exactAccountNet(p.journals,[["ledger:"+r.accountId,money(r.amount)],["ledger:"+p.depositAccountId,-money(r.amount)]]);

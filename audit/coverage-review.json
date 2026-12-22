@@ -3,10 +3,10 @@
   "parityVerified": false,
   "summary": {
     "actions": 340,
-    "explicitReads": 54,
+    "explicitReads": 60,
     "actionsWithExplicitReads": 30,
     "actionsWithoutSharedPrerequisite": 170,
-    "isolatedOperations": 190
+    "isolatedOperations": 196
   },
   "operationsOutsidePagePrerequisites": [
     "phase10.remaining.draft_delete.post",
@@ -758,14 +758,19 @@
       "permission": "erp.stock_items:view",
       "decision": "deny",
       "explicitReads": [
-        "hmd_erp_stock"
+        "hmd_erp_group_articles",
+        "hmd_erp_stock",
+        "hmd_erp_stock_groups"
       ],
       "sharedPrerequisites": [
         "phase5.hmd_erp_adjustment_lines",
         "phase5.hmd_erp_adjustments",
         "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_group_articles",
         "phase5.hmd_erp_item_adjustments",
-        "phase5.hmd_erp_stock"
+        "phase5.hmd_erp_item_aliases",
+        "phase5.hmd_erp_stock",
+        "phase5.hmd_erp_stock_groups"
       ]
     },
     {
@@ -797,15 +802,20 @@
       "permission": "erp.stock_items:export",
       "decision": "deny",
       "explicitReads": [
-        "hmd_erp_stock_export"
+        "hmd_erp_group_articles_export",
+        "hmd_erp_stock_export",
+        "hmd_erp_stock_groups_export"
       ],
       "sharedPrerequisites": [
         "phase11.report.hmd_report_stock_items",
         "phase5.hmd_erp_adjustment_lines_export",
         "phase5.hmd_erp_adjustments_export",
         "phase5.hmd_erp_aliases_export",
+        "phase5.hmd_erp_group_articles_export",
         "phase5.hmd_erp_item_adjustments_export",
-        "phase5.hmd_erp_stock_export"
+        "phase5.hmd_erp_item_aliases_export",
+        "phase5.hmd_erp_stock_export",
+        "phase5.hmd_erp_stock_groups_export"
       ]
     },
     {
@@ -816,14 +826,18 @@
         "hmd_erp_adjustment_lines",
         "hmd_erp_adjustments",
         "hmd_erp_aliases",
-        "hmd_erp_item_adjustments"
+        "hmd_erp_item_adjustments",
+        "hmd_erp_item_aliases"
       ],
       "sharedPrerequisites": [
         "phase5.hmd_erp_adjustment_lines",
         "phase5.hmd_erp_adjustments",
         "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_group_articles",
         "phase5.hmd_erp_item_adjustments",
-        "phase5.hmd_erp_stock"
+        "phase5.hmd_erp_item_aliases",
+        "phase5.hmd_erp_stock",
+        "phase5.hmd_erp_stock_groups"
       ]
     },
     {
@@ -834,15 +848,19 @@
         "hmd_erp_adjustment_lines_export",
         "hmd_erp_adjustments_export",
         "hmd_erp_aliases_export",
-        "hmd_erp_item_adjustments_export"
+        "hmd_erp_item_adjustments_export",
+        "hmd_erp_item_aliases_export"
       ],
       "sharedPrerequisites": [
         "phase11.report.hmd_report_stock_items",
         "phase5.hmd_erp_adjustment_lines_export",
         "phase5.hmd_erp_adjustments_export",
         "phase5.hmd_erp_aliases_export",
+        "phase5.hmd_erp_group_articles_export",
         "phase5.hmd_erp_item_adjustments_export",
-        "phase5.hmd_erp_stock_export"
+        "phase5.hmd_erp_item_aliases_export",
+        "phase5.hmd_erp_stock_export",
+        "phase5.hmd_erp_stock_groups_export"
       ]
     },
     {
@@ -854,8 +872,11 @@
         "phase5.hmd_erp_adjustment_lines",
         "phase5.hmd_erp_adjustments",
         "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_group_articles",
         "phase5.hmd_erp_item_adjustments",
-        "phase5.hmd_erp_stock"
+        "phase5.hmd_erp_item_aliases",
+        "phase5.hmd_erp_stock",
+        "phase5.hmd_erp_stock_groups"
       ]
     },
     {
@@ -927,8 +948,11 @@
         "phase5.hmd_erp_adjustment_lines",
         "phase5.hmd_erp_adjustments",
         "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_group_articles",
         "phase5.hmd_erp_item_adjustments",
-        "phase5.hmd_erp_stock"
+        "phase5.hmd_erp_item_aliases",
+        "phase5.hmd_erp_stock",
+        "phase5.hmd_erp_stock_groups"
       ]
     },
     {
