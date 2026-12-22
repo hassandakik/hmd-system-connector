@@ -21,3 +21,7 @@ Broader linked rentals, tenant prepaid conversion, hardware and LAN behavior, an
 ## Attendance update
 
 After incorporating ERP change #3880, all 20 applicable suites passed again. See PHASE4_ATTENDANCE_MATRIX.json. The twelve reviewed additions in audit/attendance-exclusions.json are eight terminal protocol routes and four settings or machine-review routes. They remain outside the tool catalog. The paired ERP checker verifies the current manifests and reconstructs both historical hashes to detect any other change.
+
+## Verification after the architecture changes
+
+PHASE4_REFACTOR_MATRIX.json records the final transaction and policy code with 101 migrations. All 20 applicable suites passed. The ERP architecture comparison against a2c45b5d reported zero new findings after separating checks from transaction orchestration. Server type checking, lint of the changed services and company-scope validation passed. Repository-wide query review still reported 12 unresolved high-severity findings outside the connector. These results do not establish repository-wide CI success.
