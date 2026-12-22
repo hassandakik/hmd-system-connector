@@ -17,3 +17,7 @@ The connector verification checks origin, CSRF, PKCE, revoked tokens, cross-comp
 Run `node scripts/coverage-review.mjs` to regenerate the catalog comparison. The checked-in audit contains 340 page actions, all denied direct invocation. The 54 explicit read bindings map to 30 distinct actions. For 170 actions no isolated operation shares the exact resource and required permission. Even where permission keys overlap, multiple pages may reuse them and the operations can cover different workflows. The catalog base predates the paired verification trees. Full semantic parity remains unverified.
 
 Broader linked rentals, tenant prepaid conversion, hardware and LAN behavior, and live scheduling still require separate evidence. Preserve production defaults and approval gates. See PHASE4_MATRIX.json for the tested revisions and the PostgreSQL version exclusion.
+
+## Attendance update
+
+After incorporating ERP change #3880, all 20 applicable suites passed again. See PHASE4_ATTENDANCE_MATRIX.json. The twelve reviewed additions in audit/attendance-exclusions.json are eight terminal protocol routes and four settings or machine-review routes. They remain outside the tool catalog. The paired ERP checker verifies the current manifests and reconstructs both historical hashes to detect any other change.
