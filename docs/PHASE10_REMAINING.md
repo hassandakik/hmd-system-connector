@@ -73,3 +73,7 @@ The pinned source also exposes caller-transaction Retail pricing/posting/return 
 ## Verification
 
 The original focused connector execution remains 26/26 against the actual MCP/security registries and transactional memory services. The POS-draft, Retail stock-count and Retail sale fixtures add 2/2 public-entry cases each. The sale fixture proves exact canonical sale/return parity, minimized output, read-only state, current membership, named cost permission, V2 POS view, legacy page/module, company and location boundaries. ERP application TypeScript and the 17-suite Phase 13 matrix remain separate gates. See docs/verification/PHASE10_REMAINING.json, docs/verification/PHASE10_POSTGRES.json, docs/verification/PHASE10_RETAIL_STOCK_COUNT_POSTGRES.json and docs/verification/PHASE10_RETAIL_SALE_POSTGRES.json. Comprehensive CI and the other Phase 10 operations remain open; automatic workflows and production remain unchanged.
+
+### Linked rental reads in the isolated ERP host
+
+The existing rental_unit and rental_payment read schemas also cover the Properties company's own USD rows on linked or internal contracts. They return local ledger amounts and local account and voucher references only. Use rental_position to identify transfers and linked status. No destination records are joined, and no additional page grant is assigned. The local-only checks for notes, collections, guarantees and reversals still apply. This is an ERP binding change with unchanged package schemas and action mapping. It does not qualify cross-company posting.
