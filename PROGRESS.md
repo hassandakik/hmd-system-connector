@@ -1,5 +1,9 @@
 # Development progress
 
+## Rental billing on the isolated host — 2026-12-22
+
+The [PostgreSQL matrix](docs/verification/RENTAL_BILLING.json) passed all 20 applicable suites with PostgreSQL 16 excluded. The rental unit read shares the ERP schedule for unposted due months and includes payments allocated to future months as advances. The tested local trees correspond to ERP 01215e5c21406ece2c4ff58cbce1f421f1915e0a and connector 955e0d32fe30612dce8acbb65b2776130c8d1531. Linked financial posting and live client qualification remain open.
+
 ## Linked property reads on the v0.38.0 host
 
 The [PostgreSQL matrix](docs/verification/LINKED_RENTAL_READS.json) passed all 20 applicable suites with PostgreSQL 16 excluded. The isolated modules suite checked the landlord’s own unit and transferred payment, rejection of linked writes and unsupported currencies. Published trees corresponding to the local revisions are ERP e81617fa0db55ccf651a78dfb2c1c2c8f734bd70 and connector c4b16755f2f4062910e291775d7cbb71f3cf36e7. No package schema or permission changes. Linked posting, full parity and production qualification remain open.
