@@ -24,7 +24,32 @@ export function reviewCoverage() {
   assert.equal(mapped.length, reads.bindings.length);
   assert.equal(new Set(mapped).size, mapped.length);
   const matched = new Set(rows.flatMap(row => row.sharedPrerequisites));
+  const outside = policy.operations.filter(op => !matched.has(op.id));
+  // These operations have independent ERP checks. Never infer a broader page grant.
+  assert.deepEqual(outside.map(op => [op.id, op.permission, op.action, op.requires]).sort(), [
+    ["phase10.remaining.draft_delete.post", "retail.pos", "delete", "delete"],
+    ["phase10.remaining.draft_delete.preview", "retail.pos", "view", "delete"],
+    ["phase10.remaining.employee_department", "erp.payroll", "edit", "edit"]
+  ]);
+  const operations = policy.operations.map(op => {
+    assert.match(op.id, /^phase(?:[5-9]|10|11)\./);
+    const page = reads.bindings.find(binding => "phase5." + binding.name === op.id);
+    assert.equal(Boolean(page), op.id.startsWith("phase5."));
+    if (page) assert.equal(op.action, page.action);
+    const grants = new Set(["view", op.action, op.requires].map(action => op.permission + ":" + action));
+    for (const resource of page?.additionalResources ?? []) {
+      grants.add(resource + ":view");
+      grants.add(resource + ":" + op.action);
+    }
+    return {
+      id: op.id, requiredGrants: [...grants].sort(), features: page?.features ?? op.features ?? [],
+      reviewedRead: page?.routeId ?? null,
+      approvalGrantIfRequested: op.permission + ":approve"
+    };
+  });
+  assert.equal(new Set(operations.map(op => op.id)).size, policy.operations.length);
   return {
+    operations,
     catalogBase: reads.erpCommit,
     parityVerified: false,
     summary: {

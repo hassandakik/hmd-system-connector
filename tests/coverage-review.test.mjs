@@ -11,3 +11,17 @@ test("catalog evidence stays reproducible and cannot authorize direct page acces
   assert.ok(result.rows.some(row => row.sharedPrerequisites.length && !row.explicitReads.length));
   assert.ok(result.rows.some(row => row.explicitReads.includes("hmd_erp_customers") && row.id === "erp.parties:view"));
 });
+
+test("operation prerequisites distinguish previews, exports and conditional approval", () => {
+  const report = reviewCoverage();
+  const ops = new Map(report.operations.map(row => [row.id, row]));
+  assert.equal(ops.size, report.summary.isolatedOperations);
+  const preview = ops.get("phase10.remaining.draft_delete.preview");
+  assert.deepEqual(preview.requiredGrants, ["retail.pos:delete", "retail.pos:view"]);
+  assert.equal(preview.approvalGrantIfRequested, "retail.pos:approve");
+  assert.equal(preview.reviewedRead, null);
+  const customers = ops.get("phase5.hmd_erp_customers_export");
+  assert.deepEqual(customers.features, ["page_customers", "exp_excel"]);
+  assert.deepEqual(customers.requiredGrants, ["erp.customers:export", "erp.customers:view"]);
+  assert.equal(customers.reviewedRead, "GET /api/customers#1");
+});

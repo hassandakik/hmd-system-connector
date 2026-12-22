@@ -1,4 +1,2788 @@
 {
+  "operations": [
+    {
+      "id": "phase6.purchase.preview",
+      "requiredGrants": [
+        "erp.purchase_orders:import",
+        "erp.purchase_orders:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "act_import_data",
+        "act_bulk_operations",
+        "page_stock_otw",
+        "page_suppliers",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase6.purchase.post",
+      "requiredGrants": [
+        "erp.purchase_orders:import",
+        "erp.purchase_orders:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "act_import_data",
+        "act_bulk_operations",
+        "page_stock_otw",
+        "page_suppliers",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase6.purchase.linked.preview",
+      "requiredGrants": [
+        "erp.purchase_orders:import",
+        "erp.purchase_orders:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "act_import_data",
+        "act_bulk_operations",
+        "page_stock_otw",
+        "page_suppliers",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase6.purchase.linked.post",
+      "requiredGrants": [
+        "erp.purchase_orders:import",
+        "erp.purchase_orders:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "act_import_data",
+        "act_bulk_operations",
+        "page_stock_otw",
+        "page_suppliers",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase7.inventory.linked_receipt.preview",
+      "requiredGrants": [
+        "erp.containers:finalize",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.linked_receipt.post",
+      "requiredGrants": [
+        "erp.containers:finalize",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.linked_receipt_reversal.preview",
+      "requiredGrants": [
+        "erp.containers:reverse",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.linked_receipt_reversal.post",
+      "requiredGrants": [
+        "erp.containers:reverse",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.tracking_read",
+      "requiredGrants": [
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.stock_read",
+      "requiredGrants": [
+        "erp.inventory:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_location_inventory",
+        "page_stock_items"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.inventory:approve"
+    },
+    {
+      "id": "phase7.inventory.offload_charges_read",
+      "requiredGrants": [
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.tracking_update",
+      "requiredGrants": [
+        "erp.containers:edit",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.stock_transfer.preview",
+      "requiredGrants": [
+        "erp.stock_transfers:create",
+        "erp.stock_transfers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_location_inventory",
+        "act_transfer_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.stock_transfers:approve"
+    },
+    {
+      "id": "phase7.inventory.stock_transfer.post",
+      "requiredGrants": [
+        "erp.stock_transfers:create",
+        "erp.stock_transfers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_location_inventory",
+        "act_transfer_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.stock_transfers:approve"
+    },
+    {
+      "id": "phase7.inventory.stock_adjust.preview",
+      "requiredGrants": [
+        "erp.stock_items:edit",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_location_inventory",
+        "act_adjust_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase7.inventory.stock_adjust.post",
+      "requiredGrants": [
+        "erp.stock_items:edit",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_location_inventory",
+        "act_adjust_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase7.inventory.container_offload.preview",
+      "requiredGrants": [
+        "erp.containers:finalize",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.container_offload.post",
+      "requiredGrants": [
+        "erp.containers:finalize",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.offload_reverse.preview",
+      "requiredGrants": [
+        "erp.containers:reverse",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.offload_reverse.post",
+      "requiredGrants": [
+        "erp.containers:reverse",
+        "erp.containers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_containers",
+        "page_location_inventory",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase7.inventory.transfer_reverse.preview",
+      "requiredGrants": [
+        "erp.vouchers:reverse",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_vouchers",
+        "page_location_inventory",
+        "act_transfer_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase7.inventory.transfer_reverse.post",
+      "requiredGrants": [
+        "erp.vouchers:reverse",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_vouchers",
+        "page_location_inventory",
+        "act_transfer_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase7.inventory.adjustment_reverse.preview",
+      "requiredGrants": [
+        "erp.vouchers:reverse",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_vouchers",
+        "page_location_inventory",
+        "act_adjust_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase7.inventory.adjustment_reverse.post",
+      "requiredGrants": [
+        "erp.vouchers:reverse",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_inventory",
+        "page_vouchers",
+        "page_location_inventory",
+        "act_adjust_stock",
+        "fld_cost_price",
+        "fld_total_value"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.statement",
+      "requiredGrants": [
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase8.accounting.trial_balance",
+      "requiredGrants": [
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase8.accounting.voucher_read",
+      "requiredGrants": [
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.fx_rate_read",
+      "requiredGrants": [
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase8.accounting.reconciliation_read",
+      "requiredGrants": [
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase8.accounting.journal_post.preview",
+      "requiredGrants": [
+        "erp.vouchers:create",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "act_create_voucher",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.journal_post.post",
+      "requiredGrants": [
+        "erp.vouchers:create",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "act_create_voucher",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.receipt_post.preview",
+      "requiredGrants": [
+        "erp.vouchers:create",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "act_create_voucher",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.receipt_post.post",
+      "requiredGrants": [
+        "erp.vouchers:create",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "act_create_voucher",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.payment_post.preview",
+      "requiredGrants": [
+        "erp.vouchers:create",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "act_create_voucher",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.payment_post.post",
+      "requiredGrants": [
+        "erp.vouchers:create",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "act_create_voucher",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.voucher_reverse.preview",
+      "requiredGrants": [
+        "erp.vouchers:reverse",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.voucher_reverse.post",
+      "requiredGrants": [
+        "erp.vouchers:reverse",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "page_vouchers",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase8.accounting.reconciliation_match.preview",
+      "requiredGrants": [
+        "erp.accounts:edit",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase8.accounting.reconciliation_match.post",
+      "requiredGrants": [
+        "erp.accounts:edit",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase8.accounting.reconciliation_void.preview",
+      "requiredGrants": [
+        "erp.accounts:edit",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase8.accounting.reconciliation_void.post",
+      "requiredGrants": [
+        "erp.accounts:edit",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "mod_accounting",
+        "page_accounts",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase9.factory.attendance_read",
+      "requiredGrants": [
+        "factory.employees:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.employees:approve"
+    },
+    {
+      "id": "phase9.factory.attendance_set",
+      "requiredGrants": [
+        "factory.employees:edit",
+        "factory.employees:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.employees:approve"
+    },
+    {
+      "id": "phase10.remaining.retail_sale",
+      "requiredGrants": [
+        "retail.pos:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.pos_draft",
+      "requiredGrants": [
+        "retail.pos:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.stock_count",
+      "requiredGrants": [
+        "retail.stock_items:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.stock_items:approve"
+    },
+    {
+      "id": "phase10.remaining.draft_create",
+      "requiredGrants": [
+        "retail.pos:create",
+        "retail.pos:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.draft_update",
+      "requiredGrants": [
+        "retail.pos:edit",
+        "retail.pos:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.draft_delete.preview",
+      "requiredGrants": [
+        "retail.pos:delete",
+        "retail.pos:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.draft_delete.post",
+      "requiredGrants": [
+        "retail.pos:delete",
+        "retail.pos:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_history",
+      "requiredGrants": [
+        "erp.analytics:export",
+        "erp.analytics:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.analytics:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_account_period",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_erp_logistics",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_sp_logistics",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_factory_tracker",
+      "requiredGrants": [
+        "factory.containers:export",
+        "factory.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_agent_adjustments",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_erp_containers",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_factory_containers",
+      "requiredGrants": [
+        "factory.containers:export",
+        "factory.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_sp_containers",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_sp_prepayments",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_transporter_due",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_transporter_alloc",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_retail_sales",
+      "requiredGrants": [
+        "retail.pos:export",
+        "retail.pos:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_property_contracts",
+      "requiredGrants": [
+        "properties.contracts:export",
+        "properties.contracts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.contracts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_stock_items",
+      "requiredGrants": [
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_factory_bales",
+      "requiredGrants": [
+        "factory.bales:export",
+        "factory.bales:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.bales:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_customers",
+      "requiredGrants": [
+        "erp.customers:view"
+      ],
+      "features": [
+        "page_customers"
+      ],
+      "reviewedRead": "GET /api/customers#1",
+      "approvalGrantIfRequested": "erp.customers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_customers_export",
+      "requiredGrants": [
+        "erp.customers:export",
+        "erp.customers:view"
+      ],
+      "features": [
+        "page_customers",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/customers#1",
+      "approvalGrantIfRequested": "erp.customers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_suppliers",
+      "requiredGrants": [
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_suppliers"
+      ],
+      "reviewedRead": "GET /api/suppliers#1",
+      "approvalGrantIfRequested": "erp.suppliers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_proformas",
+      "requiredGrants": [
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_suppliers"
+      ],
+      "reviewedRead": "GET /api/suppliers/:supplierId/proformas#1",
+      "approvalGrantIfRequested": "erp.suppliers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_proformas_export",
+      "requiredGrants": [
+        "erp.suppliers:export",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_suppliers",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/suppliers/:supplierId/proformas#1",
+      "approvalGrantIfRequested": "erp.suppliers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_accounts",
+      "requiredGrants": [
+        "erp.accounts:view"
+      ],
+      "features": [
+        "page_accounts"
+      ],
+      "reviewedRead": "GET /api/ledger-accounts#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_accounts_export",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "page_accounts",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/ledger-accounts#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_banks",
+      "requiredGrants": [
+        "erp.accounts:view"
+      ],
+      "features": [
+        "page_accounts"
+      ],
+      "reviewedRead": "GET /api/bank-accounts#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_banks_export",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "page_accounts",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/bank-accounts#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_rates",
+      "requiredGrants": [
+        "erp.accounts:view"
+      ],
+      "features": [
+        "page_accounts"
+      ],
+      "reviewedRead": "GET /api/exchange-rates#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_rates_export",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "page_accounts",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/exchange-rates#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_vouchers",
+      "requiredGrants": [
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_vouchers",
+        "fld_account_balances"
+      ],
+      "reviewedRead": "GET /api/vouchers#1",
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_vouchers_export",
+      "requiredGrants": [
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_vouchers",
+        "fld_account_balances",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/vouchers#1",
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_optional",
+      "requiredGrants": [
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_optional_vouchers",
+        "page_vouchers",
+        "fld_account_balances"
+      ],
+      "reviewedRead": "GET /api/vouchers/optional#1",
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_sales",
+      "requiredGrants": [
+        "erp.analytics:view",
+        "erp.sales:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_sales_report",
+        "page_vouchers",
+        "fld_sell_price",
+        "mod_analytics"
+      ],
+      "reviewedRead": "GET /api/sales-report#1",
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_sales_export",
+      "requiredGrants": [
+        "erp.analytics:export",
+        "erp.analytics:view",
+        "erp.sales:export",
+        "erp.sales:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_sales_report",
+        "page_vouchers",
+        "fld_sell_price",
+        "mod_analytics",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/sales-report#1",
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_stock",
+      "requiredGrants": [
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/stock-items#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_stock_export",
+      "requiredGrants": [
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "exp_excel",
+        "exp_stock_report"
+      ],
+      "reviewedRead": "GET /api/stock-items#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_aliases",
+      "requiredGrants": [
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/stock-items/all-code-aliases#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_aliases_export",
+      "requiredGrants": [
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "exp_excel",
+        "exp_stock_report"
+      ],
+      "reviewedRead": "GET /api/stock-items/all-code-aliases#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_locations",
+      "requiredGrants": [
+        "erp.inventory:view"
+      ],
+      "features": [
+        "page_location_inventory"
+      ],
+      "reviewedRead": "GET /api/locations#1",
+      "approvalGrantIfRequested": "erp.inventory:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_locations_export",
+      "requiredGrants": [
+        "erp.inventory:export",
+        "erp.inventory:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "exp_excel",
+        "exp_stock_report"
+      ],
+      "reviewedRead": "GET /api/locations#1",
+      "approvalGrantIfRequested": "erp.inventory:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_inventory",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/inventory#1",
+      "approvalGrantIfRequested": "erp.inventory:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_inventory_export",
+      "requiredGrants": [
+        "erp.inventory:export",
+        "erp.inventory:view",
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "exp_excel",
+        "exp_stock_report"
+      ],
+      "reviewedRead": "GET /api/inventory#1",
+      "approvalGrantIfRequested": "erp.inventory:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_containers",
+      "requiredGrants": [
+        "erp.containers:view"
+      ],
+      "features": [
+        "page_containers"
+      ],
+      "reviewedRead": "GET /api/containers#1",
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_containers_export",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view"
+      ],
+      "features": [
+        "page_containers",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/containers#1",
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_purchases",
+      "requiredGrants": [
+        "erp.containers:view",
+        "erp.purchase_orders:view",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_stock_otw",
+        "page_containers",
+        "page_suppliers"
+      ],
+      "reviewedRead": "GET /api/purchase-orders/:id#1",
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_purchase_lines",
+      "requiredGrants": [
+        "erp.containers:view",
+        "erp.purchase_orders:view",
+        "erp.stock_items:view",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_stock_otw",
+        "page_containers",
+        "page_suppliers",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/purchase-orders/:id#1",
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_transfers",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_transfers:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_vouchers"
+      ],
+      "reviewedRead": "GET /api/stock-transfers#1",
+      "approvalGrantIfRequested": "erp.stock_transfers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_adjustments",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_items:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "page_vouchers"
+      ],
+      "reviewedRead": "GET /api/stock-adjustments#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_adjustments_export",
+      "requiredGrants": [
+        "erp.inventory:export",
+        "erp.inventory:view",
+        "erp.stock_items:export",
+        "erp.stock_items:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "page_vouchers",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/stock-adjustments#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_daybook",
+      "requiredGrants": [
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_daybook",
+        "page_vouchers",
+        "fld_account_balances"
+      ],
+      "reviewedRead": "GET /api/daybook#1",
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_daybook_export",
+      "requiredGrants": [
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_daybook",
+        "page_vouchers",
+        "fld_account_balances",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/daybook#1",
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_container_orders",
+      "requiredGrants": [
+        "erp.containers:view",
+        "erp.purchase_orders:view",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_stock_otw",
+        "page_containers",
+        "page_suppliers"
+      ],
+      "reviewedRead": "GET /api/containers/:id/purchase-orders#1",
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_container_orders_export",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view",
+        "erp.purchase_orders:export",
+        "erp.purchase_orders:view",
+        "erp.suppliers:export",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_stock_otw",
+        "page_containers",
+        "page_suppliers",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/containers/:id/purchase-orders#1",
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_journal",
+      "requiredGrants": [
+        "erp.accounts:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_vouchers",
+        "page_daybook",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance"
+      ],
+      "reviewedRead": "GET /api/vouchers/:id/entries#1",
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_journal_export",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_vouchers",
+        "page_daybook",
+        "fld_account_balances",
+        "fld_bank_balance",
+        "fld_customer_balance",
+        "fld_supplier_balance",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/vouchers/:id/entries#1",
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_ledger",
+      "requiredGrants": [
+        "erp.accounts:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_vouchers",
+        "page_accounts",
+        "fld_account_balances"
+      ],
+      "reviewedRead": "GET /api/vouchers/:id/entries#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_ledger_export",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_vouchers",
+        "page_accounts",
+        "fld_account_balances",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/vouchers/:id/entries#1",
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase9.factory.production_read",
+      "requiredGrants": [
+        "factory.production:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.production:approve"
+    },
+    {
+      "id": "phase9.factory.bale_read",
+      "requiredGrants": [
+        "factory.bales:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.bales:approve"
+    },
+    {
+      "id": "phase9.factory.pressing_read",
+      "requiredGrants": [
+        "factory.production:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.production:approve"
+    },
+    {
+      "id": "phase9.factory.dispatch_read",
+      "requiredGrants": [
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.invoice_preview_read",
+      "requiredGrants": [
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.sacks_read",
+      "requiredGrants": [
+        "factory.raw_stock:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.raw_stock:approve"
+    },
+    {
+      "id": "phase9.factory.bonus_read",
+      "requiredGrants": [
+        "factory.payroll:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_payroll",
+        "tab_workers_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.payroll:approve"
+    },
+    {
+      "id": "phase9.factory.production_end.preview",
+      "requiredGrants": [
+        "factory.production:finalize",
+        "factory.production:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.production:approve"
+    },
+    {
+      "id": "phase9.factory.production_end.post",
+      "requiredGrants": [
+        "factory.production:finalize",
+        "factory.production:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.production:approve"
+    },
+    {
+      "id": "phase9.factory.bale_batch_create.preview",
+      "requiredGrants": [
+        "factory.bales:create",
+        "factory.bales:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "act_bulk_operations"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.bales:approve"
+    },
+    {
+      "id": "phase9.factory.bale_batch_create.post",
+      "requiredGrants": [
+        "factory.bales:create",
+        "factory.bales:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "act_bulk_operations"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.bales:approve"
+    },
+    {
+      "id": "phase9.factory.dispatch_ride.preview",
+      "requiredGrants": [
+        "factory.customer_orders:finalize",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.dispatch_ride.post",
+      "requiredGrants": [
+        "factory.customer_orders:finalize",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.sacks_move.preview",
+      "requiredGrants": [
+        "factory.raw_stock:edit",
+        "factory.raw_stock:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.raw_stock:approve"
+    },
+    {
+      "id": "phase9.factory.sacks_move.post",
+      "requiredGrants": [
+        "factory.raw_stock:edit",
+        "factory.raw_stock:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.raw_stock:approve"
+    },
+    {
+      "id": "phase9.factory.bonus_pay.preview",
+      "requiredGrants": [
+        "factory.payroll:approve",
+        "factory.payroll:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_payroll",
+        "tab_workers_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.payroll:approve"
+    },
+    {
+      "id": "phase9.factory.bonus_pay.post",
+      "requiredGrants": [
+        "factory.payroll:approve",
+        "factory.payroll:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_payroll",
+        "tab_workers_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.payroll:approve"
+    },
+    {
+      "id": "phase10.remaining.retail_item",
+      "requiredGrants": [
+        "retail.stock_items:view"
+      ],
+      "features": [],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.stock_items:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_unit",
+      "requiredGrants": [
+        "properties.contracts:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.contracts:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_payment",
+      "requiredGrants": [
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase10.remaining.employee",
+      "requiredGrants": [
+        "erp.payroll:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.payroll:approve"
+    },
+    {
+      "id": "phase10.remaining.customer",
+      "requiredGrants": [
+        "erp.customers:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_customers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.customers:approve"
+    },
+    {
+      "id": "phase10.remaining.supplier",
+      "requiredGrants": [
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_suppliers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.suppliers:approve"
+    },
+    {
+      "id": "phase10.remaining.user_permissions",
+      "requiredGrants": [
+        "system.settings:view"
+      ],
+      "features": [
+        "mod_settings",
+        "page_settings"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "system.settings:approve"
+    },
+    {
+      "id": "phase10.remaining.company",
+      "requiredGrants": [
+        "system.settings:view"
+      ],
+      "features": [
+        "mod_settings",
+        "page_settings"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "system.settings:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_note",
+      "requiredGrants": [
+        "properties.contracts:edit",
+        "properties.contracts:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.contracts:approve"
+    },
+    {
+      "id": "phase10.remaining.employee_department",
+      "requiredGrants": [
+        "erp.payroll:edit",
+        "erp.payroll:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.payroll:approve"
+    },
+    {
+      "id": "phase10.remaining.customer_retire.preview",
+      "requiredGrants": [
+        "erp.customers:delete",
+        "erp.customers:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_customers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.customers:approve"
+    },
+    {
+      "id": "phase10.remaining.customer_retire.post",
+      "requiredGrants": [
+        "erp.customers:delete",
+        "erp.customers:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_customers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.customers:approve"
+    },
+    {
+      "id": "phase10.remaining.supplier_retire.preview",
+      "requiredGrants": [
+        "erp.suppliers:delete",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_suppliers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.suppliers:approve"
+    },
+    {
+      "id": "phase10.remaining.supplier_retire.post",
+      "requiredGrants": [
+        "erp.suppliers:delete",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_suppliers"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.suppliers:approve"
+    },
+    {
+      "id": "phase10.remaining.permission_revoke.preview",
+      "requiredGrants": [
+        "system.settings:manage_settings",
+        "system.settings:view"
+      ],
+      "features": [
+        "mod_settings",
+        "page_settings"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "system.settings:approve"
+    },
+    {
+      "id": "phase10.remaining.permission_revoke.post",
+      "requiredGrants": [
+        "system.settings:manage_settings",
+        "system.settings:view"
+      ],
+      "features": [
+        "mod_settings",
+        "page_settings"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "system.settings:approve"
+    },
+    {
+      "id": "phase10.remaining.retail_sale_post.preview",
+      "requiredGrants": [
+        "retail.pos:create",
+        "retail.pos:view"
+      ],
+      "features": [
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.retail_sale_post.post",
+      "requiredGrants": [
+        "retail.pos:create",
+        "retail.pos:view"
+      ],
+      "features": [
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.retail_return.preview",
+      "requiredGrants": [
+        "retail.pos:view",
+        "retail.pos:void"
+      ],
+      "features": [
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.retail_return.post",
+      "requiredGrants": [
+        "retail.pos:view",
+        "retail.pos:void"
+      ],
+      "features": [
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.pos:approve"
+    },
+    {
+      "id": "phase10.remaining.erp_pos_post.preview",
+      "requiredGrants": [
+        "erp.sales:create",
+        "erp.sales:view"
+      ],
+      "features": [
+        "mod_erp",
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase10.remaining.erp_pos_post.post",
+      "requiredGrants": [
+        "erp.sales:create",
+        "erp.sales:view"
+      ],
+      "features": [
+        "mod_erp",
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase9.factory.invoice_generate.preview",
+      "requiredGrants": [
+        "factory.customer_orders:finalize",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.invoice_generate.post",
+      "requiredGrants": [
+        "factory.customer_orders:finalize",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.pressing_confirm",
+      "requiredGrants": [
+        "factory.production:create",
+        "factory.production:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.production:approve"
+    },
+    {
+      "id": "phase10.remaining.count_finalize.preview",
+      "requiredGrants": [
+        "retail.stock_items:edit",
+        "retail.stock_items:view"
+      ],
+      "features": [
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price",
+        "act_bulk_operations"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.stock_items:approve"
+    },
+    {
+      "id": "phase10.remaining.count_finalize.post",
+      "requiredGrants": [
+        "retail.stock_items:edit",
+        "retail.stock_items:view"
+      ],
+      "features": [
+        "mod_pos",
+        "page_pos",
+        "fld_cost_price",
+        "act_bulk_operations"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "retail.stock_items:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_receive.preview",
+      "requiredGrants": [
+        "properties.payments:create",
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_receive.post",
+      "requiredGrants": [
+        "properties.payments:create",
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_reverse.preview",
+      "requiredGrants": [
+        "properties.payments:reverse",
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_reverse.post",
+      "requiredGrants": [
+        "properties.payments:reverse",
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase9.factory.pressing_finalize.preview",
+      "requiredGrants": [
+        "factory.production:finalize",
+        "factory.production:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.production:approve"
+    },
+    {
+      "id": "phase9.factory.pressing_finalize.post",
+      "requiredGrants": [
+        "factory.production:finalize",
+        "factory.production:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.production:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_inventory",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/inventory#1",
+      "approvalGrantIfRequested": "erp.inventory:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_inventory_export",
+      "requiredGrants": [
+        "erp.inventory:export",
+        "erp.inventory:view",
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "exp_excel",
+        "exp_stock_report"
+      ],
+      "reviewedRead": "GET /api/inventory#1",
+      "approvalGrantIfRequested": "erp.inventory:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_sale_lines",
+      "requiredGrants": [
+        "erp.analytics:view",
+        "erp.sales:view",
+        "erp.stock_items:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_sales_report",
+        "page_vouchers",
+        "fld_sell_price",
+        "mod_analytics",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/sales-report#1",
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_sale_lines_export",
+      "requiredGrants": [
+        "erp.analytics:export",
+        "erp.analytics:view",
+        "erp.sales:export",
+        "erp.sales:view",
+        "erp.stock_items:export",
+        "erp.stock_items:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_sales_report",
+        "page_vouchers",
+        "fld_sell_price",
+        "mod_analytics",
+        "exp_excel",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/sales-report#1",
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_transfer_lines",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_items:view",
+        "erp.stock_transfers:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_vouchers",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/stock-transfers#1",
+      "approvalGrantIfRequested": "erp.stock_transfers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_adjustment_lines",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_items:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "page_vouchers"
+      ],
+      "reviewedRead": "GET /api/stock-adjustments#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_adjustment_lines_export",
+      "requiredGrants": [
+        "erp.inventory:export",
+        "erp.inventory:view",
+        "erp.stock_items:export",
+        "erp.stock_items:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "page_vouchers",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/stock-adjustments#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_supplier_orders",
+      "requiredGrants": [
+        "erp.containers:view",
+        "erp.purchase_orders:view",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_stock_otw",
+        "page_containers",
+        "page_suppliers"
+      ],
+      "reviewedRead": "GET /api/purchase-orders/:id#1",
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_container_lines",
+      "requiredGrants": [
+        "erp.containers:view",
+        "erp.purchase_orders:view",
+        "erp.stock_items:view",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_stock_otw",
+        "page_containers",
+        "page_suppliers",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/purchase-orders/:id#1",
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_purchases",
+      "requiredGrants": [
+        "erp.containers:view",
+        "erp.purchase_orders:view",
+        "erp.stock_items:view",
+        "erp.suppliers:view"
+      ],
+      "features": [
+        "page_stock_otw",
+        "page_containers",
+        "page_suppliers",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/purchase-orders/:id#1",
+      "approvalGrantIfRequested": "erp.purchase_orders:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_sales",
+      "requiredGrants": [
+        "erp.analytics:view",
+        "erp.sales:view",
+        "erp.stock_items:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_sales_report",
+        "page_vouchers",
+        "fld_sell_price",
+        "mod_analytics",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/sales-report#1",
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_sales_export",
+      "requiredGrants": [
+        "erp.analytics:export",
+        "erp.analytics:view",
+        "erp.sales:export",
+        "erp.sales:view",
+        "erp.stock_items:export",
+        "erp.stock_items:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_sales_report",
+        "page_vouchers",
+        "fld_sell_price",
+        "mod_analytics",
+        "exp_excel",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/sales-report#1",
+      "approvalGrantIfRequested": "erp.sales:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_transfers",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_items:view",
+        "erp.stock_transfers:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_vouchers",
+        "page_stock_items"
+      ],
+      "reviewedRead": "GET /api/stock-transfers#1",
+      "approvalGrantIfRequested": "erp.stock_transfers:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_adjustments",
+      "requiredGrants": [
+        "erp.inventory:view",
+        "erp.stock_items:view",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "page_vouchers"
+      ],
+      "reviewedRead": "GET /api/stock-adjustments#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_adjustments_export",
+      "requiredGrants": [
+        "erp.inventory:export",
+        "erp.inventory:view",
+        "erp.stock_items:export",
+        "erp.stock_items:view",
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "page_location_inventory",
+        "page_stock_items",
+        "page_vouchers",
+        "exp_excel"
+      ],
+      "reviewedRead": "GET /api/stock-adjustments#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase9.factory.proforma_read",
+      "requiredGrants": [
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price",
+        "tab_invoicing_proformas",
+        "fld_proforma_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.proforma_create.preview",
+      "requiredGrants": [
+        "factory.customer_orders:create",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price",
+        "tab_invoicing_proformas",
+        "fld_proforma_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.proforma_create.post",
+      "requiredGrants": [
+        "factory.customer_orders:create",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price",
+        "tab_invoicing_proformas",
+        "fld_proforma_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.trip_invoice.preview",
+      "requiredGrants": [
+        "factory.customer_orders:finalize",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase9.factory.trip_invoice.post",
+      "requiredGrants": [
+        "factory.customer_orders:finalize",
+        "factory.customer_orders:view"
+      ],
+      "features": [
+        "mod_factory",
+        "page_factory_production",
+        "fld_cost_price"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "factory.customer_orders:approve"
+    },
+    {
+      "id": "phase10.remaining.rental_position",
+      "requiredGrants": [
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase10.remaining.guarantee_receive.preview",
+      "requiredGrants": [
+        "properties.payments:create",
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase10.remaining.guarantee_receive.post",
+      "requiredGrants": [
+        "properties.payments:create",
+        "properties.payments:view"
+      ],
+      "features": [
+        "mod_properties"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase10.remaining.payroll_run",
+      "requiredGrants": [
+        "erp.payroll:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.payroll:approve"
+    },
+    {
+      "id": "phase10.remaining.payroll_draft.preview",
+      "requiredGrants": [
+        "erp.payroll:create",
+        "erp.payroll:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.payroll:approve"
+    },
+    {
+      "id": "phase10.remaining.payroll_draft.post",
+      "requiredGrants": [
+        "erp.payroll:create",
+        "erp.payroll:view"
+      ],
+      "features": [
+        "mod_erp",
+        "page_payroll"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.payroll:approve"
+    },
+    {
+      "id": "phase10.remaining.page_permissions",
+      "requiredGrants": [
+        "system.settings:view"
+      ],
+      "features": [
+        "mod_settings",
+        "page_settings"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "system.settings:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_balances",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_statement",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_fx_closing",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_voucher_lines",
+      "requiredGrants": [
+        "erp.vouchers:export",
+        "erp.vouchers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.vouchers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_sp_offloads",
+      "requiredGrants": [
+        "erp.containers:export",
+        "erp.containers:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.containers:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_property_payments",
+      "requiredGrants": [
+        "properties.payments:export",
+        "properties.payments:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "properties.payments:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_manual_inputs",
+      "requiredGrants": [
+        "erp.analytics:export",
+        "erp.analytics:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.analytics:approve"
+    },
+    {
+      "id": "phase11.report.hmd_report_intercompany_links",
+      "requiredGrants": [
+        "erp.accounts:export",
+        "erp.accounts:view"
+      ],
+      "features": [
+        "act_bulk_operations",
+        "fld_cost_price",
+        "exp_excel"
+      ],
+      "reviewedRead": null,
+      "approvalGrantIfRequested": "erp.accounts:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_stock_groups",
+      "requiredGrants": [
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "mod_inventory"
+      ],
+      "reviewedRead": "GET /api/stock-groups#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_stock_groups_export",
+      "requiredGrants": [
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "exp_excel",
+        "exp_stock_report",
+        "mod_inventory"
+      ],
+      "reviewedRead": "GET /api/stock-groups#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_group_articles",
+      "requiredGrants": [
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "mod_inventory"
+      ],
+      "reviewedRead": "GET /api/stock-items#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_group_articles_export",
+      "requiredGrants": [
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "exp_excel",
+        "exp_stock_report",
+        "mod_inventory"
+      ],
+      "reviewedRead": "GET /api/stock-items#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_aliases",
+      "requiredGrants": [
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "mod_inventory"
+      ],
+      "reviewedRead": "GET /api/stock-items/all-code-aliases#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    },
+    {
+      "id": "phase5.hmd_erp_item_aliases_export",
+      "requiredGrants": [
+        "erp.stock_items:export",
+        "erp.stock_items:view"
+      ],
+      "features": [
+        "page_stock_items",
+        "exp_excel",
+        "exp_stock_report",
+        "mod_inventory"
+      ],
+      "reviewedRead": "GET /api/stock-items/all-code-aliases#1",
+      "approvalGrantIfRequested": "erp.stock_items:approve"
+    }
+  ],
   "catalogBase": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
   "parityVerified": false,
   "summary": {
