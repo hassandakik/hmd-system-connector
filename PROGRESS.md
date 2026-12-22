@@ -20,7 +20,7 @@ ERP base 5a48dff5, connector evidence base 060f63c4. This earlier verification u
 | 2 | ERP business operations | Implemented the [isolated ERP contracts](docs/ERP_OPERATIONS.md). Broad parity and specialized workflows remain unqualified. |
 | 3 | Factory, Retail, POS and Properties | Implemented [50 bounded module workflows](docs/MODULES.md) in isolation. Physical evidence uses synthetic events on PostgreSQL. Full qualification remains in Phase 5. |
 | 4 | Reports, automation and ChatGPT | Implemented [approved report delivery, scheduled jobs and client discovery](docs/OWNER_REPORTS.md) in isolation. Live installation remains unverified. |
-| 5 | Verification and CI | The [0.35.0 matrix](docs/verification/ERP_INTEGRATION_0_35_0.json) passed all 20 applicable suites on PostgreSQL 18.7 after 99 migrations. The unsupported PostgreSQL 16 target is excluded. All 277 connector tests passed. [Package checks](docs/PHASE14_PACKAGING.md) passed. Final hosted checks and workspace qualification remain separate gates. |
+| 5 | Verification and CI | The [0.36.0 matrix](docs/verification/ERP_INTEGRATION_0_36_0.json) passed all 20 applicable suites on PostgreSQL 18.7 after 99 migrations. The unsupported PostgreSQL 16 target is excluded. All 280 connector tests passed. [Package checks](docs/PHASE14_PACKAGING.md) passed. Final hosted checks and workspace qualification remain separate gates. |
 
 The original technical stage numbers below identify historical milestones, package namespaces and evidence. The five phases above govern sequencing. No production tools are enabled.
 
