@@ -1,0 +1,3192 @@
+{
+  "catalogBase": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "parityVerified": false,
+  "summary": {
+    "actions": 340,
+    "explicitReads": 54,
+    "actionsWithExplicitReads": 30,
+    "actionsWithoutSharedPrerequisite": 170,
+    "isolatedOperations": 190
+  },
+  "operationsOutsidePagePrerequisites": [
+    "phase10.remaining.draft_delete.post",
+    "phase10.remaining.draft_delete.preview",
+    "phase10.remaining.employee_department"
+  ],
+  "rows": [
+    {
+      "id": "erp.accounts:view",
+      "permission": "erp.accounts:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_accounts",
+        "hmd_erp_banks",
+        "hmd_erp_rates"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_accounts",
+        "phase5.hmd_erp_banks",
+        "phase5.hmd_erp_ledger",
+        "phase5.hmd_erp_rates",
+        "phase8.accounting.fx_rate_read",
+        "phase8.accounting.reconciliation_read",
+        "phase8.accounting.statement",
+        "phase8.accounting.trial_balance"
+      ]
+    },
+    {
+      "id": "erp.accounts:create",
+      "permission": "erp.accounts:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.accounts:edit",
+      "permission": "erp.accounts:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase8.accounting.reconciliation_match.post",
+        "phase8.accounting.reconciliation_match.preview",
+        "phase8.accounting.reconciliation_void.post",
+        "phase8.accounting.reconciliation_void.preview"
+      ]
+    },
+    {
+      "id": "erp.accounts:delete",
+      "permission": "erp.accounts:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.accounts:export",
+      "permission": "erp.accounts:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_accounts_export",
+        "hmd_erp_banks_export",
+        "hmd_erp_rates_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_account_period",
+        "phase11.report.hmd_report_balances",
+        "phase11.report.hmd_report_fx_closing",
+        "phase11.report.hmd_report_intercompany_links",
+        "phase11.report.hmd_report_sp_prepayments",
+        "phase11.report.hmd_report_statement",
+        "phase11.report.hmd_report_transporter_alloc",
+        "phase11.report.hmd_report_transporter_due",
+        "phase5.hmd_erp_accounts_export",
+        "phase5.hmd_erp_banks_export",
+        "phase5.hmd_erp_ledger_export",
+        "phase5.hmd_erp_rates_export"
+      ]
+    },
+    {
+      "id": "erp.accounts.historical-openings:view",
+      "permission": "erp.accounts:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_accounts",
+        "phase5.hmd_erp_banks",
+        "phase5.hmd_erp_ledger",
+        "phase5.hmd_erp_rates",
+        "phase8.accounting.fx_rate_read",
+        "phase8.accounting.reconciliation_read",
+        "phase8.accounting.statement",
+        "phase8.accounting.trial_balance"
+      ]
+    },
+    {
+      "id": "erp.accounts.historical-openings:edit",
+      "permission": "erp.accounts:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase8.accounting.reconciliation_match.post",
+        "phase8.accounting.reconciliation_match.preview",
+        "phase8.accounting.reconciliation_void.post",
+        "phase8.accounting.reconciliation_void.preview"
+      ]
+    },
+    {
+      "id": "erp.accounts.ledger:view",
+      "permission": "erp.accounts:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_ledger"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_accounts",
+        "phase5.hmd_erp_banks",
+        "phase5.hmd_erp_ledger",
+        "phase5.hmd_erp_rates",
+        "phase8.accounting.fx_rate_read",
+        "phase8.accounting.reconciliation_read",
+        "phase8.accounting.statement",
+        "phase8.accounting.trial_balance"
+      ]
+    },
+    {
+      "id": "erp.accounts.ledger:export",
+      "permission": "erp.accounts:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_ledger_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_account_period",
+        "phase11.report.hmd_report_balances",
+        "phase11.report.hmd_report_fx_closing",
+        "phase11.report.hmd_report_intercompany_links",
+        "phase11.report.hmd_report_sp_prepayments",
+        "phase11.report.hmd_report_statement",
+        "phase11.report.hmd_report_transporter_alloc",
+        "phase11.report.hmd_report_transporter_due",
+        "phase5.hmd_erp_accounts_export",
+        "phase5.hmd_erp_banks_export",
+        "phase5.hmd_erp_ledger_export",
+        "phase5.hmd_erp_rates_export"
+      ]
+    },
+    {
+      "id": "erp.vouchers.create:view",
+      "permission": "erp.vouchers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_daybook",
+        "phase5.hmd_erp_journal",
+        "phase5.hmd_erp_optional",
+        "phase5.hmd_erp_vouchers",
+        "phase8.accounting.voucher_read"
+      ]
+    },
+    {
+      "id": "erp.vouchers.create:create",
+      "permission": "erp.vouchers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase8.accounting.journal_post.post",
+        "phase8.accounting.journal_post.preview",
+        "phase8.accounting.payment_post.post",
+        "phase8.accounting.payment_post.preview",
+        "phase8.accounting.receipt_post.post",
+        "phase8.accounting.receipt_post.preview"
+      ]
+    },
+    {
+      "id": "erp.vouchers.create:edit",
+      "permission": "erp.vouchers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.create:delete",
+      "permission": "erp.vouchers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.create:approve",
+      "permission": "erp.vouchers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.create:finalize",
+      "permission": "erp.vouchers:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.create:reverse",
+      "permission": "erp.vouchers:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.adjustment_reverse.post",
+        "phase7.inventory.adjustment_reverse.preview",
+        "phase7.inventory.transfer_reverse.post",
+        "phase7.inventory.transfer_reverse.preview",
+        "phase8.accounting.voucher_reverse.post",
+        "phase8.accounting.voucher_reverse.preview"
+      ]
+    },
+    {
+      "id": "erp.vouchers.create:void",
+      "permission": "erp.vouchers:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.create:export",
+      "permission": "erp.vouchers:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_voucher_lines",
+        "phase5.hmd_erp_daybook_export",
+        "phase5.hmd_erp_journal_export",
+        "phase5.hmd_erp_vouchers_export"
+      ]
+    },
+    {
+      "id": "erp.vouchers.edit:view",
+      "permission": "erp.vouchers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_daybook",
+        "phase5.hmd_erp_journal",
+        "phase5.hmd_erp_optional",
+        "phase5.hmd_erp_vouchers",
+        "phase8.accounting.voucher_read"
+      ]
+    },
+    {
+      "id": "erp.vouchers.edit:edit",
+      "permission": "erp.vouchers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.edit:delete",
+      "permission": "erp.vouchers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.edit:reverse",
+      "permission": "erp.vouchers:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.adjustment_reverse.post",
+        "phase7.inventory.adjustment_reverse.preview",
+        "phase7.inventory.transfer_reverse.post",
+        "phase7.inventory.transfer_reverse.preview",
+        "phase8.accounting.voucher_reverse.post",
+        "phase8.accounting.voucher_reverse.preview"
+      ]
+    },
+    {
+      "id": "erp.vouchers.detail:view",
+      "permission": "erp.vouchers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_vouchers"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_daybook",
+        "phase5.hmd_erp_journal",
+        "phase5.hmd_erp_optional",
+        "phase5.hmd_erp_vouchers",
+        "phase8.accounting.voucher_read"
+      ]
+    },
+    {
+      "id": "erp.vouchers.detail:export",
+      "permission": "erp.vouchers:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_vouchers_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_voucher_lines",
+        "phase5.hmd_erp_daybook_export",
+        "phase5.hmd_erp_journal_export",
+        "phase5.hmd_erp_vouchers_export"
+      ]
+    },
+    {
+      "id": "erp.vouchers.optional:view",
+      "permission": "erp.vouchers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_optional"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_daybook",
+        "phase5.hmd_erp_journal",
+        "phase5.hmd_erp_optional",
+        "phase5.hmd_erp_vouchers",
+        "phase8.accounting.voucher_read"
+      ]
+    },
+    {
+      "id": "erp.vouchers.optional:approve",
+      "permission": "erp.vouchers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.optional:finalize",
+      "permission": "erp.vouchers:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.vouchers.optional:delete",
+      "permission": "erp.vouchers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.accounting.create:view",
+      "permission": "erp.accounts:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_accounts",
+        "phase5.hmd_erp_banks",
+        "phase5.hmd_erp_ledger",
+        "phase5.hmd_erp_rates",
+        "phase8.accounting.fx_rate_read",
+        "phase8.accounting.reconciliation_read",
+        "phase8.accounting.statement",
+        "phase8.accounting.trial_balance"
+      ]
+    },
+    {
+      "id": "erp.accounting.create:create",
+      "permission": "erp.accounts:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.parties:view",
+      "permission": "erp.customers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_customers"
+      ],
+      "sharedPrerequisites": [
+        "phase10.remaining.customer",
+        "phase5.hmd_erp_customers"
+      ]
+    },
+    {
+      "id": "erp.parties:create",
+      "permission": "erp.customers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.parties:edit",
+      "permission": "erp.customers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.parties:delete",
+      "permission": "erp.customers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.customer_retire.post",
+        "phase10.remaining.customer_retire.preview"
+      ]
+    },
+    {
+      "id": "erp.parties:export",
+      "permission": "erp.customers:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_customers_export"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_customers_export"
+      ]
+    },
+    {
+      "id": "erp.suppliers.edit:view",
+      "permission": "erp.suppliers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_suppliers"
+      ],
+      "sharedPrerequisites": [
+        "phase10.remaining.supplier",
+        "phase5.hmd_erp_proformas",
+        "phase5.hmd_erp_suppliers"
+      ]
+    },
+    {
+      "id": "erp.suppliers.edit:edit",
+      "permission": "erp.suppliers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.suppliers.proformas:view",
+      "permission": "erp.suppliers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_proformas"
+      ],
+      "sharedPrerequisites": [
+        "phase10.remaining.supplier",
+        "phase5.hmd_erp_proformas",
+        "phase5.hmd_erp_suppliers"
+      ]
+    },
+    {
+      "id": "erp.suppliers.proformas:create",
+      "permission": "erp.suppliers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.suppliers.proformas:edit",
+      "permission": "erp.suppliers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.suppliers.proformas:delete",
+      "permission": "erp.suppliers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.supplier_retire.post",
+        "phase10.remaining.supplier_retire.preview"
+      ]
+    },
+    {
+      "id": "erp.suppliers.proformas:export",
+      "permission": "erp.suppliers:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_proformas_export"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_proformas_export"
+      ]
+    },
+    {
+      "id": "erp.purchase-orders.import:view",
+      "permission": "erp.purchase_orders:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_container_lines",
+        "phase5.hmd_erp_item_purchases",
+        "phase5.hmd_erp_purchase_lines",
+        "phase5.hmd_erp_purchases",
+        "phase5.hmd_erp_supplier_orders"
+      ]
+    },
+    {
+      "id": "erp.purchase-orders.import:import",
+      "permission": "erp.purchase_orders:import",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase6.purchase.linked.post",
+        "phase6.purchase.linked.preview",
+        "phase6.purchase.post",
+        "phase6.purchase.preview"
+      ]
+    },
+    {
+      "id": "erp.purchase-orders.edit:view",
+      "permission": "erp.purchase_orders:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_container_lines",
+        "hmd_erp_item_purchases",
+        "hmd_erp_purchase_lines",
+        "hmd_erp_purchases",
+        "hmd_erp_supplier_orders"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_container_lines",
+        "phase5.hmd_erp_item_purchases",
+        "phase5.hmd_erp_purchase_lines",
+        "phase5.hmd_erp_purchases",
+        "phase5.hmd_erp_supplier_orders"
+      ]
+    },
+    {
+      "id": "erp.purchase-orders.edit:edit",
+      "permission": "erp.purchase_orders:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.purchase-orders.edit:delete",
+      "permission": "erp.purchase_orders:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.sales.pos:view",
+      "permission": "erp.sales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales",
+        "phase5.hmd_erp_sale_lines",
+        "phase5.hmd_erp_sales"
+      ]
+    },
+    {
+      "id": "erp.sales.pos:create",
+      "permission": "erp.sales:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.erp_pos_post.post",
+        "phase10.remaining.erp_pos_post.preview"
+      ]
+    },
+    {
+      "id": "erp.sales.pos-edit:view",
+      "permission": "erp.sales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales",
+        "phase5.hmd_erp_sale_lines",
+        "phase5.hmd_erp_sales"
+      ]
+    },
+    {
+      "id": "erp.sales.pos-edit:edit",
+      "permission": "erp.sales:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.sales.pos-edit:void",
+      "permission": "erp.sales:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.sales.item-replacement:view",
+      "permission": "erp.sales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales",
+        "phase5.hmd_erp_sale_lines",
+        "phase5.hmd_erp_sales"
+      ]
+    },
+    {
+      "id": "erp.sales.item-replacement:edit",
+      "permission": "erp.sales:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.sales.pos-import:view",
+      "permission": "erp.sales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales",
+        "phase5.hmd_erp_sale_lines",
+        "phase5.hmd_erp_sales"
+      ]
+    },
+    {
+      "id": "erp.sales.pos-import:import",
+      "permission": "erp.sales:import",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.sales.reports:view",
+      "permission": "erp.sales:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_item_sales",
+        "hmd_erp_sale_lines",
+        "hmd_erp_sales"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales",
+        "phase5.hmd_erp_sale_lines",
+        "phase5.hmd_erp_sales"
+      ]
+    },
+    {
+      "id": "erp.sales.reports:export",
+      "permission": "erp.sales:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_item_sales_export",
+        "hmd_erp_sale_lines_export",
+        "hmd_erp_sales_export"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales_export",
+        "phase5.hmd_erp_sale_lines_export",
+        "phase5.hmd_erp_sales_export"
+      ]
+    },
+    {
+      "id": "erp.sales.analysis:view",
+      "permission": "erp.sales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales",
+        "phase5.hmd_erp_sale_lines",
+        "phase5.hmd_erp_sales"
+      ]
+    },
+    {
+      "id": "erp.sales.analysis:export",
+      "permission": "erp.sales:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales_export",
+        "phase5.hmd_erp_sale_lines_export",
+        "phase5.hmd_erp_sales_export"
+      ]
+    },
+    {
+      "id": "erp.sales.tools:view",
+      "permission": "erp.sales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales",
+        "phase5.hmd_erp_sale_lines",
+        "phase5.hmd_erp_sales"
+      ]
+    },
+    {
+      "id": "erp.sales.tools:create",
+      "permission": "erp.sales:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.erp_pos_post.post",
+        "phase10.remaining.erp_pos_post.preview"
+      ]
+    },
+    {
+      "id": "erp.sales.tools:edit",
+      "permission": "erp.sales:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.sales.tools:approve",
+      "permission": "erp.sales:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.sales.tools:export",
+      "permission": "erp.sales:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_sales_export",
+        "phase5.hmd_erp_sale_lines_export",
+        "phase5.hmd_erp_sales_export"
+      ]
+    },
+    {
+      "id": "erp.inventory:view",
+      "permission": "erp.inventory:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_inventory",
+        "hmd_erp_item_inventory",
+        "hmd_erp_locations"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_inventory",
+        "phase5.hmd_erp_item_inventory",
+        "phase5.hmd_erp_locations",
+        "phase7.inventory.stock_read"
+      ]
+    },
+    {
+      "id": "erp.inventory:export",
+      "permission": "erp.inventory:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_inventory_export",
+        "hmd_erp_item_inventory_export",
+        "hmd_erp_locations_export"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_inventory_export",
+        "phase5.hmd_erp_item_inventory_export",
+        "phase5.hmd_erp_locations_export"
+      ]
+    },
+    {
+      "id": "erp.stock:view",
+      "permission": "erp.stock_items:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_stock"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_adjustment_lines",
+        "phase5.hmd_erp_adjustments",
+        "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_item_adjustments",
+        "phase5.hmd_erp_stock"
+      ]
+    },
+    {
+      "id": "erp.stock:create",
+      "permission": "erp.stock_items:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.stock:edit",
+      "permission": "erp.stock_items:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.stock_adjust.post",
+        "phase7.inventory.stock_adjust.preview"
+      ]
+    },
+    {
+      "id": "erp.stock:delete",
+      "permission": "erp.stock_items:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.stock:export",
+      "permission": "erp.stock_items:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_stock_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_stock_items",
+        "phase5.hmd_erp_adjustment_lines_export",
+        "phase5.hmd_erp_adjustments_export",
+        "phase5.hmd_erp_aliases_export",
+        "phase5.hmd_erp_item_adjustments_export",
+        "phase5.hmd_erp_stock_export"
+      ]
+    },
+    {
+      "id": "erp.stock.detail:view",
+      "permission": "erp.stock_items:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_adjustment_lines",
+        "hmd_erp_adjustments",
+        "hmd_erp_aliases",
+        "hmd_erp_item_adjustments"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_adjustment_lines",
+        "phase5.hmd_erp_adjustments",
+        "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_item_adjustments",
+        "phase5.hmd_erp_stock"
+      ]
+    },
+    {
+      "id": "erp.stock.detail:export",
+      "permission": "erp.stock_items:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_adjustment_lines_export",
+        "hmd_erp_adjustments_export",
+        "hmd_erp_aliases_export",
+        "hmd_erp_item_adjustments_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_stock_items",
+        "phase5.hmd_erp_adjustment_lines_export",
+        "phase5.hmd_erp_adjustments_export",
+        "phase5.hmd_erp_aliases_export",
+        "phase5.hmd_erp_item_adjustments_export",
+        "phase5.hmd_erp_stock_export"
+      ]
+    },
+    {
+      "id": "erp.stock.import:view",
+      "permission": "erp.stock_items:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_adjustment_lines",
+        "phase5.hmd_erp_adjustments",
+        "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_item_adjustments",
+        "phase5.hmd_erp_stock"
+      ]
+    },
+    {
+      "id": "erp.stock.import:import",
+      "permission": "erp.stock_items:import",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.stock.opening-closing:view",
+      "permission": "erp.inventory:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_inventory",
+        "phase5.hmd_erp_item_inventory",
+        "phase5.hmd_erp_locations",
+        "phase7.inventory.stock_read"
+      ]
+    },
+    {
+      "id": "erp.stock.opening-closing:export",
+      "permission": "erp.inventory:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_inventory_export",
+        "phase5.hmd_erp_item_inventory_export",
+        "phase5.hmd_erp_locations_export"
+      ]
+    },
+    {
+      "id": "erp.stock.closing-summary:view",
+      "permission": "erp.inventory:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_inventory",
+        "phase5.hmd_erp_item_inventory",
+        "phase5.hmd_erp_locations",
+        "phase7.inventory.stock_read"
+      ]
+    },
+    {
+      "id": "erp.stock.closing-summary:edit",
+      "permission": "erp.inventory:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.stock.closing-summary:export",
+      "permission": "erp.inventory:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_inventory_export",
+        "phase5.hmd_erp_item_inventory_export",
+        "phase5.hmd_erp_locations_export"
+      ]
+    },
+    {
+      "id": "erp.stock.barcodes:view",
+      "permission": "erp.stock_items:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_adjustment_lines",
+        "phase5.hmd_erp_adjustments",
+        "phase5.hmd_erp_aliases",
+        "phase5.hmd_erp_item_adjustments",
+        "phase5.hmd_erp_stock"
+      ]
+    },
+    {
+      "id": "erp.stock.barcodes:edit",
+      "permission": "erp.stock_items:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.stock_adjust.post",
+        "phase7.inventory.stock_adjust.preview"
+      ]
+    },
+    {
+      "id": "erp.stock-transfers.create:view",
+      "permission": "erp.stock_transfers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_item_transfers",
+        "hmd_erp_transfer_lines",
+        "hmd_erp_transfers"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_item_transfers",
+        "phase5.hmd_erp_transfer_lines",
+        "phase5.hmd_erp_transfers"
+      ]
+    },
+    {
+      "id": "erp.stock-transfers.create:create",
+      "permission": "erp.stock_transfers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.stock_transfer.post",
+        "phase7.inventory.stock_transfer.preview"
+      ]
+    },
+    {
+      "id": "erp.stock-transfers.create:approve",
+      "permission": "erp.stock_transfers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers:view",
+      "permission": "erp.containers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_containers"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_container_orders",
+        "phase5.hmd_erp_containers",
+        "phase7.inventory.offload_charges_read",
+        "phase7.inventory.tracking_read"
+      ]
+    },
+    {
+      "id": "erp.containers:create",
+      "permission": "erp.containers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers:edit",
+      "permission": "erp.containers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.tracking_update"
+      ]
+    },
+    {
+      "id": "erp.containers:delete",
+      "permission": "erp.containers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers:approve",
+      "permission": "erp.containers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers:finalize",
+      "permission": "erp.containers:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.container_offload.post",
+        "phase7.inventory.container_offload.preview",
+        "phase7.inventory.linked_receipt.post",
+        "phase7.inventory.linked_receipt.preview"
+      ]
+    },
+    {
+      "id": "erp.containers:reverse",
+      "permission": "erp.containers:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.linked_receipt_reversal.post",
+        "phase7.inventory.linked_receipt_reversal.preview",
+        "phase7.inventory.offload_reverse.post",
+        "phase7.inventory.offload_reverse.preview"
+      ]
+    },
+    {
+      "id": "erp.containers:void",
+      "permission": "erp.containers:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers:export",
+      "permission": "erp.containers:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_containers_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_agent_adjustments",
+        "phase11.report.hmd_report_erp_containers",
+        "phase11.report.hmd_report_erp_logistics",
+        "phase11.report.hmd_report_sp_containers",
+        "phase11.report.hmd_report_sp_logistics",
+        "phase11.report.hmd_report_sp_offloads",
+        "phase5.hmd_erp_container_orders_export",
+        "phase5.hmd_erp_containers_export"
+      ]
+    },
+    {
+      "id": "erp.containers.detail:view",
+      "permission": "erp.containers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_container_orders"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_container_orders",
+        "phase5.hmd_erp_containers",
+        "phase7.inventory.offload_charges_read",
+        "phase7.inventory.tracking_read"
+      ]
+    },
+    {
+      "id": "erp.containers.detail:create",
+      "permission": "erp.containers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers.detail:edit",
+      "permission": "erp.containers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.tracking_update"
+      ]
+    },
+    {
+      "id": "erp.containers.detail:delete",
+      "permission": "erp.containers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers.detail:approve",
+      "permission": "erp.containers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers.detail:finalize",
+      "permission": "erp.containers:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.container_offload.post",
+        "phase7.inventory.container_offload.preview",
+        "phase7.inventory.linked_receipt.post",
+        "phase7.inventory.linked_receipt.preview"
+      ]
+    },
+    {
+      "id": "erp.containers.detail:reverse",
+      "permission": "erp.containers:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.linked_receipt_reversal.post",
+        "phase7.inventory.linked_receipt_reversal.preview",
+        "phase7.inventory.offload_reverse.post",
+        "phase7.inventory.offload_reverse.preview"
+      ]
+    },
+    {
+      "id": "erp.containers.detail:void",
+      "permission": "erp.containers:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers.detail:export",
+      "permission": "erp.containers:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_container_orders_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_agent_adjustments",
+        "phase11.report.hmd_report_erp_containers",
+        "phase11.report.hmd_report_erp_logistics",
+        "phase11.report.hmd_report_sp_containers",
+        "phase11.report.hmd_report_sp_logistics",
+        "phase11.report.hmd_report_sp_offloads",
+        "phase5.hmd_erp_container_orders_export",
+        "phase5.hmd_erp_containers_export"
+      ]
+    },
+    {
+      "id": "erp.containers.verification:view",
+      "permission": "erp.containers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_container_orders",
+        "phase5.hmd_erp_containers",
+        "phase7.inventory.offload_charges_read",
+        "phase7.inventory.tracking_read"
+      ]
+    },
+    {
+      "id": "erp.containers.verification:approve",
+      "permission": "erp.containers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers.git:view",
+      "permission": "erp.containers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_container_orders",
+        "phase5.hmd_erp_containers",
+        "phase7.inventory.offload_charges_read",
+        "phase7.inventory.tracking_read"
+      ]
+    },
+    {
+      "id": "erp.containers.git:create",
+      "permission": "erp.containers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers.git:edit",
+      "permission": "erp.containers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.tracking_update"
+      ]
+    },
+    {
+      "id": "erp.containers.git:delete",
+      "permission": "erp.containers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.containers.git:export",
+      "permission": "erp.containers:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_agent_adjustments",
+        "phase11.report.hmd_report_erp_containers",
+        "phase11.report.hmd_report_erp_logistics",
+        "phase11.report.hmd_report_sp_containers",
+        "phase11.report.hmd_report_sp_logistics",
+        "phase11.report.hmd_report_sp_offloads",
+        "phase5.hmd_erp_container_orders_export",
+        "phase5.hmd_erp_containers_export"
+      ]
+    },
+    {
+      "id": "erp.daybook:view",
+      "permission": "erp.vouchers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_daybook"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_daybook",
+        "phase5.hmd_erp_journal",
+        "phase5.hmd_erp_optional",
+        "phase5.hmd_erp_vouchers",
+        "phase8.accounting.voucher_read"
+      ]
+    },
+    {
+      "id": "erp.daybook:create",
+      "permission": "erp.vouchers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase8.accounting.journal_post.post",
+        "phase8.accounting.journal_post.preview",
+        "phase8.accounting.payment_post.post",
+        "phase8.accounting.payment_post.preview",
+        "phase8.accounting.receipt_post.post",
+        "phase8.accounting.receipt_post.preview"
+      ]
+    },
+    {
+      "id": "erp.daybook:edit",
+      "permission": "erp.vouchers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.daybook:delete",
+      "permission": "erp.vouchers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.daybook:approve",
+      "permission": "erp.vouchers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.daybook:finalize",
+      "permission": "erp.vouchers:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.daybook:reverse",
+      "permission": "erp.vouchers:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase7.inventory.adjustment_reverse.post",
+        "phase7.inventory.adjustment_reverse.preview",
+        "phase7.inventory.transfer_reverse.post",
+        "phase7.inventory.transfer_reverse.preview",
+        "phase8.accounting.voucher_reverse.post",
+        "phase8.accounting.voucher_reverse.preview"
+      ]
+    },
+    {
+      "id": "erp.daybook:void",
+      "permission": "erp.vouchers:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.daybook:export",
+      "permission": "erp.vouchers:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_daybook_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_voucher_lines",
+        "phase5.hmd_erp_daybook_export",
+        "phase5.hmd_erp_journal_export",
+        "phase5.hmd_erp_vouchers_export"
+      ]
+    },
+    {
+      "id": "erp.transaction-journal:view",
+      "permission": "erp.vouchers:view",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_journal"
+      ],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_daybook",
+        "phase5.hmd_erp_journal",
+        "phase5.hmd_erp_optional",
+        "phase5.hmd_erp_vouchers",
+        "phase8.accounting.voucher_read"
+      ]
+    },
+    {
+      "id": "erp.transaction-journal:export",
+      "permission": "erp.vouchers:export",
+      "decision": "deny",
+      "explicitReads": [
+        "hmd_erp_journal_export"
+      ],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_voucher_lines",
+        "phase5.hmd_erp_daybook_export",
+        "phase5.hmd_erp_journal_export",
+        "phase5.hmd_erp_vouchers_export"
+      ]
+    },
+    {
+      "id": "erp.reports.analytics:view",
+      "permission": "erp.analytics:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.reports.analytics:export",
+      "permission": "erp.analytics:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_history",
+        "phase11.report.hmd_report_manual_inputs"
+      ]
+    },
+    {
+      "id": "erp.reports.financial-overview:view",
+      "permission": "erp.analytics:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.reports.financial-overview:export",
+      "permission": "erp.analytics:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_history",
+        "phase11.report.hmd_report_manual_inputs"
+      ]
+    },
+    {
+      "id": "erp.transporter-statement:view",
+      "permission": "erp.accounts:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase5.hmd_erp_accounts",
+        "phase5.hmd_erp_banks",
+        "phase5.hmd_erp_ledger",
+        "phase5.hmd_erp_rates",
+        "phase8.accounting.fx_rate_read",
+        "phase8.accounting.reconciliation_read",
+        "phase8.accounting.statement",
+        "phase8.accounting.trial_balance"
+      ]
+    },
+    {
+      "id": "erp.transporter-statement:create",
+      "permission": "erp.accounts:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.transporter-statement:edit",
+      "permission": "erp.accounts:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase8.accounting.reconciliation_match.post",
+        "phase8.accounting.reconciliation_match.preview",
+        "phase8.accounting.reconciliation_void.post",
+        "phase8.accounting.reconciliation_void.preview"
+      ]
+    },
+    {
+      "id": "erp.transporter-statement:delete",
+      "permission": "erp.accounts:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.transporter-statement:export",
+      "permission": "erp.accounts:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_account_period",
+        "phase11.report.hmd_report_balances",
+        "phase11.report.hmd_report_fx_closing",
+        "phase11.report.hmd_report_intercompany_links",
+        "phase11.report.hmd_report_sp_prepayments",
+        "phase11.report.hmd_report_statement",
+        "phase11.report.hmd_report_transporter_alloc",
+        "phase11.report.hmd_report_transporter_due",
+        "phase5.hmd_erp_accounts_export",
+        "phase5.hmd_erp_banks_export",
+        "phase5.hmd_erp_ledger_export",
+        "phase5.hmd_erp_rates_export"
+      ]
+    },
+    {
+      "id": "erp.payroll:view",
+      "permission": "erp.payroll:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.employee",
+        "phase10.remaining.payroll_run"
+      ]
+    },
+    {
+      "id": "erp.payroll:create",
+      "permission": "erp.payroll:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.payroll_draft.post",
+        "phase10.remaining.payroll_draft.preview"
+      ]
+    },
+    {
+      "id": "erp.payroll:approve",
+      "permission": "erp.payroll:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.payroll:export",
+      "permission": "erp.payroll:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.rentals:view",
+      "permission": "properties.units:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.rentals:create",
+      "permission": "properties.units:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.rentals:edit",
+      "permission": "properties.units:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.rentals:delete",
+      "permission": "properties.units:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.rentals:export",
+      "permission": "properties.units:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.rentals.payments:view",
+      "permission": "properties.payments:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_payment",
+        "phase10.remaining.rental_position"
+      ]
+    },
+    {
+      "id": "erp.rentals.payments:create",
+      "permission": "properties.payments:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.guarantee_receive.post",
+        "phase10.remaining.guarantee_receive.preview",
+        "phase10.remaining.rental_receive.post",
+        "phase10.remaining.rental_receive.preview"
+      ]
+    },
+    {
+      "id": "erp.rentals.payments:reverse",
+      "permission": "properties.payments:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_reverse.post",
+        "phase10.remaining.rental_reverse.preview"
+      ]
+    },
+    {
+      "id": "erp.conflicts:view",
+      "permission": "system.maintenance:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.conflicts:repair",
+      "permission": "system.maintenance:repair",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.settings:view",
+      "permission": "system.settings:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.company",
+        "phase10.remaining.page_permissions",
+        "phase10.remaining.user_permissions"
+      ]
+    },
+    {
+      "id": "erp.settings:manage_settings",
+      "permission": "system.settings:manage_settings",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.permission_revoke.post",
+        "phase10.remaining.permission_revoke.preview"
+      ]
+    },
+    {
+      "id": "erp.repair:view",
+      "permission": "system.maintenance:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "erp.repair:repair",
+      "permission": "system.maintenance:repair",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.inventory:view",
+      "permission": "factory.raw_stock:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.sacks_read"
+      ]
+    },
+    {
+      "id": "factory.inventory:create",
+      "permission": "factory.raw_stock:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.inventory:edit",
+      "permission": "factory.raw_stock:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.sacks_move.post",
+        "phase9.factory.sacks_move.preview"
+      ]
+    },
+    {
+      "id": "factory.inventory:delete",
+      "permission": "factory.raw_stock:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.inventory:export",
+      "permission": "factory.raw_stock:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.inventory.opening-edit:view",
+      "permission": "factory.raw_stock:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.sacks_read"
+      ]
+    },
+    {
+      "id": "factory.inventory.opening-edit:edit",
+      "permission": "factory.raw_stock:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.sacks_move.post",
+        "phase9.factory.sacks_move.preview"
+      ]
+    },
+    {
+      "id": "factory.inventory.recalculate:view",
+      "permission": "factory.raw_stock:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.sacks_read"
+      ]
+    },
+    {
+      "id": "factory.inventory.recalculate:repair",
+      "permission": "factory.raw_stock:repair",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.stock-allocation:view",
+      "permission": "factory.customer_orders:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_read",
+        "phase9.factory.invoice_preview_read",
+        "phase9.factory.proforma_read"
+      ]
+    },
+    {
+      "id": "factory.stock-allocation:create",
+      "permission": "factory.customer_orders:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.proforma_create.post",
+        "phase9.factory.proforma_create.preview"
+      ]
+    },
+    {
+      "id": "factory.stock-allocation:edit",
+      "permission": "factory.customer_orders:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.stock-allocation:delete",
+      "permission": "factory.customer_orders:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.stock-allocation.proforma-new:view",
+      "permission": "factory.customer_orders:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_read",
+        "phase9.factory.invoice_preview_read",
+        "phase9.factory.proforma_read"
+      ]
+    },
+    {
+      "id": "factory.stock-allocation.proforma-new:create",
+      "permission": "factory.customer_orders:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.proforma_create.post",
+        "phase9.factory.proforma_create.preview"
+      ]
+    },
+    {
+      "id": "factory.stock-allocation.proforma-edit:view",
+      "permission": "factory.customer_orders:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_read",
+        "phase9.factory.invoice_preview_read",
+        "phase9.factory.proforma_read"
+      ]
+    },
+    {
+      "id": "factory.stock-allocation.proforma-edit:edit",
+      "permission": "factory.customer_orders:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.invoicing:view",
+      "permission": "factory.customer_orders:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_read",
+        "phase9.factory.invoice_preview_read",
+        "phase9.factory.proforma_read"
+      ]
+    },
+    {
+      "id": "factory.invoicing:create",
+      "permission": "factory.customer_orders:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.proforma_create.post",
+        "phase9.factory.proforma_create.preview"
+      ]
+    },
+    {
+      "id": "factory.invoicing:edit",
+      "permission": "factory.customer_orders:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.invoicing:delete",
+      "permission": "factory.customer_orders:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.invoicing:approve",
+      "permission": "factory.customer_orders:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.invoicing:finalize",
+      "permission": "factory.customer_orders:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_ride.post",
+        "phase9.factory.dispatch_ride.preview",
+        "phase9.factory.invoice_generate.post",
+        "phase9.factory.invoice_generate.preview",
+        "phase9.factory.trip_invoice.post",
+        "phase9.factory.trip_invoice.preview"
+      ]
+    },
+    {
+      "id": "factory.invoicing:reverse",
+      "permission": "factory.customer_orders:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.invoicing:void",
+      "permission": "factory.customer_orders:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.invoicing:export",
+      "permission": "factory.customer_orders:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.sales.new:view",
+      "permission": "factory.customer_orders:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_read",
+        "phase9.factory.invoice_preview_read",
+        "phase9.factory.proforma_read"
+      ]
+    },
+    {
+      "id": "factory.sales.new:create",
+      "permission": "factory.customer_orders:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.proforma_create.post",
+        "phase9.factory.proforma_create.preview"
+      ]
+    },
+    {
+      "id": "factory.sales.verify:view",
+      "permission": "factory.customer_orders:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_read",
+        "phase9.factory.invoice_preview_read",
+        "phase9.factory.proforma_read"
+      ]
+    },
+    {
+      "id": "factory.sales.verify:approve",
+      "permission": "factory.customer_orders:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.sales.verify:finalize",
+      "permission": "factory.customer_orders:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.dispatch_ride.post",
+        "phase9.factory.dispatch_ride.preview",
+        "phase9.factory.invoice_generate.post",
+        "phase9.factory.invoice_generate.preview",
+        "phase9.factory.trip_invoice.post",
+        "phase9.factory.trip_invoice.preview"
+      ]
+    },
+    {
+      "id": "factory.bales:view",
+      "permission": "factory.bales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.bale_read"
+      ]
+    },
+    {
+      "id": "factory.bales:create",
+      "permission": "factory.bales:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.bale_batch_create.post",
+        "phase9.factory.bale_batch_create.preview"
+      ]
+    },
+    {
+      "id": "factory.bales:edit",
+      "permission": "factory.bales:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.bales:delete",
+      "permission": "factory.bales:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.bales:export",
+      "permission": "factory.bales:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_factory_bales"
+      ]
+    },
+    {
+      "id": "factory.bales.relabel:view",
+      "permission": "factory.bales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.bale_read"
+      ]
+    },
+    {
+      "id": "factory.bales.relabel:edit",
+      "permission": "factory.bales:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.production.entry:view",
+      "permission": "factory.production:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.pressing_read",
+        "phase9.factory.production_read"
+      ]
+    },
+    {
+      "id": "factory.production.entry:create",
+      "permission": "factory.production:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.pressing_confirm"
+      ]
+    },
+    {
+      "id": "factory.production.pressing:view",
+      "permission": "factory.production:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.pressing_read",
+        "phase9.factory.production_read"
+      ]
+    },
+    {
+      "id": "factory.production.pressing:create",
+      "permission": "factory.production:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.pressing_confirm"
+      ]
+    },
+    {
+      "id": "factory.production.pressing:edit",
+      "permission": "factory.production:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.production.finalize:view",
+      "permission": "factory.production:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.pressing_read",
+        "phase9.factory.production_read"
+      ]
+    },
+    {
+      "id": "factory.production.finalize:finalize",
+      "permission": "factory.production:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.pressing_finalize.post",
+        "phase9.factory.pressing_finalize.preview",
+        "phase9.factory.production_end.post",
+        "phase9.factory.production_end.preview"
+      ]
+    },
+    {
+      "id": "factory.production.reports:view",
+      "permission": "factory.production:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.pressing_read",
+        "phase9.factory.production_read"
+      ]
+    },
+    {
+      "id": "factory.production.reports:export",
+      "permission": "factory.production:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.mixing:view",
+      "permission": "factory.mix_batches:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.mixing:create",
+      "permission": "factory.mix_batches:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.mixing:edit",
+      "permission": "factory.mix_batches:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:view",
+      "permission": "factory.containers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:create",
+      "permission": "factory.containers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:edit",
+      "permission": "factory.containers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:delete",
+      "permission": "factory.containers:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:approve",
+      "permission": "factory.containers:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:finalize",
+      "permission": "factory.containers:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:reverse",
+      "permission": "factory.containers:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:void",
+      "permission": "factory.containers:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers:export",
+      "permission": "factory.containers:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_factory_containers",
+        "phase11.report.hmd_report_factory_tracker"
+      ]
+    },
+    {
+      "id": "factory.containers.new:view",
+      "permission": "factory.containers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.containers.new:create",
+      "permission": "factory.containers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.loading:view",
+      "permission": "factory.containers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.loading:create",
+      "permission": "factory.containers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.loading:edit",
+      "permission": "factory.containers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.loading:finalize",
+      "permission": "factory.containers:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.loading.scan:view",
+      "permission": "factory.containers:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.loading.scan:create",
+      "permission": "factory.containers:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.loading.scan:edit",
+      "permission": "factory.containers:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.workers:view",
+      "permission": "factory.employees:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.attendance_read"
+      ]
+    },
+    {
+      "id": "factory.workers:create",
+      "permission": "factory.employees:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.workers:edit",
+      "permission": "factory.employees:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.attendance_set"
+      ]
+    },
+    {
+      "id": "factory.workers:delete",
+      "permission": "factory.employees:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.workers:export",
+      "permission": "factory.employees:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.payroll:view",
+      "permission": "factory.payroll:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.bonus_read"
+      ]
+    },
+    {
+      "id": "factory.payroll:create",
+      "permission": "factory.payroll:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.payroll:edit",
+      "permission": "factory.payroll:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.payroll:approve",
+      "permission": "factory.payroll:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.bonus_pay.post",
+        "phase9.factory.bonus_pay.preview"
+      ]
+    },
+    {
+      "id": "factory.payroll:export",
+      "permission": "factory.payroll:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.scanning:view",
+      "permission": "factory.bales:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.bale_read"
+      ]
+    },
+    {
+      "id": "factory.scanning:export",
+      "permission": "factory.bales:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_factory_bales"
+      ]
+    },
+    {
+      "id": "factory.accounting:view",
+      "permission": "factory.accounting:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.accounting:create",
+      "permission": "factory.accounting:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.accounting:edit",
+      "permission": "factory.accounting:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.accounting:delete",
+      "permission": "factory.accounting:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.accounting:export",
+      "permission": "factory.accounting:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:view",
+      "permission": "factory.accounting:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:create",
+      "permission": "factory.accounting:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:edit",
+      "permission": "factory.accounting:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:delete",
+      "permission": "factory.accounting:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:approve",
+      "permission": "factory.accounting:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:finalize",
+      "permission": "factory.accounting:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:reverse",
+      "permission": "factory.accounting:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:void",
+      "permission": "factory.accounting:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.create:export",
+      "permission": "factory.accounting:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.edit:view",
+      "permission": "factory.accounting:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.edit:edit",
+      "permission": "factory.accounting:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.edit:delete",
+      "permission": "factory.accounting:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.edit:reverse",
+      "permission": "factory.accounting:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.detail:view",
+      "permission": "factory.accounting:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.vouchers.detail:export",
+      "permission": "factory.accounting:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.accounting.create:view",
+      "permission": "factory.accounting:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.accounting.create:create",
+      "permission": "factory.accounting:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:view",
+      "permission": "factory.accounting:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:create",
+      "permission": "factory.accounting:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:edit",
+      "permission": "factory.accounting:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:delete",
+      "permission": "factory.accounting:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:approve",
+      "permission": "factory.accounting:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:finalize",
+      "permission": "factory.accounting:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:reverse",
+      "permission": "factory.accounting:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:void",
+      "permission": "factory.accounting:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.daybook:export",
+      "permission": "factory.accounting:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.reports:view",
+      "permission": "factory.analytics:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.reports:export",
+      "permission": "factory.analytics:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.pos:view",
+      "permission": "retail.pos:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.pos_draft",
+        "phase10.remaining.retail_sale"
+      ]
+    },
+    {
+      "id": "factory.pos:create",
+      "permission": "retail.pos:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.draft_create",
+        "phase10.remaining.retail_sale_post.post",
+        "phase10.remaining.retail_sale_post.preview"
+      ]
+    },
+    {
+      "id": "factory.import:view",
+      "permission": "factory.raw_stock:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase9.factory.sacks_read"
+      ]
+    },
+    {
+      "id": "factory.import:import",
+      "permission": "factory.raw_stock:import",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.rentals:view",
+      "permission": "properties.units:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.rentals:create",
+      "permission": "properties.units:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.rentals:edit",
+      "permission": "properties.units:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.rentals:delete",
+      "permission": "properties.units:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.rentals:export",
+      "permission": "properties.units:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.rentals.payments:view",
+      "permission": "properties.payments:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_payment",
+        "phase10.remaining.rental_position"
+      ]
+    },
+    {
+      "id": "factory.rentals.payments:create",
+      "permission": "properties.payments:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.guarantee_receive.post",
+        "phase10.remaining.guarantee_receive.preview",
+        "phase10.remaining.rental_receive.post",
+        "phase10.remaining.rental_receive.preview"
+      ]
+    },
+    {
+      "id": "factory.rentals.payments:reverse",
+      "permission": "properties.payments:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_reverse.post",
+        "phase10.remaining.rental_reverse.preview"
+      ]
+    },
+    {
+      "id": "factory.settings:view",
+      "permission": "system.settings:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.company",
+        "phase10.remaining.page_permissions",
+        "phase10.remaining.user_permissions"
+      ]
+    },
+    {
+      "id": "factory.settings:manage_settings",
+      "permission": "system.settings:manage_settings",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.permission_revoke.post",
+        "phase10.remaining.permission_revoke.preview"
+      ]
+    },
+    {
+      "id": "factory.repair:view",
+      "permission": "system.maintenance:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "factory.repair:repair",
+      "permission": "system.maintenance:repair",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "retail.pos:view",
+      "permission": "retail.pos:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.pos_draft",
+        "phase10.remaining.retail_sale"
+      ]
+    },
+    {
+      "id": "retail.pos:create",
+      "permission": "retail.pos:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.draft_create",
+        "phase10.remaining.retail_sale_post.post",
+        "phase10.remaining.retail_sale_post.preview"
+      ]
+    },
+    {
+      "id": "retail.pos:void",
+      "permission": "retail.pos:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.retail_return.post",
+        "phase10.remaining.retail_return.preview"
+      ]
+    },
+    {
+      "id": "retail.products:view",
+      "permission": "retail.stock_items:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.retail_item",
+        "phase10.remaining.stock_count"
+      ]
+    },
+    {
+      "id": "retail.products:create",
+      "permission": "retail.stock_items:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "retail.products:edit",
+      "permission": "retail.stock_items:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.count_finalize.post",
+        "phase10.remaining.count_finalize.preview"
+      ]
+    },
+    {
+      "id": "retail.products:delete",
+      "permission": "retail.stock_items:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "retail.products:export",
+      "permission": "retail.stock_items:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "retail.stock-count:view",
+      "permission": "retail.stock_items:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.retail_item",
+        "phase10.remaining.stock_count"
+      ]
+    },
+    {
+      "id": "retail.stock-count:edit",
+      "permission": "retail.stock_items:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.count_finalize.post",
+        "phase10.remaining.count_finalize.preview"
+      ]
+    },
+    {
+      "id": "retail.history:view",
+      "permission": "retail.pos:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.pos_draft",
+        "phase10.remaining.retail_sale"
+      ]
+    },
+    {
+      "id": "retail.history:void",
+      "permission": "retail.pos:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.retail_return.post",
+        "phase10.remaining.retail_return.preview"
+      ]
+    },
+    {
+      "id": "retail.history:export",
+      "permission": "retail.pos:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_retail_sales"
+      ]
+    },
+    {
+      "id": "pos.role-workspace:view",
+      "permission": "retail.pos:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.pos_draft",
+        "phase10.remaining.retail_sale"
+      ]
+    },
+    {
+      "id": "pos.role-workspace:create",
+      "permission": "retail.pos:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.draft_create",
+        "phase10.remaining.retail_sale_post.post",
+        "phase10.remaining.retail_sale_post.preview"
+      ]
+    },
+    {
+      "id": "pos.role-workspace:edit",
+      "permission": "retail.pos:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.draft_update"
+      ]
+    },
+    {
+      "id": "pos.role-workspace:void",
+      "permission": "retail.pos:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.retail_return.post",
+        "phase10.remaining.retail_return.preview"
+      ]
+    },
+    {
+      "id": "pos.role-workspace:approve",
+      "permission": "retail.pos:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "pos.role-workspace:export",
+      "permission": "retail.pos:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_retail_sales"
+      ]
+    },
+    {
+      "id": "properties.dashboard:view",
+      "permission": "properties.analytics:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.dashboard:export",
+      "permission": "properties.analytics:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.rentals:view",
+      "permission": "properties.contracts:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_unit"
+      ]
+    },
+    {
+      "id": "properties.rentals:create",
+      "permission": "properties.contracts:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.rentals:edit",
+      "permission": "properties.contracts:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_note"
+      ]
+    },
+    {
+      "id": "properties.rentals:delete",
+      "permission": "properties.contracts:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.rentals:export",
+      "permission": "properties.contracts:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_property_contracts"
+      ]
+    },
+    {
+      "id": "properties.accounts:view",
+      "permission": "properties.payments:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_payment",
+        "phase10.remaining.rental_position"
+      ]
+    },
+    {
+      "id": "properties.accounts:create",
+      "permission": "properties.payments:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.guarantee_receive.post",
+        "phase10.remaining.guarantee_receive.preview",
+        "phase10.remaining.rental_receive.post",
+        "phase10.remaining.rental_receive.preview"
+      ]
+    },
+    {
+      "id": "properties.accounts:edit",
+      "permission": "properties.payments:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.accounts:delete",
+      "permission": "properties.payments:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.accounts:export",
+      "permission": "properties.payments:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_property_payments"
+      ]
+    },
+    {
+      "id": "properties.daybook:view",
+      "permission": "properties.payments:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_payment",
+        "phase10.remaining.rental_position"
+      ]
+    },
+    {
+      "id": "properties.daybook:create",
+      "permission": "properties.payments:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.guarantee_receive.post",
+        "phase10.remaining.guarantee_receive.preview",
+        "phase10.remaining.rental_receive.post",
+        "phase10.remaining.rental_receive.preview"
+      ]
+    },
+    {
+      "id": "properties.daybook:edit",
+      "permission": "properties.payments:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.daybook:delete",
+      "permission": "properties.payments:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.daybook:approve",
+      "permission": "properties.payments:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.daybook:finalize",
+      "permission": "properties.payments:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.daybook:reverse",
+      "permission": "properties.payments:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_reverse.post",
+        "phase10.remaining.rental_reverse.preview"
+      ]
+    },
+    {
+      "id": "properties.daybook:void",
+      "permission": "properties.payments:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.daybook:export",
+      "permission": "properties.payments:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_property_payments"
+      ]
+    },
+    {
+      "id": "properties.vouchers.create:view",
+      "permission": "properties.payments:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_payment",
+        "phase10.remaining.rental_position"
+      ]
+    },
+    {
+      "id": "properties.vouchers.create:create",
+      "permission": "properties.payments:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.guarantee_receive.post",
+        "phase10.remaining.guarantee_receive.preview",
+        "phase10.remaining.rental_receive.post",
+        "phase10.remaining.rental_receive.preview"
+      ]
+    },
+    {
+      "id": "properties.vouchers.create:edit",
+      "permission": "properties.payments:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.vouchers.create:delete",
+      "permission": "properties.payments:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.vouchers.create:approve",
+      "permission": "properties.payments:approve",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.vouchers.create:finalize",
+      "permission": "properties.payments:finalize",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.vouchers.create:reverse",
+      "permission": "properties.payments:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_reverse.post",
+        "phase10.remaining.rental_reverse.preview"
+      ]
+    },
+    {
+      "id": "properties.vouchers.create:void",
+      "permission": "properties.payments:void",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.vouchers.create:export",
+      "permission": "properties.payments:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_property_payments"
+      ]
+    },
+    {
+      "id": "properties.vouchers.edit:view",
+      "permission": "properties.payments:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_payment",
+        "phase10.remaining.rental_position"
+      ]
+    },
+    {
+      "id": "properties.vouchers.edit:edit",
+      "permission": "properties.payments:edit",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.vouchers.edit:delete",
+      "permission": "properties.payments:delete",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": []
+    },
+    {
+      "id": "properties.vouchers.edit:reverse",
+      "permission": "properties.payments:reverse",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_reverse.post",
+        "phase10.remaining.rental_reverse.preview"
+      ]
+    },
+    {
+      "id": "properties.vouchers.detail:view",
+      "permission": "properties.payments:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.rental_payment",
+        "phase10.remaining.rental_position"
+      ]
+    },
+    {
+      "id": "properties.vouchers.detail:export",
+      "permission": "properties.payments:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_property_payments"
+      ]
+    },
+    {
+      "id": "properties.settings:view",
+      "permission": "system.settings:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.company",
+        "phase10.remaining.page_permissions",
+        "phase10.remaining.user_permissions"
+      ]
+    },
+    {
+      "id": "properties.settings:manage_settings",
+      "permission": "system.settings:manage_settings",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.permission_revoke.post",
+        "phase10.remaining.permission_revoke.preview"
+      ]
+    },
+    {
+      "id": "sp.overview:view",
+      "permission": "retail.pos:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.pos_draft",
+        "phase10.remaining.retail_sale"
+      ]
+    },
+    {
+      "id": "sp.overview:create",
+      "permission": "retail.pos:create",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.draft_create",
+        "phase10.remaining.retail_sale_post.post",
+        "phase10.remaining.retail_sale_post.preview"
+      ]
+    },
+    {
+      "id": "sp.overview:export",
+      "permission": "retail.pos:export",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase11.report.hmd_report_retail_sales"
+      ]
+    },
+    {
+      "id": "sp.setup:view",
+      "permission": "system.settings:view",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.company",
+        "phase10.remaining.page_permissions",
+        "phase10.remaining.user_permissions"
+      ]
+    },
+    {
+      "id": "sp.setup:manage_settings",
+      "permission": "system.settings:manage_settings",
+      "decision": "deny",
+      "explicitReads": [],
+      "sharedPrerequisites": [
+        "phase10.remaining.permission_revoke.post",
+        "phase10.remaining.permission_revoke.preview"
+      ]
+    }
+  ]
+}
