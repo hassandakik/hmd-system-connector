@@ -16,7 +16,7 @@ test("every page action has an ERP permission and denies direct dispatch", () =>
 
 test("isolated registration requires a distinct operation review and exact preview rights", () => {
   validatePolicy(policy);
-  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 155);
+  assert.equal(policy.operations.filter(r => r.registration === "isolated").length, 170);
   assert.equal(policy.operations.filter(r => r.risk === "sensitive").length, 49);
   assert.equal(policy.operations.filter(r => r.id.startsWith("phase11.")).length, 16);
 });
@@ -42,8 +42,8 @@ test("duplicate operations, weaker previews, misrouted grants and bulk reads fai
 test("all isolated ERP reads require source evidence, page guards and separately authorized exports", () => {
   const review = read("isolated-erp-reads");
   validateReads(review, policy.operations);
-  assert.equal(review.bindings.filter(b => b.action === "view").length, 22);
-  assert.equal(review.bindings.filter(b => b.action === "export").length, 17);
+  assert.equal(review.bindings.filter(b => b.action === "view").length, 32);
+  assert.equal(review.bindings.filter(b => b.action === "export").length, 22);
   for (const mutate of [
     b => b.features = b.features.filter(key => key !== "exp_excel"),
     b => b.additionalResources.push("unknown"),
@@ -68,5 +68,18 @@ test("all 42 module contracts require exact gates, scopes and approval pairs", (
       const weakened = policy.operations.map(r => r === rule ? {...r, features: r.features.slice(1)} : r);
       assert.throws(() => validatePolicy({...policy, operations: weakened}));
     }
+  }
+});
+
+test("detail lookups cannot lose parent, stock or source-page restrictions", () => {
+  for (const change of [
+    b => b.parent = null,
+    b => b.features = b.features.filter(k => k !== "page_stock_items"),
+    b => b.features = b.features.filter(k => k !== "page_vouchers"),
+    b => b.additionalResources = b.additionalResources.filter(k => k !== "erp.stock_items"),
+  ]) {
+    const review = read("isolated-erp-reads");
+    change(review.bindings.find(b => b.key === "transfer_lines"));
+    assert.throws(() => validateReads(review, policy.operations));
   }
 });

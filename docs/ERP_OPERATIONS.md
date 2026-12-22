@@ -1,15 +1,15 @@
 # Owner Phase 2 — ERP business operations
 
-The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired private connector package is 0.33.0. See the [integration matrix](verification/ERP_INTEGRATION_0_33_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
+The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.34.0. See the [integration matrix](verification/ERP_INTEGRATION_0_34_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
 
 | Domain | Descriptors | MCP tools | Supported operations |
 | --- | ---: | ---: | --- |
-| ERP queries | 39 | 39 | 22 lookups and 17 independently granted, paginated JSON exports |
+| ERP queries | 54 | 54 | 32 lookups and 22 independently granted, paginated JSON exports |
 | Purchasing | 4 | 6 | Ordinary and linked workbook preview, preparation and approved execution |
 | Inventory | 20 | 28 | Tracking, stock and charge reads, tracking edits, transfers, adjustments, offloads, linked receipts and bounded reversals |
 | Accounting | 17 | 23 | Statements, trial balance, vouchers, FX, reconciliation, journals, payments, receipts and approved reversals |
 
-These 96 ERP tools and 10 existing Factory and Retail tools make 106 configurable tools across the isolated host. The 16 separate bulk reporting descriptors are covered by [owner Phase 4](OWNER_REPORTS.md). Historical stage numbers in operation IDs are stable API identifiers.
+These 111 ERP tools are joined by 76 Factory and remaining module tools. The 16 separate bulk reporting descriptors are covered by [owner Phase 4](OWNER_REPORTS.md). Historical stage numbers in operation IDs are stable API identifiers.
 
 ## Lookup and export contract
 
@@ -29,6 +29,13 @@ Each read takes a company ID plus an input with limit from 1 through 100, offset
 | containers, purchases | None | Container status, import date and order references |
 | container_orders | containerId | Purchase orders attached to the specified container |
 | purchase_lines | poId | Line quantities and current article codes |
+| supplier_orders | supplierId | Purchase orders for one active supplier |
+| container_lines | containerId | Article codes and quantities across purchase orders |
+| item_inventory | stockItemId | On-hand quantities by active location |
+| sale_lines | voucherId | Posted sales article codes and quantities |
+| transfer_lines | transferId | Quantities and effective source and destination locations |
+| adjustment_lines | adjustmentId | Quantities, location and adjustment type |
+| item_purchases, item_sales, item_transfers, item_adjustments | stockItemId | Individual lines by item with parent IDs, without valuation or totals |
 | transfers, adjustments | None | Posted movement references with active locations |
 
 All reads require a live ERP membership, operation grant, applicable legacy page and field permissions, effective resource decisions and unrestricted location scope. Exports also require export rights and the relevant legacy export flags. Data is selected with explicit fields in the security transaction. Each result is compared to a fresh authorized page before projection. Incomplete currency evidence aborts the page. No live rates or inferred amounts fill missing history. The five old global search helpers remain disconnected.

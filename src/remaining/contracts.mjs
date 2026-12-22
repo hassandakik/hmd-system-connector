@@ -27,7 +27,7 @@ const countLine=closedObject({lineId:id,variantId:id,expectedQuantity:quantity,c
 const stockCount=closedObject({...scoped,sessionId:id,locationId:id,status:choice("draft","counting","review","finalized","canceled"),lines:array(countLine,100)});
 const countEffectLine=closedObject({lineId:id,variantId:id,expectedQuantity:quantity,countedQuantity:quantity,liveBefore:quantity,afterQuantity:quantity,beforeValue:amount,afterValue:amount,movementDelta:quantity});
 const unit=closedObject({...scoped,module,unitId:id,contractId:id,asOf:day,currency:usd,status:choice("ACTIVE"),expected:amount,postedPaid:amount,scheduled:amount,outstanding:amount,notes},["companyId","revision","module","unitId","asOf","currency"]);
-const payment=closedObject({...scoped,module,paymentId:id,contractId:id,unitId:id,ledgerRowId:id,accountId:id,paymentDate:day,currency:usd,amount,status:choice("POSTED","SCHEDULED","HISTORICAL"),voucherId:id},["companyId","revision","module","paymentId","contractId","unitId","ledgerRowId","accountId","paymentDate","currency","amount","status"]);
+const payment=closedObject({...scoped,module,paymentId:id,contractId:id,unitId:id,ledgerRowId:id,accountId:id,paymentDate:day,currency:usd,amount,status:choice("POSTED","SCHEDULED","HISTORICAL"),voucherId:id},["companyId","revision","module","paymentId","contractId","unitId","ledgerRowId","paymentDate","currency","amount","status"]);
 const employee=closedObject({...scoped,employeeId:id,code:text(80),department:text(100,0),active:bool,employeeType:choice("Employee","Worker")});
 const party=closedObject({...scoped,partyId:id,code:text(80),name:text(160),active:bool,owned:bool});
 const userPermissions=closedObject({...scoped,userId:source,role:text(80),active:bool,permissions:array(permission,8)});
@@ -94,7 +94,7 @@ function exactAccountNet(rows,expected){
 function saleAccounts(p,revenue,cost,sign=1n){
  exactAccountNet(p.journals,[[p.tender.accountKind+":"+p.tender.accountId,sign*revenue],["ledger:"+p.revenueAccountId,-sign*revenue],["ledger:"+p.cogsAccountId,sign*cost],["ledger:"+p.inventoryAccountId,-sign*cost]]);
 }
-function checkPayment(p,companyId){require(p.companyId===companyId&&mcpId(p.revision));date(p.paymentDate);require(money(p.amount)>0n&&(p.status!=="POSTED"||Object.hasOwn(p,"voucherId")))}
+function checkPayment(p,companyId){require(p.companyId===companyId&&mcpId(p.revision));date(p.paymentDate);require(p.status==="HISTORICAL" ? !Object.hasOwn(p,"voucherId") : Object.hasOwn(p,"accountId"));require(money(p.amount)>0n&&(p.status!=="POSTED"||Object.hasOwn(p,"voucherId")))}
 function requestFor(k,v){
  const p=inputs.get(k).parse(v);
  for(const d of ["asOf","paymentDate"])if(p[d])date(p[d]);

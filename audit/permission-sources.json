@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "erpCommit": "0b63068eadfc984fd88bf81cd3d2dd1c3cae4731",
+  "erpCommit": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
   "status": "source_identified_review_required",
   "files": [
     {
       "path": "shared/effectivePermissions.ts",
-      "blobSha": "7aa46dade960eaf4829c4e91ef7fd3b18e532a9f",
+      "blobSha": "c5ce06d6911fdfb9c92d4abb94d08a8a55291aeb",
       "identifiedSymbols": [
         "computeEffectivePermissions",
         "effectiveDecisionFor",
@@ -15,7 +15,7 @@
     },
     {
       "path": "shared/accessControlV2.ts",
-      "blobSha": "9c283324996e7751b46151187997d3b2e26d860c",
+      "blobSha": "370a16201483c6324c72fea9f5decf1cc77f9256",
       "identifiedSymbols": [
         "ACCESS_CONTROL_ACTIONS",
         "ACCESS_CONTROL_RESOURCES",
@@ -92,7 +92,7 @@
     },
     {
       "path": "server/aiAgentTools.ts",
-      "blobSha": "22aa800eccf9aa10a4ab6116d360b1c6af357ec6",
+      "blobSha": "f0de753a036b07629cd51ed861bc18e10b79f847",
       "identifiedSymbols": [
         "runTool",
         "TOOL_REGISTRY_MAP"

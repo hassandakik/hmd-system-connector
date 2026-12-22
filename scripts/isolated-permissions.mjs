@@ -47,11 +47,35 @@ export function validateReads(contracts, operations) {
     assert(/^(server|tests)\/[A-Za-z0-9/-]+(?:\.database\.test)?\.ts$/.test(f.path));
     assert(/^[a-f0-9]{40}$/.test(f.blobSha));
   }
+  // A narrower detail query must retain all of its parent page's gates.
+  const details = new Map([
+    ["item_inventory", ["inventory", "stockItemId"]],
+    ["sale_lines", ["sales", "voucherId"]],
+    ["transfer_lines", ["transfers", "transferId"]],
+    ["adjustment_lines", ["adjustments", "adjustmentId"]],
+    ["supplier_orders", ["purchases", "supplierId"]],
+    ["container_lines", ["purchase_lines", "containerId"]],
+    ["item_purchases", ["purchase_lines", "stockItemId"]],
+    ["item_sales", ["sale_lines", "stockItemId"]],
+    ["item_transfers", ["transfer_lines", "stockItemId"]],
+    ["item_adjustments", ["adjustment_lines", "stockItemId"]],
+  ]);
   const registered = new Map(operations.filter(r => r.id.startsWith("phase5.")).map(r => [r.id, r]));
   for (const b of contracts.bindings) {
     const id = "phase5." + b.name;
     const r = registered.get(id);
     assert(r && registered.delete(id), id);
+    if (details.has(b.key)) {
+      const [base, parent] = details.get(b.key);
+      const header = contracts.bindings.find(v => v.key === base && v.action === b.action);
+      assert(header && b.parent === parent && b.pageId === header.pageId && b.routeId === header.routeId, id);
+      assert(header.features.every(k => b.features.includes(k)), id);
+      assert(header.additionalResources.every(k => b.additionalResources.includes(k)), id);
+      if (b.key !== "supplier_orders") {
+        assert(b.features.includes("page_stock_items") && b.additionalResources.includes("erp.stock_items"), id);
+        assert(b.fields.includes("stockItemId") && b.fields.includes("quantity"), id);
+      }
+    }
     const page = coverage.pageReads.find(p => p.pageId === b.pageId && p.action === b.action);
     assert(page && page.resource === r.resource && r.action === b.action && r.risk === "read", id);
     assert.equal(b.name, "hmd_erp_" + b.key + (b.action === "export" ? "_export" : ""));

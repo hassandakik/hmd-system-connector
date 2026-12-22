@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.0 - Scoped ERP details and Properties history
+
+- Add isolated host policy coverage for ten lookups and five exports. Permit ledger-linked historical rent evidence without a cash account only when it carries no voucher. Keep posted receipts and reversals subject to account and voucher checks.
+
 ## 0.33.0 - Isolated module integration
 
 - Align the Properties approval contract with the ERP landlord receipt. The original and reversing plans identify the rental income account. Old receipt previews cannot be reused. Production remains disabled.

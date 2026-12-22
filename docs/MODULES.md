@@ -1,6 +1,6 @@
 # Owner Phase 3 — isolated module integration
 
-Version 0.33.0 pairs the 17 Factory contracts and 25 remaining contracts with the isolated ERP host. The 42 operations consist of 19 reads, 6 ordinary writes and 17 sensitive workflows. Each sensitive workflow has a read-only preview and separate preparation and execution steps. The 59 module descriptors contribute 76 tools when all reviewed grants are selected. The Phase 3 catalog had 139 descriptors and 172 tools. Empty grants still expose zero tools. Production remains disabled.
+Version 0.34.0 pairs the 17 Factory contracts and 25 remaining contracts with the isolated ERP host. The 42 operations consist of 19 reads, 6 ordinary writes and 17 sensitive workflows. Each sensitive workflow has a read-only preview and separate preparation and execution steps. The 59 module descriptors contribute 76 tools when all reviewed grants are selected. The Phase 3 catalog had 139 descriptors and 172 tools. Empty grants still expose zero tools. Production remains disabled.
 
 ## Boundaries
 
@@ -15,7 +15,7 @@ The technical stage audits in this folder and the historical JSON inventories re
 | Retail | Read the variant list price and quantity at a location, completed sale history and complete count sessions. Post a whole-unit ordinary cash sale or refund previously unreturned whole lines to the original tender in the same open shift. Stock, cost and both sides of the journal must reconcile. Tax, promotions, overrides, special sack valuation and multiple tenders are excluded. |
 | Stock count | Finalize a complete reviewed session independently counted by a different member. Reject later movements, missing lines, stale quantities and offsetting variances that a single net journal cannot prove. |
 | POS | Own draft read, create, edit and approved deletion remain separate from posting. ERP posting requires an ordinary USD cash shift, positive verified unit costs, canonical list prices and the separate COGS journal. Intercompany, offline and supplier-partner paths are excluded. |
-| Properties | Read a local unit, due balances and payment status, and edit only the contract note. Allocate one due USD payment and retire one verified modern posted group. The ERP debits cash and credits rental income. The approval field is now incomeAccountId. Linked, scheduled, historical, guarantee and multi-row postings are excluded. |
+| Properties | Read a local unit, due balances and payment status, and edit only the contract note. Allocate one due USD payment and retire one verified modern posted group. The ERP debits cash and credits rental income. The approval field is now incomeAccountId. Ledger-linked historical payments can be read without a cash account or voucher. Voided rows do not contribute to balances. Linked, scheduled, historical, guarantee and multi-row postings are excluded. |
 | Employees and parties | Read minimal employee metadata, edit the department, look up local parties and retire only owned zero-balance records without dependencies. The synchronized supplier master must retire with the supplier. |
 | Administration | Read company metadata and named permissions. Only a security manager can remove existing permissions from a nonprotected member. The change invalidates matching company sessions and changes the isolated authentication epoch. No grants or role edits. |
 

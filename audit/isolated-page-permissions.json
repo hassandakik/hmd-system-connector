@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "productionEnabled": false,
   "defaultDecision": "deny",
-  "erpReadsSha256": "00c80ceb9d22766a5693d9f6d605931618220b606ae077b8e72d27211e08cc0a",
-  "operationPolicySha256": "f8d7543d2191138c04d109510e04f3a401f649aa9f6b1a8821154d218c474970",
+  "erpReadsSha256": "61addede1837b0a984a52961712e791137797e756762d8ab0fc32bda792130e9",
+  "operationPolicySha256": "6bf70d6fd38b939e62d2d9b3ef3d403ecef3aeb29a29d1b3c97c48762c965112",
   "entries": [
     ["erp.accounts:view","erp.accounts:view","deny"],
     ["erp.accounts:create","erp.accounts:create","deny"],

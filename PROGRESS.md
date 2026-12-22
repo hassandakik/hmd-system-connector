@@ -1,5 +1,9 @@
 # Development progress
 
+## 2026-12-22 paired host update
+
+ERP base 5a48dff5, connector evidence base 060f63c4. The private runtime package is v0.34.0. The host gained ten explicitly granted lookups and five exports, bringing the isolated registry to 170 descriptors. See docs/ERP_OPERATIONS.md for the required keys. All 54 ERP read bindings were exercised through the isolated host. The two host and twelve module tests passed on disposable PostgreSQL 18.7. Voided rent payments are excluded and accountless ledger-linked history is readable without authorizing cash actions. Production grants remain empty. Specialized writes, physical provider certification and workspace qualification are still outside this evidence.
+
 ## Owner plan for the remaining work
 
 | Phase | Scope | Status |
@@ -14,7 +18,7 @@ The original technical stage numbers below identify historical milestones, packa
 
 ## Technical milestone history
 
-Target: v1.0.0. Current development version: v0.33.0 (Phases 5–14 in progress).
+Target: v1.0.0. Current development version: v0.34.0 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
