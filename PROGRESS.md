@@ -1,5 +1,9 @@
 # Development progress
 
+## Coverage plan Phase 5 private clients
+
+The locked 0.37.0 archive loaded all 27 exports offline. Discovery and tool-list checks are available. [Native client acceptance](docs/PRIVATE_CLIENT_ACCEPTANCE.md) remains pending for both ChatGPT and Claude. Production remains disabled.
+
 ## Coverage plan Phase 4 verification
 
 286 connector tests and 20 applicable synthetic ERP suites passed. One PostgreSQL version case was excluded. See [review](docs/verification/PHASE4_REVIEW.md), [matrix](docs/verification/PHASE4_MATRIX.json) and [page audit](audit/coverage-review.json). Full workflow parity and repository-wide CI remain open. No rollout or change to the original 15 milestone count.
