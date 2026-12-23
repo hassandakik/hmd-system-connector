@@ -145,3 +145,7 @@ The v0.32.1 package passed fresh installation, 26 imports, empty defaults and pr
 ## Isolated business reads
 
 The ERP host adds 32 bounded projections in audit/business-reads.json. Enroll each employee and company with the explicit phase5.<name> operation only after reviewing the fields and scope. These tools require live page and feature access, unrestricted location and cost visibility, and an eligible Admin or Developer role. Exports require view and export. Raw page IDs remain denied. Run node scripts/isolated-permissions.mjs ../ERP-FACTORY-SYSTEM to verify both source and binding copies. These bindings do not authorize writes or activate the 26 proposed workflows.
+
+## Ledger write tools on isolated hosts
+
+For individual business-writes.json entries, grant business.<resource>.<action>.preview and .post together. The page resource and live permission can differ, especially for Properties. Both employees must be unrestricted company administrators with the mapped rights, and the second also needs approval rights. The preview binds the exact request and account summary to the session for 15 minutes. The supported operations are creating a zero-opening account with an explicit code, renaming an eligible account and retiring an eligible unused account. Existing ERP approval, audit and replay checks still apply. These do not activate any of the 26 held workflows.

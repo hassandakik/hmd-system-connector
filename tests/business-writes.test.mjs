@@ -1,0 +1,21 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import writes from "../audit/business-writes.json" with {type:"json"};
+import routes from "../audit/business-routes.json" with {type:"json"};
+
+test("isolated ledger actions use the exact page grant and route features", () => {
+  const seen = new Set();
+  for (const b of writes) {
+    const id = b.resource+":"+b.action;
+    assert(!seen.has(id));
+    seen.add(id);
+    const row = routes.rows.find(r => r.id === id);
+    assert.equal(row.kind,"route_candidate");
+    assert.equal(row.permission,b.permission+":"+b.action);
+    const route = row.candidates.find(c => c.routeId === b.routeId);
+    assert(route.features.every(f => b.features.includes(f)));
+    assert(b.features.includes("page_accounts"));
+    assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
+  }
+  assert.equal(seen.size,7);
+});
