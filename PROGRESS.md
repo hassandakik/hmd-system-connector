@@ -174,3 +174,5 @@ Owner exception to the admin-only isolated tools: enrolled Owners can request pr
 94 isolated writes. Payroll generation requires reviewed per-worker net, bonuses and advances and rolls back on mismatch. Draft edits cover deductions and overtime. Relabel applies the reviewed label sequence. Reversal requires unused stock and calls the existing Factory financial reversal service.
 
 Added three approval-bound writes (97 total) for zero-stock retail products, standalone Factory USD journal voids and independent USD Properties leases without guarantees. No changes to review holds or production activation.
+
+100 writes. GIT imports one structured tracking row for a domestic company-owned unlinked OTW container with create and edit checks. PO edits cover only renumbering empty open USD orders. Closing stock uses ERP historical quantities, cutover check and per-item audit. Closing and retail pricing require explicit cost access.

@@ -38,6 +38,9 @@ test("isolated ledger actions use the exact page grant and route features", () =
     if(b.resource==="factory.invoicing"&&b.action==="edit"){assert.equal(b.routeId,"PATCH /api/factory/customer-orders/:id/date#1");continue;}
     if(b.action==="approve"){assert.equal(b.routeId,"POST /api/factory/customer-orders/:id/verify#1");continue;}
     if(b.resource==="erp.parties"||b.resource==="erp.suppliers.edit"){assert(b.features.includes(b.resource==="erp.parties"?"page_customers":"page_suppliers"));continue;}
+    if(b.resource==="erp.containers.git"){assert.equal(b.permission,"erp.containers");assert(b.features.includes("act_import_data"));continue;}
+    if(b.routeId==="PATCH /api/purchase-orders/:id#1"){assert.equal(b.permission,"erp.purchase_orders");continue;}
+    if(b.resource==="erp.stock.closing-summary"){assert.equal(b.permission,"erp.inventory");continue;}
     if(b.resource==="properties.rentals"){assert.equal(b.permission,"properties.contracts");continue;}
     if(b.resource.endsWith(".rentals")){assert.equal(b.permission,"properties.units");assert(b.routeId.includes("/rental/units"));continue;}
     if(b.routeId.startsWith("PATCH /api/vouchers/")){assert.equal(b.action,"edit"); continue;}
@@ -48,5 +51,5 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert(b.features.includes("page_accounts"));
     assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
   }
-  assert.equal(seen.size,97);
+  assert.equal(seen.size,100);
 });
