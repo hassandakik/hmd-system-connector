@@ -176,3 +176,9 @@ Owner exception to the admin-only isolated tools: enrolled Owners can request pr
 Added three approval-bound writes (97 total) for zero-stock retail products, standalone Factory USD journal voids and independent USD Properties leases without guarantees. No changes to review holds or production activation.
 
 100 writes. GIT imports one structured tracking row for a domestic company-owned unlinked OTW container with create and edit checks. PO edits cover only renumbering empty open USD orders. Closing stock uses ERP historical quantities, cutover check and per-item audit. Closing and retail pricing require explicit cost access.
+
+### Isolated business action coverage
+
+The 163 action register has 105 isolated writes, 32 read/export bindings and 26 disabled workflow proposals. Raw route identities never grant runtime access. The paired ERP tests exercise each write on disposable data with a resolved company membership. An isolated binding may cover a subset of an ERP form. These counts do not certify production or custom role parity.
+
+POS sales edits cover single-line USD cash sales and whole-line substitutions. Structured imports accept up to ten exact stock codes, with existing accounts and stock. Destination approval uses a designated POS employee, assigned destination, pending revision and secondary administrator approval. WhatsApp delivery is excluded from the isolated host. There is no production send or automatic activation.

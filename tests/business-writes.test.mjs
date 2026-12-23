@@ -13,7 +13,8 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert.equal(row.kind,"route_candidate");
     assert.equal(row.permission,b.permission+":"+b.action);
     const route = row.candidates.find(c => c.routeId === b.routeId);
-    assert(route.features.every(f => b.features.includes(f)));
+    assert(route.features.every(f => b.features.includes(typeof f==="string"?f:f.key)));
+    if(b.resource==="pos.role-workspace"){assert.equal(b.permission,"retail.pos");assert.equal(b.action,"approve");assert.equal(b.routeId,"POST /api/pos-transfer-approval/destination/:destinationId/approve-send#1");continue;}
     if(b.resource==="erp.suppliers.proformas"){assert(b.features.includes("page_suppliers"));continue;}
     if(b.resource==="erp.stock"||b.resource==="erp.stock.import"){assert.equal(b.permission,"erp.stock_items");assert(b.features.includes("page_stock_items"));continue;}
     if(b.routeId.includes("/api/factory/daybook/")){assert.equal(b.permission,"factory.accounting");assert(b.features.includes("page_accounts"));continue;}
@@ -40,6 +41,7 @@ test("isolated ledger actions use the exact page grant and route features", () =
     if(b.resource==="erp.parties"||b.resource==="erp.suppliers.edit"){assert(b.features.includes(b.resource==="erp.parties"?"page_customers":"page_suppliers"));continue;}
     if(b.resource==="erp.containers.git"){assert.equal(b.permission,"erp.containers");assert(b.features.includes("act_import_data"));continue;}
     if(b.routeId==="PATCH /api/purchase-orders/:id#1"){assert.equal(b.permission,"erp.purchase_orders");continue;}
+    if(b.resource.startsWith("erp.sales.")&&["edit","import"].includes(b.action)){assert.equal(b.permission,"erp.sales");assert(b.features.includes("mod_pos"));continue;}
     if(b.resource==="erp.stock.closing-summary"){assert.equal(b.permission,"erp.inventory");continue;}
     if(b.resource==="properties.rentals"){assert.equal(b.permission,"properties.contracts");continue;}
     if(b.resource.endsWith(".rentals")){assert.equal(b.permission,"properties.units");assert(b.routeId.includes("/rental/units"));continue;}
@@ -51,5 +53,16 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert(b.features.includes("page_accounts"));
     assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
   }
-  assert.equal(seen.size,100);
+  assert.equal(seen.size,105);
+});
+
+import reads from "../audit/business-reads.json" with {type:"json"};
+test("all 137 mapped business actions have exactly one isolated binding and the 26 holds have none",()=>{
+  const ids=[...writes.map(b=>b.resource+":"+b.action),...reads.map(b=>b.pageId+":"+b.action)];
+  const mapped=routes.rows.filter(r=>r.candidates.length).map(r=>r.id);
+  const held=routes.rows.filter(r=>!r.candidates.length);
+  assert.equal(held.length,26);
+  assert.equal(new Set(ids).size,137);
+  assert.deepEqual(ids.sort(),mapped.sort());
+  assert(held.every(r=>r.enabled===false&&!ids.includes(r.id)));
 });
