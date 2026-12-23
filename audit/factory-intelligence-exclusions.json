@@ -1,0 +1,46 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "reviewedRevision": "169db5d4e75080e659fe88a87ffe037c8368fea9",
+  "enabled": false,
+  "reason": "Factory Intelligence is optional read-only analysis in the Factory UI, off by default. Its figures are estimates or simulations, and its only writes are its own settings, preferences, scenarios, analytical targets and count notes. An owner switches it on and grants pages in person. No connector tool or grant is registered.",
+  "ids": [
+    "GET /api/factory/intelligence-suite/settings#1",
+    "GET /api/factory/intelligence-suite/settings/history#1",
+    "GET /api/factory/intelligence-suite/settings/options#1",
+    "PUT /api/factory/intelligence-suite/settings#1",
+    "GET /api/factory/intelligence-suite/:feature/preferences#1",
+    "PUT /api/factory/intelligence-suite/:feature/preferences#1",
+    "GET /api/factory/intelligence-suite/:feature/scenarios#1",
+    "POST /api/factory/intelligence-suite/:feature/scenarios#1",
+    "PUT /api/factory/intelligence-suite/:feature/scenarios/:id#1",
+    "DELETE /api/factory/intelligence-suite/:feature/scenarios/:id#1",
+    "GET /api/factory/intelligence-suite/expected-actual/targets#1",
+    "POST /api/factory/intelligence-suite/expected-actual/targets#1",
+    "DELETE /api/factory/intelligence-suite/expected-actual/targets/:id#1",
+    "PUT /api/factory/intelligence-suite/dead-stock/reviews#1",
+    "POST /api/factory/intelligence-suite/balance-control/observations#1",
+    "DELETE /api/factory/intelligence-suite/balance-control/observations/:id#1",
+    "GET /api/factory/intelligence-suite/:feature/report#1",
+    "GET /api/factory/intelligence-suite/:feature/details#1"
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "1a0462b5191926f75533fb118f56385a1e448b37"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
+      "previousBlobSha": "cd731aee28d2eb9a3351ddd60248795f6da8ca7f",
+      "blobSha": "6bd7e595ed957044f6cddf556e23e8de99f7805a",
+      "change": "Mounts the ten feature pages and their settings page; existing routes are unchanged."
+    },
+    {
+      "path": "shared/factoryAccessRegistry.ts",
+      "previousBlobSha": "4b18b677973ae3f5b182ebc42e1b5f8ba8bf53e8",
+      "blobSha": "13d3e07585a6b62025ad3554dfa41baabf11d745",
+      "change": "Registers those pages. Adds an owner access level, an explicit-grant rule and an extra Admin consent flag used only by them."
+    }
+  ]
+}
