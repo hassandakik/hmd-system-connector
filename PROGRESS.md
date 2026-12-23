@@ -165,3 +165,4 @@ Stock writes cover zero opening stock creation and import (up to 20 rows) and un
 Factory daybook edits and deletion apply only to zero-value container document events with a matching company. The original document remains untouched. 64 write bindings.
 Open trips support one barcode capture or removal of one active scan with reason. The connector relies on the submitting employee to provide the physical barcode. 66 write bindings.
 68 isolated writes. Loading proforma relinking shows the count of cleared expected lines. Trip closure checks the ERP scan fingerprint and discrepancy approval. Both call shared ERP transactions. No production delivery or activation.
+71 isolated writes. Pre-stock weight corrections reject linked invoices, orders and loads. Pre-stock deletion uses the queue lock and physical deletion service. Customer proforma header changes synchronize reservations. Line repricing remains outside this binding.
