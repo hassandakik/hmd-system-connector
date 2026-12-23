@@ -1,5 +1,9 @@
 # Development progress
 
+## Isolated purchase order corrections — 2026-12-23
+
+An open order with one matching active offload can be renumbered under the existing approval process. The ERP locks the receipt and rejects charge changes and cross-company links. For eligible posted orders the original voucher description must match before it can be updated. Inventory and account amounts remain unchanged. The permission regression test compares every write binding with the ERP grant registry. All 26 review workflows remain disabled.
+
 ## Phase 1 business permissions — 2026-12-23
 
 Of the 163 business actions, 126 have endpoint candidates and 11 have export data sources only. The remaining 26 have explicit blockers. All 125 distinct registrations are checked against the ERP access manifest. Run `node scripts/business-permissions.mjs ../ERP-FACTORY-SYSTEM` to validate the catalog and manifest. Without a path the command reads JSON on stdin containing companyId, userId and responses from page_permissions, then reports ERP resource decisions. Missing evidence stays unknown. These decisions cannot authorize execution. No change to the installed package or production registry.
