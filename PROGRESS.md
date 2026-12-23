@@ -2,7 +2,11 @@
 
 ## Two-step sign-in exclusion (static evidence) — 2026-12-23
 
-ERP PR #4182 adds three public two-step sign-in routes and tightens four passkey guards. They are recorded as a reviewed, disabled exclusion in `audit/sign-in-exclusions.json`: auth lifecycle steps for the signed-in person, never AI tools. The ERP compatibility check undoes exactly these seven changes and requires the previously reviewed manifest bytes. Static evidence only: no package file, operation, grant or production setting changed, so the connector version stays 0.38.0.
+ERP PR #4182 adds three public two-step sign-in routes and tightens four passkey guards. They are recorded as a reviewed, disabled exclusion in `audit/sign-in-exclusions.json`: auth lifecycle steps for the signed-in person, never AI tools. The ERP compatibility check undoes exactly these seven changes and requires the manifest bytes recorded by the newer Factory Intelligence review (access manifest) and the attendance review (route manifest); the Factory Intelligence and attendance checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so the connector version stays 0.38.0.
+
+## Factory Intelligence exclusion (static evidence) — 2026-12-23
+
+ERP PR #4183 adds 18 routes for ten optional, read-only Factory analysis pages. They are recorded as a reviewed, disabled exclusion in `audit/factory-intelligence-exclusions.json`: the figures are estimates or simulations for an owner in the ERP, never AI tools. The ERP compatibility check removes exactly these routes, requires the previously reviewed manifest bytes, and accepts exact new hashes for the two page-registration sources it touches. Static evidence only: no package file, operation, grant or production access changed, and authenticated behavior was not tested here.
 
 ## Isolated custom permission review — 2026-12-22
 

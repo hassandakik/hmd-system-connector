@@ -1,6 +1,6 @@
 {
   "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
-  "reviewedRevision": "42086c5e894b074268d10839718dba8bb34dca39",
+  "reviewedRevision": "0e2f560a503b602f1aef47d57747f697a87ae142",
   "erpPullRequest": 4182,
   "enabled": false,
   "reason": "Two-step sign-in and passkey hardening are auth and session lifecycle routes. Enrolment, code verification and passkey registration require the signed-in person in a browser and must never be AI tools. No connector tool or grant is registered.",
@@ -34,7 +34,7 @@
   "sources": [
     {
       "path": "config/route-access-manifest.json",
-      "blobSha": "980a6615ad78eef9e1bcea7b76bba2eafdc412e0"
+      "blobSha": "3684eaf6b28e0551391d4a52b9ae33ff0554b86f"
     },
     {
       "path": "config/route-manifest.json",
