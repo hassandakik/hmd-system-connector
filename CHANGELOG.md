@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.0 - Foreign ledger reversals
+
+Bind the original transaction currency, historical rate and exact base total to approved ledger voucher reversals.
+
 ## 0.39.0 - Foreign journal approvals
 
 Support company-rate journals with independent approval and per-line base verification. Reject conversion differences that would require unapproved rounding lines.
