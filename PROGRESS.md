@@ -1,5 +1,9 @@
 # Development progress
 
+## Recorded currency pairs and mirrored POS checks — 2026-12-23
+
+The paired host reads non-USD pairs only when the company recorded the exact direction on or before the requested date. No reciprocal, triangulation or posting rate is inferred. Linked POS requires voucher access and the named inventory cost permission on both sides. Foreign-currency posting and general linked workflow parity remain open.
+
 ## Factory Intelligence exclusion (static evidence) — 2026-12-23
 
 ERP PR #4183 adds 18 routes for ten optional, read-only Factory analysis pages. They are recorded as a reviewed, disabled exclusion in `audit/factory-intelligence-exclusions.json`: the figures are estimates or simulations for an owner in the ERP, never AI tools. The ERP compatibility check removes exactly these routes, requires the previously reviewed manifest bytes, and accepts exact new hashes for the two page-registration sources it touches. Static evidence only: no package file, operation, grant or production access changed, and authenticated behavior was not tested here.
