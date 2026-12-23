@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.39.0 - Foreign journal approvals
+
+Support company-rate journals with independent approval and per-line base verification. Reject conversion differences that would require unapproved rounding lines.
+
 ## 0.38.0 - Payroll deductions
 
 Add stock group, group article and item alias lookups with separate export grants. Support exact per-employee deductions in approved USD payroll drafts. Reject duplicate, unselected and nonpositive-net allocations. No payments are issued.

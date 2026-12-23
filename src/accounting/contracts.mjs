@@ -17,7 +17,7 @@ const trialRow=closedObject({targetKind:choice("ledger","bank","customer","suppl
 const totals=closedObject({openingDebit:amount,openingCredit:amount,periodDebit:amount,periodCredit:amount,closingDebit:amount,closingCredit:amount});
 const voucher=closedObject({companyId:id,voucherId:id,revision,voucherType,businessDate:day,currency:choice("USD"),status:choice("posted","draft","retired"),isReversal:{type:"boolean"},sourceModule:choice("ERP"),effectiveDate:day,total:amount,lines:array(line,100,2)});
 const recon=closedObject({companyId:id,statementId:id,statementLineId:id,accountKind:choice("ledger","bank"),accountId:id,currency,statementAmount:amount,revision,status:choice("unmatched","matched"),matchId:id,voucherEntryId:id,voucherId:id,entryAmount:amount,entryCurrency:currency,entryLive:{type:"boolean"}},["companyId","statementId","statementLineId","accountKind","accountId","currency","statementAmount","revision","status"]);
-const journalReq=closedObject({businessDate:day,currency:choice("USD"),clientReference:text(64),reason,lines:array(line,100,2)});
+const journalReq=closedObject({businessDate:day,currency:choice("USD","ZMW","CDF","CFA","XOF","EUR","AUD"),exchangeRate:text(21),clientReference:text(64),reason,lines:array(line,100,2)},["businessDate","currency","clientReference","reason","lines"]);
 const cashReq=closedObject({businessDate:day,currency:choice("USD","ZMW","CDF","CFA","XOF","EUR","AUD"),clientReference:text(64),reason,cashAccountKind:choice("ledger","bank"),cashAccountId:id,counterpartKind:targetKind,counterpartId:id,amount,exchangeRate:text(21)},["businessDate", "currency", "clientReference", "reason", "cashAccountKind", "cashAccountId", "counterpartKind", "counterpartId", "amount"]);
 const postingEffect=closedObject({companyId:id,revision,periodRevision:revision,businessDate:day,effectiveDate:day,currency:choice("USD","ZMW","CDF","CFA","XOF","EUR","AUD"),voucherType,sourceModule:choice("ERP"),sourceKey:revision,total:amount,lines:array(line,100,2),exchangeRate:text(21),baseTotal:text(24)},["companyId", "revision", "periodRevision", "businessDate", "effectiveDate", "currency", "voucherType", "sourceModule", "sourceKey", "total", "lines"]);
 const reverseEffect=closedObject({companyId:id,revision,periodRevision:revision,businessDate:day,effectiveDate:day,currency:choice("USD"),voucherType,sourceModule:choice("ERP"),sourceKey:revision,total:amount,lines:array(line,100,2),original:voucher});
@@ -29,7 +29,7 @@ const specs=Object.freeze({
  voucher_read:{resource:"erp.vouchers",action:"view",read:true,request:closedObject({voucherId:id}),output:voucher,description:"Read an authorized ordinary USD journal, payment or receipt voucher."},
  fx_rate_read:{resource:"erp.accounts",action:"view",read:true,request:closedObject({fromCurrency:currency,toCurrency:currency,asOf:day}),output:closedObject({companyId:id,fromCurrency:currency,toCurrency:currency,asOf:day,effectiveDate:day,rate:text(24),revision}),description:"Read the canonical recorded exchange rate for the exact pair as of a specified date, not a market quote."},
  reconciliation_read:{resource:"erp.accounts",action:"view",read:true,request:closedObject({statementLineId:id}),output:recon,description:"Read the authorized reconciliation state of one imported bank or cash statement line."},
- journal_post:{resource:"erp.vouchers",action:"create",request:journalReq,effect:postingEffect,description:"Post an ordinary balanced USD journal after independent approval."},
+ journal_post:{resource:"erp.vouchers",action:"create",request:journalReq,effect:postingEffect,description:"Post an balanced USD or approved local currency journal after independent approval."},
  receipt_post:{resource:"erp.vouchers",action:"create",request:cashReq,effect:postingEffect,description:"Post an ordinary single-counterparty USD or approved local currency receipt after independent approval."},
  payment_post:{resource:"erp.vouchers",action:"create",request:cashReq,effect:postingEffect,description:"Post an ordinary single-counterparty USD or approved local currency payment after independent approval."},
  voucher_reverse:{resource:"erp.vouchers",action:"reverse",request:closedObject({voucherId:id,expectedRevision:revision,businessDate:day,reason}),effect:reverseEffect,description:"Append an exact reversal of a posted ordinary USD voucher; no deletion or account override."},
@@ -55,6 +55,18 @@ function clean(s,allowEmpty=false){require((allowEmpty&&s==="")||(mcpText(s,240)
 function lineKey(l){return l.targetKind+":"+l.targetId+":"+l.side+":"+money(l.amount).toString()+":"+l.narration}
 function linesTotal(lines){let debit=0n,credit=0n;for(const l of lines){const m=money(l.amount);require(m>0n);clean(l.narration,true);if(l.side==="debit")debit+=m;else credit+=m}require(debit===credit&&debit>0n,"invalid_request");return debit}
 function equalLines(a,b){return a.length===b.length&&a.every((x,i)=>lineKey(x)===lineKey(b[i]))}
+function journalBase(lines,exchangeRate){
+ const rate=scaled(exchangeRate,6);
+ require(rate>0n);
+ let debit=0n,credit=0n;
+ for(const line of lines){
+  const base=(money(line.amount)*10000000000n+rate/2n)/rate;
+  require(base>0n);
+  if(line.side==="debit")debit+=base;else credit+=base;
+ }
+ require(debit===credit,"invalid_request");
+ return debit;
+}
 function requestFor(k,v){
  const r=requests.get(k).parse(v);
  for(const d of ["businessDate","from","to","asOf"])if(r[d])date(r[d]);
@@ -63,7 +75,11 @@ function requestFor(k,v){
  if(r.clientReference)require(mcpId(r.clientReference));
  if(r.reason)clean(r.reason);
  if(k==="fx_rate_read"){curr(r.fromCurrency);curr(r.toCurrency);require(r.fromCurrency!==r.toCurrency)}
- if(k==="journal_post")linesTotal(r.lines);
+ if(k==="journal_post"){
+  linesTotal(r.lines);
+  if(r.currency==="USD")require(r.exchangeRate===undefined);
+  else journalBase(r.lines,r.exchangeRate);
+ }
  if(k==="payment_post"||k==="receipt_post"){require(r.currency==="USD"?r.exchangeRate===undefined:scaled(r.exchangeRate,6)>0n);
  require(money(r.amount)>0n&&(r.cashAccountKind!==r.counterpartKind||r.cashAccountId!==r.counterpartId))}
  return r;
@@ -103,7 +119,8 @@ function verifyEffect(k,raw,companyId,r){
   if(r.currency==="USD")require(p.baseTotal===undefined,"approval_conflict");
   else {
    const rate=scaled(r.exchangeRate,6),base=scaled(p.baseTotal,6);
-   require(base>0n&&base===(money(r.amount)*10000000000n+rate/2n)/rate,"approval_conflict");
+   const expected=k==="journal_post"?journalBase(r.lines,r.exchangeRate):(money(r.amount)*10000000000n+rate/2n)/rate;
+   require(base>0n&&base===expected,"approval_conflict");
   }
  }
  if(k==="voucher_reverse"){
