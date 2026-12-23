@@ -141,3 +141,7 @@ The frontend permission audit now passes for 94 pages and 216 paths. The additio
 Current static evidence uses ERP `2e63b1275e4b4c48cfbe9d805d231a32b54f21c2`. The 105 original contract records remain pinned to `b22b2d1ce2e434656546a8f80a3966c745b8d647`. Of these, 66 still match and 39 changed, including two accounting candidates. The isolated source audit now compares every new blob against a separate explicit list. No change grants operational access or updates prior runtime certification.
 
 The v0.32.1 package passed fresh installation, 26 imports, empty defaults and production refusal. ERP_INTEGRATION_0_32_1.json records a repeat disposable PostgreSQL 18.7 run after 92 migrations, with 17 passes and the PostgreSQL 16 compatibility skip. Published equivalent commits have identical Git trees to the local test revisions. Full repository and workspace qualification remain open.
+
+## Isolated business reads
+
+The ERP host adds 32 bounded projections in audit/business-reads.json. Enroll each employee and company with the explicit phase5.<name> operation only after reviewing the fields and scope. These tools require live page and feature access, unrestricted location and cost visibility, and an eligible Admin or Developer role. Exports require view and export. Raw page IDs remain denied. Run node scripts/isolated-permissions.mjs ../ERP-FACTORY-SYSTEM to verify both source and binding copies. These bindings do not authorize writes or activate the 26 proposed workflows.

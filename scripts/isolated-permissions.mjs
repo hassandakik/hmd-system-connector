@@ -240,6 +240,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const fixture = readFileSync(resolve(process.argv[2],"tests/helpers/deniedPageActions.ts"),"utf8");
     assert.deepEqual([...fixture.matchAll(/"([^"]+)"/g)].map(match=>match[1]), ids);
     const {bindings, pairedSources} = JSON.parse(reads);
+    const business = read("business-reads");
+    assert(readFileSync(resolve(process.argv[2], "server/services/hmdConnector/business-reads.json")).equals(business), "ERP business reads differ");
+    bindings.push(...JSON.parse(business));
     for (const {path, blobSha} of [...pairedSources, ...bindings.flatMap(b => b.sourceFiles)]) {
       const bytes = readFileSync(resolve(process.argv[2], path));
       const actual = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
