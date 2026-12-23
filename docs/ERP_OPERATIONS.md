@@ -1,6 +1,6 @@
 # Owner Phase 2 — ERP business operations
 
-The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.39.0. See the [integration matrix](verification/ERP_INTEGRATION_0_39_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
+The paired ERP branch implements the isolated ERP contracts below. A trusted test host must explicitly grant operations. The default registry is empty. The paired connector package is 0.40.0. See the [integration matrix](verification/ERP_INTEGRATION_0_40_0.json) and [package evidence](verification/PHASE14_PACKAGE.json). No public route or production grant was added.
 
 | Domain | Descriptors | MCP tools | Supported operations |
 | --- | ---: | ---: | --- |
@@ -65,3 +65,7 @@ No live tool has been granted. Other currency pairs, automated prepaid reclassif
 Use stock_groups for active groups, group_articles with stockGroupId for active members of one active group, and item_aliases with stockItemId for active article aliases. All three require inventory and stock page access. The corresponding exports also require independent export rights. All filters run before pagination.
 
 A payroll draft may include deductions with employeeId, deduction and payrollDeduction. Both amounts are unsigned USD strings with at most two decimals. Each allocation belongs to one selected employee and must leave positive net pay. Omitting an employee from deductions leaves both values at zero. The approval binds both components and the draft readback verifies every employee. No payment or automatic withholding is performed.
+
+## Historical exchange rates in 0.40.0
+
+Ordinary foreign ledger vouchers can be read and reversed with the recorded transaction-per-base rate. Each amount must match its stored native, six-place base and two-place booked values. Reversal requires independent approval and preserves the original account, amount and narration on the opposite side. Ambiguous targets, customer-linked ledgers and mixed currencies are rejected. No new production grants are installed.

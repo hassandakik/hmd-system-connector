@@ -1,5 +1,9 @@
 # Development progress
 
+## Historical ledger reversals — 2026-12-23
+
+The v0.40.0 isolated matrix passed all 20 applicable PostgreSQL 18 suites. The PostgreSQL 16 report builder is excluded. The tests reverse ZMW ledger payments and receipts after a rate change, plus CDF, CFA, XOF, EUR and AUD ledger journals. Foreign non-ledger legs, linked rental postings and unbound page operations remain unavailable.
+
 ## Journal and permission review — 2026-12-23
 
 The isolated v0.39.0 PostgreSQL 18 matrix passed 20 suites and skipped the PostgreSQL 16 report builder. It predates the follow-up custom export restriction. Foreign journals require an approved company rate and balanced native and base entries. Exact foreign reversal and linked rental posting remain outside this contract. The action review tracks 170 denied entries, including seven maintenance exclusions. Three match a reviewed page and route. Matching does not provide a connector handler.
