@@ -27,6 +27,7 @@ test("isolated ledger actions use the exact page grant and route features", () =
     if(b.resource==="factory.invoicing"&&["void","reverse"].includes(b.action)){assert.equal(b.permission,"factory.customer_orders");assert(b.routeId.endsWith(b.action==="void"?"/cancel#1":"/unfinalize#1"));continue;}
     if(b.resource==="factory.payroll"){assert.equal(b.permission,"factory.payroll");assert(b.routeId.includes("/factory/payroll/"));continue;}
     if(b.resource==="factory.bales.relabel"){assert.equal(b.permission,"factory.bales");assert(b.routeId.endsWith("/relabel/apply#1"));continue;}
+    if(b.resource==="retail.products"){assert.equal(b.permission,"retail.stock_items");continue;}
     if(b.resource==="factory.bales"){assert.equal(b.permission,"factory.bales");assert(["delete","edit"].includes(b.action));continue;}
     if(b.resource==="factory.stock-allocation.proforma-edit"){assert.equal(b.permission,"factory.customer_orders");assert.equal(b.action,"edit");continue;}
     if(b.routeId.endsWith("/link-proforma#1")){assert.equal(b.permission,"factory.customer_orders");assert.equal(b.action,"edit");continue;}
@@ -37,6 +38,7 @@ test("isolated ledger actions use the exact page grant and route features", () =
     if(b.resource==="factory.invoicing"&&b.action==="edit"){assert.equal(b.routeId,"PATCH /api/factory/customer-orders/:id/date#1");continue;}
     if(b.action==="approve"){assert.equal(b.routeId,"POST /api/factory/customer-orders/:id/verify#1");continue;}
     if(b.resource==="erp.parties"||b.resource==="erp.suppliers.edit"){assert(b.features.includes(b.resource==="erp.parties"?"page_customers":"page_suppliers"));continue;}
+    if(b.resource==="properties.rentals"){assert.equal(b.permission,"properties.contracts");continue;}
     if(b.resource.endsWith(".rentals")){assert.equal(b.permission,"properties.units");assert(b.routeId.includes("/rental/units"));continue;}
     if(b.routeId.startsWith("PATCH /api/vouchers/")){assert.equal(b.action,"edit"); continue;}
     if(b.routeId.startsWith("DELETE /api/vouchers/")){assert.equal(b.action,"delete"); continue;}
@@ -46,5 +48,5 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert(b.features.includes("page_accounts"));
     assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
   }
-  assert.equal(seen.size,94);
+  assert.equal(seen.size,97);
 });

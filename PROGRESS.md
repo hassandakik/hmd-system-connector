@@ -172,3 +172,5 @@ Owner exception to the admin-only isolated tools: enrolled Owners can request pr
 86 isolated write bindings. USD openings for existing suppliers use ERP moving averages. Deletion excludes used, commissioned or mixed balances. Raw material imports accept up to 20 new container rows using exact supplier names. All three check the stock import cutoff.
 90 isolated writes. Mix creation consumes costed on-hand supplier rows using locked rates. Edits cover metadata. Cancellation and unpaid invoice reversion exclude proforma, charge and dispatch links. Notifications are not sent from this isolated host.
 94 isolated writes. Payroll generation requires reviewed per-worker net, bonuses and advances and rolls back on mismatch. Draft edits cover deductions and overtime. Relabel applies the reviewed label sequence. Reversal requires unused stock and calls the existing Factory financial reversal service.
+
+Added three approval-bound writes (97 total) for zero-stock retail products, standalone Factory USD journal voids and independent USD Properties leases without guarantees. No changes to review holds or production activation.
