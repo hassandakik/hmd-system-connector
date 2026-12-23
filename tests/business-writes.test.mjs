@@ -15,6 +15,9 @@ test("isolated ledger actions use the exact page grant and route features", () =
     const route = row.candidates.find(c => c.routeId === b.routeId);
     assert(route.features.every(f => b.features.includes(f)));
     if(b.resource==="erp.suppliers.proformas"){assert(b.features.includes("page_suppliers"));continue;}
+    if(b.resource==="factory.workers"){assert.equal(b.permission,"factory.employees");continue;}
+    if(b.resource==="factory.production.pressing"){assert.equal(b.action,"edit");continue;}
+    if(b.routeId==="DELETE /api/factory/customer-orders/:id#1"){assert.equal(b.action,"delete");continue;}
     if(b.resource==="factory.invoicing"&&b.action==="edit"){assert.equal(b.routeId,"PATCH /api/factory/customer-orders/:id/date#1");continue;}
     if(b.action==="approve"){assert.equal(b.routeId,"POST /api/factory/customer-orders/:id/verify#1");continue;}
     if(b.resource==="erp.parties"||b.resource==="erp.suppliers.edit"){assert(b.features.includes(b.resource==="erp.parties"?"page_customers":"page_suppliers"));continue;}
@@ -27,5 +30,5 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert(b.features.includes("page_accounts"));
     assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
   }
-  assert.equal(seen.size,52);
+  assert.equal(seen.size,57);
 });
