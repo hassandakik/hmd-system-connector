@@ -1,0 +1,26 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "reviewedRevision": "e559c073bcff9ecfa1c81860a28dc09949fa7f66",
+  "erpPullRequest": 4211,
+  "enabled": false,
+  "reason": "Managing two-step sign-in from My Settings and the admin reset of another user's authenticator are account security lifecycle routes. They need the signed-in person's fresh password and a code from their phone, or an admin acting in the browser on a user they manage, and must never be AI tools. No connector tool or grant is registered.",
+  "additions": [
+    "GET /api/auth/2fa/status#1",
+    "POST /api/auth/2fa/setup/start#1",
+    "POST /api/auth/2fa/setup/confirm#1",
+    "POST /api/auth/2fa/recovery-codes#1",
+    "DELETE /api/auth/2fa#1",
+    "DELETE /api/admin/users/:userId/two-factor#1"
+  ],
+  "guardChanges": [],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "f2f6591d1293aa066a652d3fab74c6002b0908f1"
+    },
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "5bb5a591147e39ab0beca0761cfee7bb9ead9bb5"
+    }
+  ]
+}
