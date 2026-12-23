@@ -1,5 +1,9 @@
 # Development progress
 
+## Business action routing review — 2026-12-23
+
+The offline resolver checks 163 business actions separately from seven maintenance exclusions. It identifies candidate routes for 69 actions across 88 distinct registrations. Run `node scripts/business-routes.mjs ../ERP-FACTORY-SYSTEM/config/route-access-manifest.json` to check the paired manifest. The digest includes route guards, roles, scope and policies. These routes do not provide runtime tools or permissions. The remaining 94 actions have no explicit mapping in this review. The package stays at v0.40.0.
+
 ## Historical ledger reversals — 2026-12-23
 
 The v0.40.0 isolated matrix passed all 20 applicable PostgreSQL 18 suites. The PostgreSQL 16 report builder is excluded. The tests reverse ZMW ledger payments and receipts after a rate change, plus CDF, CFA, XOF, EUR and AUD ledger journals. Foreign non-ledger legs, linked rental postings and unbound page operations remain unavailable.
