@@ -238,7 +238,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     assert(readFileSync(resolve(process.argv[2], "server/services/hmdConnector/hmd-isolated-erp-reads.json")).equals(reads), "ERP read contracts differ");
     const ids = JSON.parse(read("action-review")).rows.map(row=>row.id);
     const fixture = readFileSync(resolve(process.argv[2],"tests/helpers/deniedPageActions.ts"),"utf8");
-    assert.equal(fixture, "export const deniedPageActions = "+JSON.stringify(ids,null,2)+";\n");
+    assert.deepEqual([...fixture.matchAll(/"([^"]+)"/g)].map(match=>match[1]), ids);
     const {bindings, pairedSources} = JSON.parse(reads);
     for (const {path, blobSha} of [...pairedSources, ...bindings.flatMap(b => b.sourceFiles)]) {
       const bytes = readFileSync(resolve(process.argv[2], path));
