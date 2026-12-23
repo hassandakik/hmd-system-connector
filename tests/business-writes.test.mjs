@@ -23,6 +23,8 @@ test("isolated ledger actions use the exact page grant and route features", () =
     if(b.resource==="erp.containers"||b.routeId==="DELETE /api/containers/:id#1"){assert.equal(b.permission,"erp.containers");continue;}
     if(b.routeId==="DELETE /api/purchase-orders/:id#1"){assert.equal(b.permission,"erp.purchase_orders");continue;}
     if(b.resource==="factory.inventory"||b.resource==="factory.import"){assert.equal(b.permission,"factory.raw_stock");assert(b.features.includes("mod_factory"));continue;}
+    if(b.resource==="factory.mixing"){assert.equal(b.permission,"factory.mix_batches");assert(b.features.includes("mod_factory"));continue;}
+    if(b.resource==="factory.invoicing"&&["void","reverse"].includes(b.action)){assert.equal(b.permission,"factory.customer_orders");assert(b.routeId.endsWith(b.action==="void"?"/cancel#1":"/unfinalize#1"));continue;}
     if(b.resource==="factory.bales"){assert.equal(b.permission,"factory.bales");assert(["delete","edit"].includes(b.action));continue;}
     if(b.resource==="factory.stock-allocation.proforma-edit"){assert.equal(b.permission,"factory.customer_orders");assert.equal(b.action,"edit");continue;}
     if(b.routeId.endsWith("/link-proforma#1")){assert.equal(b.permission,"factory.customer_orders");assert.equal(b.action,"edit");continue;}
@@ -42,5 +44,5 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert(b.features.includes("page_accounts"));
     assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
   }
-  assert.equal(seen.size,86);
+  assert.equal(seen.size,90);
 });
