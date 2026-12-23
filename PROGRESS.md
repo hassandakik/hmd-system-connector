@@ -1,5 +1,9 @@
 # Development progress
 
+## Foreign payment and receipt checks — 2026-12-23
+
+The isolated host compares XOF approvals with the canonical CFA storage code for both voucher headers and entries. Exact rate, approval, native amounts and base amounts are still required. A disposable PostgreSQL test exercises both directions for ZMW, CDF, CFA, XOF, EUR and AUD. This does not enable foreign journals or linked rental posting.
+
 ## Recorded currency pairs and mirrored POS checks — 2026-12-23
 
 The paired host reads non-USD pairs only when the company recorded the exact direction on or before the requested date. No reciprocal, triangulation or posting rate is inferred. Linked POS requires voucher access and the named inventory cost permission on both sides. Foreign-currency posting and general linked workflow parity remain open.
