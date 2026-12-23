@@ -14,10 +14,13 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert.equal(row.permission,b.permission+":"+b.action);
     const route = row.candidates.find(c => c.routeId === b.routeId);
     assert(route.features.every(f => b.features.includes(f)));
+    if(b.routeId.startsWith("PATCH /api/vouchers/")){assert.equal(b.action,"edit"); continue;}
+    if(b.routeId.startsWith("DELETE /api/vouchers/")){assert.equal(b.action,"delete"); continue;}
+    if(b.routeId==="POST /api/vouchers/with-entries#1"){assert.equal(b.action,"create"); continue;}
     if(b.action==="finalize"){assert.equal(b.routeId,"POST /api/vouchers/:id/finalize#1"); continue;}
     if(b.action==="reverse"){assert.equal(b.routeId,"POST /api/vouchers/:voucherId/exact-reversal#1"); continue;}
     assert(b.features.includes("page_accounts"));
     assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
   }
-  assert.equal(seen.size,17);
+  assert.equal(seen.size,38);
 });
