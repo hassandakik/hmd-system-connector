@@ -162,3 +162,4 @@ Five further actions cover date-specific hourly pressing targets, empty draft or
 
 Factory loading grants cover opening an explicitly numbered trip and setting initial article targets. The ERP host locks the order and checks loaded quantities, rejects pre-existing targets or scans, and records dispatch events within the caller transaction. These tools do not assert physical scans or close trips.
 Stock writes cover zero opening stock creation and import (up to 20 rows) and unused item deletion outside LAN primary mode. 62 write bindings. Review holds unchanged.
+Factory daybook edits and deletion apply only to zero-value container document events with a matching company. The original document remains untouched. 64 write bindings.
