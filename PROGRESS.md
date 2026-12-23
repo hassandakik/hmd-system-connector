@@ -181,7 +181,9 @@ Added three approval-bound writes (97 total) for zero-stock retail products, sta
 
 The 163 action register has 105 isolated writes, 32 read/export bindings and 26 disabled workflow proposals. Raw route identities never grant runtime access. The paired ERP tests exercise each write on disposable data with a resolved company membership. An isolated binding may cover a subset of an ERP form. These counts do not certify production or custom role parity.
 
-POS sales edits cover single-line USD cash sales and whole-line substitutions. Structured imports accept up to ten exact stock codes, with existing accounts and stock. Destination approval uses a designated POS employee, assigned destination, pending revision and secondary administrator approval. WhatsApp delivery is excluded from the isolated host. There is no production send or automatic activation.
+Isolated sales support multiple lines, stock aliases, bank and customer accounts, and USD, CDF, CFA and ZMW conversions. Transfer approval requires the assigned destination and a second administrator. No outbound delivery or automatic activation.
+
+The ledger-v2 plans include scoped transport charges, supplier-paid USD purchase adjustments on eligible orders, retail variants with opening stock and independent leases with guarantees. Linked and offloaded orders require separate handling. Custom roles have eleven verified write mappings and create-only users have six verified creates. Recheck grants at posting and reject unverified operations. Keep all 26 review workflows disabled.
 
 Reviewed 3.38.3 reversal guard. Direct reversal now rejects stock transfer order charges as well as charge corrections. Refreshed the paired source fingerprint without changing the route scope.
 
