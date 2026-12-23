@@ -182,3 +182,5 @@ Added three approval-bound writes (97 total) for zero-stock retail products, sta
 The 163 action register has 105 isolated writes, 32 read/export bindings and 26 disabled workflow proposals. Raw route identities never grant runtime access. The paired ERP tests exercise each write on disposable data with a resolved company membership. An isolated binding may cover a subset of an ERP form. These counts do not certify production or custom role parity.
 
 POS sales edits cover single-line USD cash sales and whole-line substitutions. Structured imports accept up to ten exact stock codes, with existing accounts and stock. Destination approval uses a designated POS employee, assigned destination, pending revision and secondary administrator approval. WhatsApp delivery is excluded from the isolated host. There is no production send or automatic activation.
+
+Reviewed 3.38.3 reversal guard. Direct reversal now rejects stock transfer order charges as well as charge corrections. Refreshed the paired source fingerprint without changing the route scope.
