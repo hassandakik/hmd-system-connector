@@ -55,6 +55,71 @@ const loads="factory/customer-orders/:id/loading-dispatches";
 bind("factory.loading",{view:"GET "+loads,create:"POST "+loads,edit:"PUT "+loads+"/:dispatchId/allocations",finalize:"POST "+loads+"/:dispatchId/close"});
 bind("factory.loading.scan",{view:"GET "+loads+"/:dispatchId/scans",create:"POST "+loads+"/:dispatchId/scans",edit:"POST "+loads+"/:dispatchId/scans/:scanId/remove"});
 
+// Shared voucher screens use the same ERP routes, but distinct company grants.
+const voucherView="GET vouchers/:id/view-entries";
+const voucherPost="POST vouchers/with-entries";
+const inverse="POST vouchers/:voucherId/exact-reversal";
+const finalize="POST vouchers/:id/finalize";
+bind("factory.vouchers.create",{view:"GET accounts/voucher-sidebar",create:voucherPost,...voucherChanges,finalize,reverse:inverse});
+bind("factory.vouchers.edit",{view:voucherView,...voucherChanges,reverse:inverse});
+bind("factory.vouchers.detail",{view:voucherView});
+bind("factory.accounting",{view:"GET ledger-accounts",create:"POST ledger-accounts",edit:"PUT ledger-accounts/:id",delete:"DELETE ledger-accounts/:id"});
+bind("factory.accounting.create",{view:"GET accounts/voucher-sidebar",create:voucherPost});
+bind("factory.daybook",{create:voucherPost,edit:"PUT factory/daybook/:entryId",delete:"DELETE factory/daybook/entry/:id",void:"DELETE factory/daybook/entry/:id/void",reverse:inverse,finalize});
+bind("properties.accounts",{edit:"PUT ledger-accounts/:id",delete:"DELETE ledger-accounts/:id"});
+bind("properties.vouchers.edit",voucherChanges);
+bind("properties.vouchers.create properties.daybook",{...voucherChanges,finalize});
+bind("properties.dashboard",{view:"GET properties/rental/reconciliation|GET properties/rental/payments"});
+bind("erp.sales.item-replacement",{edit:"POST pos/item-replacements"});
+bind("erp.sales.pos-edit",{edit:"PUT vouchers/:id/sales"});
+bind("erp.reports.analytics",{view:"GET reports/sales|GET reports/ratios"});
+bind("erp.reports.financial-overview",{view:"GET reports/profit-loss|GET reports/balance-sheet"});
+for(const area of ["erp","factory"])bind(area+".rentals",{export:"GET "+area+"/rental/units/:id/statement/export"});
+bind("factory.invoicing",{edit:"PATCH factory/customer-orders/:id/date",delete:"DELETE factory/customer-orders/:id",approve:"POST factory/customer-orders/:id/verify",reverse:"POST factory/customer-orders/:id/unfinalize",void:"POST factory/customer-orders/:id/cancel"});
+bind("factory.sales.verify",{approve:"POST factory/customer-orders/:id/verify"});
+bind("factory.production.pressing",{edit:"PUT factory/pressing-machines/report/hourly-targets"});
+bind("factory.containers.new",{view:"GET factory/containers/account-options"});
+bind("factory.reports",{view:"GET factory/production-summary"});
+bind("erp.stock.closing-summary",{edit:"POST reports/carryforward-closing-stock"});
+bind("erp.containers.detail",{create:"POST containers/:containerId/loaded-items"});
+bind("erp.sales.tools",{edit:"PUT vouchers/:id/sales",approve:"POST stock-transfers/:id/approve"});
+bind("factory.import",{import:"POST factory/import/raw-stock|POST factory/import/opening-raw-stock"});
+bind("factory.containers",{approve:"PATCH factory/containers/:id/confirm-duty"});
+// These GETs are export source data only. Never equate list access with export permission.
+const exportSources={
+  "erp.payroll":"GET payroll/runs",
+  "factory.inventory":"GET factory/raw-stock",
+  "factory.production.reports":"GET factory/production-summary",
+  "factory.workers":"GET factory/workers",
+  "factory.accounting":"GET ledger-accounts",
+  "factory.vouchers.create":voucherView,
+  "factory.vouchers.detail":voucherView,
+  "factory.daybook":"GET factory/daybook",
+  "factory.reports":"GET factory/production-summary",
+  "retail.products":"GET retail/products",
+  "properties.dashboard":"GET properties/rental/reconciliation",
+};
+for(const [page,source] of Object.entries(exportSources)) bind(page,{export:source});
+bind("erp.containers.git",{create:"POST git/containers/import-excel"});
+bind("pos.role-workspace",{approve:"POST pos-transfer-approval/destination/:destinationId/approve-send"});
+
+// A missing operation is never implemented by substituting an adjacent lifecycle step.
+const blocked=new Map();
+function block(pages,verb,reason) {
+  for(const page of pages.split(" ")) blocked.set(page+":"+verb,reason);
+}
+const vouchers="erp.vouchers.create erp.daybook factory.vouchers.create properties.daybook properties.vouchers.create";
+block(vouchers+" erp.vouchers.optional factory.daybook","approve","approval_record_is_not_voucher_approval");
+block(vouchers+" erp.sales.pos-edit","void","no_distinct_voucher_void");
+block("erp.containers erp.containers.detail erp.containers.verification","approve","loaded_item_changes_do_not_approve_container");
+block("erp.containers erp.containers.detail factory.containers","void","offload_reversal_is_not_container_void");
+block("erp.containers.git","delete","undo_import_is_not_individual_delete");
+block("erp.transporter-statement","create","due_date_update_cannot_create_statement_entry");
+block("erp.transporter-statement","delete","due_date_update_cannot_delete_statement_entry");
+block("erp.payroll","approve","payroll_run_creation_is_not_approval");
+block("factory.containers","finalize","offload_is_not_generic_finalization");
+block("retail.products","delete","deactivation_is_not_deletion");
+block("properties.rentals","delete","end_contract_is_not_deletion");
 // Only resolve evidence. A service binding must separately implement every guard.
 export function businessRoutes(routes=inventory) {
   const all=actionReview().rows;
@@ -72,7 +137,10 @@ export function businessRoutes(routes=inventory) {
       }
       return hits.map(r=>({routeId:r.id,companyScope:r.companyScope,features:r.permissions}));
     });
-    return {id,permission,candidates,enabled:false};
+    const blocker=blocked.get(id)??null;
+    assert.equal(Boolean(blocker),candidates.length===0,id);
+    const kind=blocker?"unbound":Object.hasOwn(exportSources,id.split(":")[0])&&id.endsWith(":export")?"export_source":"route_candidate";
+    return {id,permission,kind,blocker,candidates,enabled:false};
   });
 }
 export function accessDigest(live) {

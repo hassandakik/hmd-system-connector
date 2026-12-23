@@ -8,7 +8,7 @@ const rows=businessRoutes();
 test("business actions retain exact identities and never become runtime grants",()=>{
   assert.deepEqual(rows,read("business-routes").rows);
   assert.deepEqual(rows.map(x=>x.id),read("action-review").rows.filter(x=>x.status!=="excluded").map(x=>x.id));
-  assert.equal(rows.filter(x=>x.candidates.length).length,69);
+  assert.equal(rows.filter(x=>x.candidates.length).length,137);
   assert(rows.every(x=>!x.enabled));
   assert(rows.find(x=>x.id==="factory.inventory:create").candidates.every(r=>r.companyScope==="pinned-company"));
   assert.equal(rows.find(x=>x.id==="erp.vouchers.create:void").candidates.length,0);

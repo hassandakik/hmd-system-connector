@@ -1,5 +1,9 @@
 # Development progress
 
+## Phase 1 business permissions — 2026-12-23
+
+Of the 163 business actions, 126 have endpoint candidates and 11 have export data sources only. The remaining 26 have explicit blockers. All 125 distinct registrations are checked against the ERP access manifest. Run `node scripts/business-permissions.mjs ../ERP-FACTORY-SYSTEM` to validate the catalog and manifest. Without a path the command reads JSON on stdin containing companyId, userId and responses from page_permissions, then reports ERP resource decisions. Missing evidence stays unknown. These decisions cannot authorize execution. No change to the installed package or production registry.
+
 ## Business action routing review — 2026-12-23
 
 The offline resolver checks 163 business actions separately from seven maintenance exclusions. It identifies candidate routes for 69 actions across 88 distinct registrations. Run `node scripts/business-routes.mjs ../ERP-FACTORY-SYSTEM/config/route-access-manifest.json` to check the paired manifest. The digest includes route guards, roles, scope and policies. These routes do not provide runtime tools or permissions. The remaining 94 actions have no explicit mapping in this review. The package stays at v0.40.0.
