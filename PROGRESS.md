@@ -159,3 +159,5 @@ Six rental unit actions use properties.units rights plus ERP or Factory company 
 Isolated order tools support same-company supplier proforma headers and notes, draft Factory order dates, and verification of pending orders without a location on two pages. Verification creates the daybook entry on the same transaction and does not deliver files or messages. Existing location-specific delivery workflows remain outside this grant.
 
 Five further actions cover date-specific hourly pressing targets, empty draft order soft-deletion from two pages, and worker creation and deletion. The worker flow starts without pay rates. Permanent deletion is limited to same-day connector-created records without pay rates, bale, attendance, payroll, bonus, advance or deduction history. All operations require the isolated preview and separate approval flow.
+
+Factory loading grants cover opening an explicitly numbered trip and setting initial article targets. The ERP host locks the order and checks loaded quantities, rejects pre-existing targets or scans, and records dispatch events within the caller transaction. These tools do not assert physical scans or close trips.
