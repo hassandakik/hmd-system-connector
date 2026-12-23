@@ -17,6 +17,7 @@ test("isolated ledger actions use the exact page grant and route features", () =
     if(b.resource==="erp.suppliers.proformas"){assert(b.features.includes("page_suppliers"));continue;}
     if(b.resource==="erp.stock"||b.resource==="erp.stock.import"){assert.equal(b.permission,"erp.stock_items");assert(b.features.includes("page_stock_items"));continue;}
     if(b.routeId.includes("/api/factory/daybook/")){assert.equal(b.permission,"factory.accounting");assert(b.features.includes("page_accounts"));continue;}
+    if(b.routeId.endsWith("/link-proforma#1")){assert.equal(b.permission,"factory.customer_orders");assert.equal(b.action,"edit");continue;}
     if(b.resource==="factory.loading"||b.resource==="factory.loading.scan"){assert.equal(b.permission,"factory.containers");continue;}
     if(b.resource==="factory.workers"){assert.equal(b.permission,"factory.employees");continue;}
     if(b.resource==="factory.production.pressing"){assert.equal(b.action,"edit");continue;}
@@ -33,5 +34,5 @@ test("isolated ledger actions use the exact page grant and route features", () =
     assert(b.features.includes("page_accounts"));
     assert.match(b.routeId,/^(POST|PUT|DELETE) \/api\/ledger-accounts(\/:id)?#1$/);
   }
-  assert.equal(seen.size,66);
+  assert.equal(seen.size,68);
 });

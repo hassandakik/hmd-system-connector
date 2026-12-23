@@ -164,3 +164,4 @@ Factory loading grants cover opening an explicitly numbered trip and setting ini
 Stock writes cover zero opening stock creation and import (up to 20 rows) and unused item deletion outside LAN primary mode. 62 write bindings. Review holds unchanged.
 Factory daybook edits and deletion apply only to zero-value container document events with a matching company. The original document remains untouched. 64 write bindings.
 Open trips support one barcode capture or removal of one active scan with reason. The connector relies on the submitting employee to provide the physical barcode. 66 write bindings.
+68 isolated writes. Loading proforma relinking shows the count of cleared expected lines. Trip closure checks the ERP scan fingerprint and discrepancy approval. Both call shared ERP transactions. No production delivery or activation.
