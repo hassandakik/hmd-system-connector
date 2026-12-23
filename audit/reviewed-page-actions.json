@@ -1,0 +1,162 @@
+[
+  {
+    "signature": "POST /api/suppliers",
+    "resource": "erp.suppliers",
+    "action": "create",
+    "page": "/parties?tab=suppliers",
+    "label": "suppliers · create"
+  },
+  {
+    "signature": "POST /api/customers",
+    "resource": "erp.customers",
+    "action": "create",
+    "page": "/parties?tab=customers",
+    "label": "customers · create"
+  },
+  {
+    "signature": "POST /api/stock-items",
+    "resource": "erp.stock_items",
+    "action": "create",
+    "page": "/stock?tab=items",
+    "label": "stock items · create"
+  },
+  {
+    "signature": "POST /api/factory/bales/create-batch",
+    "resource": "factory.bales",
+    "action": "create",
+    "page": "/factory/stock-entry",
+    "label": "bales · create"
+  },
+  {
+    "signature": "POST /api/factory/customer-orders",
+    "resource": "factory.customer_orders",
+    "action": "create",
+    "page": "/factory/sales/new",
+    "label": "customer orders · create"
+  },
+  {
+    "signature": "POST /api/properties/rental/units",
+    "resource": "properties.units",
+    "action": "create",
+    "page": "/properties/rentals",
+    "label": "units · create"
+  },
+  {
+    "signature": "POST /api/erp/rental/units",
+    "resource": "properties.units",
+    "action": "create",
+    "page": "/erp/rental/warehouses",
+    "label": "units · create"
+  },
+  {
+    "signature": "POST /api/factory/rental/units",
+    "resource": "properties.units",
+    "action": "create",
+    "page": "/factory/rental/warehouses",
+    "label": "units · create"
+  },
+  {
+    "signature": "POST /api/properties/rental/contracts",
+    "resource": "properties.contracts",
+    "action": "create",
+    "page": "/properties/rentals",
+    "label": "contracts · create"
+  },
+  {
+    "signature": "POST /api/erp/rental/contracts",
+    "resource": "properties.contracts",
+    "action": "create",
+    "page": "/erp/rental/warehouses",
+    "label": "contracts · create"
+  },
+  {
+    "signature": "POST /api/factory/rental/contracts",
+    "resource": "properties.contracts",
+    "action": "create",
+    "page": "/factory/rental/warehouses",
+    "label": "contracts · create"
+  },
+  {
+    "signature": "POST /api/retail/products",
+    "resource": "retail.stock_items",
+    "action": "create",
+    "page": "/retail/inventory",
+    "label": "stock items · create"
+  },
+  {
+    "signature": "POST /api/sp/sales",
+    "resource": "erp.sales",
+    "action": "create",
+    "page": "/sp",
+    "label": "sales · create"
+  },
+  {
+    "signature": "PATCH /api/suppliers/:id",
+    "resource": "erp.suppliers",
+    "action": "edit",
+    "page": "/parties?tab=suppliers",
+    "label": "suppliers · edit"
+  },
+  {
+    "signature": "PUT /api/customers/:id",
+    "resource": "erp.customers",
+    "action": "edit",
+    "page": "/parties?tab=customers",
+    "label": "customers · edit"
+  },
+  {
+    "signature": "PATCH /api/factory/customer-orders/:id/loading-note",
+    "resource": "factory.customer_orders",
+    "action": "edit",
+    "page": "/factory/sales/loading/pending",
+    "label": "customer orders · edit"
+  },
+  {
+    "signature": "PATCH /api/stock-items/:id",
+    "resource": "erp.stock_items",
+    "action": "edit",
+    "page": "/stock?tab=items",
+    "label": "stock items · edit"
+  },
+  {
+    "signature": "DELETE /api/stock-items/:id",
+    "resource": "erp.stock_items",
+    "action": "delete",
+    "page": "/stock?tab=items",
+    "label": "stock items · delete"
+  },
+  {
+    "signature": "DELETE /api/suppliers/:id",
+    "resource": "erp.suppliers",
+    "action": "delete",
+    "page": "/parties?tab=suppliers",
+    "label": "suppliers · delete"
+  },
+  {
+    "signature": "DELETE /api/customers/:id",
+    "resource": "erp.customers",
+    "action": "delete",
+    "page": "/parties?tab=customers",
+    "label": "customers · delete"
+  },
+  {
+    "signature": "DELETE /api/factory/mix-batches/:id",
+    "resource": "factory.mix_batches",
+    "action": "delete",
+    "page": "/factory/intelligence/mix-optimizer",
+    "label": "mix batches · delete"
+  },
+  {
+    "signature": "DELETE /api/factory/customer-orders/:id",
+    "resource": "factory.customer_orders",
+    "action": "delete",
+    "page": "/factory/sales/new",
+    "label": "customer orders · delete"
+  },
+  {
+    "signature": "GET /api/stock-items/export-grade-category-template",
+    "page": "/stock?tab=items",
+    "action": "export",
+    "label": "Grade/category Excel template"
+  }
+]

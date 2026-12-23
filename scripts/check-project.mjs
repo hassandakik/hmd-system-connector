@@ -121,10 +121,10 @@ assert.deepEqual(
   ['adjustment_reverse','container_offload','linked_receipt','linked_receipt_reversal','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
 // Preserve the original detailed v0.32.0 proofs. Require a separate run for the installed package.
-const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_38_0.json'));
+const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_39_0.json'));
 assert.equal(currentMatrix.connectorRelease, pkg.version);
 assert.equal(currentMatrix.database.major,18);
-assert.equal(currentMatrix.database.migrationsApplied,101);
+assert.equal(currentMatrix.database.migrationsApplied,103);
 assert.equal(currentMatrix.database.loopback,true);
 assert.equal(currentMatrix.database.disposable,true);
 assert.deepEqual(currentMatrix.execution,{serial:true,syntheticFixturesOnly:true,productionAccess:false});
@@ -203,7 +203,7 @@ assert.deepEqual(
   ['attendance_read','attendance_set']
 );
 assert.ok(factoryAudit.operations.filter(x=>!['attendance_read','attendance_set'].includes(x.key)).every(x=>x.status==='canonical_binding_and_parity_pending'));
-console.log('Historical Factory attendance proofs validated. Current module coverage is recorded in the 0.38.0 matrix.');
+console.log('Historical Factory attendance proofs validated. Current module coverage is recorded in the 0.39.0 matrix.');
 
 assert.equal(remainingFoundationStatus.productionEnabled,false);
 assert.equal(remainingFoundationStatus.operationalToolCount,0);
@@ -242,7 +242,7 @@ assert.equal(remainingPages.records.length,340);
 assert.equal(new Set(remainingPages.records.map(x=>x.id)).size,340);
 assert.ok(remainingPages.records.every(x=>x.enabled===false&&x.verified===false));
 assert.equal(Object.values(remainingPages.summary).reduce((s,n)=>s+n,0),340);
-console.log('Historical POS draft and Retail read proofs validated. Current module coverage is recorded in the 0.38.0 matrix.');
+console.log('Historical POS draft and Retail read proofs validated. Current module coverage is recorded in the 0.39.0 matrix.');
 
 assert.equal(reportingFoundationStatus.productionEnabled,false);
 assert.equal(reportingFoundationStatus.operationalToolCount,0);

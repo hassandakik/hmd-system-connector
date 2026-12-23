@@ -1,5 +1,9 @@
 # Development progress
 
+## Journal and permission review — 2026-12-23
+
+The isolated v0.39.0 PostgreSQL 18 matrix passed 20 suites and skipped the PostgreSQL 16 report builder. It predates the follow-up custom export restriction. Foreign journals require an approved company rate and balanced native and base entries. Exact foreign reversal and linked rental posting remain outside this contract. The action review tracks 170 denied entries, including seven maintenance exclusions. Three match a reviewed page and route. Matching does not provide a connector handler.
+
 ## Foreign payment and receipt checks — 2026-12-23
 
 The isolated host compares XOF approvals with the canonical CFA storage code for both voucher headers and entries. Exact rate, approval, native amounts and base amounts are still required. A disposable PostgreSQL test exercises both directions for ZMW, CDF, CFA, XOF, EUR and AUD. This does not enable foreign journals or linked rental posting.
