@@ -1,5 +1,9 @@
 # Development progress
 
+## Two-step sign-in exclusion (static evidence) — 2026-12-23
+
+ERP PR #4182 adds three public two-step sign-in routes and tightens four passkey guards. They are recorded as a reviewed, disabled exclusion in `audit/sign-in-exclusions.json`: auth lifecycle steps for the signed-in person, never AI tools. The ERP compatibility check undoes exactly these seven changes and requires the previously reviewed manifest bytes. Static evidence only: no package file, operation, grant or production setting changed, so the connector version stays 0.38.0.
+
 ## Isolated custom permission review — 2026-12-22
 
 The paired ERP host resolves custom types per company and request. Reviewed customer, supplier and stock projections can satisfy masked reads. An export also requires its export feature. Operations without equivalent record and time checks remain denied for explicit business restrictions, including posting previews. The coverage review lists base grants for each operation and conditional approval separately. Additional role, company, location, field, transaction and input checks still apply. Shared grants never establish workflow parity.
