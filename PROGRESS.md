@@ -184,3 +184,5 @@ The 163 action register has 105 isolated writes, 32 read/export bindings and 26 
 POS sales edits cover single-line USD cash sales and whole-line substitutions. Structured imports accept up to ten exact stock codes, with existing accounts and stock. Destination approval uses a designated POS employee, assigned destination, pending revision and secondary administrator approval. WhatsApp delivery is excluded from the isolated host. There is no production send or automatic activation.
 
 Reviewed 3.38.3 reversal guard. Direct reversal now rejects stock transfer order charges as well as charge corrections. Refreshed the paired source fingerprint without changing the route scope.
+
+The permission inventory and ERP source pins cover the refactored write plans and rollback fixtures. Historical property reversal suites use separate disposable databases. All 26 review-only workflows remain disabled.
