@@ -1,5 +1,9 @@
 # Development progress
 
+## Isolated financial and linked access checks — 2026-12-24
+
+Eligible supplier-paid USD orders in transit accept a complete list of existing line IDs for quantity and rate corrections. Offloaded receipts remain locked against cost changes. The three Factory journal reversal actions check recorded native and base amounts for CDF, CFA, ZMW, EUR and AUD. Both participants in linked purchases and receipts need unrestricted access in both companies. The 26 review holds and production switch remain off.
+
 ## Isolated purchase order corrections — 2026-12-23
 
 An open order with one matching active offload can be renumbered under the existing approval process. The ERP locks the receipt and rejects charge changes and cross-company links. For eligible posted orders the original voucher description must match before it can be updated. Inventory and account amounts remain unchanged. The permission regression test compares every write binding with the ERP grant registry. All 26 review workflows remain disabled.
