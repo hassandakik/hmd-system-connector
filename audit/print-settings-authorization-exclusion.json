@@ -1,0 +1,19 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "enabled": false,
+  "reason": "Human-only workstation credential verification. No connector action, tool or grant is exposed.",
+  "additions": [
+    "POST /api/factory/print-settings-authorize#1"
+  ],
+  "guardChanges": [],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "063a8a07b5cb872898ad3ccc4a987f633bf3d6d1"
+    },
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "da297c02825d51d745592be0d4c43e1052d4532b"
+    }
+  ]
+}
