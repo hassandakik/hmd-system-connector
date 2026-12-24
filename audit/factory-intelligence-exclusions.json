@@ -33,8 +33,8 @@
     {
       "path": "client/src/components/FactoryPartiesAndAdminRoutes.tsx",
       "previousBlobSha": "cd731aee28d2eb9a3351ddd60248795f6da8ca7f",
-      "blobSha": "6bd7e595ed957044f6cddf556e23e8de99f7805a",
-      "change": "Mounts the ten feature pages and their settings page; existing routes are unchanged."
+      "blobSha": "fd24dd85ad23b1a4f5241f843e4e9f851befc05b",
+      "change": "Mounts the eight remaining feature pages and their settings page; existing routes are unchanged. ERP commits 6681fec02e and af726f120e removed the Break-even Calculator and Labor Cost per KG pages."
     },
     {
       "path": "shared/factoryAccessRegistry.ts",
