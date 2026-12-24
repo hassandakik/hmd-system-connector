@@ -32,6 +32,10 @@ The isolated host compares XOF approvals with the canonical CFA storage code for
 
 The paired host reads non-USD pairs only when the company recorded the exact direction on or before the requested date. No reciprocal, triangulation or posting rate is inferred. Linked POS requires voucher access and the named inventory cost permission on both sides. Foreign-currency posting and general linked workflow parity remain open.
  
+## Account two-step sign-in exclusion (static evidence) — 2026-12-23
+
+ERP PR #4211 adds six signed-in routes to manage two-step sign-in from My Settings (status, set up, confirm, new recovery codes, turn off) and an admin reset of another user's authenticator. They are recorded as a reviewed, disabled exclusion in `audit/account-two-factor-exclusions.json`: account security steps for the signed-in person or an admin in the browser, never AI tools. The ERP compatibility check undoes exactly these six additions and requires the manifest bytes recorded by the two-step sign-in review; the earlier checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so this exclusion adds no package changes.
+
 ## Two-step sign-in exclusion (static evidence) — 2026-12-23
 
 ERP PR #4182 adds three public two-step sign-in routes and tightens four passkey guards. They are recorded as a reviewed, disabled exclusion in `audit/sign-in-exclusions.json`: auth lifecycle steps for the signed-in person, never AI tools. The ERP compatibility check undoes exactly these seven changes and requires the manifest bytes recorded by the newer Factory Intelligence review (access manifest) and the attendance review (route manifest); the Factory Intelligence and attendance checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so this exclusion adds no package changes.
