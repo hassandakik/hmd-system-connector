@@ -1,5 +1,9 @@
 # Development progress
 
+## Evidence refresh against ERP main — 2026-12-25
+
+Merged the route-guard tightening and page-removal reviews with the module coverage branch, then refreshed 46 paired ERP source hashes. The reviewed differences are shared company, refusal-reply, fingerprint and required-text helpers, extracted functions, the shared voucher version check and a daybook edit that now saves its entry in the edit's own transaction. No binding, permission or operation policy changed. 475 connector tests passed. The PostgreSQL suites run in the paired ERP pull request. Production stays off.
+
 ## Isolated financial and linked access checks — 2026-12-24
 
 Eligible supplier-paid USD orders in transit accept a complete list of existing line IDs for quantity and rate corrections. Offloaded receipts remain locked against cost changes. The three Factory journal reversal actions check recorded native and base amounts for CDF, CFA, ZMW, EUR and AUD. Both participants in linked purchases and receipts need unrestricted access in both companies. The 26 review holds and production switch remain off.
