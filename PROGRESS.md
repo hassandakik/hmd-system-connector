@@ -44,6 +44,8 @@ ERP PR #4182 adds three public two-step sign-in routes and tightens four passkey
 
 ERP PR #4183 adds 18 routes for ten optional, read-only Factory analysis pages. They are recorded as a reviewed, disabled exclusion in `audit/factory-intelligence-exclusions.json`: the figures are estimates or simulations for an owner in the ERP, never AI tools. The ERP compatibility check removes exactly these routes, requires the previously reviewed manifest bytes, and accepts exact new hashes for the two page-registration sources it touches. Static evidence only: no package file, operation, grant or production access changed, and authenticated behavior was not tested here.
 
+Update 2026-12-24: the ERP removed two of these pages, Break-even Calculator and Labor Cost per KG (ERP commits `6681fec02e` and `af726f120e`). The page-registration file loses exactly those two routes, so its reviewed hash was renewed; eight pages remain. The 18 API routes, the page access registry and all grants are unchanged.
+
 ## Isolated custom permission review — 2026-12-22
 
 The paired ERP host resolves custom types per company and request. Reviewed customer, supplier and stock projections can satisfy masked reads. An export also requires its export feature. Operations without equivalent record and time checks remain denied for explicit business restrictions, including posting previews. The coverage review lists base grants for each operation and conditional approval separately. Additional role, company, location, field, transaction and input checks still apply. Shared grants never establish workflow parity.
