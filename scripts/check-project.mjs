@@ -37,9 +37,9 @@ const auditCompatibility=JSON.parse(read('docs/verification/ERP_AUDIT_COMPATIBIL
 assert.equal(auditCompatibility.staticAuditCommit,auditLock.erpCommit);
 assert.equal(auditCompatibility.operationContractReviewCommit,contractReviewErpCommit);
 assert.equal(auditCompatibility.reviewedPathCompatibility.total,105);
-assert.equal(auditCompatibility.reviewedPathCompatibility.changed,39);
-assert.equal(auditCompatibility.renewedStaticReviews.length,39);
-assert.equal(new Set(auditCompatibility.renewedStaticReviews.map(r => r.path)).size,39);
+assert.equal(auditCompatibility.reviewedPathCompatibility.changed,59);
+assert.equal(auditCompatibility.renewedStaticReviews.length,59);
+assert.equal(new Set(auditCompatibility.renewedStaticReviews.map(r => r.path)).size,59);
 for (const record of auditCompatibility.renewedStaticReviews) {
   assert.match(record.staticBlob,/^[a-f0-9]{40}$/);
   assert.notEqual(record.contractBlob,record.staticBlob);
@@ -121,21 +121,21 @@ assert.deepEqual(
   ['adjustment_reverse','container_offload','linked_receipt','linked_receipt_reversal','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
 // Preserve the original detailed v0.32.0 proofs. Require a separate run for the installed package.
-const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_33_0.json'));
+const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_40_0.json'));
 assert.equal(currentMatrix.connectorRelease, pkg.version);
 assert.equal(currentMatrix.database.major,18);
-assert.equal(currentMatrix.database.migrationsApplied,92);
+assert.equal(currentMatrix.database.migrationsApplied,103);
 assert.equal(currentMatrix.database.loopback,true);
 assert.equal(currentMatrix.database.disposable,true);
 assert.deepEqual(currentMatrix.execution,{serial:true,syntheticFixturesOnly:true,productionAccess:false});
-assert.deepEqual(currentMatrix.summary,{passed:19,failed:0,skipped:1,qualified:true});
+assert.deepEqual(currentMatrix.summary,{passed:20,failed:0,skipped:1,qualified:true});
 assert.deepEqual(currentMatrix.results.filter(x=>x.status==='passed').map(x=>x.id),[
   'purchase-import','linked-purchase-landed-cost','tracking','inventory-reads','stock-transfer',
-  'stock-adjust','adjustment-reverse','container-offload','linked-receipt-reversal','accounting-reads',
+  'stock-adjust','adjustment-reverse','container-offload','linked-receipt-reversal','periodic-reversal','accounting-reads',
   'accounting-mutations','attendance','pos-draft','retail-stock-count-read','retail-sale-read',
   'financial-report','automation-store','isolated-host','isolated-modules'
 ]);
-assert.equal(currentMatrix.results.length,20);
+assert.equal(currentMatrix.results.length,21);
 assert.equal(currentMatrix.results.find(x=>x.status==='skipped')?.id,'report-builder-postgresql-16');
 assert.equal(currentMatrix.database.connectorSecuritySchemaSha256,
   createHash('sha256').update(read('schema/security-store.sql')).digest('hex'));
@@ -154,7 +154,7 @@ for (const result of currentMatrix.results) {
   assert.equal(result.failureTail,null);
   assert.match(result.outputSha256,/^[a-f0-9]{64}$/);
 }
-console.log('Current ERP matrix validated for '+pkg.version+' with 19 passing suites and one PostgreSQL 16 exclusion.');
+console.log('Current ERP matrix validated for '+pkg.version+' with 20 passing suites and one PostgreSQL 16 exclusion.');
 const linkedReceiptEvidence=JSON.parse(read('docs/verification/PHASE7_LINKED_RECEIPT_POSTGRES.json'));
 assert.equal(linkedReceiptEvidence.connectorVersion,'0.32.0');
 assert.equal(linkedReceiptEvidence.database.migrationsApplied.count,84);
@@ -203,7 +203,7 @@ assert.deepEqual(
   ['attendance_read','attendance_set']
 );
 assert.ok(factoryAudit.operations.filter(x=>!['attendance_read','attendance_set'].includes(x.key)).every(x=>x.status==='canonical_binding_and_parity_pending'));
-console.log('Historical Factory attendance proofs validated. Current module coverage is recorded in the 0.33.0 matrix.');
+console.log('Historical Factory attendance proofs validated. Current module coverage is recorded in the 0.40.0 matrix.');
 
 assert.equal(remainingFoundationStatus.productionEnabled,false);
 assert.equal(remainingFoundationStatus.operationalToolCount,0);
@@ -242,7 +242,7 @@ assert.equal(remainingPages.records.length,340);
 assert.equal(new Set(remainingPages.records.map(x=>x.id)).size,340);
 assert.ok(remainingPages.records.every(x=>x.enabled===false&&x.verified===false));
 assert.equal(Object.values(remainingPages.summary).reduce((s,n)=>s+n,0),340);
-console.log('Historical POS draft and Retail read proofs validated. Current module coverage is recorded in the 0.33.0 matrix.');
+console.log('Historical POS draft and Retail read proofs validated. Current module coverage is recorded in the 0.40.0 matrix.');
 
 assert.equal(reportingFoundationStatus.productionEnabled,false);
 assert.equal(reportingFoundationStatus.operationalToolCount,0);
@@ -258,7 +258,7 @@ assert.equal(financialReportEvidence.scope.periodCredit,'15.05');
 assert.equal(financialReportEvidence.scope.closing,'125.30');
 assert.equal(financialReportEvidence.tests.connectorFocused.failed,0);
 assert.equal(financialReportEvidence.tests.erpPostgreSQL.failed,0);
-console.log('Phase 11 qualifies history metadata, fourteen current-state sources and one distinct canonical USD account-period report with private XLSX output.');
+console.log('Isolated reporting covers history, 22 sources and the separately validated account period workbook.');
 assert.equal(automationFoundationStatus.productionEnabled,false);assert.equal(automationFoundationStatus.operationalToolCount,0);assert.equal(automationFoundationStatus.hostIntegrationReady,false);
 for(const path of ['src/automation/index.mjs','src/automation/index.d.mts','tests/automation.test.mjs','docs/PHASE12_AUTOMATION.md'])assert.ok(existsSync(new URL(path,root)),'Missing '+path);
 console.log('Phase 12 isolated automation foundation validated; no scheduled writes enabled.');

@@ -1,0 +1,3410 @@
+{
+  "erpCommit": "e9df7fae4e8071b86f163d1d72498c2eae56167f",
+  "accessDigest": "249713b4992b3332658939a61888cc91cc67c27b373780f2ad5dadf919d760c8",
+  "rows": [
+    {
+      "id": "erp.accounts:create",
+      "permission": "erp.accounts:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/ledger-accounts#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.accounts:delete",
+      "permission": "erp.accounts:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/ledger-accounts/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:edit",
+      "permission": "erp.vouchers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:delete",
+      "permission": "erp.vouchers:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:approve",
+      "permission": "erp.vouchers:approve",
+      "kind": "unbound",
+      "blocker": "approval_record_is_not_voucher_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:finalize",
+      "permission": "erp.vouchers:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:void",
+      "permission": "erp.vouchers:void",
+      "kind": "unbound",
+      "blocker": "no_distinct_voucher_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.edit:edit",
+      "permission": "erp.vouchers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.edit:delete",
+      "permission": "erp.vouchers:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.optional:approve",
+      "permission": "erp.vouchers:approve",
+      "kind": "unbound",
+      "blocker": "approval_record_is_not_voucher_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.optional:finalize",
+      "permission": "erp.vouchers:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.optional:delete",
+      "permission": "erp.vouchers:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.accounting.create:create",
+      "permission": "erp.accounts:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/with-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/with-entries#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.parties:create",
+      "permission": "erp.customers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/customers#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.parties:edit",
+      "permission": "erp.customers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/customers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.edit:edit",
+      "permission": "erp.suppliers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/suppliers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.proformas:create",
+      "permission": "erp.suppliers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/suppliers/:supplierId/proformas#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.proformas:edit",
+      "permission": "erp.suppliers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/suppliers/:supplierId/proformas/:proformaId#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        },
+        {
+          "routeId": "POST /api/suppliers/:supplierId/proformas/:proformaId/lines#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.purchase-orders.edit:edit",
+      "permission": "erp.purchase_orders:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/purchase-orders/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.purchase-orders.edit:delete",
+      "permission": "erp.purchase_orders:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/purchase-orders/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-edit:edit",
+      "permission": "erp.sales:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/vouchers/:id/sales#1",
+          "companyScope": "active-company",
+          "features": [
+            {
+              "key": "mod_accounting",
+              "bypassRoles": [
+                "POS"
+              ]
+            }
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-edit:void",
+      "permission": "erp.sales:void",
+      "kind": "unbound",
+      "blocker": "no_distinct_voucher_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.item-replacement:edit",
+      "permission": "erp.sales:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/pos/item-replacements#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_pos"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-import:import",
+      "permission": "erp.sales:import",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/pos-import/parse#1",
+          "companyScope": "active-company",
+          "features": [
+            {
+              "key": "act_import_data",
+              "bypassRoles": [
+                "POS"
+              ]
+            }
+          ]
+        },
+        {
+          "routeId": "POST /api/pos-import/validate#1",
+          "companyScope": "active-company",
+          "features": [
+            {
+              "key": "act_import_data",
+              "bypassRoles": [
+                "POS"
+              ]
+            }
+          ]
+        },
+        {
+          "routeId": "POST /api/pos-import/import#1",
+          "companyScope": "active-company",
+          "features": [
+            {
+              "key": "act_import_data",
+              "bypassRoles": [
+                "POS"
+              ]
+            }
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.tools:edit",
+      "permission": "erp.sales:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/vouchers/:id/sales#1",
+          "companyScope": "active-company",
+          "features": [
+            {
+              "key": "mod_accounting",
+              "bypassRoles": [
+                "POS"
+              ]
+            }
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.tools:approve",
+      "permission": "erp.sales:approve",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/stock-transfers/:id/approve#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory",
+            "act_transfer_stock"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock:create",
+      "permission": "erp.stock_items:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/stock-items#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock:delete",
+      "permission": "erp.stock_items:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/stock-items/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.import:import",
+      "permission": "erp.stock_items:import",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/stock-items/import#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory",
+            "act_import_data"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.closing-summary:edit",
+      "permission": "erp.inventory:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/reports/carryforward-closing-stock#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_analytics"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock-transfers.create:approve",
+      "permission": "erp.stock_transfers:approve",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/stock-transfers/:id/approve#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory",
+            "act_transfer_stock"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:create",
+      "permission": "erp.containers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/containers#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:delete",
+      "permission": "erp.containers:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/containers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:approve",
+      "permission": "erp.containers:approve",
+      "kind": "unbound",
+      "blocker": "loaded_item_changes_do_not_approve_container",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:void",
+      "permission": "erp.containers:void",
+      "kind": "unbound",
+      "blocker": "offload_reversal_is_not_container_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:create",
+      "permission": "erp.containers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/containers/:containerId/loaded-items#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:delete",
+      "permission": "erp.containers:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/containers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_inventory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:approve",
+      "permission": "erp.containers:approve",
+      "kind": "unbound",
+      "blocker": "loaded_item_changes_do_not_approve_container",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:void",
+      "permission": "erp.containers:void",
+      "kind": "unbound",
+      "blocker": "offload_reversal_is_not_container_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.verification:approve",
+      "permission": "erp.containers:approve",
+      "kind": "unbound",
+      "blocker": "loaded_item_changes_do_not_approve_container",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.git:create",
+      "permission": "erp.containers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/git/containers/import-excel#1",
+          "companyScope": "active-company",
+          "features": [
+            "act_import_data"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.git:delete",
+      "permission": "erp.containers:delete",
+      "kind": "unbound",
+      "blocker": "undo_import_is_not_individual_delete",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:edit",
+      "permission": "erp.vouchers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:delete",
+      "permission": "erp.vouchers:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:approve",
+      "permission": "erp.vouchers:approve",
+      "kind": "unbound",
+      "blocker": "approval_record_is_not_voucher_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:finalize",
+      "permission": "erp.vouchers:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:void",
+      "permission": "erp.vouchers:void",
+      "kind": "unbound",
+      "blocker": "no_distinct_voucher_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.reports.analytics:view",
+      "permission": "erp.analytics:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/reports/sales#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_analytics"
+          ]
+        },
+        {
+          "routeId": "GET /api/reports/ratios#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_analytics"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.reports.financial-overview:view",
+      "permission": "erp.analytics:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/reports/profit-loss#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_analytics"
+          ]
+        },
+        {
+          "routeId": "GET /api/reports/balance-sheet#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_analytics"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.transporter-statement:create",
+      "permission": "erp.accounts:create",
+      "kind": "unbound",
+      "blocker": "due_date_update_cannot_create_statement_entry",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.transporter-statement:delete",
+      "permission": "erp.accounts:delete",
+      "kind": "unbound",
+      "blocker": "due_date_update_cannot_delete_statement_entry",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.payroll:approve",
+      "permission": "erp.payroll:approve",
+      "kind": "unbound",
+      "blocker": "payroll_run_creation_is_not_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.payroll:export",
+      "permission": "erp.payroll:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/payroll/runs#1",
+          "companyScope": "active-company",
+          "features": []
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:view",
+      "permission": "properties.units:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/erp/rental/units#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:create",
+      "permission": "properties.units:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/erp/rental/units#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:edit",
+      "permission": "properties.units:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/erp/rental/units/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:delete",
+      "permission": "properties.units:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/erp/rental/units/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:export",
+      "permission": "properties.units:export",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/erp/rental/units/:id/statement/export#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_erp",
+            "exp_excel"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory:create",
+      "permission": "factory.raw_stock:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/raw-stock/opening-balance#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        },
+        {
+          "routeId": "POST /api/factory/raw-stock/adjustment#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory:delete",
+      "permission": "factory.raw_stock:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/raw-stock/opening-balance/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/factory/raw-stock/adjustments/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory:export",
+      "permission": "factory.raw_stock:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/raw-stock#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation:edit",
+      "permission": "factory.customer_orders:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/customer-orders/:id/link-proforma#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation:delete",
+      "permission": "factory.customer_orders:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/customer-orders/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-edit:edit",
+      "permission": "factory.customer_orders:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/factory/customer-proformas/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        },
+        {
+          "routeId": "PUT /api/factory/customer-proformas/:id/replace-lines#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:edit",
+      "permission": "factory.customer_orders:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/customer-orders/:id/date#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:delete",
+      "permission": "factory.customer_orders:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/customer-orders/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:approve",
+      "permission": "factory.customer_orders:approve",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/verify#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:reverse",
+      "permission": "factory.customer_orders:reverse",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/unfinalize#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:void",
+      "permission": "factory.customer_orders:void",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/cancel#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:export",
+      "permission": "factory.customer_orders:export",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/customer-orders/:id/export-excel#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "exp_excel"
+          ]
+        },
+        {
+          "routeId": "GET /api/factory/customer-orders/:id/export-excel#2",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "exp_excel"
+          ]
+        },
+        {
+          "routeId": "GET /api/factory/customer-orders/:id/export-pdf#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "exp_pdf"
+          ]
+        },
+        {
+          "routeId": "GET /api/factory/customer-orders/:id/export-pdf#2",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "exp_pdf"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.sales.verify:approve",
+      "permission": "factory.customer_orders:approve",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/verify#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.bales:edit",
+      "permission": "factory.bales:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/bales/:id/weight#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/factory/bales/:id/assign-worker#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.bales:delete",
+      "permission": "factory.bales:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/bales/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.bales.relabel:edit",
+      "permission": "factory.bales:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/bales/relabel/validate#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        },
+        {
+          "routeId": "POST /api/factory/bales/relabel/apply#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.production.pressing:edit",
+      "permission": "factory.production:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/factory/pressing-machines/report/hourly-targets#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.production.reports:export",
+      "permission": "factory.production:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/production-summary#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.mixing:view",
+      "permission": "factory.mix_batches:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/mix-batches#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.mixing:create",
+      "permission": "factory.mix_batches:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/mix-batches#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.mixing:edit",
+      "permission": "factory.mix_batches:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/mix-batches/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:view",
+      "permission": "factory.containers:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/containers#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:create",
+      "permission": "factory.containers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/containers#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:edit",
+      "permission": "factory.containers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/containers/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:delete",
+      "permission": "factory.containers:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/containers/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:approve",
+      "permission": "factory.containers:approve",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/containers/:id/confirm-duty#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:finalize",
+      "permission": "factory.containers:finalize",
+      "kind": "unbound",
+      "blocker": "offload_is_not_generic_finalization",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:reverse",
+      "permission": "factory.containers:reverse",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/containers/:id/reverse-offload#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:void",
+      "permission": "factory.containers:void",
+      "kind": "unbound",
+      "blocker": "offload_reversal_is_not_container_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers.new:view",
+      "permission": "factory.containers:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/containers/account-options#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers.new:create",
+      "permission": "factory.containers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/containers#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:view",
+      "permission": "factory.containers:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/customer-orders/:id/loading-dispatches#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:create",
+      "permission": "factory.containers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/loading-dispatches#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:edit",
+      "permission": "factory.containers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/allocations#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:finalize",
+      "permission": "factory.containers:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/close#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading.scan:view",
+      "permission": "factory.containers:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/scans#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading.scan:create",
+      "permission": "factory.containers:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/scans#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading.scan:edit",
+      "permission": "factory.containers:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/customer-orders/:id/loading-dispatches/:dispatchId/scans/:scanId/remove#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.workers:create",
+      "permission": "factory.employees:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/workers#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.workers:delete",
+      "permission": "factory.employees:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/workers/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.workers:export",
+      "permission": "factory.employees:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/workers#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.payroll:create",
+      "permission": "factory.payroll:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/payroll/generate#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.payroll:edit",
+      "permission": "factory.payroll:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/payroll/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.payroll:export",
+      "permission": "factory.payroll:export",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/payroll/export-excel#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "exp_pdf",
+            "exp_excel"
+          ]
+        },
+        {
+          "routeId": "POST /api/factory/payroll/export-pdf#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "exp_pdf"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:view",
+      "permission": "factory.accounting:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/ledger-accounts#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "GET /api/ledger-accounts#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:create",
+      "permission": "factory.accounting:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/ledger-accounts#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:edit",
+      "permission": "factory.accounting:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/ledger-accounts/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:delete",
+      "permission": "factory.accounting:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/ledger-accounts/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:export",
+      "permission": "factory.accounting:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/ledger-accounts#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "GET /api/ledger-accounts#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:view",
+      "permission": "factory.accounting:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/accounts/voucher-sidebar#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:create",
+      "permission": "factory.accounting:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/with-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/with-entries#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:edit",
+      "permission": "factory.accounting:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:delete",
+      "permission": "factory.accounting:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:approve",
+      "permission": "factory.accounting:approve",
+      "kind": "unbound",
+      "blocker": "approval_record_is_not_voucher_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:finalize",
+      "permission": "factory.accounting:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:reverse",
+      "permission": "factory.accounting:reverse",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:voucherId/exact-reversal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:void",
+      "permission": "factory.accounting:void",
+      "kind": "unbound",
+      "blocker": "no_distinct_voucher_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:export",
+      "permission": "factory.accounting:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/vouchers/:id/view-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:view",
+      "permission": "factory.accounting:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/vouchers/:id/view-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:edit",
+      "permission": "factory.accounting:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:delete",
+      "permission": "factory.accounting:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:reverse",
+      "permission": "factory.accounting:reverse",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:voucherId/exact-reversal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.detail:view",
+      "permission": "factory.accounting:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/vouchers/:id/view-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.detail:export",
+      "permission": "factory.accounting:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/vouchers/:id/view-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting.create:view",
+      "permission": "factory.accounting:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/accounts/voucher-sidebar#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting.create:create",
+      "permission": "factory.accounting:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/with-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/with-entries#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:view",
+      "permission": "factory.accounting:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/daybook#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        },
+        {
+          "routeId": "GET /api/factory/daybook#2",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:create",
+      "permission": "factory.accounting:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/with-entries#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/with-entries#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:edit",
+      "permission": "factory.accounting:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/factory/daybook/:entryId#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:delete",
+      "permission": "factory.accounting:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/daybook/entry/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:approve",
+      "permission": "factory.accounting:approve",
+      "kind": "unbound",
+      "blocker": "approval_record_is_not_voucher_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:finalize",
+      "permission": "factory.accounting:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:reverse",
+      "permission": "factory.accounting:reverse",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:voucherId/exact-reversal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:void",
+      "permission": "factory.accounting:void",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/daybook/entry/:id/void#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:export",
+      "permission": "factory.accounting:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/daybook#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        },
+        {
+          "routeId": "GET /api/factory/daybook#2",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.reports:view",
+      "permission": "factory.analytics:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/production-summary#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.reports:export",
+      "permission": "factory.analytics:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/production-summary#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.import:import",
+      "permission": "factory.raw_stock:import",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/import/raw-stock#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "act_import_data"
+          ]
+        },
+        {
+          "routeId": "POST /api/factory/import/opening-raw-stock#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "act_import_data"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:view",
+      "permission": "properties.units:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/rental/units#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:create",
+      "permission": "properties.units:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/factory/rental/units#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:edit",
+      "permission": "properties.units:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/factory/rental/units/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:delete",
+      "permission": "properties.units:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/factory/rental/units/:id#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:export",
+      "permission": "properties.units:export",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/factory/rental/units/:id/statement/export#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_factory",
+            "exp_excel"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "retail.products:create",
+      "permission": "retail.stock_items:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/retail/products#1",
+          "companyScope": "active-company",
+          "features": []
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "retail.products:delete",
+      "permission": "retail.stock_items:delete",
+      "kind": "unbound",
+      "blocker": "deactivation_is_not_deletion",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "retail.products:export",
+      "permission": "retail.stock_items:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/retail/products#1",
+          "companyScope": "active-company",
+          "features": []
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "pos.role-workspace:approve",
+      "permission": "retail.pos:approve",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/pos-transfer-approval/destination/:destinationId/approve-send#1",
+          "companyScope": "active-company",
+          "features": []
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.dashboard:view",
+      "permission": "properties.analytics:view",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/properties/rental/reconciliation#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_properties"
+          ]
+        },
+        {
+          "routeId": "GET /api/properties/rental/payments#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_properties"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.dashboard:export",
+      "permission": "properties.analytics:export",
+      "kind": "export_source",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "GET /api/properties/rental/reconciliation#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_properties"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.rentals:create",
+      "permission": "properties.contracts:create",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/properties/rental/contracts#1",
+          "companyScope": "pinned-company",
+          "features": [
+            "mod_properties"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.rentals:delete",
+      "permission": "properties.contracts:delete",
+      "kind": "unbound",
+      "blocker": "end_contract_is_not_deletion",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.accounts:edit",
+      "permission": "properties.payments:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PUT /api/ledger-accounts/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.accounts:delete",
+      "permission": "properties.payments:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/ledger-accounts/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:edit",
+      "permission": "properties.payments:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:delete",
+      "permission": "properties.payments:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:approve",
+      "permission": "properties.payments:approve",
+      "kind": "unbound",
+      "blocker": "approval_record_is_not_voucher_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:finalize",
+      "permission": "properties.payments:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:void",
+      "permission": "properties.payments:void",
+      "kind": "unbound",
+      "blocker": "no_distinct_voucher_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:edit",
+      "permission": "properties.payments:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:delete",
+      "permission": "properties.payments:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:approve",
+      "permission": "properties.payments:approve",
+      "kind": "unbound",
+      "blocker": "approval_record_is_not_voucher_approval",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:finalize",
+      "permission": "properties.payments:finalize",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "POST /api/vouchers/:id/finalize#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:void",
+      "permission": "properties.payments:void",
+      "kind": "unbound",
+      "blocker": "no_distinct_voucher_void",
+      "candidates": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.edit:edit",
+      "permission": "properties.payments:edit",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/journal#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/payment-receipt#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "PATCH /api/vouchers/:id/transfer#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.edit:delete",
+      "permission": "properties.payments:delete",
+      "kind": "route_candidate",
+      "blocker": null,
+      "candidates": [
+        {
+          "routeId": "DELETE /api/vouchers/:id#1",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#2",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#3",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#4",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#5",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        },
+        {
+          "routeId": "DELETE /api/vouchers/:id#6",
+          "companyScope": "active-company",
+          "features": [
+            "mod_accounting"
+          ]
+        }
+      ],
+      "enabled": false
+    }
+  ]
+}

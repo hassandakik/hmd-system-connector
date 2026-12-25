@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "scope": "HMD connector canonical PostgreSQL integration matrix; not whole-repository certification",
+  "startedAt": "2026-12-22T12:27:31.783Z",
+  "finishedAt": "2026-12-22T12:29:03.537Z",
+  "revisions": {
+    "erp": {
+      "commit": "a99de736f142857fb3a52e7172f08253a924d64b",
+      "tree": "cf02f003a4025b16a62d7f34af2faa96b8908add"
+    },
+    "connector": {
+      "commit": "6bf68c735cc0e5a829bf3ea113bc5e463c112962",
+      "tree": "d18168095718da2d2c1fd34ad6b83c8112bf3f4d"
+    }
+  },
+  "database": {
+    "engine": "PostgreSQL",
+    "major": 18,
+    "version": "PostgreSQL 18.7 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "disposable": true,
+    "loopback": true,
+    "migrationsApplied": 99,
+    "migrationOutputSha256": "7a1f1e080a8e666e26b2e4b5dc0195a8b175e6015b1efed609f5b6de72903d62",
+    "connectorSecuritySchemaSha256": "505272bf4bc2494c1171c363a2b9d0ad37ae15b2de612df0908f9b4dd6e6f3cf"
+  },
+  "execution": {
+    "serial": true,
+    "syntheticFixturesOnly": true,
+    "productionAccess": false
+  },
+  "results": [
+    {
+      "id": "purchase-import",
+      "file": "tests/hmd-connector-purchase-import.database.test.ts",
+      "claims": [
+        "authorization",
+        "company isolation",
+        "replay",
+        "rollback",
+        "voucher totals",
+        "multi-order allocation"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 5451,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-purchase-import.database.test.ts",
+      "outputSha256": "eef57119c2ebbfe9582298c2bfeb08fb5e619f4ef6cbd843962e1cf110b0194b",
+      "failureTail": null
+    },
+    {
+      "id": "linked-purchase-landed-cost",
+      "file": "tests/hmd-connector-linked-purchase.database.test.ts",
+      "claims": [
+        "dual-company authorization",
+        "exact approval",
+        "quantity-weighted charges",
+        "replay",
+        "concurrency",
+        "rollback",
+        "inventory and voucher parity"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 7209,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-linked-purchase.database.test.ts",
+      "outputSha256": "fc2612633b52bc9187547a8a6ac051cfbae385751c39a6840b483bd6e48355d7",
+      "failureTail": null
+    },
+    {
+      "id": "tracking",
+      "file": "tests/hmd-connector-tracking.database.test.ts",
+      "claims": [
+        "authorization",
+        "company isolation",
+        "revision conflict",
+        "rollback"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2252,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-tracking.database.test.ts",
+      "outputSha256": "f4ce19c85edb7676af91cefb13a3bf1f54815c33e6444f90a1f3bea91c1b0470",
+      "failureTail": null
+    },
+    {
+      "id": "inventory-reads",
+      "file": "tests/hmd-connector-inventory-reads.database.test.ts",
+      "claims": [
+        "authorization",
+        "company isolation",
+        "bounded projections"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2358,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-inventory-reads.database.test.ts",
+      "outputSha256": "120135048bd2a809a2dbdb7bf1abcfd347ac2733df6f6f32bab07872e07488e9",
+      "failureTail": null
+    },
+    {
+      "id": "stock-transfer",
+      "file": "tests/hmd-connector-stock-transfer.database.test.ts",
+      "claims": [
+        "exact approval",
+        "location scope",
+        "replay",
+        "concurrency",
+        "rollback",
+        "inventory parity"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2408,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-stock-transfer.database.test.ts",
+      "outputSha256": "9d74449b9042c0033371e296751f5506156ad5d44f03db17da1ea7f03f866bd3",
+      "failureTail": null
+    },
+    {
+      "id": "stock-adjust",
+      "file": "tests/hmd-connector-stock-adjust.database.test.ts",
+      "claims": [
+        "exact approval",
+        "company scope",
+        "replay",
+        "concurrency",
+        "rollback",
+        "voucher totals"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2550,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-stock-adjust.database.test.ts",
+      "outputSha256": "a9c37f850fd575787e38453ebc3a5c58646d96bda6d60e3e20447d590f06ed3c",
+      "failureTail": null
+    },
+    {
+      "id": "adjustment-reverse",
+      "file": "tests/hmd-connector-adjustment-reverse.database.test.ts",
+      "claims": [
+        "exact approval",
+        "original preservation",
+        "replay",
+        "concurrency",
+        "rollback",
+        "financial parity"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2805,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-adjustment-reverse.database.test.ts",
+      "outputSha256": "cfda43b873845b51d41e192b065d058cb6e5cc1a1a889f40541f2746430fa3fb",
+      "failureTail": null
+    },
+    {
+      "id": "container-offload",
+      "file": "tests/hmd-connector-container-offload.database.test.ts",
+      "claims": [
+        "exact approval",
+        "company and location scope",
+        "replay",
+        "concurrency",
+        "rollback",
+        "inventory and voucher parity"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 3301,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-container-offload.database.test.ts",
+      "outputSha256": "f4134f33ceb569b309cafee1237217b7b68e2435d3931bfde286f4a377d3f4e2",
+      "failureTail": null
+    },
+    {
+      "id": "linked-receipt-reversal",
+      "file": "tests/hmd-connector-linked-receipt-reversal.database.test.ts",
+      "claims": [
+        "dual-company authorization",
+        "exact approval",
+        "original preservation",
+        "replay",
+        "concurrency",
+        "rollback",
+        "GIT parity"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 4719,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-linked-receipt-reversal.database.test.ts",
+      "outputSha256": "9020a80d41de118d7cb88d42b50d629fd5fc2611e94a3b497032356126bb99a3",
+      "failureTail": null
+    },
+    {
+      "id": "periodic-reversal",
+      "file": "tests/hmd-connector-periodic-reversal.database.test.ts",
+      "claims": [
+        "liability retirement",
+        "explicit confirmation",
+        "replay"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 4517,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-periodic-reversal.database.test.ts",
+      "outputSha256": "c0f2ea57b0a8f0fbdef75860120f64bc0f282bc6c7763806889ee9d9619ea629",
+      "failureTail": null
+    },
+    {
+      "id": "accounting-reads",
+      "file": "tests/hmd-connector-accounting-reads.database.test.ts",
+      "claims": [
+        "authorization",
+        "company isolation",
+        "trial-balance totals",
+        "recorded FX"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 3445,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-accounting-reads.database.test.ts",
+      "outputSha256": "abf3775badb04216fc61ada21c10eaef133ed2fc054db50efab60e8933acfed0",
+      "failureTail": null
+    },
+    {
+      "id": "accounting-mutations",
+      "file": "tests/hmd-connector-accounting-mutations.database.test.ts",
+      "claims": [
+        "exact approval",
+        "period lock",
+        "role revocation",
+        "replay",
+        "concurrency",
+        "rollback",
+        "balanced vouchers"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2972,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-accounting-mutations.database.test.ts",
+      "outputSha256": "271ec3304c9d0e237346354653c5a0047c093d11e01d2239b3f0d244d221230d",
+      "failureTail": null
+    },
+    {
+      "id": "attendance",
+      "file": "tests/hmd-connector-attendance.database.test.ts",
+      "claims": [
+        "authorization",
+        "company isolation",
+        "role revocation",
+        "replay",
+        "concurrency",
+        "rollback"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 1933,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-attendance.database.test.ts",
+      "outputSha256": "82ad6aa9cc10c06158a31766be2cac4f9a6be6531035f0103296725ee9c53a45",
+      "failureTail": null
+    },
+    {
+      "id": "pos-draft",
+      "file": "tests/hmd-connector-pos-draft.database.test.ts",
+      "claims": [
+        "authorization",
+        "company and location scope",
+        "role revocation",
+        "replay",
+        "concurrency",
+        "rollback",
+        "no posting"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2607,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-pos-draft.database.test.ts",
+      "outputSha256": "c2738ab0e3bbebf0c132db68e503133b53c56624dcfeb85921ea77cd47488334",
+      "failureTail": null
+    },
+    {
+      "id": "retail-stock-count-read",
+      "file": "tests/hmd-connector-retail-stock-count.database.test.ts",
+      "claims": [
+        "named permission",
+        "company and location scope",
+        "membership revocation",
+        "complete bounded session",
+        "canonical parity",
+        "read-only state"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2694,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-retail-stock-count.database.test.ts",
+      "outputSha256": "79b9ea5a69803b666adea6f8c999de6c19f5ecc45735f50ce24a03cebf525b2f",
+      "failureTail": null
+    },
+    {
+      "id": "retail-sale-read",
+      "file": "tests/hmd-connector-retail-sale.database.test.ts",
+      "claims": [
+        "POS and cost permissions",
+        "company and location scope",
+        "membership revocation",
+        "exact sale and refund history",
+        "data minimization",
+        "canonical parity",
+        "read-only state"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2433,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-retail-sale.database.test.ts",
+      "outputSha256": "2739e0b3dd05d8803467d67b052dd3f8c142f11ac422d1577208911128ef8ff6",
+      "failureTail": null
+    },
+    {
+      "id": "financial-report",
+      "file": "tests/hmd-connector-financial-report.database.test.ts",
+      "claims": [
+        "authorization",
+        "company isolation",
+        "role revocation",
+        "period and currency",
+        "XLSX parity"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2856,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-financial-report.database.test.ts",
+      "outputSha256": "da14b76951d5462c9c096cae69df8d4065613ced68f8dfbc23417d5ecb913dc5",
+      "failureTail": null
+    },
+    {
+      "id": "automation-store",
+      "file": "tests/hmd-connector-automation-store.database.test.ts",
+      "claims": [
+        "authorization",
+        "revocation disablement",
+        "durable claims",
+        "replay",
+        "rollback"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 2189,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-automation-store.database.test.ts",
+      "outputSha256": "7f83f1b9ed88ffd6590753d0ee225108c3d5d5ed2f353938ab743a2412b6a1b2",
+      "failureTail": null
+    },
+    {
+      "id": "isolated-host",
+      "file": "tests/hmd-connector-isolated-host.database.test.ts",
+      "claims": [
+        "personal consent",
+        "PKCE",
+        "company isolation",
+        "revocation",
+        "scoped reads",
+        "export rights",
+        "journal replay after restart"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 9179,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-isolated-host.database.test.ts",
+      "outputSha256": "2d2895dc2ff47c13460fba18a29c9d10d3d38dfdd93392062b0db65138321c87",
+      "failureTail": null
+    },
+    {
+      "id": "isolated-modules",
+      "file": "tests/hmd-connector-modules.database.test.ts",
+      "claims": [
+        "module scope",
+        "approved plans",
+        "stock and ledger read-back"
+      ],
+      "applicable": true,
+      "skipReason": null,
+      "status": "passed",
+      "durationMs": 19803,
+      "command": "node node_modules/vitest/vitest.mjs run tests/hmd-connector-modules.database.test.ts",
+      "outputSha256": "c933b5b259f4b71609ed058a1211f0c2ff9b6fd128babc0c89a32c6e3d2654c8",
+      "failureTail": null
+    },
+    {
+      "id": "report-builder-postgresql-16",
+      "file": null,
+      "claims": [],
+      "applicable": false,
+      "skipReason": "PostgreSQL 16 lacks transaction_timeout used by the canonical Report Builder; it is not the reviewed deployment target, which is PostgreSQL 18.",
+      "status": "skipped",
+      "durationMs": 0
+    }
+  ],
+  "summary": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 1,
+    "qualified": true
+  },
+  "connectorRelease": "0.37.0",
+  "publishedEquivalent": {
+    "connector": "5eb9efdb6e7b851b372d5103ed6434825e440ec5",
+    "erp": "56835af21f2d9580467d1f70672bebaef9cd2e1c"
+  }
+}

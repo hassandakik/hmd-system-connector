@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "inventoryStatus": "static_baseline_review_required",
-  "erpCommit": "2e63b1275e4b4c48cfbe9d805d231a32b54f21c2",
+  "erpCommit": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
   "enabledOperations": 0,
   "summary": {
     "registeredRoutes": 2637,
@@ -52,7 +52,7 @@
       "UNSUBSCRIBE": 1
     },
     "pages": 94,
-    "pagePaths": 216,
+    "pagePaths": 212,
     "pageActions": 340,
     "pagesByArea": {
       "erp": 43,

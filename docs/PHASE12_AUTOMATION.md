@@ -1,5 +1,7 @@
 # Phase 12 — automation and advanced workflows
 
+For the current 0.37.0 isolated integration, see [report and worker contracts](OWNER_REPORTS.md). The earlier evidence below retains its original scope.
+
 The isolated runner claims bounded due jobs from an injected durable store and rechecks the enrolled employee, company and active authorization on every run. Supported modes are read, alert and sensitive preparation. Sensitive automation may only prepare an approval request; it cannot approve or execute a write. Revoked or disabled owners fail closed and the job is disabled.
 
 The injected PostgreSQL store now supplies durable `SKIP LOCKED` claims, leases and exact claim-token fencing. Completion calculates the next interval or bounded cron occurrence while the claimed row remains locked. Cron accepts only numeric or wildcard minute/hour/weekday fields, requires wildcard month/day-of-month, uses an IANA timezone, searches a bounded horizon and evaluates real UTC instants. A nonexistent spring-forward local time advances to the next valid occurrence; a repeated fall-back minute chooses the first instant after the prior run. Sub-minute intervals and unsupported cron syntax fail closed.

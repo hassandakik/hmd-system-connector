@@ -1,20 +1,114 @@
 # Development progress
 
+## Evidence refresh against ERP main — 2026-12-25
+
+Merged the route-guard tightening and page-removal reviews with the module coverage branch, then refreshed 46 paired ERP source hashes. The reviewed differences are shared company, refusal-reply, fingerprint and required-text helpers, extracted functions, the shared voucher version check and a daybook edit that now saves its entry in the edit's own transaction. No binding, permission or operation policy changed. 475 connector tests passed. The PostgreSQL suites run in the paired ERP pull request. Production stays off.
+
+## Isolated financial and linked access checks — 2026-12-24
+
+Eligible supplier-paid USD orders in transit accept a complete list of existing line IDs for quantity and rate corrections. Offloaded receipts remain locked against cost changes. The three Factory journal reversal actions check recorded native and base amounts for CDF, CFA, ZMW, EUR and AUD. Both participants in linked purchases and receipts need unrestricted access in both companies. The 26 review holds and production switch remain off.
+
+## Isolated purchase order corrections — 2026-12-23
+
+An open order with one matching active offload can be renumbered under the existing approval process. The ERP locks the receipt and rejects charge changes and cross-company links. For eligible posted orders the original voucher description must match before it can be updated. Inventory and account amounts remain unchanged. The permission regression test compares every write binding with the ERP grant registry. All 26 review workflows remain disabled.
+
+## Phase 1 business permissions — 2026-12-23
+
+Of the 163 business actions, 126 have endpoint candidates and 11 have export data sources only. The remaining 26 have explicit blockers. All 125 distinct registrations are checked against the ERP access manifest. Run `node scripts/business-permissions.mjs ../ERP-FACTORY-SYSTEM` to validate the catalog and manifest. Without a path the command reads JSON on stdin containing companyId, userId and responses from page_permissions, then reports ERP resource decisions. Missing evidence stays unknown. These decisions cannot authorize execution. No change to the installed package or production registry.
+
+## Business action routing review — 2026-12-23
+
+The offline resolver checks 163 business actions separately from seven maintenance exclusions. It identifies candidate routes for 69 actions across 88 distinct registrations. Run `node scripts/business-routes.mjs ../ERP-FACTORY-SYSTEM/config/route-access-manifest.json` to check the paired manifest. The digest includes route guards, roles, scope and policies. These routes do not provide runtime tools or permissions. The remaining 94 actions have no explicit mapping in this review. The package stays at v0.40.0.
+
+## Historical ledger reversals — 2026-12-23
+
+The v0.40.0 isolated matrix passed all 20 applicable PostgreSQL 18 suites. The PostgreSQL 16 report builder is excluded. The tests reverse ZMW ledger payments and receipts after a rate change, plus CDF, CFA, XOF, EUR and AUD ledger journals. Foreign non-ledger legs, linked rental postings and unbound page operations remain unavailable.
+
+## Journal and permission review — 2026-12-23
+
+The isolated v0.39.0 PostgreSQL 18 matrix passed 20 suites and skipped the PostgreSQL 16 report builder. It predates the follow-up custom export restriction. Foreign journals require an approved company rate and balanced native and base entries. Exact foreign reversal and linked rental posting remain outside this contract. The action review tracks 170 denied entries, including seven maintenance exclusions. Three match a reviewed page and route. Matching does not provide a connector handler.
+
+## Foreign payment and receipt checks — 2026-12-23
+
+The isolated host compares XOF approvals with the canonical CFA storage code for both voucher headers and entries. Exact rate, approval, native amounts and base amounts are still required. A disposable PostgreSQL test exercises both directions for ZMW, CDF, CFA, XOF, EUR and AUD. This does not enable foreign journals or linked rental posting.
+
+## Recorded currency pairs and mirrored POS checks — 2026-12-23
+
+The paired host reads non-USD pairs only when the company recorded the exact direction on or before the requested date. No reciprocal, triangulation or posting rate is inferred. Linked POS requires voucher access and the named inventory cost permission on both sides. Foreign-currency posting and general linked workflow parity remain open.
+ 
+## Account two-step sign-in exclusion (static evidence) — 2026-12-23
+
+ERP PR #4211 adds six signed-in routes to manage two-step sign-in from My Settings (status, set up, confirm, new recovery codes, turn off) and an admin reset of another user's authenticator. They are recorded as a reviewed, disabled exclusion in `audit/account-two-factor-exclusions.json`: account security steps for the signed-in person or an admin in the browser, never AI tools. The ERP compatibility check undoes exactly these six additions and requires the manifest bytes recorded by the two-step sign-in review; the earlier checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so this exclusion adds no package changes.
+
+## Two-step sign-in exclusion (static evidence) — 2026-12-23
+
+ERP PR #4182 adds three public two-step sign-in routes and tightens four passkey guards. They are recorded as a reviewed, disabled exclusion in `audit/sign-in-exclusions.json`: auth lifecycle steps for the signed-in person, never AI tools. The ERP compatibility check undoes exactly these seven changes and requires the manifest bytes recorded by the newer Factory Intelligence review (access manifest) and the attendance review (route manifest); the Factory Intelligence and attendance checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so this exclusion adds no package changes.
+
+## Factory Intelligence exclusion (static evidence) — 2026-12-23
+
+ERP PR #4183 adds 18 routes for ten optional, read-only Factory analysis pages. They are recorded as a reviewed, disabled exclusion in `audit/factory-intelligence-exclusions.json`: the figures are estimates or simulations for an owner in the ERP, never AI tools. The ERP compatibility check removes exactly these routes, requires the previously reviewed manifest bytes, and accepts exact new hashes for the two page-registration sources it touches. Static evidence only: no package file, operation, grant or production access changed, and authenticated behavior was not tested here.
+
+Update 2026-12-24: the ERP removed two of these pages, Break-even Calculator and Labor Cost per KG (ERP commits `6681fec02e` and `af726f120e`). The page-registration file loses exactly those two routes, so its reviewed hash was renewed; eight pages remain. The 18 API routes, the page access registry and all grants are unchanged.
+
+## Isolated custom permission review — 2026-12-22
+
+The paired ERP host resolves custom types per company and request. Reviewed customer, supplier and stock projections can satisfy masked reads. An export also requires its export feature. Operations without equivalent record and time checks remain denied for explicit business restrictions, including posting previews. The coverage review lists base grants for each operation and conditional approval separately. Additional role, company, location, field, transaction and input checks still apply. Shared grants never establish workflow parity.
+
+## Rental billing on the isolated host — 2026-12-22
+
+The [PostgreSQL matrix](docs/verification/RENTAL_BILLING.json) passed all 20 applicable suites with PostgreSQL 16 excluded. The rental unit read shares the ERP schedule for unposted due months and includes payments allocated to future months as advances. The tested local trees correspond to ERP 01215e5c21406ece2c4ff58cbce1f421f1915e0a and connector 955e0d32fe30612dce8acbb65b2776130c8d1531. Linked financial posting and live client qualification remain open.
+
+## Linked property reads on the v0.38.0 host
+
+The [PostgreSQL matrix](docs/verification/LINKED_RENTAL_READS.json) passed all 20 applicable suites with PostgreSQL 16 excluded. The isolated modules suite checked the landlord’s own unit and transferred payment, rejection of linked writes and unsupported currencies. Published trees corresponding to the local revisions are ERP e81617fa0db55ccf651a78dfb2c1c2c8f734bd70 and connector c4b16755f2f4062910e291775d7cbb71f3cf36e7. No package schema or permission changes. Linked posting, full parity and production qualification remain open.
+
+## v0.38.0 — Inventory queries and payroll deductions
+
+The [isolated matrix](docs/verification/ERP_INTEGRATION_0_38_0.json) passed all 20 applicable suites after 101 migrations. The isolated host has 196 operations, including 60 explicit ERP reads. The added tools use existing page grants. Full parity remains unverified. Production and native client activation remain off.
+
+## Coverage plan Phase 6 launch preparation
+
+[Isolated rollout controls](docs/PHASE15_ROLLOUT.md) and the [pilot matrix](docs/verification/PHASE6_PILOT_MATRIX.json) cover read-only staging, fresh consent, revoked membership and latched shutdown. All 20 applicable suites passed. PostgreSQL 16 remains excluded. Full parity, private client acceptance, repository certification, backup and restore evidence and launch approval remain open. No production activation.
+
+## Coverage plan Phase 5 private clients
+
+The locked 0.37.0 archive loaded all 27 exports offline. Discovery and tool-list checks are available. [Native client acceptance](docs/PRIVATE_CLIENT_ACCEPTANCE.md) remains pending for both ChatGPT and Claude. Production remains disabled.
+
+## Coverage plan Phase 4 verification
+
+286 connector tests and 20 applicable synthetic ERP suites passed. One PostgreSQL version case was excluded. See [review](docs/verification/PHASE4_REVIEW.md), [matrix](docs/verification/PHASE4_MATRIX.json) and [page audit](audit/coverage-review.json). Full workflow parity and repository-wide CI remain open. No rollout or change to the original 15 milestone count.
+
+## 0.37.0 - Financial reports, export files and scheduled approvals
+
+The isolated host supports all 22 canonical Report Builder sources, history and the published account-period workbook. Table exports support JSON, XLSX and PDF. Reviewers and requesters have separate private queues. The packaged worker prepares approval requests, sends count-only alerts and preserves occurrence keys across retries. No production jobs, public links or external notifications were enabled. See [report coverage](docs/OWNER_REPORTS.md).
+
+## 0.36.0 - Isolated ERP module coverage
+
+Add eight operations for customer proformas, consolidated invoices, rental positions, deposit receipts, payroll and page permissions. Extend existing operations with device evidence, multi-period landlord receipts, Retail pricing and split refunds, paired cash journals and LAN sale capture. See [module coverage](docs/MODULES.md) for supported cases and limits. All production grants remain disabled.
+
+## 2026-12-22 isolated ERP extensions
+
+Add historical-rate payments and receipts, ZMW purchase valuation, signed USD workbooks, explicit catalog additions, parent supplier payments and charged historical corrections. See [ERP operations](docs/ERP_OPERATIONS.md) for limits and required permissions. Production remains disabled.
+
+## 2026-12-22 paired host update
+
+ERP base 5a48dff5, connector evidence base 060f63c4. This earlier verification used v0.34.0. The host gained ten explicitly granted lookups and five exports, bringing the isolated registry to 170 descriptors. See docs/ERP_OPERATIONS.md for the required keys. All 54 ERP read bindings were exercised through the isolated host. The two host and twelve module tests passed on disposable PostgreSQL 18.7. Voided rent payments are excluded and accountless ledger-linked history is readable without authorizing cash actions. Production grants remain empty. Specialized writes, physical provider certification and workspace qualification are still outside this evidence.
+
 ## Owner plan for the remaining work
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Security and core engine | Implemented in isolation. See the [host and permission evidence](docs/SECURITY.md#isolated-erp-host). |
 | 2 | ERP business operations | Implemented the [isolated ERP contracts](docs/ERP_OPERATIONS.md). Broad parity and specialized workflows remain unqualified. |
-| 3 | Factory, Retail, POS and Properties | Implemented [42 bounded module workflows](docs/MODULES.md) in isolation. Physical evidence uses a test provider. Full qualification remains in Phase 5. |
+| 3 | Factory, Retail, POS and Properties | Implemented [50 bounded module workflows](docs/MODULES.md) in isolation. Physical evidence uses synthetic events on PostgreSQL. Full qualification remains in Phase 5. |
 | 4 | Reports, automation and ChatGPT | Implemented [approved report delivery, scheduled jobs and client discovery](docs/OWNER_REPORTS.md) in isolation. Live installation remains unverified. |
-| 5 | Verification and CI | The [0.33.0 matrix](docs/verification/ERP_INTEGRATION_0_33_0.json) passed all 19 applicable suites on PostgreSQL 18.7 after 92 migrations. One PostgreSQL 16 case is excluded. [Package checks](docs/PHASE14_PACKAGING.md) passed. Final hosted checks and workspace qualification remain separate gates. |
+| 5 | Verification and CI | The [0.37.0 matrix](docs/verification/ERP_INTEGRATION_0_37_0.json) passed all 20 applicable suites on PostgreSQL 18.7 after 99 migrations. The unsupported PostgreSQL 16 target is excluded. All 285 connector tests passed. [Package checks](docs/PHASE14_PACKAGING.md) passed. Final hosted checks and workspace qualification remain separate gates. |
 
 The original technical stage numbers below identify historical milestones, package namespaces and evidence. The five phases above govern sequencing. No production tools are enabled.
 
 ## Technical milestone history
 
-Target: v1.0.0. Current development version: v0.33.0 (Phases 5–14 in progress).
+Target: v1.0.0. Current development version: v0.37.0 (Phases 5–14 in progress).
 
 Progress counts delivered development milestones out of 15, not production readiness or effort. Deferred verification is explicitly carried forward. Comprehensive CI and final certification are deferred to Phase 13 by the owner; existing safety and release gates remain intact.
 
@@ -28,10 +122,10 @@ Progress counts delivered development milestones out of 15, not production readi
 | 6. Purchasing and Excel imports | Ordinary multi-PO import and separate linked Properties-to-ERP multi-source-PO import have bounded canonical PostgreSQL bindings; broader currencies and workflows pending |
 | 7. Tracking and inventory | Ten ordinary contracts plus dedicated linked first-receipt and uncharged historical-reversal contracts have canonical isolated PostgreSQL bindings; broader permissions and lifecycle parity remain open |
 | 8. Accounting and financial operations | All eleven contracts have canonical isolated PostgreSQL bindings; ordinary USD mutations have exact approval, rollback, concurrency, replay and read-back evidence; broader accounting scope remains pending |
-| 9. Factory operations | 17 isolated bindings including pressing, dispatch and bonus posting. Device certification and broader workflows remain open. |
-| 10. Retail, POS and remaining modules | 25 isolated bindings including cash sale, return, count finalization, local landlord rent, parties, employees and permission revocation. See [scope](docs/MODULES.md). |
-| 11. Reporting and business intelligence | Canonical history metadata and fourteen current-state source bindings remain distinct from generated reports; one fixed USD ledger-account period report now runs through the canonical source, snapshot, renderer, quality gate, encrypted store and private XLSX download on migrated PostgreSQL; broader financial/period BI remains pending |
-| 12. Automation and advanced workflows | Canonical authorization plus fenced durable interval/cron claims, completion, retry, DST-safe next-run calculation and revocation disablement verified; external delivery remains pending |
+| 9. Factory operations | 20 isolated bindings including pressing, dispatch and bonus posting. Device certification and broader workflows remain open. |
+| 10. Retail, POS and remaining modules | 30 isolated bindings including cash sale, return, count finalization, local landlord rent, parties, employees and permission revocation. See [scope](docs/MODULES.md). |
+| 11. Reporting and business intelligence | All 22 canonical sources exercised on synthetic PostgreSQL fixtures. Table exports and history support Excel and PDF. The pinned template retains validated XLSX delivery. |
+| 12. Automation and advanced workflows | Durable isolated worker, local calendar windows, bounded retries, alert thresholds and private approval queues. Live scheduler and provider qualification remain deferred. |
 | 13. Security and comprehensive testing | Repeatable native matrix passes 17/17 applicable canonical PostgreSQL suites after all 84 migrations on disposable PostgreSQL 18; one PostgreSQL 16 compatibility case is explicitly skipped; broader ERP/client/load/security certification remains pending |
 | 14. Plugin packaging and installation | v0.32.0 private tarball passed disposable local installation and all 24 entry-point imports with production disabled; no ChatGPT/workspace installation occurred and eligible workspace/identity matrix verification remains pending |
 | 15. Production rollout | Observe-only pilot, controlled expansion and rollback runbook prepared; execution not authorized |
@@ -65,3 +159,50 @@ The frontend permission audit now passes for 94 pages and 216 paths. The additio
 Current static evidence uses ERP `2e63b1275e4b4c48cfbe9d805d231a32b54f21c2`. The 105 original contract records remain pinned to `b22b2d1ce2e434656546a8f80a3966c745b8d647`. Of these, 66 still match and 39 changed, including two accounting candidates. The isolated source audit now compares every new blob against a separate explicit list. No change grants operational access or updates prior runtime certification.
 
 The v0.32.1 package passed fresh installation, 26 imports, empty defaults and production refusal. ERP_INTEGRATION_0_32_1.json records a repeat disposable PostgreSQL 18.7 run after 92 migrations, with 17 passes and the PostgreSQL 16 compatibility skip. Published equivalent commits have identical Git trees to the local test revisions. Full repository and workspace qualification remain open.
+
+## Isolated business reads
+
+The ERP host adds 32 bounded projections in audit/business-reads.json. Enroll each employee and company with the explicit phase5.<name> operation only after reviewing the fields and scope. These tools require live page and feature access, unrestricted location and cost visibility, and an eligible Admin or Developer role. Exports require view and export. Raw page IDs remain denied. Run node scripts/isolated-permissions.mjs ../ERP-FACTORY-SYSTEM to verify both source and binding copies. These bindings do not authorize writes or activate the 26 proposed workflows.
+
+## Ledger write tools on isolated hosts
+
+For individual business-writes.json entries, grant business.<resource>.<action>.preview and .post together. The page resource and live permission can differ, especially for Properties. Both employees must be unrestricted company administrators with the mapped rights, and the second also needs approval rights. The preview binds the exact request and account summary to the session for 15 minutes. The supported operations are creating a zero-opening account with an explicit code, renaming an eligible account and retiring an eligible unused account. Existing ERP approval, audit and replay checks still apply. These do not activate any of the 26 held workflows.
+
+Seven optional voucher actions are scoped to USD ledger journals on ERP, Properties and Factory pages. Three Factory actions reverse posted USD ledger journals through the central reversal engine. Both require separate approval and at most 20 lines. No stock, POS, subledger or foreign lines are accepted. The isolated host test exercises ledger creation over MCP, approval by another administrator and idempotent replay.
+
+Four additional pages can post USD ledger journals through the central posting engine. Eight can change an optional journal description and nine can soft-delete an eligible optional journal. Linked effects, hidden ledgers and non-ledger lines are outside these tools. The database suite verifies rollback, action grants, stale state, intercompany link refusal and persisted effects. These are limited subsets of the page actions.
+
+Six rental unit actions use properties.units rights plus ERP or Factory company and feature checks. Unit deletion deactivates the unit and an active contract prevents it. Edits cover unit notes. Three ERP party actions create a customer with a linked zero-opening ledger or change an active customer or supplier phone through the existing transaction services. All require a separate approver and the exact employee-company grant.
+
+Isolated order tools support same-company supplier proforma headers and notes, draft Factory order dates, and verification of pending orders without a location on two pages. Verification creates the daybook entry on the same transaction and does not deliver files or messages. Existing location-specific delivery workflows remain outside this grant.
+
+Five further actions cover date-specific hourly pressing targets, empty draft order soft-deletion from two pages, and worker creation and deletion. The worker flow starts without pay rates. Permanent deletion is limited to same-day connector-created records without pay rates, bale, attendance, payroll, bonus, advance or deduction history. All operations require the isolated preview and separate approval flow.
+
+Factory loading grants cover opening an explicitly numbered trip and setting initial article targets. The ERP host locks the order and checks loaded quantities, rejects pre-existing targets or scans, and records dispatch events within the caller transaction. These tools do not assert physical scans or close trips.
+Stock writes cover zero opening stock creation and import (up to 20 rows) and unused item deletion outside LAN primary mode. 62 write bindings. Review holds unchanged.
+Factory daybook edits and deletion apply only to zero-value container document events with a matching company. The original document remains untouched. 64 write bindings.
+Open trips support one barcode capture or removal of one active scan with reason. The connector relies on the submitting employee to provide the physical barcode. 66 write bindings.
+68 isolated writes. Loading proforma relinking shows the count of cleared expected lines. Trip closure checks the ERP scan fingerprint and discrepancy approval. Both call shared ERP transactions. No production delivery or activation.
+71 isolated writes. Pre-stock weight corrections reject linked invoices, orders and loads. Pre-stock deletion uses the queue lock and physical deletion service. Customer proforma header changes synchronize reservations. Line repricing remains outside this binding.
+76 isolated writes. Both Factory creation pages post goods with confirmed dated FX and existing import cost account, no broker or freight. Pending duty confirmation recalculates through the ERP transaction. Edits cover origin, destination and notes. Deletion excludes stock, charges and posted vouchers.
+Owner exception to the admin-only isolated tools: enrolled Owners can request pre-stock bale deletion subject to effective permissions and independent administrator approval. Owner views are limited to Factory container status, mixing, loading and scans. No account or voucher deletion, export, approval or other write is added for Owners.
+83 isolated writes. Sales Tools transfer approval requires both sales and stock-transfer access. Both transfer paths use the ERP stock lifecycle and exclude charges. OTW loaded items use the ERP barcode rules. Manual priced imports post through the ERP engine. Removal is limited to empty OTW containers and empty unposted orders with another order retained.
+86 isolated write bindings. USD openings for existing suppliers use ERP moving averages. Deletion excludes used, commissioned or mixed balances. Raw material imports accept up to 20 new container rows using exact supplier names. All three check the stock import cutoff.
+90 isolated writes. Mix creation consumes costed on-hand supplier rows using locked rates. Edits cover metadata. Cancellation and unpaid invoice reversion exclude proforma, charge and dispatch links. Notifications are not sent from this isolated host.
+94 isolated writes. Payroll generation requires reviewed per-worker net, bonuses and advances and rolls back on mismatch. Draft edits cover deductions and overtime. Relabel applies the reviewed label sequence. Reversal requires unused stock and calls the existing Factory financial reversal service.
+
+Added three approval-bound writes (97 total) for zero-stock retail products, standalone Factory USD journal voids and independent USD Properties leases without guarantees. No changes to review holds or production activation.
+
+100 writes. GIT imports one structured tracking row for a domestic company-owned unlinked OTW container with create and edit checks. PO edits cover only renumbering empty open USD orders. Closing stock uses ERP historical quantities, cutover check and per-item audit. Closing and retail pricing require explicit cost access.
+
+### Isolated business action coverage
+
+The 163 action register has 105 isolated writes, 32 read/export bindings and 26 disabled workflow proposals. Raw route identities never grant runtime access. The paired ERP tests exercise each write on disposable data with a resolved company membership. An isolated binding may cover a subset of an ERP form. These counts do not certify production or custom role parity.
+
+Isolated sales support multiple lines, stock aliases, bank and customer accounts, and USD, CDF, CFA and ZMW conversions. Transfer approval requires the assigned destination and a second administrator. No outbound delivery or automatic activation.
+
+The ledger-v2 plans include scoped transport charges, supplier-paid USD purchase adjustments on eligible orders, retail variants with opening stock and independent leases with guarantees. Linked and offloaded orders require separate handling. Custom roles have eleven verified write mappings and create-only users have six verified creates. Recheck grants at posting and reject unverified operations. Keep all 26 review workflows disabled.
+
+Reviewed 3.38.3 reversal guard. Direct reversal now rejects stock transfer order charges as well as charge corrections. Refreshed the paired source fingerprint without changing the route scope.
+
+The permission inventory and ERP source pins cover the refactored write plans and rollback fixtures. Historical property reversal suites use separate disposable databases. All 26 review-only workflows remain disabled.

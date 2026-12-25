@@ -9,12 +9,12 @@ const id=integer(1,Number.MAX_SAFE_INTEGER),token=text(43,43),amount=text(24),qu
 const list=(items,maxItems,minItems=0)=>({type:"array",items,maxItems,minItems});
 const choice=(...values)=>({type:"string",maxLength:Math.max(...values.map(value=>value.length)),enum:values});
 const requestFields={tradeId:id,expectedVersion:id,receiptId:id,requestKey:text(128),postingDate:text(10,10),reason:text(1000,3),confirmPermanentReversal:{type:"boolean"},confirmNoSupplierOrIntercompanyPaymentReversed:{type:"boolean"}};
-const requestSchema=closedObject(requestFields,Object.keys(requestFields));
+const requestSchema=closedObject({...requestFields,periodicVersion:id,confirmedErroneousCharges:{type:"boolean"},confirmedLocalChargeCorrection:{type:"boolean"},localChargeEvidence:text(500,8)},Object.keys(requestFields));
 const stockRow=closedObject({stockItemId:id,quantity,value:amount,originalMovementId:id,currentQuantity:quantity,currentValue:amount,afterQuantity:quantity,afterValue:amount});
 const voucherLine=closedObject({accountId:id,side:choice("debit","credit"),amount});
-const originalVoucher=closedObject({kind:choice("receipt"),voucherId:id,lines:list(voucherLine,20,2)});
-const reversalVoucher=closedObject({kind:choice("receipt"),voucherKey:text(128),lines:list(voucherLine,20,2)});
-const readySchema=closedObject({status:choice("ready"),tradeId:id,tradeVersion:id,sourceCompanyId:id,destinationCompanyId:id,relationshipId:id,relationshipVersion:id,containerId:id,containerNumber:text(120),receiptId:id,locationId:id,accountingBasis:choice("git"),landedCost:amount,localChargeTotal:amount,inventoryValue:amount,rows:list(stockRow,3000,1),originalVouchers:list(originalVoucher,1,1),reversalVouchers:list(reversalVoucher,1,1),effectRevision:text(128)});
+const originalVoucher=closedObject({kind:choice("receipt","charges"),voucherId:id,lines:list(voucherLine,20,2)});
+const reversalVoucher=closedObject({kind:choice("receipt","charges"),voucherKey:text(128),lines:list(voucherLine,20,2)});
+const readySchema=closedObject({status:choice("ready"),tradeId:id,tradeVersion:id,sourceCompanyId:id,destinationCompanyId:id,relationshipId:id,relationshipVersion:id,containerId:id,containerNumber:text(120),receiptId:id,locationId:id,accountingBasis:choice("git","historical-periodic"),landedCost:amount,localChargeTotal:amount,inventoryValue:amount,rows:list(stockRow,3000,1),originalVouchers:list(originalVoucher,50,1),reversalVouchers:list(reversalVoucher,2,0),effectRevision:text(128)});
 const blockedSchema=closedObject({status:choice("blocked"),code:choice("already_reversed","charged_receipt","dependent_movements","invalid_period","stale_revision","unsupported_workflow","unverified_accounting")});
 const planSchema=closedObject({request:requestSchema,companyId:id,canonicalPlan:readySchema});
 const postSchema=closedObject({previewId:token,plan:planSchema});
@@ -29,6 +29,8 @@ function decimal(raw,scale){
 const money=value=>decimal(value,2),qty=value=>decimal(value,3);
 function request(value){
  const r=requestParser.parse(value);
+ if(r.periodicVersion!==undefined||r.confirmedErroneousCharges!==undefined)require(r.periodicVersion&&r.confirmedErroneousCharges===true&&r.confirmedLocalChargeCorrection===true);
+ if(r.confirmedLocalChargeCorrection!==undefined||r.localChargeEvidence!==undefined)require(r.confirmedLocalChargeCorrection===true&&r.localChargeEvidence?.trim().length>=8&&mcpText(r.localChargeEvidence,500));
  require(mcpId(r.requestKey)&&r.reason===r.reason.trim()&&r.confirmPermanentReversal===true&&r.confirmNoSupplierOrIntercompanyPaymentReversed===true);
  require(/^\d{4}-\d{2}-\d{2}$/.test(r.postingDate));
  const date=new Date(r.postingDate+"T00:00:00Z");
@@ -43,19 +45,31 @@ function totals(lines){
 function checkPlan(raw,r,companyId){
  const p=readyParser.parse(raw);
  require(p.tradeId===r.tradeId&&p.tradeVersion===r.expectedVersion&&p.receiptId===r.receiptId&&p.sourceCompanyId===companyId&&p.destinationCompanyId!==companyId,"approval_conflict");
- require(mcpId(p.effectRevision)&&money(p.localChargeTotal)===0n,"approval_conflict");
- const landed=money(p.landedCost),inventory=money(p.inventoryValue);require(landed>0n&&inventory===landed,"approval_conflict");
+ const periodic=p.accountingBasis==="historical-periodic";
+ require(periodic===Boolean(r.periodicVersion),"approval_conflict");
+ const local=money(p.localChargeTotal),count=periodic?p.originalVouchers.length:local>0n?2:1;
+ const signed=(value,parse)=>periodic&&value.startsWith("-")?-parse(value.slice(1)):parse(value);
+ require(mcpId(p.effectRevision)&&(local>0n)===(r.confirmedLocalChargeCorrection===true)&&p.originalVouchers.length===count&&p.reversalVouchers.length===(periodic?0:count)&&new Set(p.originalVouchers.map(x=>x.voucherId)).size===count&&new Set(p.reversalVouchers.map(x=>x.voucherKey)).size===(periodic?0:count),"approval_conflict");
+ const landed=money(p.landedCost),inventory=money(p.inventoryValue);require(landed>0n&&inventory===landed+local,"approval_conflict");
  const seenItems=new Set(),seenMovements=new Set();let removed=0n;
  for(const row of p.rows){
   require(!seenItems.has(row.stockItemId)&&!seenMovements.has(row.originalMovementId)&&qty(row.quantity)>0n&&money(row.value)>0n,"approval_conflict");
-  require(qty(row.currentQuantity)-qty(row.quantity)===qty(row.afterQuantity)&&money(row.currentValue)-money(row.value)===money(row.afterValue),"approval_conflict");
+  require(signed(row.currentQuantity,qty)-qty(row.quantity)===signed(row.afterQuantity,qty)&&signed(row.currentValue,money)-money(row.value)===signed(row.afterValue,money),"approval_conflict");
   seenItems.add(row.stockItemId);seenMovements.add(row.originalMovementId);removed+=money(row.value);
  }
  require(removed===inventory,"approval_conflict");
- const original=totals(p.originalVouchers[0].lines),reversal=totals(p.reversalVouchers[0].lines);
- require(original.debit===landed&&reversal.debit===landed&&mcpId(p.reversalVouchers[0].voucherKey),"approval_conflict");
+ if(periodic){
+  require(local>0n&&p.originalVouchers.every(x=>x.kind==="charges")&&p.originalVouchers.reduce((n,x)=>n+totals(x.lines).debit,0n)===local,"approval_conflict");
+  return p;
+ }
+ for(let i=0;i<count;i++){
+ const kind=i?"charges":"receipt",expected=i?local:landed;
+ require(p.originalVouchers[i].kind===kind&&p.reversalVouchers[i].kind===kind,"approval_conflict");
+ const original=totals(p.originalVouchers[i].lines),reversal=totals(p.reversalVouchers[i].lines);
+ require(original.debit===expected&&reversal.debit===expected&&mcpId(p.reversalVouchers[i].voucherKey),"approval_conflict");
  require(original.byAccount.size===reversal.byAccount.size,"approval_conflict");
  for(const [accountId,value] of original.byAccount){const inverse=reversal.byAccount.get(accountId);require(inverse&&value.debit===inverse.credit&&value.credit===inverse.debit,"approval_conflict")}
+ }
  return p;
 }
 function parsePost(value){const p=postParser.parse(value);require(mcpOpaque(p.previewId));request(p.plan.request);return p}
@@ -99,8 +113,8 @@ function createLinkedReceiptReversalIntegration(config){
   mcpFields(receipt,["receiptId"]);require(mcpId(receipt.receiptId),"invalid_operation_receipt");return {receiptId:receipt.receiptId};
  });
  const tools=Object.freeze([
-  Object.freeze({name:"hmd_linked_receipt_reversal_preview",description:"Preview an exact permanent reversal of one pristine uncharged historical linked receipt. No posting.",inputSchema:requestSchema,operation:preview}),
-  Object.freeze({name:"hmd_linked_receipt_reversal_post",description:"Permanently reverse the exact approved uncharged linked receipt through the ERP correction transaction.",inputSchema:postSchema,operation:posting})
+  Object.freeze({name:"hmd_linked_receipt_reversal_preview",description:"Preview an exact permanent reversal of one historical linked receipt. Periodic reversal retires the listed erroneous liability vouchers and can create negative stock. No posting.",inputSchema:requestSchema,operation:preview}),
+  Object.freeze({name:"hmd_linked_receipt_reversal_post",description:"Permanently reverse the exact approved historical linked receipt through the ERP correction transaction.",inputSchema:postSchema,operation:posting})
  ]);
  function checkProjection(intent,raw,projected){if(intent.operationId!==PREVIEW)return projected;require(canonical(raw)===canonical(projected),"access_denied");return projected}
  return Object.freeze({tools,checkApprovalIntent,checkProjection,operationIds:Object.freeze([PREVIEW,POST])});

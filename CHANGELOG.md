@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.40.0 - Foreign ledger reversals
+
+Bind the original transaction currency, historical rate and exact base total to approved ledger voucher reversals.
+
+## 0.39.0 - Foreign journal approvals
+
+Support company-rate journals with independent approval and per-line base verification. Reject conversion differences that would require unapproved rounding lines.
+
+## 0.38.0 - Payroll deductions
+
+Add stock group, group article and item alias lookups with separate export grants. Support exact per-employee deductions in approved USD payroll drafts. Reject duplicate, unselected and nonpositive-net allocations. No payments are issued.
+
+## 0.37.0 - Financial reports, export files and scheduled approvals
+
+The isolated host supports all 22 canonical Report Builder sources, history and the published account-period workbook. Table exports support JSON, XLSX and PDF. Reviewers and requesters have separate private queues. The packaged worker prepares approval requests, sends count-only alerts and preserves occurrence keys across retries. No production jobs, public links or external notifications were enabled. See [report coverage](docs/OWNER_REPORTS.md).
+
+## 0.36.0 - Isolated ERP module coverage
+
+Add eight operations for customer proformas, consolidated invoices, rental positions, deposit receipts, payroll and page permissions. Extend existing operations with device evidence, multi-period landlord receipts, Retail pricing and split refunds, paired cash journals and LAN sale capture. See [module coverage](docs/MODULES.md) for supported cases and limits. All production grants remain disabled.
+
+## 0.35.0 - Approved ERP extensions
+
+Add historical-rate payments and receipts, ZMW purchase valuation, signed USD workbooks, explicit catalog additions, parent supplier payments and charged historical corrections. See [ERP operations](docs/ERP_OPERATIONS.md) for limits and required permissions. Production remains disabled.
+
+## 0.34.0 - Scoped ERP details and Properties history
+
+- Add isolated host policy coverage for ten lookups and five exports. Permit ledger-linked historical rent evidence without a cash account only when it carries no voucher. Keep posted receipts and reversals subject to account and voucher checks.
+
 ## 0.33.0 - Isolated module integration
 
 - Align the Properties approval contract with the ERP landlord receipt. The original and reversing plans identify the rental income account. Old receipt previews cannot be reused. Production remains disabled.

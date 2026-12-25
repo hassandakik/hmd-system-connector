@@ -1,6 +1,6 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.33.0",
+  "version": "0.40.0",
   "private": true,
   "files": [
     "dist",
@@ -9,7 +9,12 @@
     "src/**/*.d.mts",
     "schema/*.sql",
     "README.md",
-    "VERSION"
+    "VERSION",
+    "audit/isolated-operation-policy.json",
+    "scripts/isolated-jobs.mjs",
+    "scripts/report-worker.mjs",
+    "scripts/report-worker.d.mts",
+    "scripts/scheduled-report.mjs"
   ],
   "type": "module",
   "description": "HMD AI connector isolated business workflow foundations through Phase 11",
@@ -114,6 +119,10 @@
     "./automation/schedule": {
       "types": "./src/automation/schedule.d.mts",
       "import": "./src/automation/schedule.mjs"
+    },
+    "./automation/worker": {
+      "types": "./scripts/report-worker.d.mts",
+      "import": "./scripts/report-worker.mjs"
     }
   },
   "scripts": {

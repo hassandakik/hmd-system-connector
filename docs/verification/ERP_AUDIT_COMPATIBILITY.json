@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "staticAuditCommit": "2e63b1275e4b4c48cfbe9d805d231a32b54f21c2",
+  "staticAuditCommit": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
   "operationContractReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
   "phase5Coverage": {
     "pageReadActions": 142,
@@ -10,7 +10,7 @@
     "registeredRouteRecords": 2637,
     "classifiedReadRouteCandidates": 2,
     "unclassifiedRouteRecords": 2512,
-    "authenticatedRouteIds": 2636,
+    "authenticatedRouteIds": 2637,
     "newBlockedAuthenticatedRoutes": [
       "GET /api/offline-reports/account-balances#1",
       "GET /api/offline-reports/combined-inventory#1",
@@ -28,6 +28,7 @@
       "GET /api/offline-reports/supplier-balances#1",
       "GET /api/offline-reports/voucher-history#1",
       "GET /api/retail/online-orders#1",
+      "GET /labels/hmd-:slug.jpg#1",
       "POST /api/factory/fx-agent-wallets/:id/fund-eur#1",
       "POST /api/retail/online-orders/:id/decision#1"
     ],
@@ -35,32 +36,32 @@
   },
   "reviewedPathCompatibility": {
     "total": 105,
-    "changed": 39,
+    "changed": 59,
     "missing": 0,
     "phase6": {
       "paths": 9,
-      "unchangedFromContractReviewToStaticAudit": 4,
-      "renewedStaticReviews": 5
+      "unchangedFromContractReviewToStaticAudit": 3,
+      "renewedStaticReviews": 6
     },
     "phase7": {
       "paths": 20,
-      "unchangedFromContractReviewToStaticAudit": 9,
-      "renewedStaticReviews": 11
+      "unchangedFromContractReviewToStaticAudit": 7,
+      "renewedStaticReviews": 13
     },
     "phase8": {
       "paths": 15,
-      "unchangedFromContractReviewToStaticAudit": 13,
-      "renewedStaticReviews": 2
+      "unchangedFromContractReviewToStaticAudit": 10,
+      "renewedStaticReviews": 5
     },
     "phase9": {
       "paths": 26,
-      "unchangedFromContractReviewToStaticAudit": 21,
-      "renewedStaticReviews": 5
+      "unchangedFromContractReviewToStaticAudit": 15,
+      "renewedStaticReviews": 11
     },
     "phase10": {
       "paths": 35,
-      "unchangedFromContractReviewToStaticAudit": 19,
-      "renewedStaticReviews": 16
+      "unchangedFromContractReviewToStaticAudit": 11,
+      "renewedStaticReviews": 24
     }
   },
   "recordedBlobVerification": {
@@ -75,25 +76,25 @@
       "phase": "phase6",
       "path": "server/routes/import/poImportExcelParser.ts",
       "contractBlob": "bc27bc487b31d29073f69a9270f308947871fd8c",
-      "staticBlob": "20b3b8930de4723d03f09f15e290560e5058a532"
+      "staticBlob": "64d8280a195eba22b8cd32a5dfa9080beaea303d"
     },
     {
       "phase": "phase6",
       "path": "server/routes/import/po-import-validate.ts",
       "contractBlob": "c995b661ccf65e866489f2d8f11c202b94f88a68",
-      "staticBlob": "e3f055a40537c60010a11f57907c2af2ac72c4f5"
+      "staticBlob": "dd5bf7c255f3de2df97fb045a454b07eb0347aea"
     },
     {
       "phase": "phase6",
       "path": "server/routes/import/po-import.ts",
       "contractBlob": "c512002d85e3b8530128d3a57c7b1349c6a3ba31",
-      "staticBlob": "73dcd8621b55cc177ee1ee488b23decc4da1ae22"
+      "staticBlob": "6d72becb9a6d33f782d22c0f9e3d04a50485a154"
     },
     {
       "phase": "phase6",
       "path": "server/routes/import/poImportStep.ts",
       "contractBlob": "0aa19c7ecf61772043387c7e1e82fe9894f0c183",
-      "staticBlob": "71319da71ba418caf14c0e5fb7daebd6a2f32be1"
+      "staticBlob": "9631cfa35c4684495b5c89d6ea76bee7246104cd"
     },
     {
       "phase": "phase6",
@@ -102,16 +103,22 @@
       "staticBlob": "8981083627b9c49e2af6a8250f3f5741246f94c1"
     },
     {
+      "phase": "phase6",
+      "path": "server/routes/import/poChargeAllocation.ts",
+      "contractBlob": "2d0384e51eb345f8f32a2ac5630ccac56f3b4427",
+      "staticBlob": "80fdce58550a0a698a2fc7a2fc4782605338be16"
+    },
+    {
       "phase": "phase7",
       "path": "server/routes/containers/containerTrackingRoutes.ts",
       "contractBlob": "14d607d3f95fbc36deef2d7f4db9a1e3feb22b65",
-      "staticBlob": "85aa35fda4be33eda1610eaad81e7a4d5d45f718"
+      "staticBlob": "043617bb9a46864b26175cd5eedf1507911924f2"
     },
     {
       "phase": "phase7",
       "path": "server/routes/containers/registerContainerEtaRoutes.ts",
       "contractBlob": "9da87e72ab46bc88f1bc150aaeaa7cdaf415c703",
-      "staticBlob": "9722270f389ef9097c78b69b57b86288fd491b05"
+      "staticBlob": "e246e00ebcb74d66dc8b0ed4475c288518f3e2fb"
     },
     {
       "phase": "phase7",
@@ -123,61 +130,91 @@
       "phase": "phase7",
       "path": "server/routes/inventory/inventoryQuickAdjustCore.ts",
       "contractBlob": "b94acfe9ecef16e4fed4dde7871a90e0b66ea358",
-      "staticBlob": "1494bb997664afa1a49d5f5ba73a5fb2b07aa9c3"
+      "staticBlob": "f3adb1e2f6b3565978e2584aa15135ac40b23c33"
+    },
+    {
+      "phase": "phase7",
+      "path": "server/routes/containers/centralContainerOffloadRoute.ts",
+      "contractBlob": "bcec326283f9beb480b96204c34a1b12fcfa03cf",
+      "staticBlob": "9c15495ce67aaeac93915b162281120568fe16d8"
     },
     {
       "phase": "phase7",
       "path": "server/services/containers/offload-lifecycle/reverse.ts",
       "contractBlob": "8f2ea8a7baea88aabeb7d00346f9d6e391c6a3be",
-      "staticBlob": "c606885d8a97281325e39ac885607bf6eb44721d"
+      "staticBlob": "7d36aa6ca2b73a57cfe6f053603f88547bfa447d"
     },
     {
       "phase": "phase7",
       "path": "server/routes/containers/offload/recalc.ts",
       "contractBlob": "384bd0d25e0d551a46256238c235d6a98fc995a0",
-      "staticBlob": "2c5a280f19a7915d6199acb4e28e7acec476e990"
+      "staticBlob": "980a6325d07279f2c1f42aab0d763525f188a59f"
     },
     {
       "phase": "phase7",
       "path": "server/routes/fiscal-transfers/executeStockTransferCreate.ts",
       "contractBlob": "0b417cbed50a37672a1ef06f60ca00cae0363cf8",
-      "staticBlob": "ff681a433b63dbf909287b164fc5f2d4338271c4"
+      "staticBlob": "84a020898040e20278ef7348ae05f817fe044d28"
     },
     {
       "phase": "phase7",
       "path": "server/services/inventory/createStockTransfer.ts",
       "contractBlob": "3477a107b67e582baebb37db0f1937569b0626e9",
-      "staticBlob": "cd0dad901c6303b09024bacdbe251abf746319e0"
+      "staticBlob": "a79600fbda7ad86599eaaa7409badfcdfc794732"
     },
     {
       "phase": "phase7",
       "path": "server/services/stock-transfer-deletion/stockTransferDeletion.ts",
       "contractBlob": "b55a9b46c189f9852620efe195105f85358a3bb4",
-      "staticBlob": "ef444dcf289ad5cc63f40865a865d2ce44f5061f"
+      "staticBlob": "c5e88c6be081cecf1adf249fd7725380af045bc8"
     },
     {
       "phase": "phase7",
       "path": "server/routes/vouchers/exactStockAdjustmentLifecycleRoute.ts",
       "contractBlob": "8e4499806517202acb03154505cf2b9165b70fad",
-      "staticBlob": "1d6f64a16481f93775fd012c66ea54f3929ea5ad"
+      "staticBlob": "7135c6cd9cbf2c36e5fde0d3c53d88125aae0609"
+    },
+    {
+      "phase": "phase7",
+      "path": "server/services/stockAdjustmentDeletion.ts",
+      "contractBlob": "077f4646fb687a90716da8520e116b213998228e",
+      "staticBlob": "4c335393ad5ab43e74c7e4a6e36b3c2597fe84d2"
     },
     {
       "phase": "phase7",
       "path": "server/routes/containers/containerFreightWriteRoutes.ts",
       "contractBlob": "5ce4841c3a04de0e0ba38cb12e539a770ed30375",
-      "staticBlob": "3af77dbf093fad61ce2bddd23fdf132789c47133"
+      "staticBlob": "c453ddbbe421629e5fb4f7df2ce121e430cb324f"
+    },
+    {
+      "phase": "phase8",
+      "path": "server/services/accounting/manualJournalPosting.ts",
+      "contractBlob": "2b83d2a4127b2d0d974222d98ae9cc12fa790997",
+      "staticBlob": "f434428ac6c911364998ef1e124a30fe3c6082c3"
     },
     {
       "phase": "phase8",
       "path": "server/services/accounting/voucherReversal.ts",
       "contractBlob": "03e9d8d73a875158992a37bc714d2d27d0bddbb2",
-      "staticBlob": "149de93b800cf2abf49109df78127b2a858c6443"
+      "staticBlob": "dbe58129fc087e429905258f6af3e5f2fadbd25d"
+    },
+    {
+      "phase": "phase8",
+      "path": "server/routes/accounts/accountStatementRoutesStep.ts",
+      "contractBlob": "ba2ecdeb3c5fd2495b0484a65e4f486b848f96ac",
+      "staticBlob": "e6187d28f145e7cfa1daa8ef44962fcfb5a23629"
+    },
+    {
+      "phase": "phase8",
+      "path": "server/services/accounting/erp-voucher-posting/erpVoucherPosting.ts",
+      "contractBlob": "52fe89c30a8609f67a6c5240526aa5c7ba03eb74",
+      "staticBlob": "bb0e4b1503bd8673fa9d6d276ad543d3798b764e"
     },
     {
       "phase": "phase8",
       "path": "server/routes/vouchers/centralJournalCreateRoute.ts",
       "contractBlob": "abe11fe1f2e88b39ea7987174a7ab47810f47cfb",
-      "staticBlob": "91e6907581029b25a4e00424872416585d15c2b4"
+      "staticBlob": "39e93f592412a5535a2f4a8224760d6c325c8c81"
     },
     {
       "phase": "phase9",
@@ -187,15 +224,39 @@
     },
     {
       "phase": "phase9",
+      "path": "server/routes/factory/registerFactoryPressingConfirmRoutes.ts",
+      "contractBlob": "909e302d296a6daf5874499e14d13c394ff62d10",
+      "staticBlob": "86c1f9a5186f04d083d743ab704f6d74afa04528"
+    },
+    {
+      "phase": "phase9",
+      "path": "server/routes/factory/recordPressingConfirmationTx.ts",
+      "contractBlob": "8fbe31ba45a5c554b2689fda3e1d8ea6e5228a30",
+      "staticBlob": "d4bcfb0fffcd604619e19c49cec59399fd0344fa"
+    },
+    {
+      "phase": "phase9",
       "path": "server/routes/factory/bales/balesFinalizeRoutes.ts",
       "contractBlob": "55cdfad00591c0301978c374837d164d52569a0e",
-      "staticBlob": "3d6fe1159534095005728d4e2fa89ff2fab5a0bd"
+      "staticBlob": "92e6b2a8eaa98d36b707e208145d061f7cbff746"
+    },
+    {
+      "phase": "phase9",
+      "path": "server/routes/factory/bales/finalizePressingBalesTx.ts",
+      "contractBlob": "e79b8added47a9efd1ba67227d43db805b1bf5e4",
+      "staticBlob": "e88fff7031fea320e9746fe77e6d8387007d78f9"
     },
     {
       "phase": "phase9",
       "path": "server/routes/factory/dispatch-batches/registerDispatchBatchCreateAndDetailRoutes.ts",
       "contractBlob": "159c567e89760c583ea63adddcc64436ed71b3d4",
-      "staticBlob": "a4f4d4f6b9aa6c7ba44d4a8287ff5a429fdf9d17"
+      "staticBlob": "9695986963c006cde2d8d4bcc326a4a5518b2c5a"
+    },
+    {
+      "phase": "phase9",
+      "path": "server/routes/factory/dispatch-batches/invoicing.ts",
+      "contractBlob": "06b70ebfb256aa563d9844f9f2f4e31a0934e3fd",
+      "staticBlob": "062575ea00e934c9162a5fd6b602aa43524a0d22"
     },
     {
       "phase": "phase9",
@@ -205,15 +266,27 @@
     },
     {
       "phase": "phase9",
+      "path": "server/routes/factory/attendanceEditPolicy.ts",
+      "contractBlob": "0ff7f4c31eb102cff3a1d2e88283997686e9ced8",
+      "staticBlob": "8cea34ca8d25b916376340827540cefaef07a2c6"
+    },
+    {
+      "phase": "phase9",
+      "path": "server/services/factory/target-bonus-payment/targetBonusPaymentService.ts",
+      "contractBlob": "403c2d89ad3e990a69644a9c649afdb65ce25d45",
+      "staticBlob": "2d88dc05e8e5e69a4cb5769e7c8717f24fb7faf8"
+    },
+    {
+      "phase": "phase9",
       "path": "server/routes/factory/staff-tracking/productionBonusCategoryReviewRoutes.ts",
       "contractBlob": "d3d0276d06d738db8728c86ae89f1f2e9781d3e3",
-      "staticBlob": "4c0887ca898ca2498c9473786aaf7e76df49140a"
+      "staticBlob": "032901da3714b9684c3c0f6d20548486e37b7e65"
     },
     {
       "phase": "phase10",
       "path": "server/routes/pos/registerRetailSaleCreateRoutes.ts",
       "contractBlob": "98dc3d33c27f12e9a7cfeb8f17483e4a7dbac75e",
-      "staticBlob": "3cf773ea87556c03f6b9567db0491698392126ae"
+      "staticBlob": "da0b60b7eb8d6ef0461338091ef8328949123496"
     },
     {
       "phase": "phase10",
@@ -237,7 +310,13 @@
       "phase": "phase10",
       "path": "server/services/pos/createSaleService.ts",
       "contractBlob": "98371ad6b82f8234d485294b9c80dc2a747b63ac",
-      "staticBlob": "0b9dab6eb43bf1c42a4e76c57d22c0a1abba8b12"
+      "staticBlob": "89ce1754e0ed756e03f93d678cf000f646e41611"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/services/pos/validateSaleRequest.ts",
+      "contractBlob": "77bb167b8f6863612a0ecd63734e544be421cf82",
+      "staticBlob": "26665232df1052645007bf2b6de9808aad393b51"
     },
     {
       "phase": "phase10",
@@ -249,49 +328,55 @@
       "phase": "phase10",
       "path": "server/services/retail/retail-sale/retailSaleService.ts",
       "contractBlob": "44bb294f69dc4d4dedfa0361c4c34f445a0220a0",
-      "staticBlob": "b153dcc9d14c8382dadc83039c78920ec66c3a77"
+      "staticBlob": "a340b822727a3592d0525dba1cd4c5a7f96e6b6e"
     },
     {
       "phase": "phase10",
       "path": "server/services/retail/retail-financial/settleRetailSaleTx.ts",
       "contractBlob": "42b6198a5034769f4e8ecda44050da701382b0a9",
-      "staticBlob": "3ac8a11e4264dc99c23e0ec3fc1456ff61a07a10"
+      "staticBlob": "6de52d3bc2a9d84f8de2b3198121ef6cdd5bf788"
     },
     {
       "phase": "phase10",
       "path": "server/services/retail/retail-financial/refundRetailPaymentsTx.ts",
       "contractBlob": "3d63a35f7b7ddcbf646f8badacae10fb0b136ea1",
-      "staticBlob": "a8564e0d5516eb12e96fd7f98c9b996441d5b931"
+      "staticBlob": "fbc7614a803d9928e4d297a53d3632ee7b019eab"
     },
     {
       "phase": "phase10",
       "path": "server/routes/pos/registerRetailStockCountSessionRoutes.ts",
       "contractBlob": "66b07a90d9a3bd96e7dbde3614994a2903785c95",
-      "staticBlob": "7a8993c01194baef3061a36f19dc7ce355e37819"
+      "staticBlob": "84fd644b0cbb97a53e38bc9d7fabe915c8f6cc70"
     },
     {
       "phase": "phase10",
       "path": "server/services/retail/retail-stock-count/retailStockCount.ts",
       "contractBlob": "111a5f375cdfb5a060754226bb587e216b2faef9",
-      "staticBlob": "7333e8d49cf79810f37c1e37f61760e1139ad388"
+      "staticBlob": "6bc76555830251514fcd6ed095d1104ac958ea97"
     },
     {
       "phase": "phase10",
       "path": "server/routes/rental/registerRentalUnitDetailRoutes.ts",
       "contractBlob": "583640b06b9034e57c28aec0c7362dcf4a1bd063",
-      "staticBlob": "4daa251db552aecde0229b257b7651eec4dd6663"
+      "staticBlob": "c04c07f2d1b1dab1e0138df60ef3baca1c888041"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/routes/rental/registerRentalPaymentRoutes.ts",
+      "contractBlob": "13bfe74a06f5f599d7f0b99b3e6ffb2b2ec501ca",
+      "staticBlob": "72c635174c9e033ae23831bbc34090d99286d8b7"
     },
     {
       "phase": "phase10",
       "path": "server/services/rental/allocateRentalPaymentGroup.ts",
       "contractBlob": "642d85884e0345bfd08bd94a2fc679aff6d1fb4f",
-      "staticBlob": "d60e57c3f09a398c53a429c1f5b10c10106320ba"
+      "staticBlob": "2fdf84350b91055f1e8042f49b76af832a2133e8"
     },
     {
       "phase": "phase10",
       "path": "server/services/rental/rentalPaymentDeletionService.ts",
       "contractBlob": "b07d6ccff61081e6bc63502f67cc1f82086b8425",
-      "staticBlob": "8402032d4fdd187b8d72baa9936d440af9f48ae5"
+      "staticBlob": "7ad38094b5fafa39fcdc491fb5470c4559a6acdf"
     },
     {
       "phase": "phase10",
@@ -304,7 +389,43 @@
       "path": "server/routes/employee/registerEmployeeUpdateRoutes.ts",
       "contractBlob": "28434a24bc3a85783806e14af6fcc37b99b5daec",
       "staticBlob": "8ae1222a32d69452d19b4277cfe7b0fd4429f0ad"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/routes/customers/customerMasterRoutes.ts",
+      "contractBlob": "543e006498a7e4bc73040dd1e5bb6313ab806385",
+      "staticBlob": "e67d4617979ab399ee3e76e93643427c87ab32da"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/routes/customers/customerService.ts",
+      "contractBlob": "0780ea98fe1b9da020c13b7ea728aad7c2c57ee7",
+      "staticBlob": "690cad1f328fa6631ce8595b476eb58061355c7e"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/routes/supplierRoutes.ts",
+      "contractBlob": "01a61cd65aa12cd9db82ec8328b5663711dda468",
+      "staticBlob": "3e49c5c77be9bb20c913f16e0bd2608ee38e7c7c"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/routes/suppliers/supplierService.ts",
+      "contractBlob": "6c7b27ed1c1ebd4ca38b23faa655c208836efd7b",
+      "staticBlob": "a4e9ff08b01626c121d08aceb25e4c1958126fa2"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/routes/admin/registerUserManagementRoutes.ts",
+      "contractBlob": "1ef5e0acd2c7ae886aab21275083f3f24dc03595",
+      "staticBlob": "e7b395a6d3db72daec2c67716e62f37b51f12b65"
+    },
+    {
+      "phase": "phase10",
+      "path": "server/routes/admin/registerUserFeatureOverrideRoutes.ts",
+      "contractBlob": "93fb25a2448011e17f4588f8eee994fdb6126992",
+      "staticBlob": "4332b46a055020d34f844f62c9c254d974a18d9b"
     }
   ],
-  "reviewScope": "Static provenance only. The 39 changed candidates remain disabled pending operation-specific qualification. Original contract and runtime pins are retained."
+  "reviewScope": "Static source comparison only. No automatic grants or runtime certification."
 }
