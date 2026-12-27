@@ -4,7 +4,7 @@
   "sources": [
     {
       "path": "client/src/App.tsx",
-      "blobSha": "c0f4c64f5343f8d3e688c27b8d2176af8eeb7864"
+      "blobSha": "8e2c3f92af2bde12633c5280063dd880d2bd11ec"
     },
     {
       "path": "client/src/AppHelpers.tsx",
