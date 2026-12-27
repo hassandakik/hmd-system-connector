@@ -36,6 +36,10 @@ The isolated host compares XOF approvals with the canonical CFA storage code for
 
 The paired host reads non-USD pairs only when the company recorded the exact direction on or before the requested date. No reciprocal, triangulation or posting rate is inferred. Linked POS requires voucher access and the named inventory cost permission on both sides. Foreign-currency posting and general linked workflow parity remain open.
  
+## Removed POS temporary PDF route (static evidence) — 2026-12-27
+
+The ERP removed `GET /api/pos/temp-pdf/:id`, which handed out PDFs kept in one server's memory; nothing stored a file there any more. The removal is recorded in `audit/pos-temp-pdf-removal.json`. The ERP compatibility check puts exactly this route back and requires the manifest bytes recorded by the staff chat file review (access manifest) and the print settings review (route manifest); the earlier checks then run unchanged. The original inventory keeps the route, because it describes the ERP revision it was taken from. Static evidence only: no package file, operation, grant or production setting changed, so there are no package changes.
+
 ## Staff chat file exclusion (static evidence) — 2026-12-27
 
 ERP PR #4325 adds one signed-in route that opens a file sent in staff chat. It is recorded as a reviewed, disabled exclusion in `audit/chat-attachment-exclusion.json`: the file is private to the two members of staff in the chat, never an AI tool. The ERP compatibility check removes exactly this route and requires the manifest bytes recorded by the company reach review; the earlier checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so this exclusion adds no package changes.
