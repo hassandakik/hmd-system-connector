@@ -36,6 +36,10 @@ The isolated host compares XOF approvals with the canonical CFA storage code for
 
 The paired host reads non-USD pairs only when the company recorded the exact direction on or before the requested date. No reciprocal, triangulation or posting rate is inferred. Linked POS requires voucher access and the named inventory cost permission on both sides. Foreign-currency posting and general linked workflow parity remain open.
  
+## Factory label artwork company (static evidence) — 2026-12-29
+
+ERP PR #4395 reads the private artwork printed on bale labels (`GET /labels/hmd-:slug.jpg`) from the pinned Factory company instead of the active company, and sends the request through the ERP access boundary. The change is recorded in `audit/label-artwork-company.json`. The ERP compatibility check undoes exactly this one value and requires the access manifest bytes recorded by the POS temporary PDF review; the earlier checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so there are no package changes.
+
 ## Removed POS temporary PDF route (static evidence) — 2026-12-27
 
 The ERP removed `GET /api/pos/temp-pdf/:id`, which handed out PDFs kept in one server's memory; nothing stored a file there any more. The removal is recorded in `audit/pos-temp-pdf-removal.json`. The ERP compatibility check puts exactly this route back and requires the manifest bytes recorded by the staff chat file review (access manifest) and the print settings review (route manifest); the earlier checks then run unchanged. The original inventory keeps the route, because it describes the ERP revision it was taken from. Static evidence only: no package file, operation, grant or production setting changed, so there are no package changes.
