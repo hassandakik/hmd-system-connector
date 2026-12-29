@@ -87,7 +87,13 @@ function createOAuthHttp({kernel,issuer,clients,resource,browser,urls,decodeBasi
     }else if(form.grant_type==="refresh_token"){
      mcpFields(form,["grant_type","refresh_token"],["resource","scope","client_id","client_secret"]);
      mcpAssert(form.scope===undefined||form.scope===scope,"invalid_scope");
-     tokens=await kernel.refresh({...cred,refreshToken:form.refresh_token,resource:form.resource??resource});
+     try {
+      tokens=await kernel.refresh({...cred,refreshToken:form.refresh_token,resource:form.resource??resource});
+     } catch (error) {
+      // A revoked family is a rejected grant at this endpoint. Bearer requests retain invalid_token.
+      if(error?.code==="invalid_token")throw new McpFault("invalid_grant");
+      throw error;
+     }
     }else throw new McpFault("unsupported_grant_type");
     return {status:200,body:{access_token:tokens.accessToken,token_type:tokens.tokenType,expires_in:tokens.expiresIn,refresh_token:tokens.refreshToken,scope:tokens.scope}};
    }

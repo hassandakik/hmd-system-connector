@@ -1,5 +1,11 @@
 # Development progress
 
+## 0.40.1 isolated refresh response and read review — 2026-12-29
+
+Compared ERP c11eb976b37356e9f461bdb2a668386e80c2c04a with connector d9121d09650445646a0ce48380d8c6bb795ab3e6 plus this patch. The erpPayrollRuns, factoryBales and factoryWorkers declarations are unchanged in the changed schema files. Reviewed the six dependent projections and pinned the query implementation separately from the shared historical catalogs. Both read and write catalogs match. The pair check reported 137 bindings, 11 schema files, zero changed projections and 26 pending actions. It still exits nonzero for these holds.
+
+Windows Node 25.2.1, partial local modules from the ERP 0.40.0 archive with updated connector OAuth HTTP source and selected tests: 271 passed, zero failed or skipped. Revoked refresh families now return invalid_grant over HTTP and remain denied on resource calls. No supported Node build, complete ERP checkout, PostgreSQL qualification, hosted CI or production access. The ERP package remains pinned independently.
+
 ## Paired source review and isolated session checks — 2026-12-29
 
 ERP main 3ea5acfa88e60ceee667baee781280f1e6dddc48 with its vendored 0.40.0 package and selected tests from connector 394441df899dc80a996a26a5c8ecf10e7a4dc45c plus new regression cases. On Windows Node 25.2.1 (outside supported 22/24), 268 tests passed with synthetic data. This was a partial local run. No hosted CI, full build, PostgreSQL matrix or client qualification claimed.

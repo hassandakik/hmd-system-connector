@@ -7,7 +7,22 @@ import { verifyBusinessRoutes } from "./business-routes.mjs";
 import { verifyCatalog } from "./business-permissions.mjs";
 
 const audit = name => JSON.parse(readFileSync(new URL("../audit/"+name+".json",import.meta.url)));
-export function checkPair(readERP, sources = audit("business-reads")) {
+const pins = audit("business-source-review");
+function blob(bytes) {
+  const data = Buffer.from(bytes);
+  return createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex");
+}
+export function expectedSource(id,path,original) {
+  const review = pins.reviews.find(r=>r.path===path && r.original===original && r.actions.includes(id));
+  return review?.current ?? original;
+}
+export function checkPair(readERP) {
+  const sources=audit("business-reads");
+  for (const name of ["business-reads","business-writes"]) {
+    const remote=JSON.parse(readERP("server/services/hmdConnector/"+name+".json"));
+    assert.deepEqual(remote,audit(name),name+" differs from ERP");
+  }
+  assert.equal(blob(readERP("server/services/hmdConnector/businessReadQueries.ts")),pins.query,"ERP query review required");
   verifyBusinessRoutes(JSON.parse(readERP("config/route-access-manifest.json")).routes);
   verifyCatalog(JSON.parse(readERP("shared/permissions-v2-page-catalog.json")));
   const rows = audit("business-routes").rows;
@@ -24,11 +39,9 @@ export function checkPair(readERP, sources = audit("business-reads")) {
     assert(b.sourceFiles.length > 0,id);
     for (const {path,blobSha} of b.sourceFiles) {
       assert(/^shared\/schema\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.ts$/.test(path),id);
-      if (!blobs.has(path)) {
-        const data = Buffer.from(readERP(path));
-        blobs.set(path,createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex"));
-      }
-      if (blobs.get(path)!==blobSha) changed.push({id,path,expected:blobSha,actual:blobs.get(path)});
+      if (!blobs.has(path)) blobs.set(path,blob(readERP(path)));
+      const expected=expectedSource(id,path,blobSha);
+      if (blobs.get(path)!==expected) changed.push({id,path,expected,actual:blobs.get(path)});
     }
   }
   const holds = rows.filter(r=>!bound.has(r.id));

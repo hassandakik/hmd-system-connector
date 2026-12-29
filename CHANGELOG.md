@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.1 - Revoked refresh grants
+
+Return invalid_grant for a revoked session family at the token endpoint. Keep resource authorization failures and temporary service failures separate. Verify both ERP business catalogs and the reviewed read projections before joint qualification.
+
 ## 0.40.0 - Foreign ledger reversals
 
 Bind the original transaction currency, historical rate and exact base total to approved ledger voucher reversals.
