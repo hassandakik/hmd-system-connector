@@ -1,5 +1,11 @@
 # Development progress
 
+## Paired source review and isolated session checks — 2026-12-29
+
+ERP main 3ea5acfa88e60ceee667baee781280f1e6dddc48 with its vendored 0.40.0 package and selected tests from connector 394441df899dc80a996a26a5c8ecf10e7a4dc45c plus new regression cases. On Windows Node 25.2.1 (outside supported 22/24), 268 tests passed with synthetic data. This was a partial local run. No hosted CI, full build, PostgreSQL matrix or client qualification claimed.
+
+Run `node scripts/check-business-pair.mjs ../ERP-FACTORY-SYSTEM` against clean LF sources. The route digest and page catalog passed. The command intentionally returned nonzero for 26 pending reviews and six read/export bindings across changed ERP payroll, Factory payroll and raw stock mix schemas. Review projections before refreshing evidence. The offline draft checker covers 14 designs and cannot authorize writes. The client test covers expiry, rotation, replay isolation and revocation using two synthetic clients. No production change or milestone promotion.
+
 ## Evidence refresh against ERP main — 2026-12-25
 
 Merged the route-guard tightening and page-removal reviews with the module coverage branch, then refreshed 46 paired ERP source hashes. The reviewed differences are shared company, refusal-reply, fingerprint and required-text helpers, extracted functions, the shared voucher version check and a daybook edit that now saves its entry in the edit's own transaction. No binding, permission or operation policy changed. 475 connector tests passed. The PostgreSQL suites run in the paired ERP pull request. Production stays off.
