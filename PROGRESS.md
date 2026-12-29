@@ -1,5 +1,11 @@
 # Development progress
 
+## Isolated transition tests for the 26 review holds — 2026-12-29
+
+The 14 proposed designs now have an isolated state transition harness using the connector security kernel with injected synthetic business records. The 26 action cases exercise independent approval, tenant and grant denial, stale revisions, altered readback and transaction rollback, duplicate retry and changed-key payload rejection. Run node --test tests/isolated-workflows.test.mjs. The isolated harness is outside the published package and cannot issue ERP grants.
+
+Selected local tests on Windows Node 25.2.1 passed 298/298, including these cases. Compared the two ERP catalogs and tracked sources with f383a9f85d7c9e399c5b03469fe9bd2b573cb2e8. The pair check still fails on all 26 pending reviews. A synthetic host does not establish canonical ERP behavior, real authorization, database certification, or native tool availability. No production registry change.
+
 ## 0.40.1 isolated refresh response and read review — 2026-12-29
 
 Compared ERP c11eb976b37356e9f461bdb2a668386e80c2c04a with connector d9121d09650445646a0ce48380d8c6bb795ab3e6 plus this patch. The erpPayrollRuns, factoryBales and factoryWorkers declarations are unchanged in the changed schema files. Reviewed the six dependent projections and pinned the query implementation separately from the shared historical catalogs. Both read and write catalogs match. The pair check reported 137 bindings, 11 schema files, zero changed projections and 26 pending actions. It still exits nonzero for these holds.
