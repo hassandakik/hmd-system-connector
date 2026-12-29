@@ -1,0 +1,37 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "erpPullRequest": 4395,
+  "enabled": false,
+  "reason": "The ERP serves the private factory artwork printed on bale labels from the pinned Factory company, the same company as the label data, instead of the active ERP company. The image request now also passes the ERP access boundary. Guards, roles and permission stay as they were. The route is not a connector business candidate; no action, tool or grant is added.",
+  "changes": [
+    {
+      "id": "GET /labels/hmd-:slug.jpg#1",
+      "previous": {
+        "id": "GET /labels/hmd-:slug.jpg#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_factory"
+        ]
+      },
+      "current": {
+        "id": "GET /labels/hmd-:slug.jpg#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "pinned-company",
+        "roles": "any",
+        "permission": [
+          "mod_factory"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "573eadd218404aee7056645f7a4706692189b66a"
+    }
+  ]
+}
