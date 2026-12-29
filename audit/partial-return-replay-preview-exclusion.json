@@ -1,0 +1,14 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "enabled": false,
+  "reason": "Private, default-disabled Owner/Developer-only diagnostic of one exact linked receipt and partial return, scoped to receiving company and verified pair access. Read-only; never a connector tool or action. Does not authorize historical correction or application.",
+  "ids": [
+    "GET /api/intercompany-container-trading/linked-trades/:tradeId/partial-return-replay-preview#1"
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "60f2743236a9e501ffedc4f01a29b73c70710fe7"
+    }
+  ]
+}
