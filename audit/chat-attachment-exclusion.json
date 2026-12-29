@@ -1,0 +1,15 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "erpPullRequest": 4325,
+  "enabled": false,
+  "reason": "Opening a file sent in staff chat returns a private file between two members of staff. The ERP gives it only to the signed-in sender or receiver, and it must never be an AI tool. No connector action, tool or grant is registered.",
+  "ids": [
+    "GET /api/chat/attachments/:id#1"
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "70cd6e19a217300a12c427dce48365bf42ecd9f3"
+    }
+  ]
+}

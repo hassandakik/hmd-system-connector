@@ -18901,9 +18901,11 @@
     "registered": true,
     "accessRule": true,
     "guardComparison": "match",
-    "auth": "public",
-    "companyScope": "none",
-    "permissions": [],
+    "auth": "session",
+    "companyScope": "active-company",
+    "permissions": [
+      "mod_factory"
+    ],
     "candidate": null,
     "status": "review_required",
     "enabled": false

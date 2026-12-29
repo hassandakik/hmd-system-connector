@@ -44,14 +44,45 @@ export function validateReads(contracts, operations) {
   assert.equal(contracts.productionEnabled, false);
   assert(contracts.pairedSources.length > 0);
   for (const f of contracts.pairedSources) {
-    assert(/^(server|tests)\/[A-Za-z0-9/-]+(?:\.database\.test)?\.ts$/.test(f.path));
+    assert(/^(?:server\/[A-Za-z0-9/-]+|tests\/[A-Za-z0-9/-]+(?:\.(?:database\.)?test)?)\.ts$/.test(f.path));
     assert(/^[a-f0-9]{40}$/.test(f.blobSha));
   }
+  // A narrower detail query must retain all of its parent page's gates.
+  const details = new Map([
+    ["item_inventory", ["inventory", "stockItemId"]],
+    ["sale_lines", ["sales", "voucherId"]],
+    ["transfer_lines", ["transfers", "transferId"]],
+    ["adjustment_lines", ["adjustments", "adjustmentId"]],
+    ["supplier_orders", ["purchases", "supplierId"]],
+    ["container_lines", ["purchase_lines", "containerId"]],
+    ["item_purchases", ["purchase_lines", "stockItemId"]],
+    ["item_sales", ["sale_lines", "stockItemId"]],
+    ["item_transfers", ["transfer_lines", "stockItemId"]],
+    ["item_adjustments", ["adjustment_lines", "stockItemId"]],
+  ]);
   const registered = new Map(operations.filter(r => r.id.startsWith("phase5.")).map(r => [r.id, r]));
   for (const b of contracts.bindings) {
     const id = "phase5." + b.name;
     const r = registered.get(id);
     assert(r && registered.delete(id), id);
+    if (["stock_groups","group_articles","item_aliases"].includes(b.key)) {
+      const base = contracts.bindings.find(v => v.key === (b.key==="item_aliases"?"aliases":"stock") && v.action===b.action);
+      assert(base && base.pageId===b.pageId && base.features.every(k=>b.features.includes(k)) && b.features.includes("mod_inventory"),id);
+      assert.equal(b.parent, {stock_groups:null,group_articles:"stockGroupId",item_aliases:"stockItemId"}[b.key]);
+      assert.equal(b.routeId,b.key==="stock_groups"?"GET /api/stock-groups#1":base.routeId);
+      assert.deepEqual(b.fields,b.key==="stock_groups"?["code","name"]:base.fields);
+    }
+    if (details.has(b.key)) {
+      const [base, parent] = details.get(b.key);
+      const header = contracts.bindings.find(v => v.key === base && v.action === b.action);
+      assert(header && b.parent === parent && b.pageId === header.pageId && b.routeId === header.routeId, id);
+      assert(header.features.every(k => b.features.includes(k)), id);
+      assert(header.additionalResources.every(k => b.additionalResources.includes(k)), id);
+      if (b.key !== "supplier_orders") {
+        assert(b.features.includes("page_stock_items") && b.additionalResources.includes("erp.stock_items"), id);
+        assert(b.fields.includes("stockItemId") && b.fields.includes("quantity"), id);
+      }
+    }
     const page = coverage.pageReads.find(p => p.pageId === b.pageId && p.action === b.action);
     assert(page && page.resource === r.resource && r.action === b.action && r.risk === "read", id);
     assert.equal(b.name, "hmd_erp_" + b.key + (b.action === "export" ? "_export" : ""));
@@ -76,6 +107,15 @@ export function validateReads(contracts, operations) {
 // The original attendance, Retail and draft adapters enforce page/assignment
 // checks internally. Every new company-wide binding also has host feature gates.
 const moduleGates = [
+  [["mod_factory", "page_factory_production", "fld_cost_price", "tab_invoicing_proformas", "fld_proforma_price"], "proforma_read"],
+  [["mod_factory", "page_factory_production", "fld_cost_price", "tab_invoicing_proformas", "fld_proforma_price"], "proforma_create"],
+  [["mod_factory", "page_factory_production", "fld_cost_price"], "trip_invoice"],
+  [["mod_properties"], "rental_position"],
+  [["mod_properties"], "guarantee_receive"],
+  [["mod_erp", "page_payroll"], "payroll_run"],
+  [["mod_erp", "page_payroll"], "payroll_draft"],
+  [["mod_settings", "page_settings"], "page_permissions"],
+
   [[], "attendance_read attendance_set retail_item retail_sale pos_draft stock_count draft_create draft_update draft_delete"],
   [["mod_factory","page_factory_production"], "production_read bale_read pressing_read dispatch_read production_end dispatch_ride pressing_confirm"],
   [["mod_factory","page_factory_production","act_bulk_operations"], "bale_batch_create"],
@@ -110,11 +150,19 @@ function validateModules(rules) {
       }
     }
   }
-  assert.equal(ids.size, 59);
+  assert.equal(ids.size, 71);
   for (const id of rules.keys()) if (/^phase(9|10)\./.test(id)) assert(ids.has(id), id);
 }
 
 const reportScopes = {
+  "phase11.report.hmd_report_intercompany_links": ["accounting.intercompany", "erp.accounts"],
+  "phase11.report.hmd_report_manual_inputs": ["reports.builder", "erp.analytics"],
+  "phase11.report.hmd_report_property_payments": ["properties.payments", "properties.payments"],
+  "phase11.report.hmd_report_sp_offloads": ["purchasing.supplier_partner", "erp.containers"],
+  "phase11.report.hmd_report_voucher_lines": ["accounting.entries", "erp.vouchers"],
+  "phase11.report.hmd_report_fx_closing": ["accounting.fx", "erp.accounts"],
+  "phase11.report.hmd_report_statement": ["accounting.statement", "erp.accounts"],
+  "phase11.report.hmd_report_balances": ["accounting.balances", "erp.accounts"],
   "phase11.report.hmd_report_history": ["reports.builder", "erp.analytics"],
   "phase11.report.hmd_report_account_period": ["accounting.period_report", "erp.accounts"],
   "phase11.report.hmd_report_erp_logistics": ["logistics.erp", "erp.containers"],
@@ -188,7 +236,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   validatePolicy(JSON.parse(policy));
   if (process.argv[2]) {
     assert(readFileSync(resolve(process.argv[2], "server/services/hmdConnector/hmd-isolated-erp-reads.json")).equals(reads), "ERP read contracts differ");
+    const ids = JSON.parse(read("action-review")).rows.map(row=>row.id);
+    const fixture = readFileSync(resolve(process.argv[2],"tests/helpers/deniedPageActions.ts"),"utf8");
+    assert.deepEqual([...fixture.matchAll(/"([^"]+)"/g)].map(match=>match[1]), ids);
     const {bindings, pairedSources} = JSON.parse(reads);
+    const business = read("business-reads");
+    assert(readFileSync(resolve(process.argv[2], "server/services/hmdConnector/business-writes.json")).equals(read("business-writes")), "ERP business writes differ");
+    assert(readFileSync(resolve(process.argv[2], "server/services/hmdConnector/business-reads.json")).equals(business), "ERP business reads differ");
+    bindings.push(...JSON.parse(business));
     for (const {path, blobSha} of [...pairedSources, ...bindings.flatMap(b => b.sourceFiles)]) {
       const bytes = readFileSync(resolve(process.argv[2], path));
       const actual = createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");

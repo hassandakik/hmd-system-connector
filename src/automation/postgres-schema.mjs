@@ -10,6 +10,8 @@ CREATE TABLE hmd_connector_automation_jobs (
  max_attempts integer NOT NULL DEFAULT 3 CHECK (max_attempts BETWEEN 1 AND 5),
  attempt_count integer NOT NULL DEFAULT 0 CHECK (attempt_count BETWEEN 0 AND 5),
  next_run_at timestamptz NOT NULL,
+ retry_at timestamptz,
+ plan_hash text CHECK(plan_hash ~ '^[a-f0-9]{64}$'),
  state text NOT NULL DEFAULT 'scheduled' CHECK (state IN ('scheduled','running','failed','disabled')),
  claim_token text,
  lease_expires_at timestamptz,

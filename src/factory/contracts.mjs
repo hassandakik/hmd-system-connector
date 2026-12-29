@@ -1,4 +1,4 @@
-import { SecurityFault } from "../security/index.mjs";
+import { canonical, SecurityFault } from "../security/index.mjs";
 import { mcpId, mcpText, mcpOpaque } from "../mcp/common.mjs";
 import { compileClosedSchema, closedObject } from "../mcp/schema.mjs";
 
@@ -24,7 +24,13 @@ const bonus=closedObject({...scoped,workerId:id,date:day,reviewId:id,status:choi
 const journal=closedObject({voucherKey:revision,accountId:id,side:choice("debit","credit"),amount});
 const commonEffect={...scoped,sourceKey:revision};
 const journalList=array(journal,200);
+const newLine=closedObject({articleCode:text(50),quantity:pos,pricePerBale:amount});
+const proformaLine=closedObject({articleCode:text(50),quantity:count,pricePerBale:amount,pricingMode:text(30),pricePerKg:amount});
 const specs=Object.freeze({
+ proforma_read:{resource:"factory.customer_orders",action:"view",kind:"read",request:closedObject({proformaId:id}),output:closedObject({...scoped,proformaId:id,customerId:id,name:text(160),destination:text(120,0),active:boolean,lines:array(proformaLine,100)}),description:"Read customer proforma quantities and agreed prices."},
+ proforma_create:{resource:"factory.customer_orders",action:"create",kind:"sensitive",request:closedObject({customerId:id,name:text(160),destination:text(120),lines:array(newLine,100,1),clientReference:text(64),reason}),financial:true,effect:closedObject({...commonEffect,customerId:id,name:text(160),destination:text(120),lines:array(newLine,100,1),active:boolean,total:amount}),description:"Create an inactive USD per-bale customer proforma with approved quantities and prices."},
+ trip_invoice:{resource:"factory.customer_orders",action:"finalize",kind:"sensitive",request:closedObject({orderId:id,date:day,reason}),financial:true,effect:closedObject({...commonEffect,orderId:id,date:day,customerId:id,postingIds:array(text(32),100,1),trips:array(closedObject({dispatchId:text(32),customerTotal:amount,postedBales:count}),100,1),goods:amount,charges:amount,discounts:amount,originalCharges:amount,total:amount,cost:amount,postCOGS:boolean}),description:"Finalize a reconciled combined USD invoice for all posted trips of the selected order."},
+
  production_read:{resource:"factory.production",action:"view",kind:"read",request:closedObject({date:day}),output:session,description:"Read one authorized Factory production session and its recorded totals."},
  bale_read:{resource:"factory.bales",action:"view",kind:"read",request:closedObject({reference:text(100)}),output:baleDetail,description:"Resolve one exact company-owned bale reference, never an ambiguous article code."},
  pressing_read:{resource:"factory.production",action:"view",kind:"read",request:closedObject({pressingBatchId:id}),output:pressing,description:"Read an authorized pressing batch and its pending bales."},
@@ -40,7 +46,7 @@ const specs=Object.freeze({
  dispatch_ride:{resource:"factory.customer_orders",action:"finalize",kind:"sensitive",financial:false,request:closedObject({batchId:id,rideId:id,expectedRevision:text(64),reason}),effect:closedObject({...commonEffect,batchId:id,rideId:id,before:choice("LOADING"),after:choice("DISPATCHED"),baleIds:array(id,100,1)}),description:"Close a loaded truck ride with an exact nonempty scan set; no invoicing."},
  invoice_generate:{resource:"factory.customer_orders",action:"finalize",kind:"sensitive",financial:true,request:closedObject({batchId:id,date:day,expectedRevision:text(64),reason}),effect:closedObject({...commonEffect,batchId:id,date:day,customerId:id,currency:usd,rides:array(ride,30,1),lines:array(invoiceLine,100,1),total:amount,totalCost:amount,customerDebit:amount,batchAfter:choice("INVOICED"),balesAfter:choice("SOLD"),journals:journalList}),description:"Generate one ordinary local USD invoice from all dispatched rides after approval."},
  sacks_move:{resource:"factory.raw_stock",action:"edit",kind:"sensitive",financial:true,request:closedObject({itemId:id,direction:choice("IN","OUT"),pieces:pos,packs:pos,expectedRevision:text(64),reason},["itemId","direction","pieces","expectedRevision","reason"]),effect:closedObject({...commonEffect,itemId:id,direction:choice("IN","OUT"),beforePieces:count,afterPieces:count,beforePacks:count,afterPacks:count,pcsPerPack:pos,unitPrice:amount,logPieces:pos,logPacks:pos},["companyId","revision","sourceKey","itemId","direction","beforePieces","afterPieces","unitPrice","logPieces"]),description:"Move sheets/sacks stock with exact quantities and matching movement log; no shortage clamping."},
- attendance_set:{resource:"factory.employees",action:"edit",kind:"write",request:closedObject({workerId:id,date:day,status:attendanceStatus,expectedRevision:text(64),notes:text(200,0)}),effect:closedObject({...commonEffect,workerId:id,date:day,before:choice("Present","Absent","Late","Half Day","Leave","missing"),after:attendanceStatus,active:boolean,notes:text(200,0)}),description:"Set one same-day authorized attendance record. Historical and future edits are not supported."},
+ attendance_set:{resource:"factory.employees",action:"edit",kind:"write",request:closedObject({workerId:id,date:day,status:attendanceStatus,expectedRevision:text(64),notes:text(200,0),deviceEvidenceId:text(43,43)},["workerId","date","status","expectedRevision","notes"]),effect:closedObject({...commonEffect,workerId:id,date:day,before:choice("Present","Absent","Late","Half Day","Leave","missing"),after:attendanceStatus,active:boolean,notes:text(200,0)}),description:"Set one same-day authorized attendance record. Historical and future edits are not supported."},
  bonus_pay:{resource:"factory.payroll",action:"approve",kind:"sensitive",financial:true,request:closedObject({workerId:id,productionDate:day,paymentDate:day,reviewId:id,expectedRevision:text(64),expectedAmount:amount,cashAccountId:id,currency:usd,reason}),effect:closedObject({...commonEffect,workerId:id,productionDate:day,paymentDate:day,reviewId:id,cashAccountId:id,expenseAccountId:id,currency:usd,amount,before:choice("approved"),after:choice("paid"),payrollConflict:boolean,journals:journalList}),description:"Pay one immutable approved USD Production Targets bonus; no payroll collision or duplicate payout."}
 });
 const inputs=new Map(Object.entries(specs).map(([k,s])=>[k,compileClosedSchema(s.request)]));
@@ -61,11 +67,13 @@ function checkJournals(rows){const balances=new Map();for(const l of rows){requi
 function requestFor(k,v){
  const p=inputs.get(k).parse(v);
  for(const key of ["date","productionDate","paymentDate"])if(p[key])date(p[key]);
+ if(k==="proforma_create"){clean(p.name);clean(p.destination);unique(p.lines,x=>x.articleCode.trim().toUpperCase());for(const x of p.lines){clean(x.articleCode);require(money(x.pricePerBale)>0n)}}
  if(p.reference)reference(p.reference);
  if(p.expectedRevision)require(mcpId(p.expectedRevision));
  if(p.clientReference)require(mcpId(p.clientReference));
  if(p.reason)clean(p.reason);
  if(Object.hasOwn(p,"notes"))clean(p.notes,true);
+ if(p.deviceEvidenceId)require(mcpOpaque(p.deviceEvidenceId)&&p.status==="Present");
  if(p.scanEvidenceId)require(mcpOpaque(p.scanEvidenceId));
  if(p.baleIds)unique(p.baleIds);
  if(p.weightPerBaleKg)require(kg(p.weightPerBaleKg)>0n);
@@ -74,7 +82,8 @@ function requestFor(k,v){
 }
 function readResult(k,v,companyId,r){
  const p=outputs.get(k).parse(v);require(p.companyId===companyId&&mcpId(p.revision),"access_denied");
- for(const key of ["date","reference","pressingBatchId","batchId","itemId","workerId"])if(Object.hasOwn(r,key))require(p[key]===r[key],"access_denied");
+ for(const key of ["proformaId","date","reference","pressingBatchId","batchId","itemId","workerId"])if(Object.hasOwn(r,key))require(p[key]===r[key],"access_denied");
+ if(k==="proforma_read")for(const line of p.lines){money(line.pricePerBale);scaled(line.pricePerKg,6)}
  if(k==="production_read"){const w=kg(p.totalWeightKg);require((p.baleCount===0)===(w===0n))}
  if(k==="bale_read"){reference(p.reference);require(kg(p.weightKg)>0n)}
  if(k==="pressing_read"){checkedBales(p.pendingBales);require(p.status!=="FINALIZED"||p.pendingBales.length===0)}
@@ -89,6 +98,14 @@ function verifyEffect(k,v,companyId,r,actor){
  const p=effects.get(k).parse(v);require(p.companyId===companyId&&mcpId(p.revision)&&mcpId(p.sourceKey),"approval_conflict");
  if(r.expectedRevision)require(p.revision===r.expectedRevision,"approval_conflict");
  for(const key of ["date","reference","productId","assignmentId","machineId","scanEvidenceId","pressingBatchId","mixBatchId","locationId","batchId","rideId","itemId","direction","workerId","productionDate","paymentDate","reviewId","cashAccountId"])if(Object.hasOwn(r,key))require(p[key]===r[key],"approval_conflict");
+ if(k==="proforma_create"){
+ require(!p.active&&p.sourceKey==="proforma:"+companyId+":"+r.clientReference&&p.customerId===r.customerId&&p.name===r.name&&p.destination===r.destination&&canonical(p.lines)===canonical(r.lines)&&money(p.total)===r.lines.reduce((a,l)=>a+BigInt(l.quantity)*money(l.pricePerBale),0n),"approval_conflict");
+ }
+ if(k==="trip_invoice"){
+ unique(p.postingIds);unique(p.trips,x=>x.dispatchId);
+ const sum=p.trips.reduce((n,x)=>n+money(x.customerTotal),0n);
+ require(p.orderId===r.orderId&&p.sourceKey==="combined-invoice:"+companyId+":"+r.orderId&&p.postingIds.length===p.trips.length&&p.trips.every(x=>x.postedBales>0)&&sum===money(p.goods)+money(p.charges)-money(p.discounts)&&sum+money(p.originalCharges)===money(p.total)&&money(p.cost)>=0n,"approval_conflict");
+ }
  if(k==="production_end"){require(p.sourceKey==="production-end:"+companyId+":"+r.date&&kg(p.totalWeightKg)>0n,"approval_conflict")}
  if(k==="bale_batch_create"){
   require(p.sourceKey==="bale-batch:"+companyId+":"+r.clientReference&&p.quantity===r.quantity&&kg(p.weightPerBaleKg)===kg(r.weightPerBaleKg)&&kg(p.totalWeightKg)===kg(r.weightPerBaleKg)*BigInt(r.quantity)&&p.sequenceEnd-p.sequenceStart+1===r.quantity&&p.referenceNumbers.length===r.quantity,"approval_conflict");

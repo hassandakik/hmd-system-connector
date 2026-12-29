@@ -1,0 +1,1930 @@
+{
+  "productionEnabled": false,
+  "rows": [
+    {
+      "id": "erp.accounts:create",
+      "permission": "erp.accounts:create",
+      "paths": [
+        "/accounts"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.accounts:delete",
+      "permission": "erp.accounts:delete",
+      "paths": [
+        "/accounts"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:edit",
+      "permission": "erp.vouchers:edit",
+      "paths": [
+        "/vouchers"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:delete",
+      "permission": "erp.vouchers:delete",
+      "paths": [
+        "/vouchers"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:approve",
+      "permission": "erp.vouchers:approve",
+      "paths": [
+        "/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:finalize",
+      "permission": "erp.vouchers:finalize",
+      "paths": [
+        "/vouchers"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.create:void",
+      "permission": "erp.vouchers:void",
+      "paths": [
+        "/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.edit:edit",
+      "permission": "erp.vouchers:edit",
+      "paths": [
+        "/vouchers/:id/edit"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.edit:delete",
+      "permission": "erp.vouchers:delete",
+      "paths": [
+        "/vouchers/:id/edit"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.optional:approve",
+      "permission": "erp.vouchers:approve",
+      "paths": [
+        "/optional-vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.optional:finalize",
+      "permission": "erp.vouchers:finalize",
+      "paths": [
+        "/optional-vouchers"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.vouchers.optional:delete",
+      "permission": "erp.vouchers:delete",
+      "paths": [
+        "/optional-vouchers"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.accounting.create:create",
+      "permission": "erp.accounts:create",
+      "paths": [
+        "/create"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.parties:create",
+      "permission": "erp.customers:create",
+      "paths": [
+        "/parties"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.parties:edit",
+      "permission": "erp.customers:edit",
+      "paths": [
+        "/parties"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.edit:edit",
+      "permission": "erp.suppliers:edit",
+      "paths": [
+        "/suppliers/:id/edit"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.proformas:create",
+      "permission": "erp.suppliers:create",
+      "paths": [
+        "/suppliers/:supplierId/proformas"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.suppliers.proformas:edit",
+      "permission": "erp.suppliers:edit",
+      "paths": [
+        "/suppliers/:supplierId/proformas"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.purchase-orders.edit:edit",
+      "permission": "erp.purchase_orders:edit",
+      "paths": [
+        "/purchase-orders/:id/edit"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.purchase-orders.edit:delete",
+      "permission": "erp.purchase_orders:delete",
+      "paths": [
+        "/purchase-orders/:id/edit"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-edit:edit",
+      "permission": "erp.sales:edit",
+      "paths": [
+        "/pos/edit/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-edit:void",
+      "permission": "erp.sales:void",
+      "paths": [
+        "/pos/edit/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.item-replacement:edit",
+      "permission": "erp.sales:edit",
+      "paths": [
+        "/pos-item-replacement"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.pos-import:import",
+      "permission": "erp.sales:import",
+      "paths": [
+        "/pos-import"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.tools:edit",
+      "permission": "erp.sales:edit",
+      "paths": [
+        "/sales-tools"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.sales.tools:approve",
+      "permission": "erp.sales:approve",
+      "paths": [
+        "/sales-tools"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock:create",
+      "permission": "erp.stock_items:create",
+      "paths": [
+        "/stock"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock:delete",
+      "permission": "erp.stock_items:delete",
+      "paths": [
+        "/stock"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.import:import",
+      "permission": "erp.stock_items:import",
+      "paths": [
+        "/import-stock-items"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock.closing-summary:edit",
+      "permission": "erp.inventory:edit",
+      "paths": [
+        "/closing-stock-summary"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.stock-transfers.create:approve",
+      "permission": "erp.stock_transfers:approve",
+      "paths": [
+        "/stock-transfer-order"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:create",
+      "permission": "erp.containers:create",
+      "paths": [
+        "/containers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:delete",
+      "permission": "erp.containers:delete",
+      "paths": [
+        "/containers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:approve",
+      "permission": "erp.containers:approve",
+      "paths": [
+        "/containers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers:void",
+      "permission": "erp.containers:void",
+      "paths": [
+        "/containers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:create",
+      "permission": "erp.containers:create",
+      "paths": [
+        "/containers/:id",
+        "/offloads/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:delete",
+      "permission": "erp.containers:delete",
+      "paths": [
+        "/containers/:id",
+        "/offloads/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:approve",
+      "permission": "erp.containers:approve",
+      "paths": [
+        "/containers/:id",
+        "/offloads/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.detail:void",
+      "permission": "erp.containers:void",
+      "paths": [
+        "/containers/:id",
+        "/offloads/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.verification:approve",
+      "permission": "erp.containers:approve",
+      "paths": [
+        "/containers/:containerId/verification"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.git:create",
+      "permission": "erp.containers:create",
+      "paths": [
+        "/"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.containers.git:delete",
+      "permission": "erp.containers:delete",
+      "paths": [
+        "/"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:edit",
+      "permission": "erp.vouchers:edit",
+      "paths": [
+        "/daybook"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:delete",
+      "permission": "erp.vouchers:delete",
+      "paths": [
+        "/daybook"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:approve",
+      "permission": "erp.vouchers:approve",
+      "paths": [
+        "/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:finalize",
+      "permission": "erp.vouchers:finalize",
+      "paths": [
+        "/daybook"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.daybook:void",
+      "permission": "erp.vouchers:void",
+      "paths": [
+        "/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.reports.analytics:view",
+      "permission": "erp.analytics:view",
+      "paths": [
+        "/analytics"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.reports.financial-overview:view",
+      "permission": "erp.analytics:view",
+      "paths": [
+        "/financial-overview"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.transporter-statement:create",
+      "permission": "erp.accounts:create",
+      "paths": [
+        "/tracking"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.transporter-statement:delete",
+      "permission": "erp.accounts:delete",
+      "paths": [
+        "/tracking"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.payroll:approve",
+      "permission": "erp.payroll:approve",
+      "paths": [
+        "/payroll"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.payroll:export",
+      "permission": "erp.payroll:export",
+      "paths": [
+        "/payroll"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:view",
+      "permission": "properties.units:view",
+      "paths": [
+        "/erp/rental/warehouses",
+        "/erp/rental/shops"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:create",
+      "permission": "properties.units:create",
+      "paths": [
+        "/erp/rental/warehouses",
+        "/erp/rental/shops"
+      ],
+      "status": "page_and_route_match",
+      "reviewed": [
+        "POST /api/erp/rental/units"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:edit",
+      "permission": "properties.units:edit",
+      "paths": [
+        "/erp/rental/warehouses",
+        "/erp/rental/shops"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:delete",
+      "permission": "properties.units:delete",
+      "paths": [
+        "/erp/rental/warehouses",
+        "/erp/rental/shops"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.rentals:export",
+      "permission": "properties.units:export",
+      "paths": [
+        "/erp/rental/warehouses",
+        "/erp/rental/shops"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.conflicts:view",
+      "permission": "system.maintenance:view",
+      "paths": [
+        "/conflicts"
+      ],
+      "status": "excluded",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.conflicts:repair",
+      "permission": "system.maintenance:repair",
+      "paths": [
+        "/conflicts"
+      ],
+      "status": "excluded",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.repair:view",
+      "permission": "system.maintenance:view",
+      "paths": [
+        "/orphaned-records",
+        "/deleted-items",
+        "/import-cycle-diagnostics",
+        "/inventory-repair",
+        "/balance-repair",
+        "/convergence-reconciliation",
+        "/company-data-reset",
+        "/account-migration",
+        "/company-transfer"
+      ],
+      "status": "excluded",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "erp.repair:repair",
+      "permission": "system.maintenance:repair",
+      "paths": [
+        "/orphaned-records",
+        "/deleted-items",
+        "/import-cycle-diagnostics",
+        "/inventory-repair",
+        "/balance-repair",
+        "/convergence-reconciliation",
+        "/company-data-reset",
+        "/account-migration",
+        "/company-transfer"
+      ],
+      "status": "excluded",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory:create",
+      "permission": "factory.raw_stock:create",
+      "paths": [
+        "/factory/raw-stock",
+        "/factory/raw-materials",
+        "/factory/location-inventory",
+        "/factory/stock-query",
+        "/factory/stock-query/:id",
+        "/factory/stock-otw"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory:delete",
+      "permission": "factory.raw_stock:delete",
+      "paths": [
+        "/factory/raw-stock",
+        "/factory/raw-materials",
+        "/factory/location-inventory",
+        "/factory/stock-query",
+        "/factory/stock-query/:id",
+        "/factory/stock-otw"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory:export",
+      "permission": "factory.raw_stock:export",
+      "paths": [
+        "/factory/raw-stock",
+        "/factory/raw-materials",
+        "/factory/location-inventory",
+        "/factory/stock-query",
+        "/factory/stock-query/:id",
+        "/factory/stock-otw"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.inventory.recalculate:repair",
+      "permission": "factory.raw_stock:repair",
+      "paths": [
+        "/factory/raw-stock/recalculate"
+      ],
+      "status": "excluded",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation:edit",
+      "permission": "factory.customer_orders:edit",
+      "paths": [
+        "/factory/stock-allocation",
+        "/factory/stock-allocation-v3",
+        "/factory/stock-allocation-v5"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation:delete",
+      "permission": "factory.customer_orders:delete",
+      "paths": [
+        "/factory/stock-allocation",
+        "/factory/stock-allocation-v3",
+        "/factory/stock-allocation-v5"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.stock-allocation.proforma-edit:edit",
+      "permission": "factory.customer_orders:edit",
+      "paths": [
+        "/factory/stock-allocation-v5/proformas/:id/edit",
+        "/factory/invoicing/proformas/:id/edit",
+        "/factory/sales/proformas/:proformaId/add-line"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:edit",
+      "permission": "factory.customer_orders:edit",
+      "paths": [
+        "/factory/invoicing",
+        "/factory/sales/invoices/:id",
+        "/factory/price-list"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:delete",
+      "permission": "factory.customer_orders:delete",
+      "paths": [
+        "/factory/invoicing",
+        "/factory/sales/invoices/:id",
+        "/factory/price-list"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:approve",
+      "permission": "factory.customer_orders:approve",
+      "paths": [
+        "/factory/invoicing",
+        "/factory/sales/invoices/:id",
+        "/factory/price-list"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:reverse",
+      "permission": "factory.customer_orders:reverse",
+      "paths": [
+        "/factory/invoicing",
+        "/factory/sales/invoices/:id",
+        "/factory/price-list"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:void",
+      "permission": "factory.customer_orders:void",
+      "paths": [
+        "/factory/invoicing",
+        "/factory/sales/invoices/:id",
+        "/factory/price-list"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.invoicing:export",
+      "permission": "factory.customer_orders:export",
+      "paths": [
+        "/factory/invoicing",
+        "/factory/sales/invoices/:id",
+        "/factory/price-list"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.sales.verify:approve",
+      "permission": "factory.customer_orders:approve",
+      "paths": [
+        "/factory/sales/pending-invoices/:id/verify"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.bales:edit",
+      "permission": "factory.bales:edit",
+      "paths": [
+        "/factory/bales-hub",
+        "/factory/stock-bale-list",
+        "/factory/bale-tracking",
+        "/factory/bales-history",
+        "/factory/bale-product-history/:productId/:locationId",
+        "/factory/bale-product-history/:productId/:locationId/:year/:month",
+        "/factory/bale-product-history/:productId/:locationId/:year/all",
+        "/factory/bale-ledger",
+        "/factory/reprint-labels",
+        "/factory/bale-products"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.bales:delete",
+      "permission": "factory.bales:delete",
+      "paths": [
+        "/factory/bales-hub",
+        "/factory/stock-bale-list",
+        "/factory/bale-tracking",
+        "/factory/bales-history",
+        "/factory/bale-product-history/:productId/:locationId",
+        "/factory/bale-product-history/:productId/:locationId/:year/:month",
+        "/factory/bale-product-history/:productId/:locationId/:year/all",
+        "/factory/bale-ledger",
+        "/factory/reprint-labels",
+        "/factory/bale-products"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.bales.relabel:edit",
+      "permission": "factory.bales:edit",
+      "paths": [
+        "/factory/bale-relabeling",
+        "/factory/bale-relabeling/wipers-re-entry",
+        "/factory/merge-bale-products"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.production.pressing:edit",
+      "permission": "factory.production:edit",
+      "paths": [
+        "/factory/pressing"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.production.reports:export",
+      "permission": "factory.production:export",
+      "paths": [
+        "/factory/production-report",
+        "/factory/production-summary",
+        "/factory/production-comparison",
+        "/factory/monthly-production-matrix",
+        "/factory/monthly-production-matrix/:productId/workers",
+        "/factory/monthly-production-matrix/:productId/bales/:workerId"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.mixing:view",
+      "permission": "factory.mix_batches:view",
+      "paths": [
+        "/factory/intelligence/mix-optimizer"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.mixing:create",
+      "permission": "factory.mix_batches:create",
+      "paths": [
+        "/factory/intelligence/mix-optimizer"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.mixing:edit",
+      "permission": "factory.mix_batches:edit",
+      "paths": [
+        "/factory/intelligence/mix-optimizer"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:view",
+      "permission": "factory.containers:view",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:create",
+      "permission": "factory.containers:create",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:edit",
+      "permission": "factory.containers:edit",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:delete",
+      "permission": "factory.containers:delete",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:approve",
+      "permission": "factory.containers:approve",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:finalize",
+      "permission": "factory.containers:finalize",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:reverse",
+      "permission": "factory.containers:reverse",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers:void",
+      "permission": "factory.containers:void",
+      "paths": [
+        "/factory/containers",
+        "/factory/containers-hub"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers.new:view",
+      "permission": "factory.containers:view",
+      "paths": [
+        "/factory/containers/new"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.containers.new:create",
+      "permission": "factory.containers:create",
+      "paths": [
+        "/factory/containers/new"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:view",
+      "permission": "factory.containers:view",
+      "paths": [
+        "/factory/sales/loadings",
+        "/factory/sales/loading/pending",
+        "/factory/dispatch-batches",
+        "/factory/dispatch-batches/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:create",
+      "permission": "factory.containers:create",
+      "paths": [
+        "/factory/sales/loadings",
+        "/factory/sales/loading/pending",
+        "/factory/dispatch-batches",
+        "/factory/dispatch-batches/:id"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:edit",
+      "permission": "factory.containers:edit",
+      "paths": [
+        "/factory/sales/loadings",
+        "/factory/sales/loading/pending",
+        "/factory/dispatch-batches",
+        "/factory/dispatch-batches/:id"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading:finalize",
+      "permission": "factory.containers:finalize",
+      "paths": [
+        "/factory/sales/loadings",
+        "/factory/sales/loading/pending",
+        "/factory/dispatch-batches",
+        "/factory/dispatch-batches/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading.scan:view",
+      "permission": "factory.containers:view",
+      "paths": [
+        "/factory/sales/loading/new",
+        "/factory/invoices/:id/loading-scan",
+        "/factory/dispatch-batches/:batchId/rides/:rideId/scan"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading.scan:create",
+      "permission": "factory.containers:create",
+      "paths": [
+        "/factory/sales/loading/new",
+        "/factory/invoices/:id/loading-scan",
+        "/factory/dispatch-batches/:batchId/rides/:rideId/scan"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.loading.scan:edit",
+      "permission": "factory.containers:edit",
+      "paths": [
+        "/factory/sales/loading/new",
+        "/factory/invoices/:id/loading-scan",
+        "/factory/dispatch-batches/:batchId/rides/:rideId/scan"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.workers:create",
+      "permission": "factory.employees:create",
+      "paths": [
+        "/factory/employees",
+        "/factory/employees/:id",
+        "/factory/workers",
+        "/factory/workers/:id",
+        "/factory/insurance"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.workers:delete",
+      "permission": "factory.employees:delete",
+      "paths": [
+        "/factory/employees",
+        "/factory/employees/:id",
+        "/factory/workers",
+        "/factory/workers/:id",
+        "/factory/insurance"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.workers:export",
+      "permission": "factory.employees:export",
+      "paths": [
+        "/factory/employees",
+        "/factory/employees/:id",
+        "/factory/workers",
+        "/factory/workers/:id",
+        "/factory/insurance"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.payroll:create",
+      "permission": "factory.payroll:create",
+      "paths": [
+        "/factory/payroll-hub",
+        "/factory/worker-payroll",
+        "/factory/payroll",
+        "/factory/production-bonuses"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.payroll:edit",
+      "permission": "factory.payroll:edit",
+      "paths": [
+        "/factory/payroll-hub",
+        "/factory/worker-payroll",
+        "/factory/payroll",
+        "/factory/production-bonuses"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.payroll:export",
+      "permission": "factory.payroll:export",
+      "paths": [
+        "/factory/payroll-hub",
+        "/factory/worker-payroll",
+        "/factory/payroll",
+        "/factory/production-bonuses"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:view",
+      "permission": "factory.accounting:view",
+      "paths": [
+        "/factory/accounts",
+        "/factory/ledger-monthly/:accountId",
+        "/factory/ledger-vouchers/:accountId/:year/:month",
+        "/factory/contacts",
+        "/factory/parties",
+        "/factory/customers/:id",
+        "/factory/transporters"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:create",
+      "permission": "factory.accounting:create",
+      "paths": [
+        "/factory/accounts",
+        "/factory/ledger-monthly/:accountId",
+        "/factory/ledger-vouchers/:accountId/:year/:month",
+        "/factory/contacts",
+        "/factory/parties",
+        "/factory/customers/:id",
+        "/factory/transporters"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:edit",
+      "permission": "factory.accounting:edit",
+      "paths": [
+        "/factory/accounts",
+        "/factory/ledger-monthly/:accountId",
+        "/factory/ledger-vouchers/:accountId/:year/:month",
+        "/factory/contacts",
+        "/factory/parties",
+        "/factory/customers/:id",
+        "/factory/transporters"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:delete",
+      "permission": "factory.accounting:delete",
+      "paths": [
+        "/factory/accounts",
+        "/factory/ledger-monthly/:accountId",
+        "/factory/ledger-vouchers/:accountId/:year/:month",
+        "/factory/contacts",
+        "/factory/parties",
+        "/factory/customers/:id",
+        "/factory/transporters"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting:export",
+      "permission": "factory.accounting:export",
+      "paths": [
+        "/factory/accounts",
+        "/factory/ledger-monthly/:accountId",
+        "/factory/ledger-vouchers/:accountId/:year/:month",
+        "/factory/contacts",
+        "/factory/parties",
+        "/factory/customers/:id",
+        "/factory/transporters"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:view",
+      "permission": "factory.accounting:view",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:create",
+      "permission": "factory.accounting:create",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:edit",
+      "permission": "factory.accounting:edit",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:delete",
+      "permission": "factory.accounting:delete",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:approve",
+      "permission": "factory.accounting:approve",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:finalize",
+      "permission": "factory.accounting:finalize",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:reverse",
+      "permission": "factory.accounting:reverse",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:void",
+      "permission": "factory.accounting:void",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.create:export",
+      "permission": "factory.accounting:export",
+      "paths": [
+        "/factory/vouchers"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:view",
+      "permission": "factory.accounting:view",
+      "paths": [
+        "/factory/vouchers/:id/edit"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:edit",
+      "permission": "factory.accounting:edit",
+      "paths": [
+        "/factory/vouchers/:id/edit"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:delete",
+      "permission": "factory.accounting:delete",
+      "paths": [
+        "/factory/vouchers/:id/edit"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.edit:reverse",
+      "permission": "factory.accounting:reverse",
+      "paths": [
+        "/factory/vouchers/:id/edit"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.detail:view",
+      "permission": "factory.accounting:view",
+      "paths": [
+        "/factory/voucher-detail/:voucherId"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.vouchers.detail:export",
+      "permission": "factory.accounting:export",
+      "paths": [
+        "/factory/voucher-detail/:voucherId"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting.create:view",
+      "permission": "factory.accounting:view",
+      "paths": [
+        "/factory/create"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.accounting.create:create",
+      "permission": "factory.accounting:create",
+      "paths": [
+        "/factory/create"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:view",
+      "permission": "factory.accounting:view",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:create",
+      "permission": "factory.accounting:create",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:edit",
+      "permission": "factory.accounting:edit",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:delete",
+      "permission": "factory.accounting:delete",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:approve",
+      "permission": "factory.accounting:approve",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:finalize",
+      "permission": "factory.accounting:finalize",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:reverse",
+      "permission": "factory.accounting:reverse",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:void",
+      "permission": "factory.accounting:void",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.daybook:export",
+      "permission": "factory.accounting:export",
+      "paths": [
+        "/factory/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.reports:view",
+      "permission": "factory.analytics:view",
+      "paths": [
+        "/factory/analytics",
+        "/factory/intelligence/dashboard",
+        "/factory/intelligence/kpis",
+        "/factory/intelligence/alerts",
+        "/factory/intelligence/supplier-hub",
+        "/factory/intelligence/financial-hub",
+        "/factory/intelligence/production-hub",
+        "/factory/net-position-details",
+        "/factory/financial-snapshot",
+        "/factory/broker-visual-statement"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.reports:export",
+      "permission": "factory.analytics:export",
+      "paths": [
+        "/factory/analytics",
+        "/factory/intelligence/dashboard",
+        "/factory/intelligence/kpis",
+        "/factory/intelligence/alerts",
+        "/factory/intelligence/supplier-hub",
+        "/factory/intelligence/financial-hub",
+        "/factory/intelligence/production-hub",
+        "/factory/net-position-details",
+        "/factory/financial-snapshot",
+        "/factory/broker-visual-statement"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.import:import",
+      "permission": "factory.raw_stock:import",
+      "paths": [
+        "/factory/import"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:view",
+      "permission": "properties.units:view",
+      "paths": [
+        "/factory/rental/warehouses",
+        "/factory/rental/shops"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:create",
+      "permission": "properties.units:create",
+      "paths": [
+        "/factory/rental/warehouses",
+        "/factory/rental/shops"
+      ],
+      "status": "different_page",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:edit",
+      "permission": "properties.units:edit",
+      "paths": [
+        "/factory/rental/warehouses",
+        "/factory/rental/shops"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:delete",
+      "permission": "properties.units:delete",
+      "paths": [
+        "/factory/rental/warehouses",
+        "/factory/rental/shops"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.rentals:export",
+      "permission": "properties.units:export",
+      "paths": [
+        "/factory/rental/warehouses",
+        "/factory/rental/shops"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.repair:view",
+      "permission": "system.maintenance:view",
+      "paths": [
+        "/factory/deleted-items",
+        "/factory/orphaned-records",
+        "/factory/inventory-repair",
+        "/factory/company-data-reset",
+        "/factory/import-cycle-diagnostics",
+        "/factory/balance-repair",
+        "/factory/conflicts"
+      ],
+      "status": "excluded",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "factory.repair:repair",
+      "permission": "system.maintenance:repair",
+      "paths": [
+        "/factory/deleted-items",
+        "/factory/orphaned-records",
+        "/factory/inventory-repair",
+        "/factory/company-data-reset",
+        "/factory/import-cycle-diagnostics",
+        "/factory/balance-repair",
+        "/factory/conflicts"
+      ],
+      "status": "excluded",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "retail.products:create",
+      "permission": "retail.stock_items:create",
+      "paths": [
+        "/retail",
+        "/retail/inventory",
+        "/retail/products/:id"
+      ],
+      "status": "page_and_route_match",
+      "reviewed": [
+        "POST /api/retail/products"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "retail.products:delete",
+      "permission": "retail.stock_items:delete",
+      "paths": [
+        "/retail",
+        "/retail/inventory",
+        "/retail/products/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "retail.products:export",
+      "permission": "retail.stock_items:export",
+      "paths": [
+        "/retail",
+        "/retail/inventory",
+        "/retail/products/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "pos.role-workspace:approve",
+      "permission": "retail.pos:approve",
+      "paths": [
+        "/pos-daybook",
+        "/pos-dashboard",
+        "/pos-customers",
+        "/pos-price-list",
+        "/pos-transfer-orders",
+        "/pos-settings",
+        "/pos-containers",
+        "/pos-containers/:id"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.dashboard:view",
+      "permission": "properties.analytics:view",
+      "paths": [
+        "/properties/dashboard",
+        "/properties/analytics"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.dashboard:export",
+      "permission": "properties.analytics:export",
+      "paths": [
+        "/properties/dashboard",
+        "/properties/analytics"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.rentals:create",
+      "permission": "properties.contracts:create",
+      "paths": [
+        "/properties/rentals"
+      ],
+      "status": "page_and_route_match",
+      "reviewed": [
+        "POST /api/properties/rental/contracts"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "properties.rentals:delete",
+      "permission": "properties.contracts:delete",
+      "paths": [
+        "/properties/rentals"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.accounts:edit",
+      "permission": "properties.payments:edit",
+      "paths": [
+        "/properties/accounts",
+        "/properties/ledger-monthly/:accountId",
+        "/properties/ledger-vouchers/:accountId/:year/:month"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.accounts:delete",
+      "permission": "properties.payments:delete",
+      "paths": [
+        "/properties/accounts",
+        "/properties/ledger-monthly/:accountId",
+        "/properties/ledger-vouchers/:accountId/:year/:month"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:edit",
+      "permission": "properties.payments:edit",
+      "paths": [
+        "/properties/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:delete",
+      "permission": "properties.payments:delete",
+      "paths": [
+        "/properties/daybook"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:approve",
+      "permission": "properties.payments:approve",
+      "paths": [
+        "/properties/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:finalize",
+      "permission": "properties.payments:finalize",
+      "paths": [
+        "/properties/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.daybook:void",
+      "permission": "properties.payments:void",
+      "paths": [
+        "/properties/daybook"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:edit",
+      "permission": "properties.payments:edit",
+      "paths": [
+        "/properties/vouchers",
+        "/properties/create"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:delete",
+      "permission": "properties.payments:delete",
+      "paths": [
+        "/properties/vouchers",
+        "/properties/create"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:approve",
+      "permission": "properties.payments:approve",
+      "paths": [
+        "/properties/vouchers",
+        "/properties/create"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:finalize",
+      "permission": "properties.payments:finalize",
+      "paths": [
+        "/properties/vouchers",
+        "/properties/create"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.create:void",
+      "permission": "properties.payments:void",
+      "paths": [
+        "/properties/vouchers",
+        "/properties/create"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.edit:edit",
+      "permission": "properties.payments:edit",
+      "paths": [
+        "/properties/vouchers/:id/edit"
+      ],
+      "status": "no_route",
+      "reviewed": [],
+      "enabled": false
+    },
+    {
+      "id": "properties.vouchers.edit:delete",
+      "permission": "properties.payments:delete",
+      "paths": [
+        "/properties/vouchers/:id/edit"
+      ],
+      "status": "permission_only",
+      "reviewed": [],
+      "enabled": false
+    }
+  ]
+}

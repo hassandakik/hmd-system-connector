@@ -1,5 +1,7 @@
 # Phase 11 — reporting and business intelligence
 
+For the current 0.37.0 isolated integration, see [report and worker contracts](OWNER_REPORTS.md). The earlier evidence below retains its original scope.
+
 The repository-wide static audit and separately reviewed Phase 11 canonical report binding are both pinned to ERP `e82a2aa88b69db311f8878f76053e9295c320be7`. Older Phase 6–10 operation-contract reviews remain separately pinned to ancestor `b22b2d1ce2e434656546a8f80a3966c745b8d647`; neither pin is runtime or production truth.
 
 The optional reporting layer registers no tools by default. A trusted isolated host may bind a reviewed canonical report service with a closed filter schema, bounded pagination, positive row projection, per-record authorization, export permission, immutable source revision and service provenance. Bindings are JSON-only unless they explicitly declare a rendered format, supply an authorized download service and receive an isolated private file vault. The connector never fabricates rendered output.

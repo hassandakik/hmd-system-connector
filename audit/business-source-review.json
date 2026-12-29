@@ -1,0 +1,36 @@
+{
+  "erpCommit": "c11eb976b37356e9f461bdb2a668386e80c2c04a",
+  "query": "e15db05e3f33a1e265445255d13c4ccb30875cb9",
+  "reviews": [
+    {
+      "path": "shared/schema/erp/worker-payroll.ts",
+      "original": "f70f78b205bb7ab81d1c2f80da9078ba12ebbd5f",
+      "current": "70971f957d0609a9d4a597adeee2be226074b9bf",
+      "table": "erpPayrollRuns",
+      "actions": [
+        "erp.payroll:export"
+      ]
+    },
+    {
+      "path": "shared/schema/factory/raw-stock-mix.ts",
+      "original": "e7dac46919114883598e04ef53358985d76b8e7d",
+      "current": "a704f59f87ceaffd1806e6b38eb3f4593880fe97",
+      "table": "factoryBales",
+      "actions": [
+        "factory.production.reports:export",
+        "factory.reports:view",
+        "factory.reports:export",
+        "factory.loading.scan:view"
+      ]
+    },
+    {
+      "path": "shared/schema/factory/workers-payroll.ts",
+      "original": "9a506362d9c9ad6b1faedc4c01d0e0335d247087",
+      "current": "58ecdff842464537f59b33a310cfc57a393dc8a2",
+      "table": "factoryWorkers",
+      "actions": [
+        "factory.workers:export"
+      ]
+    }
+  ]
+}

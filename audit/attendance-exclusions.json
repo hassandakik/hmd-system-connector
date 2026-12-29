@@ -1,0 +1,30 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "reviewedRevision": "a2c45b5d6181abc7ba685c95b87f41eaee3c4488",
+  "enabled": false,
+  "reason": "Device push routes are terminal protocols. Device provisioning and machine punch review require the Factory settings UI and human verification. No connector tool or grant is registered.",
+  "ids": [
+    "GET /iclock/cdata#1",
+    "GET /iclock/cdata.aspx#1",
+    "POST /iclock/cdata#1",
+    "POST /iclock/cdata.aspx#1",
+    "GET /iclock/getrequest#1",
+    "GET /iclock/getrequest.aspx#1",
+    "GET /iclock/ping#1",
+    "GET /iclock/ping.aspx#1",
+    "GET /api/factory/settings/attendance-devices#1",
+    "POST /api/factory/settings/attendance-devices#1",
+    "GET /api/factory/settings/machine-attendance#1",
+    "POST /api/factory/settings/machine-attendance#1"
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "bcaaca0be3431d75e6c9c2417f5965a0c02fcb0c"
+    },
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "af8fdd2f34420a3594d9462a60f940266135d5b0"
+    }
+  ]
+}

@@ -1,0 +1,1823 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "enabled": false,
+  "reason": "50 routes that already show or post across companies now say so: 32 may use the user's own other companies, whose membership the ERP checks, and 18 may read the active company's parent and direct subsidiaries. Each row only gains its crossCompany value; guards, roles, permissions and the active company stay as they were. No row is a connector business candidate; no action, tool or grant is added or widened.",
+  "changes": [
+    {
+      "id": "GET /api/supplier-profit-check/po-overrides#1",
+      "previous": {
+        "id": "GET /api/supplier-profit-check/po-overrides#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/supplier-profit-check/po-overrides#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "PUT /api/supplier-profit-check/po-overrides/bulk#1",
+      "previous": {
+        "id": "PUT /api/supplier-profit-check/po-overrides/bulk#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "PUT /api/supplier-profit-check/po-overrides/bulk#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "PUT /api/supplier-profit-check/po-overrides#1",
+      "previous": {
+        "id": "PUT /api/supplier-profit-check/po-overrides#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "PUT /api/supplier-profit-check/po-overrides#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/properties/rental/auto-transfer-config#1",
+      "previous": {
+        "id": "GET /api/properties/rental/auto-transfer-config#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "pinned-company",
+        "roles": "any",
+        "permission": [
+          "mod_properties"
+        ]
+      },
+      "current": {
+        "id": "GET /api/properties/rental/auto-transfer-config#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "pinned-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_properties"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/erp/rental/auto-transfer-config#1",
+      "previous": {
+        "id": "GET /api/erp/rental/auto-transfer-config#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      },
+      "current": {
+        "id": "GET /api/erp/rental/auto-transfer-config#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/factory/rental/auto-transfer-config#1",
+      "previous": {
+        "id": "GET /api/factory/rental/auto-transfer-config#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "pinned-company",
+        "roles": "any",
+        "permission": [
+          "mod_factory"
+        ],
+        "policies": [
+          "factory-company-pin",
+          "factory-page-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/factory/rental/auto-transfer-config#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "pinned-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_factory"
+        ],
+        "policies": [
+          "factory-company-pin",
+          "factory-page-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounts/supplier/:id/transactions#1",
+      "previous": {
+        "id": "GET /api/accounts/supplier/:id/transactions#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounts/supplier/:id/transactions#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/inter-company-transfers#1",
+      "previous": {
+        "id": "GET /api/inter-company-transfers#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/inter-company-transfers#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/company-accounts/:companyId#1",
+      "previous": {
+        "id": "GET /api/company-accounts/:companyId#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/company-accounts/:companyId#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/simple-company-transfers#1",
+      "previous": {
+        "id": "GET /api/simple-company-transfers#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/simple-company-transfers#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/containers/sync-all-vouchers#1",
+      "previous": {
+        "id": "POST /api/containers/sync-all-vouchers#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_inventory"
+        ]
+      },
+      "current": {
+        "id": "POST /api/containers/sync-all-vouchers#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_inventory"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/containers/:id/purchase-orders#1",
+      "previous": {
+        "id": "GET /api/containers/:id/purchase-orders#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_inventory"
+        ]
+      },
+      "current": {
+        "id": "GET /api/containers/:id/purchase-orders#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_inventory"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/purchase-orders/:id#1",
+      "previous": {
+        "id": "GET /api/purchase-orders/:id#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      },
+      "current": {
+        "id": "GET /api/purchase-orders/:id#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      }
+    },
+    {
+      "id": "PATCH /api/containers/:id/offload#1",
+      "previous": {
+        "id": "PATCH /api/containers/:id/offload#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": [
+          "mod_inventory"
+        ]
+      },
+      "current": {
+        "id": "PATCH /api/containers/:id/offload#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": [
+          "mod_inventory"
+        ]
+      }
+    },
+    {
+      "id": "PATCH /api/containers/:id/offload#2",
+      "previous": {
+        "id": "PATCH /api/containers/:id/offload#2",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": [
+          "mod_inventory"
+        ]
+      },
+      "current": {
+        "id": "PATCH /api/containers/:id/offload#2",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": [
+          "mod_inventory"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounts/all#1",
+      "previous": {
+        "id": "GET /api/accounts/all#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounts/all#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounts/supplier/:id/transactions#2",
+      "previous": {
+        "id": "GET /api/accounts/supplier/:id/transactions#2",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounts/supplier/:id/transactions#2",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounts/supplier/:id/transactions#3",
+      "previous": {
+        "id": "GET /api/accounts/supplier/:id/transactions#3",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounts/supplier/:id/transactions#3",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_accounting"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounts/statement/export-excel#1",
+      "previous": {
+        "id": "GET /api/accounts/statement/export-excel#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_accounting",
+          "exp_excel"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounts/statement/export-excel#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_accounting",
+          "exp_excel"
+        ],
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/suppliers/:supplierId/purchase-orders#1",
+      "previous": {
+        "id": "GET /api/suppliers/:supplierId/purchase-orders#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      },
+      "current": {
+        "id": "GET /api/suppliers/:supplierId/purchase-orders#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/suppliers/:supplierId/unified-ledger#1",
+      "previous": {
+        "id": "GET /api/suppliers/:supplierId/unified-ledger#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      },
+      "current": {
+        "id": "GET /api/suppliers/:supplierId/unified-ledger#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_erp"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/stats/group-net-position#1",
+      "previous": {
+        "id": "GET /api/stats/group-net-position#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics"
+        ]
+      },
+      "current": {
+        "id": "GET /api/stats/group-net-position#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/stats/group-net-position-excel#1",
+      "previous": {
+        "id": "GET /api/stats/group-net-position-excel#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "exp_excel"
+        ]
+      },
+      "current": {
+        "id": "GET /api/stats/group-net-position-excel#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ],
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "exp_excel"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/reports/item-market-analysis/sale-prices#1",
+      "previous": {
+        "id": "GET /api/reports/item-market-analysis/sale-prices#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "page_sales_report"
+        ]
+      },
+      "current": {
+        "id": "GET /api/reports/item-market-analysis/sale-prices#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "page_sales_report"
+        ]
+      }
+    },
+    {
+      "id": "POST /api/reports/item-market-analysis/export-sale-prices#1",
+      "previous": {
+        "id": "POST /api/reports/item-market-analysis/export-sale-prices#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "exp_excel",
+          "page_sales_report"
+        ]
+      },
+      "current": {
+        "id": "POST /api/reports/item-market-analysis/export-sale-prices#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "exp_excel",
+          "page_sales_report"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/reports/item-market-analysis#1",
+      "previous": {
+        "id": "GET /api/reports/item-market-analysis#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "page_sales_report"
+        ]
+      },
+      "current": {
+        "id": "GET /api/reports/item-market-analysis#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "page_sales_report"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/reports/containers#1",
+      "previous": {
+        "id": "GET /api/reports/containers#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_analytics"
+        ]
+      },
+      "current": {
+        "id": "GET /api/reports/containers#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_analytics"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounting/consolidation/companies#1",
+      "previous": {
+        "id": "GET /api/accounting/consolidation/companies#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounting/consolidation/companies#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounting/consolidation/report#1",
+      "previous": {
+        "id": "GET /api/accounting/consolidation/report#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounting/consolidation/report#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/accounting/consolidation/transfers#1",
+      "previous": {
+        "id": "GET /api/accounting/consolidation/transfers#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "shared-factory-access"
+        ]
+      },
+      "current": {
+        "id": "GET /api/accounting/consolidation/transfers#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "shared-factory-access"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/dashboard/container-tracking#1",
+      "previous": {
+        "id": "GET /api/dashboard/container-tracking#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_analytics"
+        ]
+      },
+      "current": {
+        "id": "GET /api/dashboard/container-tracking#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": [
+          "mod_analytics"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/admin/repair-balances/scan#1",
+      "previous": {
+        "id": "GET /api/admin/repair-balances/scan#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      },
+      "current": {
+        "id": "GET /api/admin/repair-balances/scan#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      }
+    },
+    {
+      "id": "POST /api/admin/repair-balances/apply#1",
+      "previous": {
+        "id": "POST /api/admin/repair-balances/apply#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          },
+          "company": {
+            "deny": [
+              "POS",
+              "View Only",
+              "Create Only"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": [
+          "act_bulk_operations"
+        ],
+        "policies": [
+          "privileged-maintenance",
+          "admin-company-scope"
+        ]
+      },
+      "current": {
+        "id": "POST /api/admin/repair-balances/apply#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          },
+          "company": {
+            "deny": [
+              "POS",
+              "View Only",
+              "Create Only"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": [
+          "act_bulk_operations"
+        ],
+        "policies": [
+          "privileged-maintenance",
+          "admin-company-scope"
+        ]
+      }
+    },
+    {
+      "id": "POST /api/admin/repair-balances/undo#1",
+      "previous": {
+        "id": "POST /api/admin/repair-balances/undo#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          },
+          "company": {
+            "deny": [
+              "POS",
+              "View Only",
+              "Create Only"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": [
+          "act_bulk_operations"
+        ],
+        "policies": [
+          "privileged-maintenance",
+          "admin-company-scope"
+        ]
+      },
+      "current": {
+        "id": "POST /api/admin/repair-balances/undo#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          },
+          "company": {
+            "deny": [
+              "POS",
+              "View Only",
+              "Create Only"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": [
+          "act_bulk_operations"
+        ],
+        "policies": [
+          "privileged-maintenance",
+          "admin-company-scope"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/reports/net-position-monthly-excel#1",
+      "previous": {
+        "id": "GET /api/reports/net-position-monthly-excel#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "exp_excel"
+        ]
+      },
+      "current": {
+        "id": "GET /api/reports/net-position-monthly-excel#1",
+        "guards": "requireAuth > requireNonPOS > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": [
+          "mod_analytics",
+          "exp_excel"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/git/transfer-wa-settings#1",
+      "previous": {
+        "id": "GET /api/git/transfer-wa-settings#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/git/transfer-wa-settings#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": "any",
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/sp/offload#1",
+      "previous": {
+        "id": "POST /api/sp/offload#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/sp/offload#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": "any",
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/sp/offload#2",
+      "previous": {
+        "id": "POST /api/sp/offload#2",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/sp/offload#2",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": "any",
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/sp/offload#3",
+      "previous": {
+        "id": "POST /api/sp/offload#3",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/sp/offload#3",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": "any",
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/sp/parent-agents#1",
+      "previous": {
+        "id": "GET /api/sp/parent-agents#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/sp/parent-agents#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": "any",
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/sp/offload#4",
+      "previous": {
+        "id": "POST /api/sp/offload#4",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/sp/offload#4",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": "any",
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/sp/offloads/:id/reverse#1",
+      "previous": {
+        "id": "POST /api/sp/offloads/:id/reverse#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/sp/offloads/:id/reverse#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/sp/reconciliation/offloads#1",
+      "previous": {
+        "id": "GET /api/sp/reconciliation/offloads#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/sp/reconciliation/offloads#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/sp/reconciliation/charges#1",
+      "previous": {
+        "id": "GET /api/sp/reconciliation/charges#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/sp/reconciliation/charges#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/sp/reconciliation/full#1",
+      "previous": {
+        "id": "GET /api/sp/reconciliation/full#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/sp/reconciliation/full#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/sp/reconciliation/full/export.csv#1",
+      "previous": {
+        "id": "GET /api/sp/reconciliation/full/export.csv#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ]
+          }
+        },
+        "permission": [
+          "exp_excel"
+        ]
+      },
+      "current": {
+        "id": "GET /api/sp/reconciliation/full/export.csv#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "company-family"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner",
+              "Manager",
+              "ERP Tester"
+            ]
+          }
+        },
+        "permission": [
+          "exp_excel"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/sp/migration/gc-preview#1",
+      "previous": {
+        "id": "GET /api/sp/migration/gc-preview#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/sp/migration/gc-preview#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/intercompany-links#1",
+      "previous": {
+        "id": "GET /api/intercompany-links#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "intercompany-configuration"
+        ]
+      },
+      "current": {
+        "id": "GET /api/intercompany-links#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "intercompany-configuration"
+        ]
+      }
+    },
+    {
+      "id": "POST /api/intercompany-links#1",
+      "previous": {
+        "id": "POST /api/intercompany-links#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "intercompany-configuration"
+        ]
+      },
+      "current": {
+        "id": "POST /api/intercompany-links#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "intercompany-configuration"
+        ]
+      }
+    },
+    {
+      "id": "PUT /api/intercompany-links/:id#1",
+      "previous": {
+        "id": "PUT /api/intercompany-links/:id#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "intercompany-configuration"
+        ]
+      },
+      "current": {
+        "id": "PUT /api/intercompany-links/:id#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "crossCompany": [
+          "authorized-companies"
+        ],
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "intercompany-configuration"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "3fe4c206c15d434747dce32bf440999af4aec8dd"
+    }
+  ]
+}

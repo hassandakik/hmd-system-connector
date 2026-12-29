@@ -1,0 +1,1074 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "enabled": false,
+  "reason": "Role checks that ran inside 36 handlers' routes now run before them, or were added: file changes and supplier profit analysis refuse POS sessions. Two rows only list the same roles in another order. No row is a connector business candidate; no action, tool or grant is added or widened.",
+  "changes": [
+    {
+      "id": "POST /api/supplier-profit-check/analyze#1",
+      "previous": {
+        "id": "POST /api/supplier-profit-check/analyze#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/supplier-profit-check/analyze#1",
+        "guards": "requireAuth > requireNonPOS > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/screen-feed/admin/runtime#1",
+      "previous": {
+        "id": "GET /api/screen-feed/admin/runtime#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/screen-feed/admin/runtime#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/screen-feed/admin/audit-queue-health#1",
+      "previous": {
+        "id": "GET /api/screen-feed/admin/audit-queue-health#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/screen-feed/admin/audit-queue-health#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "PATCH /api/screen-feed/admin/runtime#1",
+      "previous": {
+        "id": "PATCH /api/screen-feed/admin/runtime#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "PATCH /api/screen-feed/admin/runtime#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/screen-feed/admin/runtime/emergency-stop#1",
+      "previous": {
+        "id": "POST /api/screen-feed/admin/runtime/emergency-stop#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/screen-feed/admin/runtime/emergency-stop#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/screen-feed/admin/runtime/restore-defaults#1",
+      "previous": {
+        "id": "POST /api/screen-feed/admin/runtime/restore-defaults#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/screen-feed/admin/runtime/restore-defaults#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/screen-feed/admin/runtime/reset-metrics#1",
+      "previous": {
+        "id": "POST /api/screen-feed/admin/runtime/reset-metrics#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/screen-feed/admin/runtime/reset-metrics#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/screen-feed/admin/rollout#1",
+      "previous": {
+        "id": "GET /api/screen-feed/admin/rollout#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/screen-feed/admin/rollout#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "PATCH /api/screen-feed/admin/rollout#1",
+      "previous": {
+        "id": "PATCH /api/screen-feed/admin/rollout#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "PATCH /api/screen-feed/admin/rollout#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/screen-feed/admin/rollout/rollback#1",
+      "previous": {
+        "id": "POST /api/screen-feed/admin/rollout/rollback#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/screen-feed/admin/rollout/rollback#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/retail/online-orders#1",
+      "previous": {
+        "id": "GET /api/retail/online-orders#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Owner",
+              "Admin"
+            ]
+          },
+          "company": {
+            "allow": [
+              "Owner",
+              "Admin"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/retail/online-orders#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          },
+          "company": {
+            "allow": [
+              "Owner",
+              "Admin"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/retail/online-orders/:id/decision#1",
+      "previous": {
+        "id": "POST /api/retail/online-orders/:id/decision#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Owner",
+              "Admin"
+            ]
+          },
+          "company": {
+            "allow": [
+              "Owner",
+              "Admin"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "permissions-v2"
+        ]
+      },
+      "current": {
+        "id": "POST /api/retail/online-orders/:id/decision#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          },
+          "company": {
+            "allow": [
+              "Owner",
+              "Admin"
+            ],
+            "reason": "operational-task"
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "permissions-v2"
+        ]
+      }
+    },
+    {
+      "id": "POST /api/files/upload#1",
+      "previous": {
+        "id": "POST /api/files/upload#1",
+        "guards": "requireAuth > multerMiddleware > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      },
+      "current": {
+        "id": "POST /api/files/upload#1",
+        "guards": "requireAuth > requireNonPOS > multerMiddleware > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      }
+    },
+    {
+      "id": "PATCH /api/files/:id#1",
+      "previous": {
+        "id": "PATCH /api/files/:id#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      },
+      "current": {
+        "id": "PATCH /api/files/:id#1",
+        "guards": "requireAuth > requireNonPOS > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      }
+    },
+    {
+      "id": "DELETE /api/files/:id#1",
+      "previous": {
+        "id": "DELETE /api/files/:id#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      },
+      "current": {
+        "id": "DELETE /api/files/:id#1",
+        "guards": "requireAuth > requireNonPOS > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "deny": [
+              "POS"
+            ]
+          }
+        },
+        "permission": "none",
+        "policies": [
+          "admin-company-scope"
+        ]
+      }
+    },
+    {
+      "id": "GET /api/whatsapp/message-schedules#1",
+      "previous": {
+        "id": "GET /api/whatsapp/message-schedules#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/whatsapp/message-schedules#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/whatsapp/message-schedules/history#1",
+      "previous": {
+        "id": "GET /api/whatsapp/message-schedules/history#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/whatsapp/message-schedules/history#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/whatsapp/message-schedules#1",
+      "previous": {
+        "id": "POST /api/whatsapp/message-schedules#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/whatsapp/message-schedules#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "PUT /api/whatsapp/message-schedules/:id#1",
+      "previous": {
+        "id": "PUT /api/whatsapp/message-schedules/:id#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "PUT /api/whatsapp/message-schedules/:id#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "DELETE /api/whatsapp/message-schedules/:id#1",
+      "previous": {
+        "id": "DELETE /api/whatsapp/message-schedules/:id#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "DELETE /api/whatsapp/message-schedules/:id#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/container-tracking/:id/progress#1",
+      "previous": {
+        "id": "GET /api/container-tracking/:id/progress#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/container-tracking/:id/progress#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/container-tracking/status#1",
+      "previous": {
+        "id": "GET /api/container-tracking/status#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/container-tracking/status#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/container-tracking/test-connection#1",
+      "previous": {
+        "id": "POST /api/container-tracking/test-connection#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/container-tracking/test-connection#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/container-tracking/:id/track-now#1",
+      "previous": {
+        "id": "POST /api/container-tracking/:id/track-now#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/container-tracking/:id/track-now#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/container-tracking/:id/events#1",
+      "previous": {
+        "id": "GET /api/container-tracking/:id/events#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/container-tracking/:id/events#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/container-tracking/bulk-settings#1",
+      "previous": {
+        "id": "POST /api/container-tracking/bulk-settings#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/container-tracking/bulk-settings#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/container-tracking/bulk-progress#1",
+      "previous": {
+        "id": "GET /api/container-tracking/bulk-progress#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/container-tracking/bulk-progress#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/container-tracking/bulk-track-now#1",
+      "previous": {
+        "id": "POST /api/container-tracking/bulk-track-now#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/container-tracking/bulk-track-now#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/container-tracking/:id/debug-eta#1",
+      "previous": {
+        "id": "POST /api/container-tracking/:id/debug-eta#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/container-tracking/:id/debug-eta#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "PATCH /api/container-tracking/:id/settings#1",
+      "previous": {
+        "id": "PATCH /api/container-tracking/:id/settings#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "PATCH /api/container-tracking/:id/settings#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/approvals/:id/approve#1",
+      "previous": {
+        "id": "POST /api/approvals/:id/approve#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/approvals/:id/approve#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/approvals/:id/reject#1",
+      "previous": {
+        "id": "POST /api/approvals/:id/reject#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/approvals/:id/reject#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/approvals/:id/execute#1",
+      "previous": {
+        "id": "POST /api/approvals/:id/execute#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/approvals/:id/execute#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/business-alerts/run-checks#1",
+      "previous": {
+        "id": "POST /api/business-alerts/run-checks#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/business-alerts/run-checks#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin",
+              "Owner"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "POST /api/business-alerts/:id/reopen#1",
+      "previous": {
+        "id": "POST /api/business-alerts/:id/reopen#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "POST /api/business-alerts/:id/reopen#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/notification-rules#1",
+      "previous": {
+        "id": "GET /api/notification-rules#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/notification-rules#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "PUT /api/notification-rules#1",
+      "previous": {
+        "id": "PUT /api/notification-rules#1",
+        "guards": "requireAuth > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "PUT /api/notification-rules#1",
+        "guards": "requireAuth > <anonymous> > validateRequest > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    },
+    {
+      "id": "GET /api/notification-users#1",
+      "previous": {
+        "id": "GET /api/notification-users#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": "none"
+      },
+      "current": {
+        "id": "GET /api/notification-users#1",
+        "guards": "requireAuth > <anonymous> > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": {
+          "session": {
+            "allow": [
+              "Developer",
+              "Admin"
+            ]
+          }
+        },
+        "permission": "none"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "f2d9ea373e0526d139575d0151c91a5ce943d25f"
+    }
+  ]
+}

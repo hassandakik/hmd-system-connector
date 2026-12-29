@@ -1,3 +1,4 @@
+import { reportArgs } from "./scheduled-report.mjs";
 // Trusted server adapter. Never install a scheduler or a credential on import.
 import { createHash } from "node:crypto";
 import { createPhase12Automation } from "../src/automation/index.mjs";
@@ -29,6 +30,11 @@ export function isolatedJobs({
       ["read", "alert"].includes(mode);
     if (
       bindings.has(jobId) ||
+      (mode === "alert" &&
+        (!Number.isSafeInteger(input?.limit) ||
+          !Number.isSafeInteger(plan.minimumRows ?? 1) ||
+          (plan.minimumRows ?? 1) < 1 ||
+          (plan.minimumRows ?? 1) > input?.limit)) ||
       (!report && !read) ||
       !Number.isSafeInteger(companyId) ||
       companyId < 1 ||
@@ -47,6 +53,7 @@ export function isolatedJobs({
     const plan = bindings.get(job.jobId);
     if (
       !plan ||
+      (job.planHash ?? null) !== (plan.planHash ?? null) ||
       plan.companyId !== job.companyId ||
       plan.employeeId !== job.ownerEmployeeId ||
       plan.mode !== job.mode ||
@@ -61,24 +68,10 @@ export function isolatedJobs({
   }
   async function invoke(job, session) {
     const plan = bindings.get(job.jobId);
-    const args = {
-      companyId: job.companyId,
-      input: structuredClone(plan.input),
-    };
-    if (job.mode === "prepare_sensitive") {
-      if (!Number.isFinite(Date.parse(job.nextRunAt)))
-        throw Error("invalid_occurrence");
-      args.idempotencyKey = createHash("sha256")
-        .update(
-          JSON.stringify([
-            job.jobId,
-            job.companyId,
-            job.operationId,
-            job.nextRunAt,
-          ]),
-        )
-        .digest("hex");
-    }
+    const args =
+      job.mode === "prepare_sensitive"
+        ? reportArgs(plan, job.nextRunAt)
+        : { companyId: job.companyId, input: structuredClone(plan.input) };
     try {
       const response = await session.callTool({
         name: plan.name,
@@ -90,11 +83,13 @@ export function isolatedJobs({
         if (
           data.status !== "approval_required" ||
           !/^[-_a-zA-Z0-9]{43}$/.test(data.approvalId) ||
-          !Number.isSafeInteger(data.expiresAt)
+          !Number.isSafeInteger(data.expiresAt) ||
+          data.expiresAt <= clock.now()
         )
           throw Error();
         return {
           status: data.status,
+          occurrence: job.nextRunAt,
           approvalId: data.approvalId,
           expiresAt: data.expiresAt,
         };
@@ -106,8 +101,11 @@ export function isolatedJobs({
       )
         throw Error();
       const count = data.data.rows.length;
-      if (job.mode === "alert" && count > 0)
+      if (job.mode === "alert" && count >= (plan.minimumRows ?? 1))
         await notify({
+          notificationId: createHash("sha256")
+            .update(JSON.stringify([job.companyId, job.jobId, job.nextRunAt]))
+            .digest("hex"),
           employeeId: job.ownerEmployeeId,
           companyId: job.companyId,
           jobId: job.jobId,

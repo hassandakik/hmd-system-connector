@@ -12,12 +12,12 @@ const id=int(1,Number.MAX_SAFE_INTEGER);
 const list=(items,maxItems,minItems=0)=>({type:"array",items,maxItems,minItems});
 const choice=(...values)=>({type:"string",maxLength:Math.max(...values.map(x=>x.length)),enum:values});
 const token=text(43,43);
-const requestSchema=closedObject({fileId:token,containerNumber:text(80),supplierId:id,importDate:text(10,10),currency:choice("USD")});
+const requestSchema=closedObject({fileId:token,containerNumber:text(80),supplierId:id,importDate:text(10,10),currency:choice("USD","ZMW"),exchangeRate:text(18),allowNegativeQuantities:{type:"boolean"},newItems:list(closedObject({row:int(2,201),uom:text(20)}),200,1),newAliases:list(closedObject({row:int(2,201),stockItemId:id}),200,1)},["fileId","containerNumber","supplierId","importDate","currency"]);
 const issue=closedObject({row:int(0,201),code:choice("unmapped","ambiguous_alias","supplier_mismatch","supplier_not_allowed","duplicate_import","container_conflict","unsupported_company_policy","invalid_account","invalid_period","invalid_amount","unsupported_workflow")});
 const row=closedObject({row:int(2,201),poNumber:text(80),barcode:text(80),itemName:text(160,0),quantity:text(24),rate:text(24),lineTotal:text(24)});
 const charges=closedObject(Object.fromEntries(names.map(n=>[n,text(24)])));
 const normalized=closedObject({supplierCode:text(80),items:list(row,200,1),charges,itemsTotal:text(24),chargesTotal:text(24),grandTotal:text(24)});
-const mapping=closedObject({row:int(2,201),stockItemId:id,match:choice("code","alias")});
+const mapping=closedObject({row:int(2,201),stockItemId:int(0,Number.MAX_SAFE_INTEGER),match:choice("code","alias","create","add_alias")});
 const order=closedObject({poNumber:text(80),itemsTotal:text(24),charges,grandTotal:text(24)});
 const journal=closedObject({voucherKey:text(80),accountId:id,side:choice("debit","credit"),amount:text(24)});
 const readySchema=closedObject({status:choice("ready"),supplierCode:text(80),mappings:list(mapping,200,1),orders:list(order,200,1),journal:list(journal,400,2),effectRevision:text(128)});
@@ -32,6 +32,9 @@ function request(value){
  require(/^\d{4}-\d{2}-\d{2}$/.test(r.importDate));
  const d=new Date(r.importDate+"T00:00:00Z");
  require(Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===r.importDate&&r.importDate>="2000-01-01"&&r.importDate<="2100-12-31");
+ require(r.currency==="USD"?r.exchangeRate===undefined:validRate(r.exchangeRate)&&!r.allowNegativeQuantities);
+ const rows=[...(r.newItems??[]),...(r.newAliases??[])];
+ require(new Set(rows.map(x=>x.row)).size===rows.length&&(r.newItems??[]).every(x=>/^[A-Za-z0-9][A-Za-z0-9 ._-]{0,19}$/.test(x.uom)&&x.uom===x.uom.trim()));
  return r;
 }
 function parsePost(value){
@@ -39,12 +42,20 @@ function parsePost(value){
  require(mcpOpaque(p.previewId)&&mcpOpaque(p.plan.fileSha256));request(p.plan.request);
  return p;
 }
-function checkPlan(doc,p){
+function validRate(value){return typeof value==="string"&&/^(0|[1-9][0-9]{0,9})([.][0-9]{1,6})?$/.test(value)&&/[1-9]/.test(value)}
+function checkPlan(doc,p,r){
+ const rate=BigInt((r.exchangeRate??"1").split(".")[0])*1000000n+BigInt(((r.exchangeRate??"1").split(".")[1]??"").padEnd(6,"0"));
+ const base=s=>s.startsWith("-")?-cents(s.slice(1)):(cents(s)*1000000n+rate/2n)/rate;
+ for(const m of p.mappings){
+  const create=r.newItems?.find(x=>x.row===m.row),alias=r.newAliases?.find(x=>x.row===m.row);
+  require(create?m.match==="create"&&m.stockItemId===0:alias?m.match==="add_alias"&&m.stockItemId===alias.stockItemId:m.stockItemId>0&&["code","alias"].includes(m.match),"approval_conflict");
+ }
+ require([...(r.newItems??[]),...(r.newAliases??[])].every(x=>p.mappings.some(m=>m.row===x.row)),"approval_conflict");
  require(p.supplierCode===doc.supplierCode&&mcpId(p.effectRevision),"approval_conflict");
  const mapped=new Set(p.mappings.map(x=>x.row));
  require(mapped.size===doc.items.length&&p.mappings.length===doc.items.length&&doc.items.every(x=>mapped.has(x.row)),"approval_conflict");
  const totals=new Map();
- for(const i of doc.items)totals.set(i.poNumber,(totals.get(i.poNumber)??0n)+cents(i.lineTotal));
+ for(const i of doc.items)totals.set(i.poNumber,(totals.get(i.poNumber)??0n)+base(i.lineTotal));
  const seen=new Set(),sums=Object.fromEntries(names.map(n=>[n,0n]));
  let grand=0n;
  for(const order of p.orders){
@@ -53,7 +64,7 @@ function checkPlan(doc,p){
   for(const n of names){const v=cents(order.charges[n]);sums[n]+=v;amount+=n==="discount"?-v:v}
   require(amount>=0n&&cents(order.grandTotal)===amount,"approval_conflict");grand+=amount;
  }
- require(seen.size===totals.size&&names.every(n=>sums[n]===cents(doc.charges[n]))&&grand===cents(doc.grandTotal),"approval_conflict");
+ require(seen.size===totals.size&&names.every(n=>sums[n]===base(doc.charges[n]))&&grand>0n,"approval_conflict");
  const balance=new Map();
  for(const j of p.journal){
   require(mcpId(j.voucherKey)&&cents(j.amount)>0n,"approval_conflict");
@@ -88,7 +99,7 @@ function createPhase6Purchasing(config){
   // Canonical planner performs tenant/record, supplier, code/alias, duplicate,
   // currency, period, account and supported-workflow checks.
   if(result?.status==="blocked")return {blocked:blockedParser.parse(result)};
-  const canonicalPlan=checkPlan(doc,readyParser.parse(result));
+  const canonicalPlan=checkPlan(doc,readyParser.parse(result),r);
   return {plan:planParser.parse({request:r,companyId,fileSha256:file.ref.sha256,document:doc,canonicalPlan}),expiresAt:file.ref.expiresAt};
  }
  function checkApprovalIntent(actor,intent){
@@ -127,8 +138,8 @@ function createPhase6Purchasing(config){
   return {receiptId:receipt.receiptId};
  });
  const tools=Object.freeze([
-  Object.freeze({name:"hmd_purchase_import_preview",description:"Preview a scoped ordinary USD purchase import from a trusted spreadsheet reference. No business posting.",inputSchema:requestSchema,operation:preview}),
-  Object.freeze({name:"hmd_purchase_import_post",description:"Post the exact validated ordinary USD purchase plan after independent human approval and revalidation. No linked-company or special workflows.",inputSchema:postSchema,operation:posting}),
+  Object.freeze({name:"hmd_purchase_import_preview",description:"Preview a scoped USD or approved ZMW purchase import including explicit stock mappings from a trusted spreadsheet reference. No business posting.",inputSchema:requestSchema,operation:preview}),
+  Object.freeze({name:"hmd_purchase_import_post",description:"Post the exact validated USD or approved ZMW purchase plan after independent human approval and revalidation. No linked-company or special workflows.",inputSchema:postSchema,operation:posting}),
   ...(linked?.tools??[])
  ]);
  function checkProjection(intent,raw,projected){

@@ -407,8 +407,7 @@
       "paths": [
         "/opening-stock",
         "/opening-stock/:groupId",
-        "/closing-stock/:groupId",
-        "/bale-ledger"
+        "/closing-stock/:groupId"
       ],
       "actions": [
         "view",
@@ -530,10 +529,7 @@
       "label": "Goods in transit containers",
       "resource": "erp.containers",
       "paths": [
-        "/git",
-        "/mock-git",
-        "/containers-otw",
-        "/mock-containers-otw"
+        "/"
       ],
       "actions": [
         "view",
@@ -573,7 +569,8 @@
       "label": "Transaction journal",
       "resource": "erp.vouchers",
       "paths": [
-        "/transaction-journal"
+        "/transaction-journal",
+        "/properties/transaction-journal"
       ],
       "actions": [
         "view",
@@ -730,7 +727,6 @@
         "/convergence-reconciliation",
         "/company-data-reset",
         "/account-migration",
-        "/account-transfer",
         "/company-transfer"
       ],
       "actions": [

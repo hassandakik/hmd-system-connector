@@ -31,3 +31,24 @@ Stop expansion on any unexplained permission result, cross-company observation, 
 ## Approval record required before execution
 
 Record the exact connector SHA, ERP SHA, package digest, workspace, companies, employees, enabled tools, pilot window, approver, rollback owner and observation thresholds. Completion of development does not authorize rollout.
+
+## Coverage plan Phase 6 rehearsal
+
+The ERP helper in `server/services/hmdConnector/isolatedRollout.ts` has no listener and uses the existing test-only localhost database guard. Pass explicit grants to `createPilot(config, stage)`. Only its request handler is intended for the isolated fixture. Keep separate browser administration and uploads outside pilot traffic. Creating the helper does not mount it.
+
+| Stage | Grant ceiling |
+| --- | --- |
+| observe | One company, view-only reads |
+| reads | View-only reads across named companies |
+| ordinary | Reviewed non-sensitive operations with existing permissions |
+| sensitive | Reviewed grants with existing preview and human approval requirements |
+
+The ceiling rejects incompatible grants instead of silently trimming them. A grant change invalidates prior credentials. Obtain new consent. Each instance is independent. Never switch stages by changing user roles.
+
+### Monitoring and shutdown
+
+Call `inspectPilot(pilot, limits, checks)` from `scripts/pilot-monitor.mjs` at each review interval in the isolated harness. Supply owner-defined cumulative maxima for denied, throttled and serverErrors and a positive maxMs. The snapshot counts completed HTTP responses and measures peak duration since startup. It contains no employee, payload or credential data. It is process-local and resets when a new instance starts.
+
+All four checks must be true. Set scope only after verifying company and permission boundaries, audit after matching receipts, balance after financial and stock reconciliation, and duplicate after proving one effect per request. Missing evidence, malformed counters or a breached limit stop the instance. HTTP counters alone cannot prove application success.
+
+Call `pilot.stop("operator")` for an immediate local stop. Confirm subsequent requests return 503 and the first stop reason persists. Drain and reconcile in-flight work before closing the pool. Stopping a process does not revoke remote grants or reverse transactions. No scheduled monitor, distributed switch, Render changes or production rollback were executed. Follow the rollback steps above for a separately authorized release.

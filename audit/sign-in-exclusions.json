@@ -1,0 +1,44 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "reviewedRevision": "0e2f560a503b602f1aef47d57747f697a87ae142",
+  "erpPullRequest": 4182,
+  "enabled": false,
+  "reason": "Two-step sign-in and passkey hardening are auth and session lifecycle routes. Enrolment, code verification and passkey registration require the signed-in person in a browser and must never be AI tools. No connector tool or grant is registered.",
+  "additions": [
+    "POST /api/auth/2fa/enroll/start#1",
+    "POST /api/auth/2fa/enroll/confirm#1",
+    "POST /api/auth/2fa/verify#1"
+  ],
+  "guardChanges": [
+    {
+      "id": "POST /api/auth/passkey/register/options#1",
+      "previous": "requireAuth > validateRequest > <anonymous>",
+      "current": "requireAuth > requireFreshPasswordProof > validateRequest > <anonymous>"
+    },
+    {
+      "id": "POST /api/auth/passkey/register/verify#1",
+      "previous": "requireAuth > validateRequest > <anonymous>",
+      "current": "requireAuth > requireFreshPasswordProof > validateRequest > <anonymous>"
+    },
+    {
+      "id": "POST /api/auth/passkey/authenticate/verify#1",
+      "previous": "validateRequest > <anonymous>",
+      "current": "limitPasskeySignIn > validateRequest > <anonymous>"
+    },
+    {
+      "id": "DELETE /api/auth/passkey/:id#1",
+      "previous": "requireAuth > validateRequest > <anonymous>",
+      "current": "requireAuth > requireFreshPasswordProof > validateRequest > <anonymous>"
+    }
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "3684eaf6b28e0551391d4a52b9ae33ff0554b86f"
+    },
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "6d5dc4de76fed64d7334eda9f2583887c42a1d7d"
+    }
+  ]
+}
