@@ -1,8 +1,9 @@
+import {sample} from "./workflow-samples.mjs";
 import assert from "node:assert/strict";
 import {createFixture} from "./security-fixtures.mjs";
 import {createSecurityKernel} from "../../src/security/index.mjs";
 import {createNodeSecurityCrypto} from "../../src/security/node-crypto.mjs";
-import {isolatedWorkflows} from "../../scripts/isolated-workflows.mjs";
+import {workflowRegistry} from "../../scripts/workflow-registry.mjs";
 import {reviewDraft} from "../../scripts/review-draft.mjs";
 
 const cases={
@@ -21,7 +22,7 @@ export async function exercise(p,store){
   const [start,end]=cases[p.design];
   const links=[{ownerId:1,companyId:7,provisional:true},{ownerId:2,companyId:7,provisional:true}];
   const record={companyId:7,id:1,author:"author",revision:4,status:start,reservations:links,allocations:links,
-    annotations:[],ledger:"123.45",stock:"9.00",currency:"USD",optional:true,linkedIds:[4,8]};
+    annotations:[],ledger:"123.45",stock:"9.00",currency:"USD",optional:true,linkedIds:[4,8],...sample(p.design)};
   await f.store.transaction(async tx=>{tx.context.record=record});
   const evidence=Object.fromEntries(reviewDraft(p.id,{}).missing.map(k=>[k,true]));
   let fail=false,grant=true,review=true;
@@ -36,22 +37,29 @@ export async function exercise(p,store){
       return "receipt-1";
     },
     readBack:async tx=>tx.record};
-  const {operations,plan,allowOperation,allowApproval}=isolatedWorkflows(host);
-  const kernel=createSecurityKernel({...f.config,operations,policy:{...f.config.policy,allowOperation,allowApproval}});
+  if(store?.host)Object.assign(host,store.host(p,evidence,()=>({fail,grant,review})));
+  const {registry,policy}=workflowRegistry(host,[{id:p.id,permission:p.permission}]);
+  const kernel=createSecurityKernel({...f.config,operations:registry.operations,policy:{...f.config.policy,...policy}});
+  const name="hmd_"+p.id.replaceAll(/[.:-]/g,"_");
+  const call=(suffix,args)=>registry.call(kernel,accessToken,name+suffix,args);
   const data={recordId:1,reason:"Synthetic review"};
   if(p.design==="transporter-create")data.annotation={date:"2026-12-01",reference:"R1",text:"Loading note"};
-  const preview=()=>f.store.transaction(tx=>plan(tx.context,{employeeId:"worker"},7,p.id,data));
-  const {fingerprint}=await preview();
-  const req={operationId:p.id,companyId:7,input:{data,fingerprint},idempotencyKey:"test-1"};
+  const preview=await call("_preview",{companyId:7,input:data});
+  const {fingerprint}=preview.data;
+  assert.deepEqual(preview.data,{recordId:1,revision:4,from:start,to:end,fingerprint});
+  await assert.rejects(call("_preview",{companyId:8,input:data}),{code:"access_denied"});
+  const req={operationId:"business."+p.id.replace(":",".")+".post",companyId:7,input:{data,fingerprint},idempotencyKey:"test-1"};
   await assert.rejects(kernel.requestApproval(accessToken,{...req,companyId:8}),{code:"access_denied"});
   await assert.rejects(kernel.requestApproval(accessToken,{...req,input:{...req.input,grant:true}}),{code:"invalid_request"});
   await assert.rejects(kernel.execute(accessToken,req),{code:"approval_required"});
-  const pending=await kernel.requestApproval(accessToken,req);
+  const args={companyId:7,input:req.input,idempotencyKey:req.idempotencyKey};
+  const pending=await call("_prepare",args);
+  assert.equal(pending.status,"approval_required");
   const decision={approvalId:pending.approvalId,fingerprint:pending.fingerprint,decision:"approve"};
   const decide=user=>kernel.decideApproval(decision,f.proof(user,"approval_decision",decision));
   await assert.rejects(decide("worker"),{code:"access_denied"});
   await decide("admin");
-  const execute=()=>kernel.execute(accessToken,req,pending.approvalId);
+  const execute=()=>call("_execute",{...args,approvalId:pending.approvalId});
   grant=false;
   await assert.rejects(execute(),{code:"access_denied"});
   grant=true;

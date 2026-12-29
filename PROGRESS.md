@@ -1,5 +1,19 @@
 # Development progress
 
+## 26 proposed actions through the isolated MCP registry — 2026-12-29
+
+Each proposal has a closed preview, preparation and approved execution path under scripts/workflow-registry.mjs. Grants default to empty. The host must supply exact per-action permissions and transactional record services. Projections are checked before transition and before readback comparison. Preview fingerprints bind employee, client, session family, company, request and the complete record transition.
+
+Windows Node 25.2.1 ran 313 selected tests with no failures or skips. All 26 actions also passed tests/workflow-postgres.mjs using PGlite 0.6.1 (PostgreSQL 19 WASM). This uses the connector PostgreSQL security store, synthetic grants and synthetic records in one serialized session. It checks denial, stale state, rollback of receipts and approval consumption, replay and a second company. It cannot certify independent concurrent database connections or live ERP behavior.
+
+To repeat with an already installed PGlite 0.6.1, run from the connector root:
+
+```sh
+node --input-type=module -e "import {PGlite} from '@electric-sql/pglite'; import {runDatabaseCases} from './tests/workflow-postgres.mjs'; await runDatabaseCases(PGlite)"
+```
+
+Reviewed ERP 3c8d6ca0fcc1c4c752826be3782873b9c94f97de businessWrites, isolatedRegistry and isolatedPolicy. The new isolated descriptors use the business preview/post naming convention but are not in the ERP grant catalog. All 26 review holds remain pending. Required next steps include implementing and reviewing ERP transaction services, applying actual role, record, field and location policy, and rerunning with native ERP fixtures. Neither the packaged connector nor production was activated.
+
 ## Isolated transition tests for the 26 review holds — 2026-12-29
 
 The 14 proposed designs now have an isolated state transition harness using the connector security kernel with injected synthetic business records. The 26 action cases exercise independent approval, tenant and grant denial, stale revisions, altered readback and transaction rollback, duplicate retry and changed-key payload rejection. Run node --test tests/isolated-workflows.test.mjs. The isolated harness is outside the published package and cannot issue ERP grants.

@@ -1,4 +1,5 @@
 // Isolated transaction contracts only. Never registered by the production host.
+import {assertEligible} from "./workflow-eligibility.mjs";
 import {createHash} from "node:crypto";
 import {canonical} from "../src/security/index.mjs";
 import {strictObject,requireSecurity as check,bounded,identifier} from "../src/security/primitives.mjs";
@@ -69,17 +70,19 @@ export function isolatedWorkflows(host) {
     check(p,"access_denied");
     validate(p,data);
     check(await host.authorize(tx,actor.employeeId,companyId,p,data.recordId)===true,"access_denied");
-    const {record,evidence}=await host.lock(tx,companyId,p,data.recordId);
+    const {record,evidence}=await host.lock(tx,companyId,p,data.recordId,actor.employeeId);
     const before=structuredClone(record);
     check(before.companyId===companyId&&before.id===data.recordId&&identifier(before.author),"access_denied");
     check(reviewDraft(id,evidence).missing.length===0,"access_denied");
+    assertEligible(p.design,before);
     const after=transition(p,before,data);
-    const fingerprint=digest({actor:actor.employeeId,companyId,id,data,before,after});
-    return {before,after,fingerprint};
+    const fingerprint=digest({actor:actor.employeeId,client:actor.clientId,family:actor.familyId,companyId,id,data,before,after});
+    return {before,after,fingerprint,request:structuredClone(data)};
   }
+  const posts=new Map(proposals.map(p=>["business."+p.id.replace(":",".")+".post",p]));
   const operations=proposals.map(p=>{
-    const [resource,action]=p.permission.split(":");
-    return {id:p.id,version:"1",resource,action,risk:"sensitive",financial:false,bulk:false,reviewed:true,
+    const [resource,action]=p.id.split(":");
+    return {id:"business."+p.id.replace(":",".")+".post",version:"1",resource,action,risk:"sensitive",financial:false,bulk:false,reviewed:true,
       parseInput(input){
         strictObject(input,["data","fingerprint"]);
         check(typeof input.fingerprint==="string"&&/^[0-9a-f]{64}$/.test(input.fingerprint));
@@ -100,11 +103,11 @@ export function isolatedWorkflows(host) {
   return {
     operations,plan,
     async allowOperation(tx,actor,intent){
-      const p=catalog.get(intent.operationId);
+      const p=posts.get(intent.operationId);
       return !!p && await host.authorize(tx,actor.employeeId,intent.companyId,p,intent.input.data.recordId)===true;
     },
     async allowApproval(tx,reviewer,actor,intent){
-      const p=catalog.get(intent.operationId);
+      const p=posts.get(intent.operationId);
       if(!p||reviewer===actor.employeeId)return false;
       const {companyId,input}=intent;
       if(await host.canReview(tx,reviewer,companyId,p,input.data.recordId)!==true)return false;
