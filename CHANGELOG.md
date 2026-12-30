@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.2 - Consent page in real browsers
+
+Write the consent page with a same-origin referrer policy, so a browser sends its real origin with the form, and let the form end on the AI client's https address. The exact origin, session and one-time CSRF checks are unchanged, and every other response keeps no-referrer.
+
 ## 0.40.1 - Revoked refresh grants
 
 Return invalid_grant for a revoked session family at the token endpoint. Keep resource authorization failures and temporary service failures separate. Verify both ERP business catalogs and the reviewed read projections before joint qualification.

@@ -1,5 +1,13 @@
 # Development progress
 
+## v0.40.2 consent page, one main line and first-release scope — 2026-12-30
+
+The consent page now works in a real browser. It was written with `no-referrer` and `form-action 'self'`, so a browser posted it with `Origin: null` and could not return to the AI client. The origin, session and CSRF checks are unchanged.
+
+The former main line (static audit 0.4.4 to 0.4.9) is merged with the current line. The audit evidence keeps the current line's bytes, which the ERP compatibility check pins.
+
+The 26 actions without an ERP function are excluded from the first release in audit/release-exclusions.json. `check-business-pair` reports them as excluded and fails again if a blocker changes or a new hold appears. Nothing was enabled. Real Claude and ChatGPT sign-in is still unverified, and production stays off.
+
 ## 26 proposed actions through the isolated MCP registry — 2026-12-29
 
 Each proposal has a closed preview, preparation and approved execution path under scripts/workflow-registry.mjs. Grants default to empty. The host must supply exact per-action permissions and transactional record services. Projections are checked before transition and before readback comparison. Preview fingerprints bind employee, client, session family, company, request and the complete record transition.

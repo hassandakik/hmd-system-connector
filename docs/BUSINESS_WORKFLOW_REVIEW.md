@@ -2,6 +2,10 @@
 
 These are proposals for the 26 entries with no verified ERP equivalent. Each row of the review register requires its own decision. No entry may be activated by editing this document or by granting a page permission.
 
+## First release
+
+All 26 are excluded from the first release. The ERP has no such function for any of them, so the connector has nothing to call. [release-exclusions.json](../audit/release-exclusions.json) gives the reason for each. They stay blocked. Building one means adding the function to the ERP first, then reviewing its design below and removing its exclusion.
+
 ## Shared execution rules
 
 Resolve the employee and company from the authenticated session. Verify the exact resource and action in the register, page access, record scope, location and visibility of every displayed field. For deletion, enforce the page time limit against the persisted record date in the company timezone. Unknown dates or policies block the request. Never infer ownership from an input ID.

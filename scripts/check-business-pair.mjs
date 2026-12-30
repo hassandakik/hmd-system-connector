@@ -16,6 +16,13 @@ export function expectedSource(id,path,original) {
   const review = pins.reviews.find(r=>r.path===path && r.original===original && r.actions.includes(id));
   return review?.current ?? original;
 }
+/** A hold is decided only while its recorded blocker is still the reviewed one. Exclusion never enables anything. */
+export function splitHolds(holds, decisions=audit("release-exclusions")) {
+  assert(decisions.decision==="excluded" && decisions.enabled===false);
+  const decided=new Map(decisions.actions.map(a=>[a.id,a.blocker]));
+  const isDecided=r=>decided.get(r.id)===r.blocker && Boolean(decisions.reasons[r.blocker]);
+  return {excluded:holds.filter(isDecided).map(r=>r.id), pending:holds.filter(r=>!isDecided(r)).map(r=>r.id)};
+}
 export function checkPair(readERP) {
   const sources=audit("business-reads");
   for (const name of ["business-reads","business-writes"]) {
@@ -46,7 +53,8 @@ export function checkPair(readERP) {
   }
   const holds = rows.filter(r=>!bound.has(r.id));
   assert(holds.every(r=>r.blocker && !r.enabled && r.candidates.length===0));
-  return {bindings:bound.size, sources:blobs.size, changed, pending:holds.map(r=>r.id)};
+  const {excluded,pending} = splitHolds(holds);
+  return {bindings:bound.size, sources:blobs.size, changed, excluded, pending};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
