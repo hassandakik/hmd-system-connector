@@ -250,3 +250,7 @@ The ledger-v2 plans include scoped transport charges, supplier-paid USD purchase
 Reviewed 3.38.3 reversal guard. Direct reversal now rejects stock transfer order charges as well as charge corrections. Refreshed the paired source fingerprint without changing the route scope.
 
 The permission inventory and ERP source pins cover the refactored write plans and rollback fixtures. Historical property reversal suites use separate disposable databases. All 26 review-only workflows remain disabled.
+
+## Linked receipt historical replay diagnostic exclusion (static evidence) — 2026-12-29
+
+A private, default-disabled GET diagnostic for an exact linked receipt and partial return is recorded in audit/partial-return-replay-preview-exclusion.json. The ERP verifies the exact route rule and undoes this one row before all earlier compatibility evidence checks. It adds no tool, grants, write operation, package release or production activation. Static exclusion only; historical correction remains blocked pending exact evidence and implementation.

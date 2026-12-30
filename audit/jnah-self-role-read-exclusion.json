@@ -1,0 +1,14 @@
+{
+  "base": "e0c712077443f5f70c45c0f2657d236311d5b734",
+  "enabled": false,
+  "reason": "Private authenticated self-only membership inspection for the existing canonical dev Developer account. Returns only actual own membership identity and active status; no target user, no connector tool or action and no authorization expansion, production access, or business-data scope.",
+  "ids": [
+    "GET /api/auth/me/jnah-correction-memberships#1"
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "49b8e20bddc231ce58181e9640de79b453f66f49"
+    }
+  ]
+}
