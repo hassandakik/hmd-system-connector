@@ -6,7 +6,9 @@ The consent page now works in a real browser. It was written with `no-referrer` 
 
 The former main line (static audit 0.4.4 to 0.4.9) is merged with the current line. The audit evidence keeps the current line's bytes, which the ERP compatibility check pins.
 
-The 26 actions without an ERP function are excluded from the first release in audit/release-exclusions.json. `check-business-pair` reports them as excluded and fails again if a blocker changes or a new hold appears. Nothing was enabled. Real Claude and ChatGPT sign-in is still unverified, and production stays off.
+The 26 actions without an ERP function are excluded from the first release in audit/release-exclusions.json. `check-business-pair` reports them as excluded and fails again if a blocker changes or a new hold appears. Nothing was enabled.
+
+The 0.40.2 matrix passed all 20 applicable suites on PostgreSQL 18.7 after 129 migrations (docs/verification/ERP_INTEGRATION_0_40_2.json). The remaining ERP connector suites passed too. In Chromium against the read-only test service with made-up data, the previous headers gave 403 on consent and never returned to the client. The new page returned a code, and the token listed 35 read-only tools. The client address was a local stand-in. Real Claude and ChatGPT sign-in is still unverified, and production stays off.
 
 ## 26 proposed actions through the isolated MCP registry — 2026-12-29
 
