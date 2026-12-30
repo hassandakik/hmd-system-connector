@@ -48,5 +48,13 @@
       "path": "config/route-access-manifest.json",
       "blobSha": "4ef2d7ed6ca48dd2ed1fb9123216da8e6ac1b53c"
     }
+  ],
+  "sourceChanges": [
+    {
+      "path": "client/src/App.tsx",
+      "previousBlobSha": "8e2c3f92af2bde12633c5280063dd880d2bd11ec",
+      "blobSha": "c4e167c40345e20b630591c49e7f0e6e884bcbdf",
+      "change": "Mounts the notice shown while the ERP is paused; no page or route changed."
+    }
   ]
 }
