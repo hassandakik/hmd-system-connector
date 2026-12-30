@@ -1,5 +1,5 @@
 import type { MaybePromise } from "../security/index.mjs";
-import type { IsolatedMcpHost } from "./index.mjs";
+import type { IsolatedMcpHost, LiveReadOnlyMcpHost } from "./index.mjs";
 /** Structural interfaces keep the connector package independent of @types/node. */
 export interface NodeRequestLike {
   readonly url?: string | undefined;
@@ -16,6 +16,6 @@ export interface NodeResponseLike {
 }
 export type NodeMcpHandler<R extends NodeRequestLike = NodeRequestLike, S extends NodeResponseLike = NodeResponseLike> = (req: R, res: S, next?: () => void) => Promise<void>;
 export function createNodeMcpHandler<R extends NodeRequestLike = NodeRequestLike, S extends NodeResponseLike = NodeResponseLike>(
-  host: IsolatedMcpHost,
+  host: IsolatedMcpHost | LiveReadOnlyMcpHost,
   options?: { resolveBrowserContext?(req: R): MaybePromise<unknown>; maxReaders?: number; bodyTimeoutMs?: number },
 ): NodeMcpHandler<R, S>;

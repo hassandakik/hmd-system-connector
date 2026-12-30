@@ -1,4 +1,5 @@
 import { TextDecoder } from "node:util";
+import { liveMode } from "../security/mode.mjs";
 
 class RequestFault extends Error {
   constructor(status, code) { super(code); this.status = status; this.code = code; }
@@ -49,7 +50,8 @@ function fail(res,status,code,method) {
   send(res,{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"},body:JSON.stringify({error:code})},true,method);
 }
 function createNodeMcpHandler(host,{resolveBrowserContext=async()=>null,maxReaders=32,bodyTimeoutMs=10000}={}) {
-  if(!host||host.environment!=="isolated"||host.productionEnabled!==false||!Array.isArray(host.paths)||typeof host.handle!=="function"||!Number.isSafeInteger(host.maxBody)||!Number.isSafeInteger(maxReaders)||maxReaders<1||maxReaders>128||!Number.isSafeInteger(bodyTimeoutMs)||bodyTimeoutMs<100||bodyTimeoutMs>30000||typeof resolveBrowserContext!=="function")throw Error("Invalid isolated host");
+  const live=liveMode(host?.environment);
+  if(live===null||host.productionEnabled!==live||!Array.isArray(host.paths)||typeof host.handle!=="function"||!Number.isSafeInteger(host.maxBody)||!Number.isSafeInteger(maxReaders)||maxReaders<1||maxReaders>128||!Number.isSafeInteger(bodyTimeoutMs)||bodyTimeoutMs<100||bodyTimeoutMs>30000||typeof resolveBrowserContext!=="function")throw Error("Invalid connector host");
   const paths=new Set(host.paths);let readers=0;
   return async function handleNode(req,res,next) {
     const target=req.url;

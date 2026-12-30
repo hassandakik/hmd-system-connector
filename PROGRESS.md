@@ -1,5 +1,15 @@
 # Development progress
 
+## v0.41.0 live read-only mode — 2026-12-30
+
+The owner approved read-only access to the live ERP for named people (docs/PHASE15_ROLLOUT.md). `live-read-only` is a second host mode that refuses to start with anything except plain page views. `hmd_companies` tells the assistant which companies the person may ask about.
+
+557 connector tests passed, 7 of them new for this mode. In the paired ERP branch an end-to-end test signs in, consents, connects and reads all 52 page views over HTTP, as a database login that company row security applies to. It also covers a removed role, removed access, the switch and an administrator's own access. The 0.41.0 matrix passed all 20 applicable suites on PostgreSQL 18.7 after 130 migrations (docs/verification/ERP_INTEGRATION_0_41_0.json). All data was made up.
+
+The ERP's three administration routes for this feature are a reviewed non-tool exclusion (audit/connector-administration-exclusion.json).
+
+Not verified: a real ChatGPT workspace, real Claude against the live ERP, and load with many people. Live writes, approvals, exports and schedules stay off.
+
 ## v0.40.2 consent page, one main line and first-release scope — 2026-12-30
 
 The consent page now works in a real browser. It was written with `no-referrer` and `form-action 'self'`, so a browser posted it with `Origin: null` and could not return to the AI client. The origin, session and CSRF checks are unchanged.

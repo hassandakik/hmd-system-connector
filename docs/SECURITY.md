@@ -1,6 +1,15 @@
 # Phase 3 — Authentication and security foundation
 
-Status: implemented as an isolated, host-agnostic security library. No public MCP/HTTP endpoint, production database connection, actual employee enrollment, or business operation has been enabled. The package refuses a production environment setting. The ERP branch supplies the isolated host below. Production qualification remains outstanding.
+Status: implemented as an isolated, host-agnostic security library. No public MCP/HTTP endpoint, production database connection, actual employee enrollment, or business operation has been enabled. The package refuses a production environment setting. The ERP branch supplies the isolated host below. Production qualification remains outstanding for everything except the live read-only mode below.
+
+## Host modes
+
+`src/security/mode.mjs` names the two modes. A host must choose one; any other value is refused.
+
+- `isolated`: every reviewed operation, for disposable databases. It refuses production settings.
+- `live-read-only`: real data, look-ups only. The host is refused at start if any operation is not a plain view, if self-approval is allowed or if the identity port has no `listCompanies`. The kernel has no approval functions. Enrollment, consent, epochs, the kill switch, audit and rate limits work as in the isolated mode.
+
+`hmd_companies` exists only in the live mode. It returns the number and name of each company the host says the person may open now, at most 1000, and writes one audit record.
 
 ## Security boundary
 

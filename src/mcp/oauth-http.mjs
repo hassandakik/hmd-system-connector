@@ -1,7 +1,8 @@
 import { McpFault, mcpAssert, mcpObject, mcpFields, mcpCopy, mcpFreeze, mcpText, mcpId, mcpOpaque } from "./common.mjs";
 import { parseForm } from "./http-utils.mjs";
+import { liveConsentPage } from "./live-consent.mjs";
 
-function createOAuthHttp({kernel,issuer,clients,resource,browser,urls,decodeBasic,crypto}){
+function createOAuthHttp({kernel,issuer,clients,resource,browser,urls,decodeBasic,crypto,live=false}){
  const registry=new Map(clients.map(x=>[x.clientId,mcpFreeze(mcpCopy(x,8192))]));
  const scope="hmd:access",metaPath="/.well-known/oauth-protected-resource/mcp",authMetaPath="/.well-known/oauth-authorization-server";
  const endpoints={resource:issuer+"/mcp",issuer,authorize:issuer+"/oauth/authorize",token:issuer+"/oauth/token",revoke:issuer+"/oauth/revoke"};
@@ -14,8 +15,9 @@ function createOAuthHttp({kernel,issuer,clients,resource,browser,urls,decodeBasi
   return mcpFreeze({clientId:raw.client_id,redirectUri:raw.redirect_uri,responseType:"code",codeChallenge:raw.code_challenge,codeChallengeMethod:"S256",state:raw.state,resource,scope});
  }
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- function consentPage(input,consent){
+ function consentPage(input,consent,acceptLanguage){
   mcpAssert(consent&&mcpOpaque(consent.consentId)&&mcpOpaque(consent.csrf),"invalid_request");
+  if(live)return liveConsentPage({clientId:input.clientId,fields:{consent_id:consent.consentId,csrf:consent.csrf},acceptLanguage,esc});
   return "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>HMD connector consent</title><h1>HMD SYSTEM — isolated connector</h1><p>Authorize client <strong>"+esc(input.clientId)+"</strong> to request permitted operations. Your ERP permissions still apply. This does not approve financial operations.</p><form method=\"post\" action=\"/oauth/authorize\"><input type=\"hidden\" name=\"consent_id\" value=\""+esc(consent.consentId)+"\"><input type=\"hidden\" name=\"csrf\" value=\""+esc(consent.csrf)+"\"><button name=\"decision\" value=\"approve\">Authorize</button> <button name=\"decision\" value=\"deny\">Deny</button></form></html>";
  }
  function credentials(form,authorization){
@@ -53,7 +55,7 @@ function createOAuthHttp({kernel,issuer,clients,resource,browser,urls,decodeBasi
      const input=normalizeAuthorization(parseForm(req.query));
      const consent=await browser.beginConsent(req.browserContext,input);
      if(!consent)return {status:401,body:{error:"login_required"}};
-     return {status:200,html:consentPage(input,consent)};
+     return {status:200,html:consentPage(input,consent,req.headers["accept-language"])};
     }
     if(req.method!=="POST")return {status:405,headers:{allow:"GET, POST"},empty:true};
     mcpAssert(req.headers.origin===issuer,"invalid_request");

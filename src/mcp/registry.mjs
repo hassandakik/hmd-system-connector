@@ -1,7 +1,16 @@
 import { McpFault, mcpAssert, mcpObject, mcpFields, mcpCopy, mcpFreeze, mcpText, mcpId, mcpOpaque } from "./common.mjs";
 import { compileClosedSchema, closedObject } from "./schema.mjs";
 
-function buildMcpRegistry(definitions,version,pageSize=40){
+const COMPANIES="hmd_companies";
+
+/** The one look-up without a company: it says which companies the person can ask about. */
+function companiesTool(){
+ const compiled=compileClosedSchema(closedObject({}));
+ const definition=mcpFreeze({name:COMPANIES,title:"My companies",description:"List the companies the signed-in employee can open, with the companyId every other tool asks for. Call this first.",inputSchema:compiled.schema,annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}});
+ return Object.freeze({definition,compiled,kind:"companies"});
+}
+
+function buildMcpRegistry(definitions,version,pageSize=40,live=false){
  mcpAssert(Array.isArray(definitions)&&definitions.length<=10000&&mcpText(version,64)&&Number.isSafeInteger(pageSize)&&pageSize>=1&&pageSize<=100,"invalid_registry");
  const records=new Map(),ids=new Set(),descriptors=[];
  for(const row of definitions){
@@ -26,6 +35,7 @@ function buildMcpRegistry(definitions,version,pageSize=40){
   if(d.risk==="sensitive"){add(row.name+"_prepare","prepare");add(row.name+"_execute","execute_approved")}
   else add(row.name,"execute");
  }
+ if(live){mcpAssert(!records.has(COMPANIES),"invalid_registry");records.set(COMPANIES,companiesTool())}
  const names=[...records.keys()].sort();
  function list(cursor){
   let offset=0;
@@ -41,6 +51,7 @@ function buildMcpRegistry(definitions,version,pageSize=40){
  async function call(kernel,token,name,args){
   const record=records.get(name);mcpAssert(record,"unknown_tool");
   const parsed=record.compiled.parse(args);
+  if(record.kind==="companies")return {status:"read",data:{companies:await kernel.companies(token)}};
   if(record.descriptor.risk!=="read")mcpAssert(mcpId(parsed.idempotencyKey));
   if(record.kind==="execute_approved")mcpAssert(mcpOpaque(parsed.approvalId));
   const request={operationId:record.descriptor.id,companyId:parsed.companyId,input:parsed.input,...(record.descriptor.risk!=="read"?{idempotencyKey:parsed.idempotencyKey}:{})};

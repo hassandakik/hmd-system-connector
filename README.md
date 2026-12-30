@@ -1,6 +1,6 @@
 # HMD SYSTEM AI Connector
 
-Private-access ERP connector foundation, developed in this repository and intended to run inside the existing HMD application service. The package is not published to npm. Phase 1 contains no live integration, credentials, financial records, MCP transport or executable ERP actions.
+Private-access ERP connector foundation, developed in this repository and intended to run inside the existing HMD application service. The package is not published to npm. The host chooses the isolated test mode or, since 0.41.0, a live mode that can only look things up (docs/PHASE15_ROLLOUT.md). Phase 1 contains no live integration, credentials, financial records, MCP transport or executable ERP actions.
 
 See [module coverage](docs/MODULES.md) and [reports and scheduled jobs](docs/OWNER_REPORTS.md) for the 0.37.0 isolated host, approvals and evidence requirements.
 
