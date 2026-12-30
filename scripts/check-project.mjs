@@ -297,4 +297,4 @@ assert.equal(phase14Evidence.chatgpt.installed,false);
 assert.equal(phase14Evidence.chatgpt.published,false);
 console.log('Phase 14 private package and all declared entry points validated; ChatGPT installation remains unverified.');
 assert.ok(existsSync(new URL('docs/PHASE15_ROLLOUT.md',root)));
-console.log('Phase 15 rollout and rollback runbook present; execution remains unauthorized.');
+console.log('Phase 15 rollout and rollback runbook present; only live read-only access is approved.');
