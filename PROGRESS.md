@@ -10,6 +10,8 @@ An independent review of the ERP branch found that the pages ticked for each per
 
 The ERP's three administration routes for this feature are a reviewed non-tool exclusion (audit/connector-administration-exclusion.json).
 
+The audit also covers the ERP changes that reached its main line on 2026-12-30 (audit/transfer-confirmation.json): the Developer-only pause of the ERP and one stock transfer draft save are reviewed non-tool exclusions, and six stock transfer routes gained a shortage confirmation without any change to sign-in, roles, company scope or permissions.
+
 Not verified: a real ChatGPT workspace, real Claude against the live ERP, and load with many people. Live writes, approvals, exports and schedules stay off.
 
 ## v0.40.2 consent page, one main line and first-release scope — 2026-12-30

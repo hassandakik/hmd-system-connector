@@ -1,6 +1,6 @@
 {
   "erpCommit": "e9df7fae4e8071b86f163d1d72498c2eae56167f",
-  "accessDigest": "249713b4992b3332658939a61888cc91cc67c27b373780f2ad5dadf919d760c8",
+  "accessDigest": "8a9ec86bc5dcae57a4217e05a89db09c410c71c6af270240e49c2e8255cd5116",
   "rows": [
     {
       "id": "erp.accounts:create",
