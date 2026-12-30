@@ -4,6 +4,13 @@ import type { SecurityPgClient, SecurityPgPool } from "../security/postgres-stor
 import type { IsolatedMcpHost, McpLimits, McpToolDefinition } from "./index.mjs";
 import type { BrowserSession, VerifiedConsentDecision } from "./browser-consent.mjs";
 import type { NodeMcpHandler, NodeRequestLike, NodeResponseLike } from "./node-http.mjs";
+import type { Phase10RemainingConfig } from "../remaining/index.mjs";
+import type { Phase9FactoryConfig } from "../factory/index.mjs";
+import type { Phase8AccountingConfig } from "../accounting/index.mjs";
+import type { Phase7InventoryConfig } from "../inventory/index.mjs";
+import type { Phase6PurchaseConfig } from "../purchasing/index.mjs";
+import type { Phase5ReadConfig } from "../reads/index.mjs";
+import type { ReportingConfig } from "../reports/index.mjs";
 import type { AttachmentAuthorization, IsolatedFileVault } from "./isolated-files.mjs";
 export interface CanonicalBrowserHost<C, R extends NodeRequestLike> {
   resolveBrowserContext(request: R): MaybePromise<unknown>;
@@ -20,6 +27,13 @@ export type ErpMcpConfig<C, A extends CompanyContext, R extends NodeRequestLike>
   readonly browserHost: CanonicalBrowserHost<C,R>;
   readonly clients: readonly ClientDefinition[];
   readonly tools?: readonly McpToolDefinition<C>[];
+  readonly reads?: Phase5ReadConfig<C,A>;
+  readonly purchasing?: Phase6PurchaseConfig<C>;
+  readonly inventory?: Phase7InventoryConfig<C>;
+  readonly accounting?: Phase8AccountingConfig<C>;
+  readonly factory?: Phase9FactoryConfig<C>;
+  readonly remaining?: Phase10RemainingConfig<C>;
+  readonly reports?: Omit<ReportingConfig<C>, "environment" | "productionEnabled" | "vault">;
   readonly clock?: { now(): number };
   readonly allowedHosts?: readonly string[];
   readonly allowedOrigins?: readonly string[];

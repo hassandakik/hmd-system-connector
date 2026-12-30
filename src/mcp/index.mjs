@@ -26,7 +26,10 @@ function createIsolatedMcpHost(config){
  let active=0;
  function finish(result){
   const headers={"cache-control":"no-store","pragma":"no-cache","x-content-type-options":"nosniff","referrer-policy":"no-referrer","x-frame-options":"DENY",...result.headers};
-  if(result.html!==undefined)return {status:result.status,headers:{...headers,"content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"},body:result.html};
+  // Consent is the only HTML page. With no-referrer a browser posts its form with
+  // "Origin: null", which the exact origin check refuses. form-action also covers
+  // every redirect after the post, and consent ends on the AI client's https page.
+  if(result.html!==undefined)return {status:result.status,headers:{...headers,"referrer-policy":"same-origin","content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; form-action 'self' https:; base-uri 'none'; frame-ancestors 'none'"},body:result.html};
   if(result.empty||result.body===undefined)return {status:result.status,headers,body:""};
   let body;try{body=JSON.stringify(result.body)}catch{return {status:500,headers:{...headers,"content-type":"application/json"},body:'{"error":"internal_error"}'}}
   if(body.length>1100000)return {status:500,headers:{...headers,"content-type":"application/json"},body:'{"error":"response_too_large"}'};

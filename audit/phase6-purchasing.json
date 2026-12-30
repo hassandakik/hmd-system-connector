@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "productionEnabled": false,
+  "enabledOperations": 0,
+  "resource": "erp.purchase_orders",
+  "pageId": "erp.purchase-orders.import",
+  "routes": [
+    {
+      "id": "POST /api/po-import/parse#1",
+      "status": "legacy_route_not_mounted_literal_xlsx_adapter_verified",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "POST /api/po-import/validate#1",
+      "status": "legacy_route_not_mounted_canonical_planner_verified",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "POST /api/po-import/import#1",
+      "status": "blocked_legacy_multiple_transactions_replaced_by_bounded_canonical_service",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "GET /api/po-import/template#1",
+      "status": "not_bound",
+      "permission": "act_import_data"
+    },
+    {
+      "id": "POST /api/po-import/backfill#1",
+      "status": "excluded_from_initial_purchase_contract",
+      "permission": "act_import_data"
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "server/routes/import/poImportExcelParser.ts",
+      "blobSha": "bc27bc487b31d29073f69a9270f308947871fd8c"
+    },
+    {
+      "path": "server/routes/import/po-import-preview.ts",
+      "blobSha": "64419978f4ece1f2920b4bc0aa0be56e810df8fc"
+    },
+    {
+      "path": "server/routes/import/po-import-validate.ts",
+      "blobSha": "c995b661ccf65e866489f2d8f11c202b94f88a68"
+    },
+    {
+      "path": "server/routes/import/po-import.ts",
+      "blobSha": "c512002d85e3b8530128d3a57c7b1349c6a3ba31"
+    },
+    {
+      "path": "server/routes/import/poImportStep.ts",
+      "blobSha": "0aa19c7ecf61772043387c7e1e82fe9894f0c183"
+    },
+    {
+      "path": "server/routes/import/poImportStepValidation.ts",
+      "blobSha": "e6e9ce07ad8bf08dde50ffc748fe571322538aca"
+    },
+    {
+      "path": "server/routes/import/poImportCurrency.ts",
+      "blobSha": "529dabbbedeb3aef9d13545a5aa3bf469b04e6ae"
+    },
+    {
+      "path": "server/routes/import/poChargeAllocation.ts",
+      "blobSha": "2d0384e51eb345f8f32a2ac5630ccac56f3b4427"
+    },
+    {
+      "path": "server/storage/containers-store/purchase-orders.ts",
+      "blobSha": "0450a98e2e950d9ff95ea7a100df3fcec43e7d31"
+    }
+  ],
+  "runtimeEvidence": {
+    "erpCommit": "9b6c7bd3dc29361c93e786cbb6445ac254616906",
+    "branch": "feature/hmd-connector-phase11-12-owner",
+    "status": "verified_bounded_canonical_binding_isolated_postgresql",
+    "conditionalToolDefinitions": 3,
+    "publicEntryDatabaseCases": 2,
+    "databaseMigrations": 84,
+    "databaseExecution": "dedicated disposable localhost PostgreSQL; serial --no-file-parallelism --maxWorkers=1"
+  },
+  "linkedRuntimeEvidence": {
+    "erpCommit": "516d0c9649b3fe31dc0745d9059f18a4e15c4a7b",
+    "erpTree": "48400fb888385b0cc2485a71c123ba918c04ecde",
+    "branch": "feature/hmd-connector-phase11-12-owner",
+    "status": "verified_bounded_linked_properties_purchase_isolated_postgresql",
+    "conditionalToolDefinitions": 3,
+    "publicEntryDatabaseCases": 2,
+    "databaseMigrations": 84,
+    "databaseExecution": "dedicated disposable localhost PostgreSQL; serial --no-file-parallelism --maxWorkers=1; synthetic fixtures only"
+  },
+  "scope": "verified bounded ordinary single-company USD multi-PO import plus separate Properties-to-ERP linked USD multi-source-PO import; package defaults closed and no production host mounted",
+  "pairedOrdinaryImport": {
+    "reviewId": "hmd-purchase-multi-v2",
+    "sourceEvidence": "audit/isolated-erp-reads.json#pairedSources",
+    "containerLimit": 1,
+    "supplierLimit": 1,
+    "currency": "USD",
+    "allocation": "ERP allocatePoCharges with exact residual cents",
+    "fixture": "tests/hmd-connector-purchase-import.database.test.ts"
+  },
+  "blockedSpecialWorkflows": [
+    "ZMW / historical FX",
+    "parent-company freight or credit postings",
+    "linked trade with missing stock mappings or implicit catalog creation",
+    "linked offload / correction / replacement",
+    "Factory dispatch origin receipts",
+    "negative quantities / returns",
+    "multi-container workbooks",
+    "backfill / repair"
+  ]
+}

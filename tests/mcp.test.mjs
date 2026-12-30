@@ -104,3 +104,16 @@ test("real loopback HTTP: discovery, consent, tokens, MCP read, approval and ato
     server.closeAllConnections();await new Promise(resolve=>server.close(resolve));
   }
 });
+
+test("revoked refresh families return invalid_grant without issuing replacement credentials",async()=>{
+  const f=createMcpFixture(nativeOptions);
+  const pair=await f.login();
+  const revoke=await f.send("/oauth/revoke",{
+    method:"POST",body:new URLSearchParams({client_id:"client-one",token:pair.access_token}).toString()
+  });
+  assert.equal(revoke.status,200);
+  const res=await f.exchange({grant_type:"refresh_token",client_id:"client-one",refresh_token:pair.refresh_token});
+  assert.equal(res.status,400);
+  assert.deepEqual(f.json(res),{error:"invalid_grant"});
+  assert.equal((await f.rpc(pair.access_token,"ping")).status,401);
+});

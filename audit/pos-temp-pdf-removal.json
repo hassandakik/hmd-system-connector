@@ -1,0 +1,32 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "enabled": false,
+  "reason": "The ERP removed the route that handed out temporary POS PDFs kept in one server's memory. Nothing stored a file there any more, so it always answered 404. It was never a connector business candidate, action or tool, and no grant changes.",
+  "removals": [
+    {
+      "id": "GET /api/pos/temp-pdf/:id#1",
+      "before": "GET /api/pos/invoice/:voucherId/pdf#1",
+      "row": {
+        "id": "GET /api/pos/temp-pdf/:id#1",
+        "guards": "requireAuth > <anonymous>",
+        "auth": "session",
+        "companyScope": "active-company",
+        "roles": "any",
+        "permission": [
+          "mod_pos",
+          "exp_pdf"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "b99813c8375b8bcf2faf6660e7a5a753914d53e7"
+    },
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "a1b51c45bea17cf74271cd4071fc2b6b359d3a02"
+    }
+  ]
+}

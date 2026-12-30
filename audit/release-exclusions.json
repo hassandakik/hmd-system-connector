@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "release": "first",
+  "decision": "excluded",
+  "enabled": false,
+  "reasons": {
+    "approval_record_is_not_voucher_approval": "The ERP records approvals for other requests, but has no step that approves a voucher or rent payment.",
+    "no_distinct_voucher_void": "The ERP deletes or reverses entries. It has no separate void.",
+    "loaded_item_changes_do_not_approve_container": "The ERP approves changes to loaded items, not a container.",
+    "offload_reversal_is_not_container_void": "The ERP can reverse an offload. It has no container void.",
+    "undo_import_is_not_individual_delete": "The ERP can undo a whole import, not delete one transit row.",
+    "due_date_update_cannot_create_statement_entry": "The transporter statement is generated. The ERP only edits its due dates.",
+    "due_date_update_cannot_delete_statement_entry": "The transporter statement is generated. The ERP only edits its due dates.",
+    "payroll_run_creation_is_not_approval": "The ERP creates payroll runs, but has no separate approval step.",
+    "offload_is_not_generic_finalization": "The ERP offloads a container. It has no separate finalization.",
+    "deactivation_is_not_deletion": "The ERP deactivates a product. It does not delete it.",
+    "end_contract_is_not_deletion": "The ERP ends a contract. It does not delete it."
+  },
+  "actions": [
+    {
+      "id": "erp.vouchers.create:approve",
+      "blocker": "approval_record_is_not_voucher_approval"
+    },
+    {
+      "id": "erp.vouchers.create:void",
+      "blocker": "no_distinct_voucher_void"
+    },
+    {
+      "id": "erp.vouchers.optional:approve",
+      "blocker": "approval_record_is_not_voucher_approval"
+    },
+    {
+      "id": "erp.sales.pos-edit:void",
+      "blocker": "no_distinct_voucher_void"
+    },
+    {
+      "id": "erp.containers:approve",
+      "blocker": "loaded_item_changes_do_not_approve_container"
+    },
+    {
+      "id": "erp.containers:void",
+      "blocker": "offload_reversal_is_not_container_void"
+    },
+    {
+      "id": "erp.containers.detail:approve",
+      "blocker": "loaded_item_changes_do_not_approve_container"
+    },
+    {
+      "id": "erp.containers.detail:void",
+      "blocker": "offload_reversal_is_not_container_void"
+    },
+    {
+      "id": "erp.containers.verification:approve",
+      "blocker": "loaded_item_changes_do_not_approve_container"
+    },
+    {
+      "id": "erp.containers.git:delete",
+      "blocker": "undo_import_is_not_individual_delete"
+    },
+    {
+      "id": "erp.daybook:approve",
+      "blocker": "approval_record_is_not_voucher_approval"
+    },
+    {
+      "id": "erp.daybook:void",
+      "blocker": "no_distinct_voucher_void"
+    },
+    {
+      "id": "erp.transporter-statement:create",
+      "blocker": "due_date_update_cannot_create_statement_entry"
+    },
+    {
+      "id": "erp.transporter-statement:delete",
+      "blocker": "due_date_update_cannot_delete_statement_entry"
+    },
+    {
+      "id": "erp.payroll:approve",
+      "blocker": "payroll_run_creation_is_not_approval"
+    },
+    {
+      "id": "factory.containers:finalize",
+      "blocker": "offload_is_not_generic_finalization"
+    },
+    {
+      "id": "factory.containers:void",
+      "blocker": "offload_reversal_is_not_container_void"
+    },
+    {
+      "id": "factory.vouchers.create:approve",
+      "blocker": "approval_record_is_not_voucher_approval"
+    },
+    {
+      "id": "factory.vouchers.create:void",
+      "blocker": "no_distinct_voucher_void"
+    },
+    {
+      "id": "factory.daybook:approve",
+      "blocker": "approval_record_is_not_voucher_approval"
+    },
+    {
+      "id": "retail.products:delete",
+      "blocker": "deactivation_is_not_deletion"
+    },
+    {
+      "id": "properties.rentals:delete",
+      "blocker": "end_contract_is_not_deletion"
+    },
+    {
+      "id": "properties.daybook:approve",
+      "blocker": "approval_record_is_not_voucher_approval"
+    },
+    {
+      "id": "properties.daybook:void",
+      "blocker": "no_distinct_voucher_void"
+    },
+    {
+      "id": "properties.vouchers.create:approve",
+      "blocker": "approval_record_is_not_voucher_approval"
+    },
+    {
+      "id": "properties.vouchers.create:void",
+      "blocker": "no_distinct_voucher_void"
+    }
+  ]
+}

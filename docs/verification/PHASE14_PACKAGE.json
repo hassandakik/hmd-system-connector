@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "version": "0.40.2",
+  "pack": {
+    "files": 78,
+    "compressedBytes": 117395,
+    "unpackedBytes": 624846,
+    "sha1": "43a8cb33c8768f84f1f82f07bd261a90c091754a",
+    "sha256": "4f8ea86ef830bf0951857396c7d8a3d6e44f54824af7efe99f62799f215aa8a9",
+    "sha512": "hB7TYtndsmYGfZKG+bU9jhG5mNEyWudasEDI6X6P/52lK9jHn89SfH81GXswldNysubBX2Xh4/UYhye8X2aWVg=="
+  },
+  "isolatedInstall": {
+    "freshProject": true,
+    "declaredExports": 27,
+    "allExportImports": "passed",
+    "defaultEmpty": "passed",
+    "productionRefusal": "passed"
+  },
+  "failuresFoundAndFixed": [
+    "v0.12.1: dist directory omitted before package files allowlist",
+    "v0.20.0: audit/phase5-read-coverage.json omitted while required by the reads export"
+  ],
+  "chatgpt": {
+    "installed": false,
+    "published": false,
+    "workspaceTierVerified": false
+  },
+  "productionAccessed": false
+}

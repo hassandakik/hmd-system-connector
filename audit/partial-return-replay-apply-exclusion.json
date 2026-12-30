@@ -1,0 +1,14 @@
+{
+  "base": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "enabled": false,
+  "reason": "Private, default-disabled, one-receipt historical amendment with exact reviewed fingerprint and verified Owner/Developer both-company access. Not a connector tool or action; does not grant connector write authority or enable production access.",
+  "ids": [
+    "POST /api/intercompany-container-trading/linked-trades/:tradeId/partial-return-replay-apply#1"
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "8ae845567d6d744da4b606c468b4fd91f4e69b00"
+    }
+  ]
+}

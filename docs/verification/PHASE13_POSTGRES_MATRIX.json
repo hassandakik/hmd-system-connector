@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "connectorRelease": "0.32.0",
+  "status": "bounded native canonical integration matrix verified",
+  "scope": "HMD connector canonical PostgreSQL integration matrix; not whole-repository certification",
+  "testedRevisions": {
+    "connector": {
+      "commit": "a6912899ebdd88b6d02d566c8932c851b1fae7e7",
+      "tree": "fc1a1bb2ab378fe4f05cdd4f92fb55bef76740fe"
+    },
+    "erp": {
+      "commit": "f45abb45cccbb0e780b363c01f34dde99d04513f",
+      "tree": "0328fc699fe539d525c1e70a479f731af404db2a"
+    }
+  },
+  "database": {
+    "engine": "PostgreSQL 18.7",
+    "loopback": true,
+    "disposable": true,
+    "migrationsApplied": 84,
+    "migrationOutputSha256": "2b5c6f6a9f9fb170574931bc564494a73ef1d549a5ad73ea9534e97dcefae0fc",
+    "connectorSecuritySchemaSha256": "505272bf4bc2494c1171c363a2b9d0ad37ae15b2de612df0908f9b4dd6e6f3cf",
+    "productionAccess": false
+  },
+  "execution": {
+    "serial": true,
+    "syntheticFixturesOnly": true,
+    "applicableSuitesPassed": 17,
+    "applicableSuitesFailed": 0,
+    "explicitlySkipped": 1
+  },
+  "scenarios": [
+    { "id": "purchase-import", "status": "passed", "outputSha256": "a8cf62e9637ff59a81cf972cb05e407218539aa7b8683eb69bc2b630a4779da7" },
+    { "id": "linked-purchase-landed-cost", "status": "passed", "outputSha256": "f96a02346c2825bd2f803eed2eeaaa2e9c93525158fb4bafc3275d90ec2b55b6" },
+    { "id": "tracking", "status": "passed", "outputSha256": "4f63340d06eff6221585f180d61e9d9c7bbf0642855d64f10f36e9d7966505b4" },
+    { "id": "inventory-reads", "status": "passed", "outputSha256": "9dbaec157e0553ae455c5fe31bbc37a9d606ba47aa5a87f037c986141ed4e559" },
+    { "id": "stock-transfer", "status": "passed", "outputSha256": "ea9d9b86a7dc3277c2f18ad49415791581e60b827e3efa50167661b5b61c6df1" },
+    { "id": "stock-adjust", "status": "passed", "outputSha256": "a0c44a0fa6dee16d7a329c500f2c9c7efbc8d91dc622866b39a2f1c26da0f49b" },
+    { "id": "adjustment-reverse", "status": "passed", "outputSha256": "a1c106747b3e39a3362b87cf3cf19a897c6358c3880ef9415dd41bbe4e12dfe5" },
+    { "id": "container-offload", "status": "passed", "outputSha256": "a68c7b433b4fd5fbb2861a50a3bbab54235bc88d20f2aced31cf89e48b5aca62" },
+    { "id": "linked-receipt-reversal", "status": "passed", "outputSha256": "b8a0ff4c0a64040aaec2e4cf474bd1d307d24f02a9bbaa2447e3127284c3c7a0" },
+    { "id": "accounting-reads", "status": "passed", "outputSha256": "1b9e4a12421413efccd93a34659d56757582968cc7118deb3b607c04f94178f1" },
+    { "id": "accounting-mutations", "status": "passed", "outputSha256": "f1440c410a873597704a199e5b7b1999fc7e007d00b4eaeeb208e8ba099e17ae" },
+    { "id": "attendance", "status": "passed", "outputSha256": "6b03ae3e4f4161341e03a5a1376d2b05f8abca67d62f3e0cd59ceb2c52b6f9c9" },
+    { "id": "pos-draft", "status": "passed", "outputSha256": "8e1f4971bcf6bfcf64b072f38a4710d4c61cc23f80631ca523a92e9551072a66" },
+    { "id": "retail-stock-count-read", "status": "passed", "outputSha256": "5a4b85ef9cff2d439b87a562dc3be9c337cf107e6785f7510acabc0e178a529e" },
+    { "id": "retail-sale-read", "status": "passed", "outputSha256": "f8431aa85221c3e786fa52fd293442b1b2aa0d314d941c5698093e4058a16c93" },
+    { "id": "financial-report", "status": "passed", "outputSha256": "142703040118d4b32ace0dd4a13df0376452753aa2858772ac802fbe07f03927" },
+    { "id": "automation-store", "status": "passed", "outputSha256": "8affcfae0e4cb141d0a1302582526748e65095fc751e8b4b10ef70ee30ca2425" },
+    {
+      "id": "report-builder-postgresql-16",
+      "status": "skipped",
+      "reason": "PostgreSQL 16 lacks transaction_timeout used by the canonical Report Builder; it is not the reviewed deployment target, which is PostgreSQL 18."
+    }
+  ],
+  "landedCostRegression": {
+    "quantities": ["3.000", "2.000"],
+    "rates": ["80.00", "130.00"],
+    "goods": "500.00",
+    "gitCharges": "15.00",
+    "localCharges": "17.75",
+    "postedAllocations": ["259.65", "273.10"],
+    "inventoryAndVoucherTotal": "532.75",
+    "mutationCheck": "Temporarily weighting charges by goods value produced 255.72 and 277.03 and failed the canonical approval-plan assertion; the production quantity weighting was restored and passed."
+  },
+  "verifiedBoundaries": [
+    "current authorization, role revocation and company/location isolation where applicable",
+    "exact approval for financially sensitive writes",
+    "replay and concurrent one-winner behavior",
+    "forced transactional rollback and retry",
+    "inventory, GIT, voucher and report/XLSX totals",
+    "POS draft non-posting and durable automation revocation",
+    "complete bounded Retail stock-count parity, named permission/membership revocation and read-only state",
+    "exact minimized Retail sale/refund parity, POS and cost permission revocation and read-only state"
+  ],
+  "notCovered": [
+    "whole ERP backend/frontend, browser, mobile, performance, load or specialist security certification",
+    "unbound Phase 2-10 operations, stock-count mutation/history/export, Retail sale mutation/search/export and broader currency/workflow parity",
+    "compatible MCP-client installation or ChatGPT workspace identity qualification",
+    "production installation, migration, deployment, data or external delivery"
+  ]
+}

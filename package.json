@@ -1,9 +1,23 @@
 {
   "name": "hmd-system-connector",
-  "version": "0.4.9",
+  "version": "0.40.2",
   "private": true,
+  "files": [
+    "dist",
+    "audit/phase5-read-coverage.json",
+    "src/**/*.mjs",
+    "src/**/*.d.mts",
+    "schema/*.sql",
+    "README.md",
+    "VERSION",
+    "audit/isolated-operation-policy.json",
+    "scripts/isolated-jobs.mjs",
+    "scripts/report-worker.mjs",
+    "scripts/report-worker.d.mts",
+    "scripts/scheduled-report.mjs"
+  ],
   "type": "module",
-  "description": "HMD AI connector isolated security and MCP transport foundation",
+  "description": "HMD AI connector isolated business workflow foundations through Phase 11",
   "engines": {
     "node": "^22.0.0 || ^24.0.0"
   },
@@ -12,6 +26,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./security/operations": "./src/security/operations.mjs",
+    "./mcp/registry": "./src/mcp/registry.mjs",
     "./security": {
       "types": "./src/security/index.d.mts",
       "import": "./src/security/index.mjs"
@@ -59,6 +75,54 @@
     "./mcp/erp-host": {
       "types": "./src/mcp/erp-host.d.mts",
       "import": "./src/mcp/erp-host.mjs"
+    },
+    "./reads": {
+      "types": "./src/reads/index.d.mts",
+      "import": "./src/reads/index.mjs"
+    },
+    "./purchasing": {
+      "types": "./src/purchasing/index.d.mts",
+      "import": "./src/purchasing/index.mjs"
+    },
+    "./inventory": {
+      "types": "./src/inventory/index.d.mts",
+      "import": "./src/inventory/index.mjs"
+    },
+    "./accounting": {
+      "types": "./src/accounting/index.d.mts",
+      "import": "./src/accounting/index.mjs"
+    },
+    "./factory": {
+      "types": "./src/factory/index.d.mts",
+      "import": "./src/factory/index.mjs"
+    },
+    "./remaining": {
+      "types": "./src/remaining/index.d.mts",
+      "import": "./src/remaining/index.mjs"
+    },
+    "./reports": {
+      "types": "./src/reports/index.d.mts",
+      "import": "./src/reports/index.mjs"
+    },
+    "./automation": {
+      "types": "./src/automation/index.d.mts",
+      "import": "./src/automation/index.mjs"
+    },
+    "./automation/postgres": {
+      "types": "./src/automation/postgres-store.d.mts",
+      "import": "./src/automation/postgres-store.mjs"
+    },
+    "./automation/postgres-schema": {
+      "types": "./src/automation/postgres-schema.d.mts",
+      "import": "./src/automation/postgres-schema.mjs"
+    },
+    "./automation/schedule": {
+      "types": "./src/automation/schedule.d.mts",
+      "import": "./src/automation/schedule.mjs"
+    },
+    "./automation/worker": {
+      "types": "./scripts/report-worker.d.mts",
+      "import": "./scripts/report-worker.mjs"
     }
   },
   "scripts": {
@@ -69,9 +133,33 @@
     "audit:erp": "node scripts/audit-erp.mjs",
     "audit:source-map": "node scripts/audit-source-map.mjs",
     "test:security": "node --test tests/security.test.mjs",
-    "test:mcp": "node --test tests/mcp.test.mjs tests/mcp-native-boundary.test.mjs"
+    "test:mcp": "node --test tests/mcp.test.mjs tests/mcp-native-boundary.test.mjs",
+    "test:reads": "node --test tests/reads.test.mjs",
+    "test:purchasing": "node --test tests/purchasing.test.mjs",
+    "test:inventory": "node --test tests/inventory.test.mjs",
+    "test:accounting": "node --test tests/accounting.test.mjs",
+    "test:factory": "node --test tests/factory.test.mjs",
+    "test:remaining": "node --test tests/remaining.test.mjs",
+    "test:reports": "node --test tests/reports.test.mjs",
+    "test:automation": "node --test tests/automation.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"
-  }
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hassandakik/hmd-system-connector.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/hassandakik/hmd-system-connector/issues"
+  },
+  "homepage": "https://github.com/hassandakik/hmd-system-connector#readme"
 }

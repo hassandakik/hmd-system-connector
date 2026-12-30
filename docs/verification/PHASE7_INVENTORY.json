@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "connectorBase": "1ca0f7fa3800344082763fd88214e442af4ca885",
+  "erpCommit": "b61f5c4d07a50a87f3a2e1db92c668e1a84d1524",
+  "environment": "Native Node synthetic execution of the connector operation service with a transactional memory store; real ERP evidence is recorded separately in PHASE7_POSTGRES.json, PHASE7_LINKED_RECEIPT_POSTGRES.json and PHASE7_LINKED_REVERSAL_POSTGRES.json",
+  "focusedCases": [
+    {
+      "name": "empty configuration has no tools; full isolated catalog has 22 conditional tools",
+      "status": "passed"
+    },
+    {
+      "name": "reject production, stale ERP pin, duplicate and unknown binding",
+      "status": "passed"
+    },
+    {
+      "name": "reads are scoped and preserve canonical field projection",
+      "status": "passed"
+    },
+    {
+      "name": "wrong company, foreign record and missing permissions deny reads",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary tracking edit needs no approval, validates exact patch, and replays",
+      "status": "passed"
+    },
+    {
+      "name": "tracking forbids status/offload/fee injection, invalid dates and empty patch",
+      "status": "passed"
+    },
+    {
+      "name": "tracking status mutation and stale revision roll back",
+      "status": "passed"
+    },
+    {
+      "name": "transfer rejects same location, duplicate items, negative/over-precision quantities and overrides",
+      "status": "passed"
+    },
+    {
+      "name": "transfer checks quantity conservation, value conservation and stock shortage",
+      "status": "passed"
+    },
+    {
+      "name": "adjustment rejects valuation override, wrong item, quantity or direction",
+      "status": "passed"
+    },
+    {
+      "name": "offload validates charges, account presence, location, USD and no replacement",
+      "status": "passed"
+    },
+    {
+      "name": "journal must balance; nonzero inventory value must have financial evidence",
+      "status": "passed"
+    },
+    {
+      "name": "reversals require exact original movement quantity, value and voucher identity",
+      "status": "passed"
+    },
+    {
+      "name": "blocked dependent movements return no approval reference; previews post nothing",
+      "status": "passed"
+    },
+    {
+      "name": "all six sensitive operations require approval and post exact plan",
+      "status": "passed"
+    },
+    {
+      "name": "forged or modified preview and cross-operation substitution denied",
+      "status": "passed"
+    },
+    {
+      "name": "changed state, permissions, actor identity and expiry deny approval or posting",
+      "status": "passed"
+    },
+    {
+      "name": "canonical projection refuses incomplete or augmented exact preview",
+      "status": "passed"
+    },
+    {
+      "name": "approved transaction rollback, retry and duplicate natural-key rejection",
+      "status": "passed"
+    },
+    {
+      "name": "approver permission revocation and missing action permission deny posting",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt binds one exact canonical plan to actor approval and idempotency",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt refuses altered plan, actor substitution and mismatched request key",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt binds exact local offload charges, paid-from accounts and capitalized allocation",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt reversal binds exact stock images plus preserved and compensating voucher evidence",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt reversal refuses altered effects, actor substitution and mismatched request key",
+      "status": "passed"
+    },
+    {
+      "name": "linked receipt reversal fails closed for local charges and unbalanced voucher evidence",
+      "status": "passed"
+    },
+    {
+      "name": "phase 7 registers reversal only with its dedicated reviewed services",
+      "status": "passed"
+    }
+  ],
+  "passed": 27,
+  "failed": 0,
+  "productionEnabled": false,
+  "operationalToolCount": 0,
+  "pending": [
+    "broader ERP repository CI and deferred Phase 13 qualification",
+    "canonical HMD identity, permissions, record/field projections, per-binding source review",
+    "broader role/Permissions V2 equivalence and specialized workflow parity",
+    "live provider refresh, Excel-linked or charged permanent reversal, suspend/replacement/shortage and factory/SP/retail workflows, negative inventory and multi-source transfers",
+    "durable uncertain-commit reconciliation, external outbox delivery and broader natural-key recovery",
+    "all previous phase blockers"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "connectorBase": "f6671ed523859079554e279afca1211846128183",
+  "erpCommit": "f97c2af3fff76080f9b1eaefb549faa21662d926",
+  "environment": "V8 synthetic execution of staged pure modules, real MCP and security operation registries and connector operation service with transactional memory store; not native Node or real ERP",
+  "focusedCases": [
+    {
+      "name": "empty config, 25 contracts, 45 MCP definitions and real security registry risk checks",
+      "status": "passed"
+    },
+    {
+      "name": "production, stale pin, unknown/duplicate binding and missing count evidence port denied",
+      "status": "passed"
+    },
+    {
+      "name": "all eleven read contracts scoped and nonmutating",
+      "status": "passed"
+    },
+    {
+      "name": "cross-company, wrong target, missing permission, altered projection and unexpected fields denied",
+      "status": "passed"
+    },
+    {
+      "name": "sales history preserves original/refunded totals, quantity and cost bounds",
+      "status": "passed"
+    },
+    {
+      "name": "rent balances exclude scheduled payments; posted payments require voucher evidence",
+      "status": "passed"
+    },
+    {
+      "name": "employee and user reads reject sensitive data and unknown security permission",
+      "status": "passed"
+    },
+    {
+      "name": "draft exact line arithmetic, no stock/ledger side effects and ownership",
+      "status": "passed"
+    },
+    {
+      "name": "all four ordinary writes commit without extra approval, exact replay does not repost",
+      "status": "passed"
+    },
+    {
+      "name": "rental notes and employee department do not accept financial, credential or role edits",
+      "status": "passed"
+    },
+    {
+      "name": "POS sale denies duplicate items, negative quantity, currency, client prices and overrides",
+      "status": "passed"
+    },
+    {
+      "name": "both sale paths conserve stock and exact canonical price, tender, ledger and COGS",
+      "status": "passed"
+    },
+    {
+      "name": "return bounded by original sale, proportional cumulative cents and original tender",
+      "status": "passed"
+    },
+    {
+      "name": "partial return cumulative rounding assigns the exact final cent",
+      "status": "passed"
+    },
+    {
+      "name": "physical count evidence port required; exact live revision and valuation",
+      "status": "passed"
+    },
+    {
+      "name": "rental receipt cannot overpay, schedule, cross-link or change account/period",
+      "status": "passed"
+    },
+    {
+      "name": "rental reversal requires single local posted payment, exact original voucher and paid delta",
+      "status": "passed"
+    },
+    {
+      "name": "party retirement is owned, zero balance, no dependencies and no hard delete",
+      "status": "passed"
+    },
+    {
+      "name": "permission revoke is exact subset only, no self/protected admin, epoch and sessions invalidated",
+      "status": "passed"
+    },
+    {
+      "name": "blocked preview does not issue approval reference and ten sensitive previews do not write",
+      "status": "passed"
+    },
+    {
+      "name": "all ten sensitive operations require independent approval and exact posting",
+      "status": "passed"
+    },
+    {
+      "name": "forged preview, modified plan, cross-operation and changed identity denied",
+      "status": "passed"
+    },
+    {
+      "name": "changed canonical plan, permission, approval, period or expired preview denies execution",
+      "status": "passed"
+    },
+    {
+      "name": "post read-back mismatch and failure roll back both financial and ordinary writes",
+      "status": "passed"
+    },
+    {
+      "name": "idempotent replay and duplicate natural identity prevent repeat payment",
+      "status": "passed"
+    },
+    {
+      "name": "entire sensitive preview must be authorized",
+      "status": "passed"
+    }
+  ],
+  "passed": 26,
+  "failed": 0,
+  "productionEnabled": false,
+  "operationalToolCount": 0,
+  "pending": [
+    "native Node focused suite, TypeScript and Phase 13 comprehensive CI",
+    "canonical HMD identity, company/location, named security, payroll and field permissions",
+    "actual caller-transaction ERP POS, retail sales/returns/drafts/counts, properties receipts/reversal and master data adapters",
+    "real physical count evidence, immutable pricing, tender/refund, stock valuation, period and actual ledger parity",
+    "real admin security audit and immediate epoch/session invalidation, transaction ownership and protected-member policy",
+    "real DB concurrency, rollback and durable receipts/source identities",
+    "unsupported promotions/tax/FX/credit/sack custody, general rental workflows, payroll and permission grant/role lifecycle, other uncovered operations and earlier phase blockers"
+  ],
+  "initialRun": {
+    "passed": 25,
+    "failed": 1,
+    "failure": "shared draft fixture mutation leaked into subsequent ordinary-write test; clone fixture effects before mutation"
+  }
+}

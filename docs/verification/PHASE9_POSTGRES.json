@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "connectorVersion": "0.15.0",
+  "connectorCommitUnderTest": "working-tree-after-4b06491",
+  "erpCommitUnderTest": "working-tree-after-bbe19fddd",
+  "staticAuditCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "database": {
+    "engine": "PostgreSQL 18",
+    "scope": "disposable loopback container with synthetic fixtures",
+    "migrationsApplied": {
+      "first": "0001_baseline_schema",
+      "last": "0084_transport_history",
+      "count": 84
+    },
+    "productionAccessed": false
+  },
+  "verified": {
+    "canonicalFactoryBindings": ["attendance_read", "attendance_set"],
+    "databaseCases": { "passed": 1, "failed": 0 },
+    "erpTypecheck": "passed"
+  },
+  "publicEntryPointEvidence": [
+    "The MCP registry called the ERP-owned canonical attendance sheet and caller-owned batch service.",
+    "The synthetic row changed from missing/Absent to Present and then Late, with exact persisted read-back and one business audit per committed change.",
+    "A foreign company, current role revocation, stale revision and altered idempotent replay were denied.",
+    "A forced connector security-audit failure after the business write rolled back the attendance row and ERP audit; retry then committed once and replay returned the same receipt."
+  ],
+  "limits": [
+    "Only current active Admin/Developer membership is accepted until canonical V2/legacy Factory permission equivalence is reviewed.",
+    "Historical and future attendance, Admin-password step-up and bulk attendance are not exposed.",
+    "The other fifteen Phase 9 contracts and real concurrent attendance-write qualification remain incomplete.",
+    "No production endpoint, credentials, migration, deployment or external delivery was accessed or enabled."
+  ]
+}

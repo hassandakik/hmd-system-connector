@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "connectorBase": "95f5d3d2abb6a102223550d0a3fff52102032655",
+  "erpContractReviewCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "erpRuntimeCommit": "9b6c7bd3dc29361c93e786cbb6445ac254616906",
+  "environment": "native Node package cases plus public MCP registry execution on a dedicated disposable localhost PostgreSQL database after 84 ERP migrations and the connector security schema; synthetic fixtures only; serial database execution",
+  "focusedCases": [
+    {
+      "name": "exact decimal totals, discount and leading-zero barcode",
+      "status": "passed"
+    },
+    {
+      "name": "CSV quoted commas, escaped quote, CRLF and BOM",
+      "status": "passed"
+    },
+    {
+      "name": "CSV malformed quote, multiline cell and oversize columns",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate barcodes, bad amounts, zero/negative quantities and foreign scope",
+      "status": "passed"
+    },
+    {
+      "name": "duplicate headers, excessive rows and control characters",
+      "status": "passed"
+    },
+    {
+      "name": "separate charge rows and mixed/duplicate charge rejection",
+      "status": "passed"
+    },
+    {
+      "name": "isolated host only, pinned revision and required adapter",
+      "status": "passed"
+    },
+    {
+      "name": "three MCP tools, distinct preview and sensitive import",
+      "status": "passed"
+    },
+    {
+      "name": "preview only and unresolved item diagnostics",
+      "status": "passed"
+    },
+    {
+      "name": "explicit import authorization and company membership required",
+      "status": "passed"
+    },
+    {
+      "name": "invalid allocation, incomplete mapping and unbalanced canonical journal denied",
+      "status": "passed"
+    },
+    {
+      "name": "canonical projection cannot return incomplete approval data",
+      "status": "passed"
+    },
+    {
+      "name": "invalid date, unsupported currency and Factory dispatch rejected",
+      "status": "passed"
+    },
+    {
+      "name": "forged preview, modified exact plan and unauthorized execute denied",
+      "status": "passed"
+    },
+    {
+      "name": "approved post, identical retry, duplicate natural key and rollback",
+      "status": "passed"
+    },
+    {
+      "name": "changed source digest, canonical revision and permissions deny posting",
+      "status": "passed"
+    },
+    {
+      "name": "preview expiry and changed canonical field permissions deny approval",
+      "status": "passed"
+    },
+    {
+      "name": "preview cannot transfer to a different OAuth family, actor or enrollment epoch",
+      "status": "passed"
+    },
+    {
+      "name": "linked Properties purchase is a distinct approval-bound operation with one destination order",
+      "status": "passed"
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "databaseCases": [
+    {
+      "name": "formula and extra/hidden sheet rejection before planning",
+      "status": "passed"
+    },
+    {
+      "name": "approved canonical ordinary USD purchase with permission/company scope, supplier liability, GIT, audit, replay, concurrency and forced rollback",
+      "status": "passed"
+    }
+  ],
+  "databasePassed": 2,
+  "databaseFailed": 0,
+  "databaseSkipped": 0,
+  "databaseCommand": "npx vitest run tests/hmd-connector-purchase-import.database.test.ts --no-file-parallelism --maxWorkers=1",
+  "productionEnabled": false,
+  "operationalToolCount": 0,
+  "pending": [
+    "comprehensive repository CI beyond the focused connector, application typecheck and test-type ratchet",
+    "additional malformed XLSX/XML variants beyond bounded archive, formula, hyperlink, active/external content and sheet-count controls",
+    "multi-PO allocation and broader purchasing calculation parity for ordinary single-company imports",
+    "ZMW and other currencies, linked corrections/offload/replacement, Factory dispatch and implicit catalog mapping",
+    "Phase 5 actual read bindings and other prior deferred verification"
+  ]
+}

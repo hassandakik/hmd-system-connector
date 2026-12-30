@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "productionEnabled": false,
+  "enabledOperations": 0,
+  "operationContracts": 12,
+  "conditionalToolDefinitions": 28,
+  "operations": [
+    {
+      "key": "tracking_read",
+      "resource": "erp.containers",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/containers/:id#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified for one company-owned stored container through the public connector entry point on disposable migrated PostgreSQL; provider refresh is not invoked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "stock_read",
+      "resource": "erp.inventory",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/inventory#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/inventory#2",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified company/item/location-scoped current stock through the public connector entry point with active membership, explicit mod_inventory permission, optional value projection and immediate revocation denial.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "offload_charges_read",
+      "resource": "erp.containers",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/containers/:id/offload-charges#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified one current ordinary stored USD offload record with company/container/location scope, explicit mod_inventory permission and immediate revocation denial.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "tracking_update",
+      "resource": "erp.containers",
+      "action": "edit",
+      "risk": "write",
+      "candidates": [
+        {
+          "id": "PATCH /api/containers/:id/tracking#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified narrow company-owned metadata edit with full tracking/lifecycle revision, row lock, preserved status/fees, audit, rollback and replay prevention. Broader permission equivalence remains pending.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "stock_transfer",
+      "resource": "erp.stock_transfers",
+      "action": "create",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/stock-transfers#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified conservative same-company nonnegative ordinary transfer through createStockTransferTx with exact approval, locked recomputation, durable identity, audit, rollback and read-back. Broader permission and workflow parity remains pending.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "stock_adjust",
+      "resource": "erp.stock_items",
+      "action": "edit",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/inventory/quick-adjust#1",
+          "permissions": [
+            "mod_inventory",
+            "act_adjust_stock"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified conservative same-day ordinary-company adjustment through the canonical planner and applyQuickAdjustmentCoreTx with exact approval, current actor/company/role recheck, locked costing recomputation, no negative stock, balanced perpetual journal, audit, rollback, read-back, concurrent one-winner execution and replay prevention. Broader permission, periodic/missing-account, LAN/offline and correction workflows remain pending.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "container_offload",
+      "resource": "erp.containers",
+      "action": "finalize",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/containers/:id/offload#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "POST /api/containers/:id/offload#2",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified conservative first same-day ordinary USD receipt with explicit duties, transport, office, transfer and additional charges through executeContainerOffloadLifecycleTx. Approval binds exact landed stock value, split stock-in entries and every balanced charge voucher; all accounts must pre-exist, remain active and stay company-scoped. Locked recomputation, account revocation, rollback, audit, concurrency, replay prevention and exact read-back passed. Pre-existing container charges, replacement/correction and special workflows remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "offload_reverse",
+      "resource": "erp.containers",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/containers/:id/reverse-offload#1",
+          "permissions": [
+            "mod_inventory"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified exact same-day charged reversal through a complete caller-owned lifecycle covering downstream guards, persisted value_moved, charge-total parity, stock reversal, exact stock-in and charge-voucher retirement, container state, perpetual-ledger sync, audit and read-back. Legacy-estimated, linked and specialized workflows remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "transfer_reverse",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "DELETE /api/vouchers/:id#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#3",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#4",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#5",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#6",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified conservative same-day exact-value reversal through the caller-owned transfer deletion service with approval, dependency checks, audit, rollback and read-back. Linked, optional, legacy-estimated and dependent shapes remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "adjustment_reverse",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "DELETE /api/vouchers/:id#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#3",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#4",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#5",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "DELETE /api/vouchers/:id#6",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified conservative same-day exact-value reversal of nonoptional/unmigrated ordinary stock-adjustment vouchers through deleteStockAdjustmentVoucher with exact persisted value, current stock/dependency checks, original Inventory ledger evidence, retirement and residual-journal planning, current role recheck, rollback, audit, read-back and replay prevention. Legacy estimated, duplicate-item, supplier-partner and dependent shapes remain blocked. Not quick-adjust reversal.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "linked_receipt",
+      "resource": "erp.linked_receipts",
+      "action": "finalize",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/intercompany-container-trading/lifecycle/:tradeId/receive#receipt",
+          "permissions": [
+            "current privileged membership in both companies"
+          ],
+          "companyScope": "verified Properties/ERP pair",
+          "guardComparison": "bounded dedicated contract"
+        }
+      ],
+      "notes": "Verified first pristine Excel-linked USD/GIT destination receipt with exact purchase identities, stock allocation, Inventory/GIT journal and optional approved local-charge Payment vouchers. Shortage and broader lifecycle variants remain blocked.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    },
+    {
+      "key": "linked_receipt_reversal",
+      "resource": "erp.linked_receipts",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/intercompany-container-trading/lifecycle/:tradeId/receive#reverse",
+          "permissions": [
+            "current privileged membership in both companies",
+            "committed historical lifecycle authority"
+          ],
+          "companyScope": "verified Properties/ERP pair; correction executes as receiving ERP",
+          "guardComparison": "bounded dedicated contract"
+        }
+      ],
+      "notes": "Verified permanent reversal of one pristine uncharged committed historical direct-GIT receipt through planLinkedReceiptInverse and correctLinkedReceiptTx. Approval binds original stock images and preserved/opposite voucher evidence; charged, Excel-linked, downstream-used and lifecycle-corrected receipts fail closed.",
+      "status": "verified_canonical_binding_isolated_postgresql",
+      "enabled": false
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "server/routes/containers/containerTrackingRoutes.ts",
+      "blobSha": "14d607d3f95fbc36deef2d7f4db9a1e3feb22b65",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/registerContainerEtaRoutes.ts",
+      "blobSha": "9da87e72ab46bc88f1bc150aaeaa7cdaf415c703",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/offload/charges.ts",
+      "blobSha": "2cd3d2e9bc9c57f41cd8f8bffac23c0138ae6474",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQueryService.ts",
+      "blobSha": "670cd2f60716b4202c9320c8d34a8d003960d9e5",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQuickAdjustRoutes.ts",
+      "blobSha": "f7878c4dcc1bade08991bfaa6dcbde8c9f0f3813",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQuickAdjustService.ts",
+      "blobSha": "7b06952ba66d121be338536abf86d91e714d9b4a",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/inventory/inventoryQuickAdjustCore.ts",
+      "blobSha": "b94acfe9ecef16e4fed4dde7871a90e0b66ea358",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/centralContainerOffloadRoute.ts",
+      "blobSha": "bcec326283f9beb480b96204c34a1b12fcfa03cf",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/containers/offload-lifecycle/execute.ts",
+      "blobSha": "3d85dc2c0088b664af2a8fe27ea26d68b9e06496",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/containers/offload-lifecycle/types.ts",
+      "blobSha": "0911ad09bb07793e1e5528521808c0112f069766",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/containers/offload-lifecycle/reverse.ts",
+      "blobSha": "8f2ea8a7baea88aabeb7d00346f9d6e391c6a3be",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/offload/recalc.ts",
+      "blobSha": "384bd0d25e0d551a46256238c235d6a98fc995a0",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/fiscal-transfers/executeStockTransferCreate.ts",
+      "blobSha": "0b417cbed50a37672a1ef06f60ca00cae0363cf8",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/inventory/createStockTransfer.ts",
+      "blobSha": "3477a107b67e582baebb37db0f1937569b0626e9",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/stock-transfer-lifecycle/stockTransferLifecycle.ts",
+      "blobSha": "f6fb4cc9ec3934438935a6c651c7248cdb8c8fc6",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/vouchers/stockTransferLifecycleRoutes.ts",
+      "blobSha": "57b36aa6c3735b788bd73f94e2420378e3a189ba",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/stock-transfer-deletion/stockTransferDeletion.ts",
+      "blobSha": "b55a9b46c189f9852620efe195105f85358a3bb4",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/vouchers/exactStockAdjustmentLifecycleRoute.ts",
+      "blobSha": "8e4499806517202acb03154505cf2b9165b70fad",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/stockAdjustmentDeletion.ts",
+      "blobSha": "077f4646fb687a90716da8520e116b213998228e",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/containers/containerFreightWriteRoutes.ts",
+      "blobSha": "5ce4841c3a04de0e0ba38cb12e539a770ed30375",
+      "status": "source_inspected_not_canonical_binding_verified"
+    }
+  ],
+  "excluded": [
+    "live provider ETA refresh and bulk tracking import",
+    "fee/agent/status/offload-date patch",
+    "linked company writes other than the bounded first Excel-linked destination receipt, its optional exact local charges and pristine uncharged historical direct-GIT reversal",
+    "Factory, Supplier Partner, Properties and retail special workflows",
+    "negative stock and nonconserved transfer residuals",
+    "multi-source transfer, POS recipient, delegated approval and offline replay",
+    "Excel-linked or charged permanent reversal, offload replacement/recalculation, broader costing correction and foreign currency",
+    "quick-adjust reversal, repair and direct voucher deletion",
+    "durable approval preview and expired receipt reconciliation"
+  ]
+}

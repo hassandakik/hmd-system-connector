@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "inventoryStatus": "static_baseline_review_required",
-  "erpCommit": "c3075cd073182cd25f30f5bada7c5667e4dc8aad",
+  "erpCommit": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
   "enabledOperations": 0,
   "summary": {
     "registeredRoutes": 2637,
@@ -214,5 +214,58 @@
     "frontend-permission-audit-findings",
     "permission-mode-and-field-scope-verification",
     "erp-side-gate-pr-not-merged"
-  ]
+  ],
+  "phase5": {
+    "status": "scoped_read_layer_implemented_canonical_bindings_pending",
+    "auditFile": "audit/phase5-read-coverage.json",
+    "candidatePageReadActions": 142,
+    "viewActions": 94,
+    "exportActions": 48,
+    "enabledOperations": 0,
+    "verifiedCanonicalReadOperations": 0
+  },
+  "phase6": {
+    "status": "isolated_purchase_import_foundation_implemented_canonical_adapters_pending",
+    "auditFile": "audit/phase6-purchasing.json",
+    "scope": "ordinary single-company USD import",
+    "conditionalToolDefinitions": 3,
+    "enabledOperations": 0,
+    "verifiedCanonicalPurchaseOperations": 0
+  },
+  "phase7": {
+    "status": "bounded_canonical_inventory_and_linked_receipt_bindings_verified",
+    "auditFile": "audit/phase7-inventory.json",
+    "operationContracts": 11,
+    "conditionalToolDefinitions": 25,
+    "enabledOperations": 0,
+    "verifiedCanonicalInventoryOperations": 11
+  },
+  "phase8": {
+    "status": "isolated_accounting_foundation_implemented_canonical_adapters_pending",
+    "auditFile": "audit/phase8-accounting.json",
+    "operationContracts": 11,
+    "conditionalToolDefinitions": 23,
+    "enabledOperations": 0,
+    "verifiedCanonicalAccountingOperations": 0
+  },
+  "phase9": {
+    "status": "isolated_factory_foundation_implemented_canonical_adapters_pending",
+    "auditFile": "audit/phase9-factory.json",
+    "operationContracts": 17,
+    "conditionalToolDefinitions": 31,
+    "enabledOperations": 0,
+    "verifiedCanonicalFactoryOperations": 2
+  },
+  "phase10": {
+    "status": "isolated_remaining_modules_foundation_implemented_canonical_adapters_pending",
+    "auditFile": "audit/phase10-remaining.json",
+    "pageDispositionFile": "audit/phase10-page-disposition.json",
+    "operationContracts": 25,
+    "conditionalToolDefinitions": 45,
+    "auditedPages": 94,
+    "auditedPageActions": 340,
+    "enabledOperations": 0,
+    "verifiedCanonicalRemainingOperations": 0,
+    "verifiedPageActions": 0
+  }
 }

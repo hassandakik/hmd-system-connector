@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 1,
+  "erpCommit": "b22b2d1ce2e434656546a8f80a3966c745b8d647",
+  "staticAuditCompatibilityCommit": "5a48dff5533d58a62ae341d3f5b3c86d89ba3191",
+  "runtimeEvidenceCommit": "fd9c4e302f1ec0ef20432ae887dbeee7904d4162",
+  "reviewedSourceCompatibility": {
+    "unchanged": 13,
+    "changed": 2,
+    "missing": 0
+  },
+  "productionEnabled": false,
+  "enabledOperations": 0,
+  "verifiedIsolatedBindings": 11,
+  "operationContracts": 11,
+  "conditionalToolDefinitions": 23,
+  "operations": [
+    {
+      "key": "statement",
+      "resource": "erp.accounts",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/accounts/ledger/:id/transactions#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/ledger/:id/transactions#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/bank/:id/transactions#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/bank/:id/transactions#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/customer/:id/transactions#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/customer/:id/transactions#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/supplier/:id/transactions#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/supplier/:id/transactions#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/supplier/:id/transactions#3",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/accounts/:type/:id/pre-period-balance#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding uses the authoritative posted balance engine and shared party-attribution rules, deterministic entry ordering, exact offset-page opening, one-row hasMore proof and target-specific current financial-field permission.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "trial_balance",
+      "resource": "erp.accounts",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/accounting/trial-balance#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding delegates to buildTrialBalance, preserves actual imbalance and denies null/unassigned or over-200-row reports. Complete disclosure conservatively requires all four financial-field permissions.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "voucher_read",
+      "resource": "erp.vouchers",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/vouchers/:id#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/vouchers/:id#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/vouchers/:id/entries#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/vouchers/:id/view-entries#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding reads only live ordinary ERP USD Journal/Payment/Receipt evidence, applies canonical target priority, requires exact two-sided balance and conservatively requires all four financial-field permissions.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "fx_rate_read",
+      "resource": "erp.accounts",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/accounts/multi-currency/rates-as-of#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/exchange-rates/latest#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "GET /api/exchange-rates#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding delegates to the recorded-rate store for the latest positive exact USD pair not after as-of; no market, future, cross-pair inversion or guessed rate.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "reconciliation_read",
+      "resource": "erp.accounts",
+      "action": "view",
+      "risk": "read",
+      "candidates": [
+        {
+          "id": "GET /api/accounting/cash-bank/statements/:id#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding delegates to cashBankStatementDetailTx, requires exact cent-scale unmatched or live matched evidence and current bank-balance permission, and fails closed on stale or mismatched currency/amount state.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "journal_post",
+      "resource": "erp.vouchers",
+      "action": "create",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/vouchers/journal#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "POST /api/vouchers/journal#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding uses buildManualJournalPostingRequest, canonical ownership validation and postBalancedVoucherTx in the caller transaction. Exact accounts, cents, dates, source identity and balanced effect are approval-bound and read back; optional/linked/stock and specialized template posting remain blocked.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "receipt_post",
+      "resource": "erp.vouchers",
+      "action": "create",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/vouchers/payment-receipt#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "POST /api/vouchers/payment-receipt#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "POST /api/vouchers/payment-receipt#3",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding uses buildPaymentReceiptPostingRequest and postBalancedVoucherTx for one ordinary local USD active single-counterparty receipt. Exact cash/counterpart direction, ownership, date and source identity are approval-bound and read back; fees, splits, factory and linked effects remain blocked.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "payment_post",
+      "resource": "erp.vouchers",
+      "action": "create",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/vouchers/payment-receipt#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "POST /api/vouchers/payment-receipt#2",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        },
+        {
+          "id": "POST /api/vouchers/payment-receipt#3",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding uses the same canonical builder and posting engine with payment direction, exact cash/bank/counterparty ownership, open date, durable source identity, audit and independent voucher read-back.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "voucher_reverse",
+      "resource": "erp.vouchers",
+      "action": "reverse",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/vouchers/:voucherId/exact-reversal#1",
+          "permissions": [
+            "mod_accounting"
+          ],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding applies current system-writer role and all canonical exact-reversal guards, then uses reverseVoucherExactlyTx append-only. It reads back the reversal and unchanged original; stock/correction/linked/dependent and reversal-chain operations remain blocked.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "reconciliation_match",
+      "resource": "erp.accounts",
+      "action": "edit",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/accounting/cash-bank/matches#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding uses matchCashBankLineTx with current accounting/financial permissions, exact live entry, signed amount/currency, expected revision and open business date. Independent reconciliation read-back and ledger digest prove metadata-only effect.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    },
+    {
+      "key": "reconciliation_void",
+      "resource": "erp.accounts",
+      "action": "edit",
+      "risk": "sensitive",
+      "candidates": [
+        {
+          "id": "POST /api/accounting/cash-bank/matches/:id/void#1",
+          "permissions": [],
+          "companyScope": "active-company",
+          "guardComparison": "match"
+        }
+      ],
+      "notes": "Verified isolated binding uses voidCashBankMatchTx for the exact active approved match with current role, open date, read-back of the voided row and unchanged ledger digest. Split, tolerance and adjusting-journal cases remain blocked.",
+      "status": "verified_isolated_binding",
+      "enabled": false
+    }
+  ],
+  "sourceReview": [
+    {
+      "path": "server/services/accounting/manualJournalPosting.ts",
+      "blobSha": "2b83d2a4127b2d0d974222d98ae9cc12fa790997",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/payment-receipt-voucher-posting/paymentReceiptVoucherPosting.ts",
+      "blobSha": "18a8e178bdfce671a1af4b92df20e574858650de",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/vouchers/voucherExactReversalRoute.ts",
+      "blobSha": "e08a772ad29b3269c002582b49c8d1ebd00355ca",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/voucherReversal.ts",
+      "blobSha": "03e9d8d73a875158992a37bc714d2d27d0bddbb2",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/cash-bank-reconciliation/cashBankReconciliationService.ts",
+      "blobSha": "9fca7e8cc765b235369152d3befc6e49e3429160",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/cash-bank-reconciliation/cashBankReconciliationServiceMatchCashBankLineTx.ts",
+      "blobSha": "c884b6238b9953914182b76df2249c6c86a4b7d2",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/recordedExchangeRateQuery.ts",
+      "blobSha": "8ff81aa665a46288b0484013e20eecf3e7011077",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/accounts/accountStatementRoutes.ts",
+      "blobSha": "94ba7598648427fb1e15744156ea1f832a75e797",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/accounts/accountStatementRoutesStep.ts",
+      "blobSha": "ba2ecdeb3c5fd2495b0484a65e4f486b848f96ac",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/closedPeriodGuard.ts",
+      "blobSha": "d2bfdd114a679868aa875c515db42f901c108394",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/erp-voucher-posting/erpVoucherPosting.ts",
+      "blobSha": "52fe89c30a8609f67a6c5240526aa5c7ba03eb74",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/routes/vouchers/centralJournalCreateRoute.ts",
+      "blobSha": "abe11fe1f2e88b39ea7987174a7ab47810f47cfb",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/balances/ledgerBalanceEngine.ts",
+      "blobSha": "6f02b8a4144106285724801f0d18831f6c3cc6e1",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/integrity/trialBalance.ts",
+      "blobSha": "5608efec4da84dcf26442fcbb5d856d9927c4ec9",
+      "status": "source_inspected_not_canonical_binding_verified"
+    },
+    {
+      "path": "server/services/accounting/exchange-rate-writes/saveCompanyExchangeRate.ts",
+      "blobSha": "993a8c2c87883d0be67d9241e0d2ff23b5e242ce",
+      "status": "source_inspected_not_canonical_binding_verified"
+    }
+  ],
+  "runtimeSourceReview": [
+    {
+      "path": "server/services/accounting/connectorAccountingReadService.ts",
+      "blobSha": "79680976085ab60f5271638f4adef1c5276d347e",
+      "status": "verified_isolated_read_service"
+    },
+    {
+      "path": "server/services/hmdConnector/accountingReadBindings.ts",
+      "blobSha": "6fe46616e2bc20c45f554bff159be3cce6d6e0cd",
+      "status": "verified_isolated_host_binding"
+    },
+    {
+      "path": "server/services/reportBuilder/source-engine/accountStatementSource.ts",
+      "blobSha": "0bd2cef3b7bb75b40641e69c619543a5dfbaf2dd",
+      "status": "verified_canonical_bounded_statement_service"
+    },
+    {
+      "path": "tests/hmd-connector-accounting-reads.database.test.ts",
+      "blobSha": "ef15997dcd8979fc374295fd8a8c4efaf3412e4a",
+      "status": "passed_public_connector_postgresql_fixture"
+    }
+  ],
+  "excluded": [
+    "foreign-currency voucher posting and native/base FX conversion",
+    "FX rate create/edit, revaluation and realized/unrealized gains",
+    "intercompany, linked, stock and workflow-owned vouchers",
+    "factory, Properties, retail, SP, employee/fixed-asset posting",
+    "optional voucher create/finalize, bulk posting, direct delete/repair, fiscal close/reopen",
+    "cash/bank statement file import/export and partial/split reconciliation",
+    "professional statements and unbounded trial balances",
+    "durable preview persistence and expired receipt reconciliation"
+  ]
+}
