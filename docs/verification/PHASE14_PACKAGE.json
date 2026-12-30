@@ -3,11 +3,11 @@
   "version": "0.41.0",
   "pack": {
     "files": 81,
-    "compressedBytes": 121125,
-    "unpackedBytes": 634473,
-    "sha1": "52ad716d0e41bb9fb2dc432001b6a39549b247b2",
-    "sha256": "c20ac17b29ffea9ad8638fbf6c3a5f97f125d997f1ca10d40319e0498f172f80",
-    "sha512": "/zaBEFehQjNQ0Kujt98oqQVyzFvf2SfXxwNHOkcBEuwVDsrxbWrvipwMq/nO9EXlXycxlVvQ0s2LCH9x2Wl9xA=="
+    "compressedBytes": 121434,
+    "unpackedBytes": 635174,
+    "sha1": "4b6ab8bb746aacf1f3c4ee906330311ce217da3c",
+    "sha256": "5e692b718736b5fbcba170782f869a1054b695393be2b59a17922d3db4ab04dc",
+    "sha512": "7PfW5oM7ukKiqmBejxtCG7qdQ8eJnfdGZ/yW+1bm5pQIWUlRYIJ3Xl9ZgD40xp/qdhw3xA35/RK6jQqOKFHAIQ=="
   },
   "isolatedInstall": {
     "freshProject": true,
