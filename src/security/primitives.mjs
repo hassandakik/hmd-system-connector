@@ -6,6 +6,9 @@ class SecurityFault extends Error {
 
 function requireSecurity(ok,code="invalid_request"){if(!ok)throw new SecurityFault(code)}
 
+/** A refusal before anyone was recognised: an unknown credential, or a connector that is switched off. */
+function requireRecognized(ok,code){if(!ok){const fault=new SecurityFault(code);fault.unrecognized=true;throw fault}}
+
 function isPlain(value){return value!==null&&typeof value==="object"&&(Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null)}
 
 function bounded(value,max=200){return typeof value==="string"&&value.length>0&&value.length<=max&&!/[\u0000-\u001f\u007f]/.test(value)}
@@ -57,6 +60,8 @@ function createTransactionRunner(store,clock){
   try{return await store.transaction(work)}
   catch(error){
    const fault=error instanceof SecurityFault?error:new SecurityFault("security_unavailable");
+   // Anyone can send made-up credentials. They must not fill a log that never shrinks.
+   if(fault.unrecognized)throw fault;
    try{await store.transaction(tx=>recordAudit(tx,clock,event,"denied",{code:fault.code}))}catch{/* The original operation is denied even when audit storage is unavailable. */}
    throw fault;
   }
@@ -91,4 +96,4 @@ function buildOperationRegistry(definitions){
  return registry;
 }
 
-export { SecurityFault, requireSecurity, isPlain, bounded, opaque, identifier, companyIdValid, strictObject, deepFreeze, canonical, snapshot, validateHttps, validateResource, digest, newSecret, nowMs, equalSecret, recordAudit, createTransactionRunner, buildClientRegistry, buildOperationRegistry };
+export { SecurityFault, requireSecurity, requireRecognized, isPlain, bounded, opaque, identifier, companyIdValid, strictObject, deepFreeze, canonical, snapshot, validateHttps, validateResource, digest, newSecret, nowMs, equalSecret, recordAudit, createTransactionRunner, buildClientRegistry, buildOperationRegistry };

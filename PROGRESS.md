@@ -4,7 +4,9 @@
 
 The owner approved read-only access to the live ERP for named people (docs/PHASE15_ROLLOUT.md). `live-read-only` is a second host mode that refuses to start with anything except plain page views. `hmd_companies` tells the assistant which companies the person may ask about.
 
-557 connector tests passed, 7 of them new for this mode. In the paired ERP branch an end-to-end test signs in, consents, connects and reads all 52 page views over HTTP, as a database login that company row security applies to. It also covers a removed role, removed access, the switch and an administrator's own access. The 0.41.0 matrix passed all 20 applicable suites on PostgreSQL 18.7 after 130 migrations (docs/verification/ERP_INTEGRATION_0_41_0.json). All data was made up.
+558 connector tests passed, 8 of them new for this mode. In the paired ERP branch an end-to-end test signs in, consents, connects and reads all 52 page views over HTTP, as a database login that company row security applies to. It also covers a removed role, removed access, the switch and an administrator's own access. The 0.41.0 matrix passed all 20 applicable suites on PostgreSQL 18.7 after 130 migrations (docs/verification/ERP_INTEGRATION_0_41_0.json). All data was made up.
+
+An independent review of the ERP branch found that the pages ticked for each person were ignored, that made-up credentials filled the audit log, that switching off could wait behind look-ups, and that one company's administrator could switch the connection on for all. All four are fixed and tested.
 
 The ERP's three administration routes for this feature are a reviewed non-tool exclusion (audit/connector-administration-exclusion.json).
 

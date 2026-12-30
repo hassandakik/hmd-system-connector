@@ -103,6 +103,23 @@ test("the switch and a removed person stop a live connection at once", async () 
   assert.equal(await status(), 401);
 });
 
+test("made-up credentials and a closed connector add nothing to the audit log", async () => {
+  const f = live();
+  const events = [];
+  const { store } = f.config.security;
+  const host = createLiveReadOnlyMcpHost({
+    ...f.config,
+    security: { ...f.config.security, store: { transaction: (work) => store.transaction((tx) => work({ ...tx, audit: (event) => { events.push(event); return tx.audit(event); } })) } },
+  });
+  const guess = async () => (await host.handle(f.makeRequest("/mcp", f.rpcOptions("x".repeat(43), "ping", {})))).status;
+  const redeem = { grant_type: "refresh_token", client_id: f.authQuery().client_id, refresh_token: "x".repeat(43), resource: f.authQuery().resource };
+  assert.equal(await guess(), 401);
+  assert.equal((await host.handle(f.makeRequest("/oauth/token", { method: "POST", body: form(redeem) }))).status, 400);
+  f.state.enabled = false;
+  assert.equal(await guess(), 503);
+  assert.deepEqual(events, []);
+});
+
 test("the two modes are never mixed and no other mode exists", () => {
   const f = createMcpFixture();
   assert.throws(() => createLiveReadOnlyMcpHost(f.config));

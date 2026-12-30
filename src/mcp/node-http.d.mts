@@ -17,5 +17,5 @@ export interface NodeResponseLike {
 export type NodeMcpHandler<R extends NodeRequestLike = NodeRequestLike, S extends NodeResponseLike = NodeResponseLike> = (req: R, res: S, next?: () => void) => Promise<void>;
 export function createNodeMcpHandler<R extends NodeRequestLike = NodeRequestLike, S extends NodeResponseLike = NodeResponseLike>(
   host: IsolatedMcpHost | LiveReadOnlyMcpHost,
-  options?: { resolveBrowserContext?(req: R): MaybePromise<unknown>; maxReaders?: number; bodyTimeoutMs?: number },
+  options?: { resolveBrowserContext?(req: R): MaybePromise<unknown>; /** The caller's address, for a host behind a trusted proxy. Default: the socket. */ resolvePeer?(req: R): string | undefined; maxReaders?: number; bodyTimeoutMs?: number },
 ): NodeMcpHandler<R, S>;

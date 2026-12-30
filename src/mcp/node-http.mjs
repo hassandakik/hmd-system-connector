@@ -49,9 +49,9 @@ function send(res,result,close=false,requestMethod="") {
 function fail(res,status,code,method) {
   send(res,{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"},body:JSON.stringify({error:code})},true,method);
 }
-function createNodeMcpHandler(host,{resolveBrowserContext=async()=>null,maxReaders=32,bodyTimeoutMs=10000}={}) {
+function createNodeMcpHandler(host,{resolveBrowserContext=async()=>null,resolvePeer=req=>req.socket?.remoteAddress,maxReaders=32,bodyTimeoutMs=10000}={}) {
   const live=liveMode(host?.environment);
-  if(live===null||host.productionEnabled!==live||!Array.isArray(host.paths)||typeof host.handle!=="function"||!Number.isSafeInteger(host.maxBody)||!Number.isSafeInteger(maxReaders)||maxReaders<1||maxReaders>128||!Number.isSafeInteger(bodyTimeoutMs)||bodyTimeoutMs<100||bodyTimeoutMs>30000||typeof resolveBrowserContext!=="function")throw Error("Invalid connector host");
+  if(live===null||host.productionEnabled!==live||!Array.isArray(host.paths)||typeof host.handle!=="function"||!Number.isSafeInteger(host.maxBody)||!Number.isSafeInteger(maxReaders)||maxReaders<1||maxReaders>128||!Number.isSafeInteger(bodyTimeoutMs)||bodyTimeoutMs<100||bodyTimeoutMs>30000||typeof resolveBrowserContext!=="function"||typeof resolvePeer!=="function")throw Error("Invalid connector host");
   const paths=new Set(host.paths);let readers=0;
   return async function handleNode(req,res,next) {
     const target=req.url;
@@ -68,8 +68,8 @@ function createNodeMcpHandler(host,{resolveBrowserContext=async()=>null,maxReade
       if(req.method!=="POST"&&((len!==undefined&&Number(len)>0)||headers["transfer-encoding"]!==undefined))throw new RequestFault(400,"unexpected_body");
       const body=req.method==="POST"?await readBody(req,host.maxBody,bodyTimeoutMs):"";
       const browserContext=path==="/oauth/authorize"?await resolveBrowserContext(req):undefined;
-      // Rate-limiting uses the actual peer. X-Forwarded-For is untrusted here.
-      const peerKey=req.socket?.remoteAddress??"unknown-peer";
+      // X-Forwarded-For is untrusted here. A host behind its own proxy names the caller itself.
+      const peerKey=resolvePeer(req)??"unknown-peer";
       const result=await host.handle({method:req.method??"",path,query,headers,body,peerKey,browserContext});
       if(!result)return fail(res,404,"not_found",req.method);
       send(res,result,false,req.method);

@@ -11,6 +11,8 @@ Status: implemented as an isolated, host-agnostic security library. No public MC
 
 `hmd_companies` exists only in the live mode. It returns the number and name of each company the host says the person may open now, at most 1000, and writes one audit record.
 
+Unknown credentials, and any request while the connector is switched off, are refused without an audit row: anyone can send them, and the log never shrinks. Every other refusal is recorded.
+
 ## Security boundary
 
 The only trusted identity sources are the ERP's verified browser session and current canonical employee records. The AI client cannot supply its own employee identity, role, field permissions, company grants, approval decision, operation registry, or database transaction. Configure clients, operation contracts, policy and storage only in trusted server code.
