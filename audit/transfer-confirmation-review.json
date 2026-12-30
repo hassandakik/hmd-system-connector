@@ -1,7 +1,7 @@
 {
   "base": "e0c712077443f5f70c45c0f2657d236311d5b734",
   "enabled": false,
-  "reason": "Three routes that are not connector tools: the developer-only system offline switch, its public status read (it answers only whether this session is blocked), and saving changes to a draft transfer that already has charges (no POS, mod_inventory and act_transfer_stock). Six stock transfer routes gain transferConfirmation: the server answers 409 TRANSFER_CONFIRM_SHORTAGE until a person confirms the exact shortage, so a connector operation that posts a transfer must return that question to the person and never confirm it by itself. PUT /api/stock-transfers/:id also gains authorizeDraftEdit. Two monthly stock history reads count their request limit before the access checks. Company scope, roles, permissions and policies of the eight changed routes are unchanged. No connector operation is enabled.",
+  "reason": "Three routes that are not connector tools: the developer-only system offline switch, its public status read (it answers only whether this session is blocked), and saving changes to a draft transfer that already has charges (no POS, mod_inventory and act_transfer_stock). Six stock transfer routes gain transferConfirmation: the server answers 409 TRANSFER_CONFIRM_SHORTAGE until a person confirms the exact shortage, so a connector operation that posts a transfer must return that question to the person and never confirm it by itself. PUT /api/stock-transfers/:id also gains authorizeDraftEdit. Two monthly stock history reads count their request limit before the access checks. Company scope, roles, permissions and policies of the eight changed routes are unchanged. client/src/App.tsx only mounts the offline screen: no page or link changes. No connector operation is enabled.",
   "additions": [
     "GET /api/auth/system-availability#1",
     "POST /api/admin/system-availability#1",
@@ -73,6 +73,13 @@
     {
       "path": "config/route-access-manifest.json",
       "blobSha": "25c401e7b8b93fda4ee7d1f924c96145f84cfd12"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "client/src/App.tsx",
+      "previousBlobSha": "8e2c3f92af2bde12633c5280063dd880d2bd11ec",
+      "blobSha": "c4e167c40345e20b630591c49e7f0e6e884bcbdf"
     }
   ]
 }
