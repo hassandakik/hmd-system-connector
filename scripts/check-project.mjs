@@ -121,10 +121,10 @@ assert.deepEqual(
   ['adjustment_reverse','container_offload','linked_receipt','linked_receipt_reversal','offload_charges_read','offload_reverse','stock_adjust','stock_read','stock_transfer','tracking_read','tracking_update','transfer_reverse']
 );
 // Preserve the original detailed v0.32.0 proofs. Require a separate run for the installed package.
-const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_40_2.json'));
+const currentMatrix = JSON.parse(read('docs/verification/ERP_INTEGRATION_0_41_0.json'));
 assert.equal(currentMatrix.connectorRelease, pkg.version);
 assert.equal(currentMatrix.database.major,18);
-assert.equal(currentMatrix.database.migrationsApplied,129);
+assert.equal(currentMatrix.database.migrationsApplied,130);
 assert.equal(currentMatrix.database.loopback,true);
 assert.equal(currentMatrix.database.disposable,true);
 assert.deepEqual(currentMatrix.execution,{serial:true,syntheticFixturesOnly:true,productionAccess:false});
@@ -297,4 +297,4 @@ assert.equal(phase14Evidence.chatgpt.installed,false);
 assert.equal(phase14Evidence.chatgpt.published,false);
 console.log('Phase 14 private package and all declared entry points validated; ChatGPT installation remains unverified.');
 assert.ok(existsSync(new URL('docs/PHASE15_ROLLOUT.md',root)));
-console.log('Phase 15 rollout and rollback runbook present; execution remains unauthorized.');
+console.log('Phase 15 rollout and rollback runbook present; only live read-only access is approved.');

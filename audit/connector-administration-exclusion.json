@@ -1,0 +1,16 @@
+{
+  "base": "e0c712077443f5f70c45c0f2657d236311d5b734",
+  "enabled": false,
+  "reason": "Settings, AI assistant in the ERP: the connector's on/off switch and the list of people who may connect. Only an administrator signed in to the ERP in a browser uses these routes, and turning anything on asks for the password again. An AI must never be able to open or widen its own access, so no connector tool, action or grant is registered.",
+  "ids": [
+    "GET /api/admin/ai-connector#1",
+    "POST /api/admin/ai-connector/switch#1",
+    "POST /api/admin/ai-connector/access#1"
+  ],
+  "sources": [
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "ac3dc8ef3a950e55c0702cad1593b8e873bc2ef5"
+    }
+  ]
+}

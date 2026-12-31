@@ -4,20 +4,27 @@ import { buildMcpRegistry } from "./registry.mjs";
 import { createMcpProtocol } from "./protocol.mjs";
 import { checkOriginUrl, makeLimiter } from "./http-utils.mjs";
 import { createOAuthHttp } from "./oauth-http.mjs";
+import { ISOLATED, LIVE_READ_ONLY } from "../security/mode.mjs";
 
-function createIsolatedMcpHost(config){
- mcpAssert(mcpObject(config)&&config.environment==="isolated"&&config.security?.environment==="isolated","production_disabled");
+function createIsolatedMcpHost(config){return createHost(config,ISOLATED)}
+
+/** Real data, lookups only. The security kernel refuses any operation that is not a plain view. */
+function createLiveReadOnlyMcpHost(config){return createHost(config,LIVE_READ_ONLY)}
+
+function createHost(config,mode){
+ mcpAssert(mcpObject(config)&&config.environment===mode&&config.security?.environment===mode,"production_disabled");
+ const live=mode===LIVE_READ_ONLY;
  const issuer=checkOriginUrl(config.issuer),resource=issuer+"/mcp";
  mcpAssert(config.security.resource===resource&&Array.isArray(config.security.operations)&&config.security.operations.length===0,"invalid_host");
  const allowedHosts=new Set(config.allowedHosts??[issuer.slice(8)]),allowedOrigins=new Set(config.allowedOrigins??[issuer]);
  mcpAssert(allowedHosts.size>0&&allowedHosts.size<=20&&[...allowedHosts].every(x=>typeof x==="string"&&/^[a-z0-9.-]+(?::[0-9]{1,5})?$/.test(x))&&[...allowedOrigins].every(x=>checkOriginUrl(x)===x),"invalid_host");
  const {urls,decodeHeaderName,decodeBasic}=config.wire;
  mcpAssert(typeof decodeHeaderName==="function"&&typeof decodeBasic==="function","invalid_host");
- const registry=buildMcpRegistry(config.tools,config.version,config.pageSize??40);
+ const registry=buildMcpRegistry(config.tools,config.version,config.pageSize??40,live);
  const kernel=createSecurityKernel({...config.security,operations:registry.operations});
  const browser=config.browserFactory(kernel);
- const oauth=createOAuthHttp({kernel,issuer,clients:config.security.clients,resource,browser,urls,decodeBasic,crypto:config.security.crypto});
- const protocol=createMcpProtocol({kernel,registry,version:config.version,decodeHeaderName});
+ const oauth=createOAuthHttp({kernel,issuer,clients:config.security.clients,resource,browser,urls,decodeBasic,crypto:config.security.crypto,live});
+ const protocol=createMcpProtocol({kernel,registry,version:config.version,decodeHeaderName,live});
  const maxBody=config.maxBody??262144,maxInFlight=config.maxInFlight??16;
  mcpAssert(Number.isSafeInteger(maxBody)&&maxBody>=1024&&maxBody<=1048576&&Number.isSafeInteger(maxInFlight)&&maxInFlight>=1&&maxInFlight<=64,"invalid_host");
  const limit=makeLimiter(config.security.clock,{limit:config.requestsPerMinute??120,windowMs:60000,maxKeys:2048});
@@ -63,7 +70,8 @@ function createIsolatedMcpHost(config){
    return finish(await protocol.dispatch(req.body,headers,token));
   }catch{return bad(500,"internal_error")}finally{active--}
  }
- return Object.freeze({environment:"isolated",productionEnabled:false,resource,paths:Object.freeze([...paths]),maxBody,toolCount:registry.toolCount,protocolVersions:protocol.versions,handle,admin:Object.freeze({setEnrollment:kernel.setEnrollment,reviewApproval:kernel.reviewApproval,decideApproval:kernel.decideApproval})});
+ const admin=live?{setEnrollment:kernel.setEnrollment}:{setEnrollment:kernel.setEnrollment,reviewApproval:kernel.reviewApproval,decideApproval:kernel.decideApproval};
+ return Object.freeze({environment:mode,productionEnabled:live,resource,paths:Object.freeze([...paths]),maxBody,toolCount:registry.toolCount,protocolVersions:protocol.versions,handle,admin:Object.freeze(admin)});
 }
 
-export { createIsolatedMcpHost };
+export { createIsolatedMcpHost, createLiveReadOnlyMcpHost };

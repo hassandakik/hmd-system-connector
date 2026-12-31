@@ -1,6 +1,7 @@
 import { mcpAssert, mcpFields, mcpCopy, mcpFreeze, mcpId, mcpText, mcpObject } from "../mcp/common.mjs";
 import { compileClosedSchema, closedObject } from "../mcp/schema.mjs";
 import { readCoverage } from "./coverage.mjs";
+import { liveMode } from "../security/mode.mjs";
 
 // Only trusted host code can supply a binding. A page/verb in the audit is a
 // candidate, never a grant. There is deliberately no generic read/query tool.
@@ -28,7 +29,8 @@ function snapshotPage(value,intent){
 
 function createPhase5ReadLayer(config){
  mcpFields(config,["environment","productionEnabled","erpCommit","bindings","canonicalServices"]);
- mcpAssert(config.environment==="isolated"&&config.productionEnabled===false&&config.erpCommit===readCoverage.erpCommit,"invalid_read_host");
+ const live=liveMode(config.environment);
+ mcpAssert(live!==null&&config.productionEnabled===live&&config.erpCommit===readCoverage.erpCommit,"invalid_read_host");
  mcpAssert(Array.isArray(config.bindings)&&config.bindings.length<=1000,"invalid_read_host");
  const services=config.canonicalServices;
  mcpAssert(services&&typeof services.projectAuthorizedRead==="function","invalid_read_host");
@@ -36,6 +38,7 @@ function createPhase5ReadLayer(config){
  for(const b of config.bindings){
   mcpFields(b,["name","description","pageId","action","review","filtersSchema","rowSchema","readPage","authorizeRow"]);
   const page=readCoverage.find(b.pageId,b.action);
+  mcpAssert(!live||b.action==="view","live_read_only");
   mcpAssert(page&&typeof b.name==="string"&&/^hmd_[a-z][a-z0-9_]{0,47}$/.test(b.name)&&!names.has(b.name)&&mcpText(b.description,1000),"invalid_read_binding");
   const review=mcpCopy(b.review,64000);
   mcpFields(review,["reviewId","erpCommit","sourceFiles","routeIds","serviceContract","scopeContract"]);
@@ -77,6 +80,6 @@ function createPhase5ReadLayer(config){
   for(const row of projected.rows)record.row.parse(row.data);
   return projected;
  }
- return Object.freeze({environment:"isolated",productionEnabled:false,erpCommit:config.erpCommit,tools:Object.freeze(tools),projectAuthorizedRead});
+ return Object.freeze({environment:config.environment,productionEnabled:live,erpCommit:config.erpCommit,tools:Object.freeze(tools),projectAuthorizedRead});
 }
 export { createPhase5ReadLayer, readCoverage };

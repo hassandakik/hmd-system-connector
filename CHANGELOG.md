@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0 - Live read-only mode
+
+Add `live-read-only`, a second host mode for real ERP data next to the isolated test mode. It accepts plain page views only and refuses to start with a write, preview, export, bulk or financial operation, with self-approval or without a company list from the host. The approval functions do not exist in it. Add `hmd_companies`, so an assistant can find the company number every other tool needs, and a consent page for real data in English, Arabic and French. Unknown credentials and requests while the connector is switched off no longer add rows to the audit log, which never shrinks. A host behind its own proxy can name the caller for the rate limit with `resolvePeer`. The isolated mode still refuses production settings.
+
 ## 0.40.2 - Consent page in real browsers
 
 Write the consent page with a same-origin referrer policy, so a browser sends its real origin with the form, and let the form end on the AI client's https address. The exact origin, session and one-time CSRF checks are unchanged, and every other response keeps no-referrer.

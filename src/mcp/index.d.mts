@@ -1,4 +1,4 @@
-import type { AuthorizationRequest, MaybePromise, OperationDescriptor, SecurityConfig, SecurityKernel } from "../security/index.mjs";
+import type { AuthorizationRequest, MaybePromise, OperationDescriptor, LiveReadOnlyKernel, SecurityConfig, SecurityKernel } from "../security/index.mjs";
 import type { ObjectSchema } from "./schema.mjs";
 export interface McpToolDefinition<C> {
   readonly name: string;
@@ -67,3 +67,15 @@ export interface IsolatedMcpHost {
   handle(request: McpHttpRequest): Promise<McpHttpResponse | null>;
 }
 export function createIsolatedMcpHost<C>(config: IsolatedMcpConfig<C>): IsolatedMcpHost;
+/** A host for real data. Every tool must be a plain view; anything else is refused at start. */
+export interface LiveReadOnlyMcpConfig<C> extends Omit<IsolatedMcpConfig<C>, "environment" | "security" | "browserFactory"> {
+  readonly environment: "live-read-only";
+  readonly security: Omit<SecurityConfig<C, "live-read-only">, "operations" | "allowSelfApproval"> & { readonly operations: readonly [] };
+  browserFactory(kernel: LiveReadOnlyKernel): BrowserConsentPort;
+}
+export interface LiveReadOnlyMcpHost extends Omit<IsolatedMcpHost, "environment" | "productionEnabled" | "admin"> {
+  readonly environment: "live-read-only";
+  readonly productionEnabled: true;
+  readonly admin: Pick<LiveReadOnlyKernel, "setEnrollment">;
+}
+export function createLiveReadOnlyMcpHost<C>(config: LiveReadOnlyMcpConfig<C>): LiveReadOnlyMcpHost;

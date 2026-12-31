@@ -1,4 +1,4 @@
-import { SecurityFault, requireSecurity, isPlain, bounded, opaque, identifier, companyIdValid, strictObject, deepFreeze, canonical, snapshot, validateHttps, validateResource, digest, newSecret, nowMs, equalSecret, recordAudit, createTransactionRunner, buildClientRegistry, buildOperationRegistry } from "./primitives.mjs";
+import { SecurityFault, requireSecurity, requireRecognized, isPlain, bounded, opaque, identifier, companyIdValid, strictObject, deepFreeze, canonical, snapshot, validateHttps, validateResource, digest, newSecret, nowMs, equalSecret, recordAudit, createTransactionRunner, buildClientRegistry, buildOperationRegistry } from "./primitives.mjs";
 
 function createOAuthService({store,clock,crypto,clients,resource,identityService,run,ttl}){
  const h=(value)=>digest(crypto,value);
@@ -54,7 +54,8 @@ function createOAuthService({store,clock,crypto,clients,resource,identityService
   const result=await run("authorization_code_exchange",async tx=>{
    await identityService.assertEnabled(tx);
    const key=h(input.code),code=await tx.get("code",key);
-   requireSecurity(code&&code.clientId===input.clientId&&code.redirectUri===input.redirectUri&&code.resource===resource&&equalSecret(crypto,h(input.codeVerifier),code.challenge),"invalid_grant");
+   requireRecognized(code,"invalid_grant");
+   requireSecurity(code.clientId===input.clientId&&code.redirectUri===input.redirectUri&&code.resource===resource&&equalSecret(crypto,h(input.codeVerifier),code.challenge),"invalid_grant");
    if(code.used){if(code.familyId){const family=await tx.get("family",code.familyId);await revokeFamily(tx,code.familyId,family,"authorization_code_replay")}return {rejected:true}}
    requireSecurity(code.expiresAt>nowMs(clock),"invalid_grant");
    const person=await identityService.enrolled(tx,code.employeeId);
@@ -77,7 +78,7 @@ function createOAuthService({store,clock,crypto,clients,resource,identityService
   const result=await run("refresh_rotation",async tx=>{
    await identityService.assertEnabled(tx);
    const key=h(input.refreshToken),previous=await tx.get("refresh",key);
-   requireSecurity(previous,"invalid_grant");
+   requireRecognized(previous,"invalid_grant");
    const family=await tx.get("family",previous.familyId);
    requireSecurity(family&&family.clientId===input.clientId&&family.resource===resource,"invalid_grant");
    if(previous.used){await revokeFamily(tx,previous.familyId,family,"refresh_replay");return {rejected:true}}
@@ -104,9 +105,10 @@ function createOAuthService({store,clock,crypto,clients,resource,identityService
  }
  async function authenticate(tx,token){
   await identityService.assertEnabled(tx);
-  requireSecurity(opaque(token),"invalid_token");
+  requireRecognized(opaque(token),"invalid_token");
   const row=await tx.get("access",h(token));
-  requireSecurity(row&&row.expiresAt>nowMs(clock),"invalid_token");
+  requireRecognized(row,"invalid_token");
+  requireSecurity(row.expiresAt>nowMs(clock),"invalid_token");
   const family=await tx.get("family",row.familyId);
   const person=await validateFamily(tx,family);
   return Object.freeze({...person,clientId:family.clientId,familyId:row.familyId,resource});

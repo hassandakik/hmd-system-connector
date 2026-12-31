@@ -1,4 +1,4 @@
-import { SecurityFault, requireSecurity, isPlain, bounded, opaque, identifier, companyIdValid, strictObject, deepFreeze, canonical, snapshot, validateHttps, validateResource, digest, newSecret, nowMs, equalSecret, recordAudit, createTransactionRunner, buildClientRegistry, buildOperationRegistry } from "./primitives.mjs";
+import { SecurityFault, requireSecurity, requireRecognized, isPlain, bounded, opaque, identifier, companyIdValid, strictObject, deepFreeze, canonical, snapshot, validateHttps, validateResource, digest, newSecret, nowMs, equalSecret, recordAudit, createTransactionRunner, buildClientRegistry, buildOperationRegistry } from "./primitives.mjs";
 
 function createIdentityService({identity,policy,clock,crypto,run}){
  async function active(tx,employeeId){
@@ -21,7 +21,7 @@ function createIdentityService({identity,policy,clock,crypto,run}){
   requireSecurity(current.authEpoch===result.authEpoch,"access_denied");
   return current;
  }
- async function assertEnabled(tx){requireSecurity(await identity.isConnectorEnabled(tx.context)===true,"connector_disabled")}
+ async function assertEnabled(tx){requireRecognized(await identity.isConnectorEnabled(tx.context)===true,"connector_disabled")}
  async function setEnrollment(request,browserProof){
   const input=snapshot(strictObject(request,["employeeId","enabled"]),1024);
   requireSecurity(identifier(input.employeeId)&&typeof input.enabled==="boolean");

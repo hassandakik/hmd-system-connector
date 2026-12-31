@@ -47,6 +47,11 @@ export interface IdentityPort<C> {
   isConnectorEnabled(context: C): MaybePromise<boolean>;
   verifyBrowserProof(tx: SecurityTransaction<C>, proof: unknown, purpose: BrowserPurpose, bindingDigest: string): MaybePromise<{ employeeId: string; authEpoch: string } | null>;
 }
+export interface CompanyChoice { readonly companyId: number; readonly name: string }
+export interface LiveIdentityPort<C> extends IdentityPort<C> {
+  /** The companies this person may open now. */
+  listCompanies(context: C, employeeId: string): MaybePromise<readonly CompanyChoice[]>;
+}
 export interface PolicyPort<C> {
   allowEnrollmentChange(context: C, administratorId: string, employeeId: string, enabled: boolean): MaybePromise<boolean>;
   allowOperation(context: C, actor: Actor, intent: Intent): MaybePromise<boolean>;
@@ -100,13 +105,15 @@ export interface ApprovalRequestResult {
 }
 export interface ApprovalDecision { readonly approvalId: string; readonly fingerprint: string; readonly decision: "approve" | "reject"; }
 export type OperationResult = { readonly status: "read"; readonly data: Json } | { readonly status: "committed"; readonly receiptId: string; readonly replayed: boolean };
-export interface SecurityConfig<C> {
-  readonly environment: "isolated";
+/** "live-read-only" serves real data and accepts plain view operations only. */
+export type ConnectorMode = "isolated" | "live-read-only";
+export interface SecurityConfig<C, M extends ConnectorMode = "isolated"> {
+  readonly environment: M;
   readonly resource: string;
   readonly store: SecurityStore<C>;
   readonly crypto: SecurityCrypto;
   readonly clock: { now(): number };
-  readonly identity: IdentityPort<C>;
+  readonly identity: M extends "live-read-only" ? LiveIdentityPort<C> : IdentityPort<C>;
   readonly policy: PolicyPort<C>;
   readonly clients: readonly ClientDefinition[];
   readonly operations: readonly OperationDescriptor<C>[];
@@ -129,4 +136,12 @@ export interface SecurityKernel {
 }
 export class SecurityFault extends Error { readonly code: string; constructor(code: string); }
 export function canonical(value: unknown, maxLength?: number): string;
+/** The live kernel has no approval functions. */
+export interface LiveReadOnlyKernel
+  extends Omit<SecurityKernel, "environment" | "productionEnabled" | "requestApproval" | "reviewApproval" | "decideApproval"> {
+  readonly environment: "live-read-only";
+  readonly productionEnabled: true;
+  companies(accessToken: string): Promise<readonly CompanyChoice[]>;
+}
 export function createSecurityKernel<C>(config: SecurityConfig<C>): SecurityKernel;
+export function createSecurityKernel<C>(config: SecurityConfig<C, "live-read-only">): LiveReadOnlyKernel;
