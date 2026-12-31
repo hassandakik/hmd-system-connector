@@ -100,6 +100,10 @@ ERP PR #4395 reads the private artwork printed on bale labels (`GET /labels/hmd-
 
 The ERP removed `GET /api/pos/temp-pdf/:id`, which handed out PDFs kept in one server's memory; nothing stored a file there any more. The removal is recorded in `audit/pos-temp-pdf-removal.json`. The ERP compatibility check puts exactly this route back and requires the manifest bytes recorded by the staff chat file review (access manifest) and the print settings review (route manifest); the earlier checks then run unchanged. The original inventory keeps the route, because it describes the ERP revision it was taken from. Static evidence only: no package file, operation, grant or production setting changed, so there are no package changes.
 
+## ERP stock transfer confirmation (static evidence) — 2026-12-30
+
+ERP PR #4467 records three routes and eight longer guard chains that reached ERP main in #4451, #4460 and #4462, in `audit/transfer-confirmation-review.json`. None is a connector tool and nothing is enabled. A stock transfer that would leave its source short is now refused with 409 `TRANSFER_CONFIRM_SHORTAGE` until a person confirms that exact shortage. A connector operation that posts a transfer must pass that question to the person and never confirm it by itself. Three changed routes are candidates of business actions: transfer edit, voucher finalize and transfer approve. Their company scope, roles and permissions are unchanged; the record binds the previous and the new digest.
+
 ## Staff chat file exclusion (static evidence) — 2026-12-27
 
 ERP PR #4325 adds one signed-in route that opens a file sent in staff chat. It is recorded as a reviewed, disabled exclusion in `audit/chat-attachment-exclusion.json`: the file is private to the two members of staff in the chat, never an AI tool. The ERP compatibility check removes exactly this route and requires the manifest bytes recorded by the company reach review; the earlier checks then run unchanged. Static evidence only: no package file, operation, grant or production setting changed, so this exclusion adds no package changes.
