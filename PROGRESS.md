@@ -1,5 +1,9 @@
 # Development progress
 
+## Split voucher schedules (ERP-only exclusion) — 2026-12-31
+
+The three interactive split voucher plan routes are recorded in audit/split-voucher-exclusions.json. They remain outside the connector runtime and tool registry. The ERP compatibility check must reconcile the exact route and access manifest additions against the prior transfer confirmation review. No package, permission, production access or tool activation changes.
+
 ## v0.41.0 live read-only mode — 2026-12-30
 
 The owner approved read-only access to the live ERP for named people (docs/PHASE15_ROLLOUT.md). `live-read-only` is a second host mode that refuses to start with anything except plain page views. `hmd_companies` tells the assistant which companies the person may ask about.
