@@ -285,6 +285,10 @@ The permission inventory and ERP source pins cover the refactored write plans an
 
 A private, default-disabled GET diagnostic for an exact linked receipt and partial return is recorded in audit/partial-return-replay-preview-exclusion.json. The ERP verifies the exact route rule and undoes this one row before all earlier compatibility evidence checks. It adds no tool, grants, write operation, package release or production activation. Static exclusion only; historical correction remains blocked pending exact evidence and implementation.
 
+## Stock Summary & Profitability exclusion (static evidence) — 2026-12-31
+
+The ERP report page and its three read-only GET routes are recorded in audit/stock-summary-exclusion.json for ERP PR #4503. The ERP verifies the exact routes and file fingerprints before its earlier compatibility evidence checks. It adds no tool, grants, write operation, package release or production activation.
+
 # Static audit history from the former main line
 
 ## v0.4.4 static audit update
