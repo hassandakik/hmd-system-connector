@@ -1,0 +1,21 @@
+{
+  "base": "e0c712077443f5f70c45c0f2657d236311d5b734",
+  "enabled": false,
+  "reason": "The three ERP-only routes list, create and cancel durable monthly split voucher plans. They require a session, active company, Admin or Developer role, accounting access and the create-voucher permission. The creation workflow can post an upfront payment and future journals. No connector tools are enabled; activation would require a separately reviewed approval-bound financial workflow with scoped permission, per-date execution and cancellation contracts.",
+  "additions": [
+    "GET /api/split-voucher-plans#1",
+    "POST /api/split-voucher-plans#1",
+    "POST /api/split-voucher-plans/cancel#1"
+  ],
+  "guardChanges": [],
+  "sources": [
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "dd1bf6496543a92bce970bc66ef8171f1dce6cb5"
+    },
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "05af3da50e518d30565118738fad356d01cfc5a7"
+    }
+  ]
+}

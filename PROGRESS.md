@@ -1,5 +1,9 @@
 # Development progress
 
+## Split voucher schedules (ERP-only exclusion) — 2026-12-31
+
+The three interactive split voucher plan routes are recorded in audit/split-voucher-exclusions.json. They remain outside the connector runtime and tool registry. The ERP compatibility check must reconcile the exact route and access manifest additions against the prior transfer confirmation review. No package, permission, production access or tool activation changes.
+
 ## v0.40.2 consent page, one main line and first-release scope — 2026-12-30
 
 The consent page now works in a real browser. It was written with `no-referrer` and `form-action 'self'`, so a browser posted it with `Origin: null` and could not return to the AI client. The origin, session and CSRF checks are unchanged.
