@@ -1,5 +1,9 @@
 # Development progress
 
+## ERP AI assistant dates — 2027-01-02
+
+The ERP's own AI assistant now dates "today", "this month" and voucher drafts by the company's business day instead of the UTC day. audit/ai-assistant-business-day.json records the reviewed bytes of its two sources. Tool names, inputs, access and approvals are unchanged; no connector tool, package, permission or production access changes.
+
 ## Split voucher schedules (ERP-only exclusion) — 2026-12-31
 
 The three interactive split voucher plan routes are recorded in audit/split-voucher-exclusions.json. They remain outside the connector runtime and tool registry. The ERP compatibility check must reconcile the exact route and access manifest additions against the prior transfer confirmation review. No package, permission, production access or tool activation changes.

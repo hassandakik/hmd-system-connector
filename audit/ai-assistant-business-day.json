@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "reason": "The ERP's own AI assistant works out \"today\" and \"this month\" in the business summary, and the default date of a voucher draft, from the company's business day (its timezone, Beirut when none is set) instead of the UTC day. Tool names, inputs, company scope, permissions and approvals are unchanged. No connector tool, action or grant is added. The connector's own plans keep counting in UTC days.",
+  "sourceChanges": [
+    {
+      "path": "server/aiAgentTools.ts",
+      "previousBlobSha": "f0de753a036b07629cd51ed861bc18e10b79f847",
+      "blobSha": "8fadab24b0c478726dc5afa51b3203baf7dce5b2"
+    },
+    {
+      "path": "server/aiTools.ts",
+      "previousBlobSha": "4eeac391b8fa0fec0421319db3e8e11c886a9182",
+      "blobSha": "4c86e9338d2c13800df1913c620a2def11cbfdd6"
+    }
+  ]
+}
