@@ -1,0 +1,21 @@
+{
+  "base": "e0c712077443f5f70c45c0f2657d236311d5b734",
+  "enabled": false,
+  "reason": "Three routes for people. The two pending bale routes list bales that hold a provisional FIN number, save new ones and turn the chosen ones into stock. They need a session, the pinned factory company, the Stock Entry page and the operational location checks, and turning bales into stock posts inventory, cost and daybook rows. The proforma route keeps one person's own draft quantities and panel position in step between their computers; it refuses point-of-sale and view-only users and writes only that person's drafts for the company they are in. No connector tool, action or grant is registered. A tool that stocks bales would need its own reviewed, approval-bound contract with physical evidence.",
+  "additions": [
+    "GET /api/factory/stock-entry/pending#1",
+    "POST /api/factory/stock-entry/pending#1",
+    "POST /api/reports/item-market-analysis/proformas/sync#1"
+  ],
+  "guardChanges": [],
+  "sources": [
+    {
+      "path": "config/route-manifest.json",
+      "blobSha": "74378df4db31a3703ee4e4af5ee3cf8f49d48551"
+    },
+    {
+      "path": "config/route-access-manifest.json",
+      "blobSha": "0a6a4e45e80e32690699ced8ff0573acd35d4dc0"
+    }
+  ]
+}
