@@ -289,6 +289,8 @@ A private, default-disabled GET diagnostic for an exact linked receipt and parti
 
 The ERP report page and its three read-only GET routes are recorded in audit/stock-summary-exclusion.json for ERP PR #4503. The ERP verifies the exact routes and file fingerprints before its earlier compatibility evidence checks. It adds no tool, grants, write operation, package release or production activation.
 
+On 2027-01-01 the page was limited to ERP companies. Its factory route and factory access entry were removed, so the record no longer lists the factory access source, and holds the new bytes of the factory route file.
+
 # Static audit history from the former main line
 
 ## v0.4.4 static audit update
